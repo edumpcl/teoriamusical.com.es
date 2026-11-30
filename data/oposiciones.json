@@ -1,5 +1,5 @@
 {
-  "comprobado": "2026-11-23",
+  "comprobado": "2026-11-30",
   "convocatorias": [
     {
       "id": "real-filharmonia-2026",
@@ -841,6 +841,87 @@
         }
       ],
       "nota_plazo": "20 días hábiles desde el día siguiente a la publicación en el BOE (29/10/2026): del 30 de octubre al jueves 26/11. Contrastado con el BOE."
+    },
+    {
+      "id": "zizur-mayor-violin-2026",
+      "entidad": "Patronato de la Escuela de Música de Zizur Mayor / Zizur Nagusia (Navarra)",
+      "titulo": "Profesor/a de violín, Escuela de Música de Zizur Mayor",
+      "tipo": "docencia",
+      "instrumentos": [
+        "violín"
+      ],
+      "comunidad": "Navarra",
+      "plazas": "1 puesto en régimen laboral fijo mediante contrato de relevo",
+      "acceso": "Concurso-oposición",
+      "inicio": "2026-11-20",
+      "fin": "2026-12-09",
+      "requisitos": "Título de profesor de grado medio (plan 1966), título superior LOGSE o título profesional LOE/LOMLOE, especialidad violín, o equivalente.",
+      "tasa": "20 €",
+      "fuentes": [
+        {
+          "texto": "Convocatoria y bases en el BON núm. 231 del 19/11/2026 (anuncio L2614088)",
+          "url": "https://bon.navarra.es/es/anuncio/-/texto/2026/231/22"
+        },
+        {
+          "texto": "Sede electrónica de Zizur Mayor",
+          "url": "https://sedeelectronica.zizurmayor.es/"
+        }
+      ],
+      "nota_plazo": "20 días naturales desde el día siguiente a la publicación en el BON (19/11/2026): del 20 de noviembre al miércoles 09/12. Plazo improrrogable. Contrastado con el boletín."
+    },
+    {
+      "id": "almacelles-guitarra-2026",
+      "entidad": "Ayuntamiento de Almacelles (Lleida)",
+      "titulo": "Profesor/a de Guitarra, Escola Municipal de Música (5 h semanales)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "guitarra"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "1 plaza vacante de técnico/a auxiliar de música (contratación temporal, C1, jornada parcial de 5 h semanales) y bolsa de trabajo",
+      "acceso": "Concurso de méritos con prueba práctica",
+      "inicio": "2026-11-12",
+      "fin": "2026-12-10",
+      "requisitos": "Bachillerato, técnico o equivalente; el dominio del instrumento se evalúa en la prueba práctica (eliminatoria). Catalán C1 o prueba de catalán.",
+      "tasa": "Según la ordenanza fiscal n.º 6 del Ayuntamiento (consulta las bases)",
+      "fuentes": [
+        {
+          "texto": "Bases en el BOP de Lleida núm. 216 del 11/11/2026 (edicto 09525, expediente 1634/2026)",
+          "url": "https://ebop.diputaciolleida.cat/aplicacions/bop/bopV1/fitxers/pdf/2026/216/202621609525.pdf"
+        },
+        {
+          "texto": "Sede electrónica del Ayuntamiento de Almacelles",
+          "url": "https://almacelles.eadministracio.cat/"
+        }
+      ],
+      "nota_plazo": "20 días hábiles desde el día siguiente a la publicación en el BOP de Lleida (11/11/2026): del 12 de noviembre al jueves 10/12 (sábados, domingos y el 8 de diciembre son inhábiles; un festivo local podría alargarlo). Contrastado con el boletín."
+    },
+    {
+      "id": "almacelles-bateria-2026",
+      "entidad": "Ayuntamiento de Almacelles (Lleida)",
+      "titulo": "Profesor/a de Batería, Escola Municipal de Música (12,5 h semanales)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "batería"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "1 plaza vacante de técnico/a auxiliar de música (contratación temporal, C1, jornada parcial de 12,5 h semanales) y bolsa de trabajo",
+      "acceso": "Concurso de méritos con prueba práctica",
+      "inicio": "2026-11-12",
+      "fin": "2026-12-10",
+      "requisitos": "Bachillerato, técnico o equivalente; el dominio del instrumento se evalúa en la prueba práctica (eliminatoria). Catalán C1 o prueba de catalán.",
+      "tasa": "Según la ordenanza fiscal n.º 6 del Ayuntamiento (consulta las bases)",
+      "fuentes": [
+        {
+          "texto": "Bases en el BOP de Lleida núm. 216 del 11/11/2026 (edicto 09524, expediente 1632/2026)",
+          "url": "https://ebop.diputaciolleida.cat/aplicacions/bop/bopV1/fitxers/pdf/2026/216/202621609524.pdf"
+        },
+        {
+          "texto": "Sede electrónica del Ayuntamiento de Almacelles",
+          "url": "https://almacelles.eadministracio.cat/"
+        }
+      ],
+      "nota_plazo": "20 días hábiles desde el día siguiente a la publicación en el BOP de Lleida (11/11/2026): del 12 de noviembre al jueves 10/12 (sábados, domingos y el 8 de diciembre son inhábiles; un festivo local podría alargarlo). Contrastado con el boletín."
     }
   ],
   "anunciadas": [

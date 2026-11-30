@@ -1,5 +1,5 @@
 {
-  "comprobado": "2026-11-23",
+  "comprobado": "2026-11-30",
   "conciertos": [
     {
       "id": "bsmm-2026-11-03",
@@ -6969,6 +6969,10 @@
         {
           "texto": "FSMCV, convocatoria del certamen",
           "url": "https://fsmcv.org/convocatorias-publicas/iii-certamen-autonomico-de-bandas-juveniles-lorenzo-sanchis-de-tavernes-de-la-valldigna/"
+        },
+        {
+          "texto": "Agenda de la FSMCV",
+          "url": "https://fsmcv.org/agenda/iii-certamen-bandas-juveniles-lorenzo-sanchis-de-tavernes-de-la-valldigna/?occurrence=2026-12-05"
         }
       ]
     },
@@ -9789,24 +9793,6 @@
       ]
     },
     {
-      "id": "certamen-bandas-juveniles-tavernes-2026-12-05",
-      "agrupacion": "III Certamen de Bandas Juveniles «Lorenzo Sanchís» de Tavernes de la Valldigna",
-      "titulo": "III Certamen de Bandas Juveniles «Lorenzo Sanchís»",
-      "fecha": "2026-12-05",
-      "hora": "17:00",
-      "lugar": "Casa de la Cultura de Tavernes de la Valldigna",
-      "ciudad": "Tavernes de la Valldigna",
-      "comunidad": "Comunidad Valenciana",
-      "tipo": "sociedad",
-      "nota": "La fuente no detalla las bandas participantes.",
-      "fuentes": [
-        {
-          "texto": "Agenda de la FSMCV",
-          "url": "https://fsmcv.org/agenda/iii-certamen-bandas-juveniles-lorenzo-sanchis-de-tavernes-de-la-valldigna/?occurrence=2026-12-05"
-        }
-      ]
-    },
-    {
       "id": "am-carrera-fuente-san-luis-2026-11-15",
       "agrupacion": "Agrupación Musical Carrera Fuente de San Luis",
       "titulo": "Concierto de Parques y Jardines",
@@ -10141,6 +10127,113 @@
         {
           "texto": "ADDA",
           "url": "https://addaalicante.es/concierto/adda-simfonica-alicantejosep-vicentnavidaddecine/"
+        }
+      ]
+    },
+    {
+      "id": "la-armonica-cox-2026-12-05",
+      "agrupacion": "Sociedad Musical «La Armónica» de Cox",
+      "titulo": "Concierto 50 aniversario",
+      "fecha": "2026-12-05",
+      "hora": "19:00",
+      "lugar": "Auditorio Josefina Manresa",
+      "ciudad": "Cox",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "nota": "La fuente no detalla el programa.",
+      "fuentes": [
+        {
+          "texto": "Agenda de la FSMCV",
+          "url": "https://fsmcv.org/agenda/concierto-50-aniversario-sociedad-musical-la-armonica-de-cox/?occurrence=2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "union-protectora-vallada-2026-12-05",
+      "agrupacion": "Unión Protectora Musical de Vallada",
+      "titulo": "Concierto de Santa Cecilia",
+      "fecha": "2026-12-05",
+      "hora": "19:30",
+      "lugar": "Auditorio de la sociedad musical",
+      "ciudad": "Vallada",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "nota": "La fuente no detalla el programa.",
+      "fuentes": [
+        {
+          "texto": "Agenda de la FSMCV",
+          "url": "https://fsmcv.org/agenda/concierto-santa-cecilia-union-protectora-musical-de-vallada-2/?occurrence=2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "festival-caixabank-orquestas-2026-12-05",
+      "agrupacion": "Orquestas de las sociedades musicales de la FSMCV",
+      "titulo": "VIII Festival CaixaBank de Orquestas de la Comunidad Valenciana",
+      "fecha": "2026-12-05",
+      "hora": "17:30",
+      "lugar": "Auditorio y Palacio de Congresos de Castellón",
+      "ciudad": "Castellón de la Plana",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "nota": "Primera sesión. La fuente no detalla las orquestas participantes.",
+      "fuentes": [
+        {
+          "texto": "Agenda de la FSMCV",
+          "url": "https://fsmcv.org/agenda/viii-festival-caixabank-de-orquestas-de-la-comunidad-valenciana/?occurrence=2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "festival-caixabank-orquestas-2026-12-06",
+      "agrupacion": "Orquestas de las sociedades musicales de la FSMCV",
+      "titulo": "VIII Festival CaixaBank de Orquestas de la Comunidad Valenciana",
+      "fecha": "2026-12-06",
+      "hora": "11:00",
+      "lugar": "Auditorio y Palacio de Congresos de Castellón",
+      "ciudad": "Castellón de la Plana",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "nota": "Segunda sesión. La fuente no detalla las orquestas participantes.",
+      "fuentes": [
+        {
+          "texto": "Agenda de la FSMCV",
+          "url": "https://fsmcv.org/agenda/viii-festival-caixabank-de-orquestas-de-la-comunidad-valenciana-999/?occurrence=2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "musica-que-nos-une-ribera-alta-2026-12-12",
+      "agrupacion": "Sociedades musicales de la Ribera Alta (FSMCV)",
+      "titulo": "La música que nos une – Ribera Alta",
+      "fecha": "2026-12-12",
+      "hora": "12:00",
+      "lugar": "Castelló (la Ribera Alta)",
+      "ciudad": "Castelló",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "nota": "Trobada comarcal. La fuente indica «Castelló (Valencia)» sin sala ni programa.",
+      "fuentes": [
+        {
+          "texto": "Agenda de la FSMCV",
+          "url": "https://fsmcv.org/agenda/la-musica-que-nos-une-ribera-alta/?occurrence=2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "encuentro-escuelas-hoya-bunol-2026-12-12",
+      "agrupacion": "Escuelas de música de la comarca Hoya de Buñol-Chiva",
+      "titulo": "XXIV Encuentro comarcal de escuelas de música",
+      "fecha": "2026-12-12",
+      "lugar": "Siete Aguas",
+      "ciudad": "Siete Aguas",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "escuela",
+      "nota": "Todo el día, según la FSMCV. La fuente no detalla sala ni programa.",
+      "fuentes": [
+        {
+          "texto": "Agenda de la FSMCV",
+          "url": "https://fsmcv.org/agenda/xxiv-encuentro-comarcal-de-escuelas-de-musica-comarca-hoya-de-bunol-chiva/?occurrence=2026-12-12"
         }
       ]
     }
