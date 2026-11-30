@@ -1,0 +1,29 @@
+# Archivos del repositorio que NO se publican en la web (30-11-2026).
+# Son material de trabajo: scripts, notas, capturas de pruebas y configuración.
+# No contienen secretos (las claves ya están en .gitignore), pero no tienen por
+# qué ser públicos.
+#
+# OJO: los patrones van ANCLADOS a la raíz con "/" delante. Un "tools/" a secas
+# también quitaría /en/tools/ (metrónomo y afinadores en inglés).
+#
+# NO añadir aquí: index.html, 404.html, robots.txt, ads.txt, llms.txt,
+# sitemap*.xml, googlec17e13b06579aeec.html (verificación de Search Console),
+# api/ (funciones del panel y de la clasificación) ni middleware.ts.
+
+/tools/
+/data/
+/.claude/
+/.playwright-mcp/
+/pw_screenshots/
+/_pdfs-flauta/
+/generate-*.js
+/generate-*.py
+/gen_saxofones.py
+/add-favicon-og.js
+/pw_test.mjs
+/preview-carta-flauta.html
+/scratch-render.png
+/pk2.png
+/_tesi.png
+/README.md
+/_digitaciones-flauta-checklist.md
