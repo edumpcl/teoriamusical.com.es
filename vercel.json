@@ -75,6 +75,61 @@
   ],
   "redirects": [
     {
+      "source": "/ejercicios/ascendentes-y-descendentes/",
+      "destination": "/ejercicios/ejercicios-de-intervalos-musicales/ascendentes-y-descendentes/",
+      "permanent": true
+    },
+    {
+      "source": "/ejercicios/armonicos-y-melodicos/",
+      "destination": "/ejercicios/ejercicios-de-intervalos-musicales/armonicos-y-melodicos/",
+      "permanent": true
+    },
+    {
+      "source": "/ejercicios/segundas/",
+      "destination": "/ejercicios/ejercicios-de-intervalos-musicales/segundas/",
+      "permanent": true
+    },
+    {
+      "source": "/ejercicios/terceras/",
+      "destination": "/ejercicios/ejercicios-de-intervalos-musicales/terceras/",
+      "permanent": true
+    },
+    {
+      "source": "/ejercicios/cuartas/",
+      "destination": "/ejercicios/ejercicios-de-intervalos-musicales/cuartas/",
+      "permanent": true
+    },
+    {
+      "source": "/ejercicios/quintas/",
+      "destination": "/ejercicios/ejercicios-de-intervalos-musicales/quintas/",
+      "permanent": true
+    },
+    {
+      "source": "/ejercicios/sextas/",
+      "destination": "/ejercicios/ejercicios-de-intervalos-musicales/sextas/",
+      "permanent": true
+    },
+    {
+      "source": "/ejercicios/septimas/",
+      "destination": "/ejercicios/ejercicios-de-intervalos-musicales/septimas/",
+      "permanent": true
+    },
+    {
+      "source": "/ejercicios/octavas/",
+      "destination": "/ejercicios/ejercicios-de-intervalos-musicales/octavas/",
+      "permanent": true
+    },
+    {
+      "source": "/ejercicios/distancia/",
+      "destination": "/ejercicios/ejercicios-de-intervalos-musicales/distancia/",
+      "permanent": true
+    },
+    {
+      "source": "/ejercicios/conjuntos-y-disjuntos/",
+      "destination": "/ejercicios/ejercicios-de-intervalos-musicales/conjuntos-y-disjuntos/",
+      "permanent": true
+    },
+    {
       "source": "/juegos/auditivos/eco/",
       "destination": "/juegos/auditivos/memoriza/",
       "permanent": true
