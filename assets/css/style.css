@@ -1391,3 +1391,14 @@ figcaption, .wp-element-caption {
   .tm-table--sin-img .tm-arm::before { content: '('; }
   .tm-table--sin-img .tm-arm::after { content: ')'; }
 }
+
+/* Esquemas de formas musicales: bloques de letras de color (A B A…) — /diccionario-musical/formas-musicales/ */
+.tm-esq { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; vertical-align: middle; }
+.tm-esq span { display: inline-grid; place-items: center; min-width: 2em; height: 1.9em; padding: 0 .45em; border-radius: 6px; color: #fff; font: 700 .95rem/1 Georgia, "Times New Roman", serif; }
+.tm-esq .tm-esq-a { background: #1f5fa6; }
+.tm-esq .tm-esq-b { background: #b3261e; }
+.tm-esq .tm-esq-c { background: #2e7d32; }
+.tm-esq .tm-esq-d { background: #6a3d9a; }
+.tm-esq .tm-esq-x { background: #6b5b45; }
+.tm-esq .tm-esq-r { background: none; color: #1a1a1a; min-width: 0; padding: 0 .1em; font-size: 1.1rem; }
+p.tm-esq-linea { text-align: center; margin: 1rem 0; }

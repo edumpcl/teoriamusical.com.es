@@ -1,0 +1,3573 @@
+{
+  "minueto-sol": {
+    "titulo": "Minueto en Sol mayor, BWV Anh. 114",
+    "autor": "Christian Petzold (atribuido antes a J. S. Bach), Cuaderno de Ana Magdalena Bach (1725)",
+    "fuente": "Mutopia Project, edición de Allen Garvin",
+    "licencia": "dominio público",
+    "midi": "anna-magdalena-04.mid",
+    "compas": [
+      3,
+      4
+    ],
+    "armadura": 1,
+    "bpm": 126,
+    "pulso": 3.0,
+    "recorrido": [
+      [
+        "A",
+        1,
+        16
+      ],
+      [
+        "A",
+        1,
+        16
+      ],
+      [
+        "B",
+        17,
+        32
+      ],
+      [
+        "B",
+        17,
+        32
+      ]
+    ],
+    "secciones": [
+      {
+        "id": "A",
+        "etiqueta": "A",
+        "nombre": "Primera parte",
+        "desde": 1,
+        "hasta": 16,
+        "repite": true,
+        "color": "#1f5fa6",
+        "muestra": [
+          1,
+          8
+        ],
+        "desc": "Empieza y termina en Sol mayor, la tónica. Dos frases de ocho compases: la primera acaba en suspenso (compás 8) y la segunda cierra con una cadencia en la tónica (compás 16). Se repite.",
+        "nombre_en": "First part",
+        "desc_en": "Begins and ends in G major, the tonic. Two eight-bar phrases: the first ends open (bar 8) and the second closes with a cadence on the tonic (bar 16). It is repeated.",
+        "ly": [
+          1,
+          16
+        ]
+      },
+      {
+        "id": "B",
+        "etiqueta": "B",
+        "nombre": "Segunda parte",
+        "desde": 17,
+        "hasta": 32,
+        "repite": true,
+        "color": "#b3261e",
+        "muestra": [
+          17,
+          24
+        ],
+        "desc": "Arranca en Re mayor, la dominante (fíjate en el Do sostenido de los compases 20 a 23), y vuelve poco a poco a Sol mayor para terminar en la tónica. Es material nuevo: no repite la primera parte. Se repite.",
+        "nombre_en": "Second part",
+        "desc_en": "Starts in D major, the dominant (note the C sharp in bars 20 to 23), and gradually returns to G major to end on the tonic. It is new material, not a repeat of the first part. It is repeated.",
+        "ly": [
+          17,
+          32
+        ]
+      }
+    ],
+    "arreglos": [
+      {
+        "seccion": "A",
+        "compas": 7,
+        "ev": [
+          {
+            "key": "f#/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "8",
+            "barra": 1
+          },
+          {
+            "key": "a/4",
+            "d": "8",
+            "barra": 1
+          },
+          {
+            "key": "b/4",
+            "d": "8",
+            "barra": 1
+          },
+          {
+            "key": "g/4",
+            "d": "8",
+            "barra": 1
+          }
+        ]
+      },
+      {
+        "seccion": "A",
+        "compas": 8,
+        "ev": [
+          {
+            "key": "b/4",
+            "d": "8",
+            "gracia": "acc"
+          },
+          {
+            "key": "a/4",
+            "d": "h",
+            "puntillo": 1
+          }
+        ]
+      }
+    ],
+    "titulo_en": "Minuet in G major, BWV Anh. 114",
+    "autor_en": "Christian Petzold (formerly attributed to J. S. Bach), Notebook for Anna Magdalena Bach (1725)",
+    "fuente_en": "Mutopia Project, edition by Allen Garvin",
+    "licencia_en": "public domain",
+    "lyFuente": "minueto.ly",
+    "apoyaturas": true
+  },
+  "jinete-salvaje": {
+    "titulo": "«El jinete salvaje», Álbum para la juventud op. 68 n.º 8",
+    "autor": "Robert Schumann (1848)",
+    "fuente": "Mutopia Project, edición de Philippe Hézaine",
+    "licencia": "CC BY-SA 2.5",
+    "midi": "schumann-op68-08-cavalier-sauvage.mid",
+    "compas": [
+      6,
+      8
+    ],
+    "armadura": 0,
+    "bpm": 152,
+    "pulso": 1.5,
+    "anacrusa": 0.5,
+    "recorrido": [
+      [
+        "A",
+        1,
+        8,
+        24
+      ],
+      [
+        "A",
+        9,
+        16,
+        24
+      ],
+      [
+        "B",
+        17,
+        24,
+        24
+      ],
+      [
+        "A2",
+        25,
+        32,
+        24
+      ]
+    ],
+    "secciones": [
+      {
+        "id": "A",
+        "etiqueta": "A",
+        "nombre": "Primera sección",
+        "desde": 1,
+        "hasta": 8,
+        "repite": true,
+        "color": "#1f5fa6",
+        "muestra": [
+          0,
+          8
+        ],
+        "numeroDe": 0,
+        "desc": "La menor. La melodía, en la mano derecha, sube y baja por las notas del acorde con un ritmo de galope (corchea, corchea, corchea…) y la mano izquierda marca los acordes. Ocho compases que se repiten.",
+        "nombre_en": "First section",
+        "desc_en": "A minor. The melody, in the right hand, runs up and down the notes of the chord in a galloping rhythm while the left hand marks the chords. Eight bars, repeated.",
+        "ly": [
+          0,
+          [
+            8,
+            "5/8"
+          ]
+        ]
+      },
+      {
+        "id": "B",
+        "etiqueta": "B",
+        "nombre": "Sección central",
+        "desde": 9,
+        "hasta": 16,
+        "color": "#b3261e",
+        "muestra": [
+          17,
+          24
+        ],
+        "numeroDe": 9,
+        "parte": 1,
+        "clave": "fa",
+        "desc": "Contraste: pasa a Fa mayor y la melodía se va a la mano izquierda, en el grave, mientras la derecha toca los acordes. Es la «B» de la forma: otra tonalidad, otro registro y otro color.",
+        "nombre_en": "Middle section",
+        "desc_en": "Contrast: it moves to F major and the melody goes to the left hand, low down, while the right hand plays the chords. This is the “B” of the form: another key, another register, another colour.",
+        "ly": [
+          [
+            8,
+            "5/8"
+          ],
+          [
+            16,
+            "5/8"
+          ]
+        ]
+      },
+      {
+        "id": "A2",
+        "etiqueta": "A",
+        "nombre": "Vuelta de la primera sección",
+        "desde": 17,
+        "hasta": 24,
+        "color": "#1f5fa6",
+        "muestra": [
+          25,
+          32
+        ],
+        "numeroDe": 17,
+        "desc": "Vuelve la primera sección tal cual, en La menor, y la obra termina con ella: A – B – A. Esta vez no se repite.",
+        "nombre_en": "Return of the first section",
+        "desc_en": "The first section comes back unchanged, in A minor, and the piece ends with it: A – B – A. This time it is not repeated.",
+        "ly": [
+          [
+            16,
+            "5/8"
+          ],
+          24
+        ]
+      }
+    ],
+    "titulo_en": "“The Wild Horseman”, Album for the Young, Op. 68 No. 8",
+    "autor_en": "Robert Schumann (1848)",
+    "fuente_en": "Mutopia Project, edition by Philippe Hézaine",
+    "licencia_en": "CC BY-SA 2.5",
+    "lyFuente": "jinete.ly"
+  },
+  "para-elisa": {
+    "titulo": "Para Elisa (Für Elise), WoO 59",
+    "autor": "Ludwig van Beethoven (1810)",
+    "fuente": "Mutopia Project, edición de Stelios Samelis",
+    "licencia": "dominio público",
+    "midi": "fur_Elise_WoO59.mid",
+    "compas": [
+      3,
+      8
+    ],
+    "armadura": 0,
+    "bpm": 66,
+    "pulso": 1.5,
+    "anacrusa": 0.5,
+    "cortos": {
+      "8": 1.0
+    },
+    "_nota": "Rejilla del MIDI: el final 1.º (c. 8) dura 2/8. Numeración impresa de Mutopia = rejilla - 1 desde el final 2.º. El MIDI no trae las repeticiones: se piden en el recorrido.",
+    "recorrido": [
+      [
+        "A",
+        1,
+        8
+      ],
+      [
+        "A",
+        1,
+        7
+      ],
+      [
+        "A",
+        9,
+        23
+      ],
+      [
+        "A",
+        10,
+        22
+      ],
+      [
+        "B",
+        24,
+        39
+      ],
+      [
+        "A2",
+        40,
+        61
+      ],
+      [
+        "C",
+        62,
+        83
+      ],
+      [
+        "A3",
+        84,
+        105
+      ]
+    ],
+    "secciones": [
+      {
+        "id": "A",
+        "etiqueta": "A",
+        "nombre": "Estribillo",
+        "desde": 1,
+        "hasta": 22,
+        "repite": true,
+        "color": "#1f5fa6",
+        "muestra": [
+          0,
+          7
+        ],
+        "numeroDe": 0,
+        "desc": "El tema que todo el mundo conoce, en La menor: el vaivén Mi–Re sostenido y la bajada hasta La. Es un pequeño ternario (a–b–a) con sus dos mitades repetidas, y es el estribillo que volverá dos veces.",
+        "nombre_en": "Refrain",
+        "desc_en": "The theme everybody knows, in A minor: the E–D sharp rocking and the descent to A. It is a small ternary (a–b–a) with both halves repeated, and it is the refrain that will come back twice.",
+        "ly": [
+          0,
+          22
+        ]
+      },
+      {
+        "id": "B",
+        "etiqueta": "B",
+        "nombre": "Primer episodio",
+        "desde": 23,
+        "hasta": 38,
+        "color": "#b3261e",
+        "muestra": [
+          25,
+          30
+        ],
+        "numeroDe": 24,
+        "desc": "Primer contraste: pasa a Fa mayor (aparece el Si bemol) con una melodía más cantable y adornada; después se agita en fusas y termina con el Mi–Re sostenido insistente que anuncia la vuelta del estribillo.",
+        "nombre_en": "First episode",
+        "desc_en": "First contrast: it moves to F major (B flat appears) with a more singing, ornamented melody; then it gets busy in demisemiquavers and ends with the insistent E–D sharp that announces the return of the refrain.",
+        "ly": [
+          23,
+          38
+        ]
+      },
+      {
+        "id": "A2",
+        "etiqueta": "A",
+        "nombre": "Vuelve el estribillo",
+        "desde": 39,
+        "hasta": 60,
+        "color": "#1f5fa6",
+        "muestra": [
+          40,
+          47
+        ],
+        "numeroDe": 39,
+        "desc": "El estribillo otra vez en La menor, completo pero sin las repeticiones.",
+        "nombre_en": "The refrain returns",
+        "desc_en": "The refrain again in A minor, complete but without the repeats.",
+        "ly": [
+          39,
+          60
+        ]
+      },
+      {
+        "id": "C",
+        "etiqueta": "C",
+        "nombre": "Segundo episodio",
+        "desde": 61,
+        "hasta": 82,
+        "color": "#2e7d32",
+        "muestra": [
+          62,
+          69
+        ],
+        "numeroDe": 61,
+        "desc": "Segundo contraste, muy distinto del primero: acordes en Re menor sobre un La que el bajo repite sin parar (una nota pedal), arpegios de La menor que suben y una escala cromática que baja hasta el estribillo.",
+        "nombre_en": "Second episode",
+        "desc_en": "Second contrast, very different from the first: chords in D minor over an A that the bass repeats without a break (a pedal point), rising A minor arpeggios and a chromatic scale that falls back into the refrain.",
+        "ly": [
+          61,
+          82
+        ]
+      },
+      {
+        "id": "A3",
+        "etiqueta": "A",
+        "nombre": "Último estribillo",
+        "desde": 83,
+        "hasta": 104,
+        "color": "#1f5fa6",
+        "muestra": [
+          84,
+          91
+        ],
+        "numeroDe": 83,
+        "desc": "Tercera y última vuelta del estribillo, que cierra la obra en La menor. El esquema completo es A – B – A – C – A: el estribillo alterna con dos episodios distintos. Eso es un rondó.",
+        "nombre_en": "Last refrain",
+        "desc_en": "Third and final return of the refrain, which ends the piece in A minor. The whole plan is A – B – A – C – A: the refrain alternates with two different episodes. That is a rondo.",
+        "ly": [
+          83,
+          104
+        ]
+      }
+    ],
+    "deletreo": {
+      "eb/5": "d#/5",
+      "eb/2": "d#/2"
+    },
+    "arreglos": [
+      {
+        "seccion": "B",
+        "compas": 25,
+        "ev": [
+          {
+            "key": "f/4",
+            "d": "16",
+            "gracia": "unacc",
+            "barra": 9
+          },
+          {
+            "key": "a/4",
+            "d": "16",
+            "gracia": "unacc",
+            "barra": 9
+          },
+          {
+            "key": "c/5",
+            "d": "q"
+          },
+          {
+            "key": "f/5",
+            "d": "16",
+            "puntillo": 1,
+            "barra": 1
+          },
+          {
+            "key": "e/5",
+            "d": "32",
+            "barra": 1
+          }
+        ]
+      },
+      {
+        "seccion": "B",
+        "compas": 28,
+        "ev": [
+          {
+            "key": "bb/4",
+            "d": "8",
+            "barra": 1
+          },
+          {
+            "key": "a/4",
+            "d": "8",
+            "barra": 1
+          },
+          {
+            "key": "bb/4",
+            "d": "32",
+            "gracia": "unacc"
+          },
+          {
+            "key": "a/4",
+            "d": "32",
+            "barra": 2
+          },
+          {
+            "key": "g/4",
+            "d": "32",
+            "barra": 2
+          },
+          {
+            "key": "a/4",
+            "d": "32",
+            "barra": 2
+          },
+          {
+            "key": "bb/4",
+            "d": "32",
+            "barra": 2
+          }
+        ]
+      }
+    ],
+    "titulo_en": "Für Elise, WoO 59",
+    "autor_en": "Ludwig van Beethoven (1810)",
+    "fuente_en": "Mutopia Project, edition by Stelios Samelis",
+    "licencia_en": "public domain",
+    "lyFuente": "elisa.ly"
+  },
+  "variaciones-k331": {
+    "titulo": "Sonata para piano n.º 11 en La mayor, K. 331: I. Andante grazioso (tema con variaciones)",
+    "autor": "Wolfgang Amadeus Mozart (c. 1783)",
+    "fuente": "Mutopia Project, edición de Stelios Samelis",
+    "licencia": "dominio público",
+    "todaLaObra": false,
+    "movimientos": {
+      "T": {
+        "midi": "k331/KV331_1_1_tema.mid",
+        "compas": [
+          6,
+          8
+        ],
+        "armadura": 3,
+        "bpm": 58,
+        "muestra": [
+          1,
+          4
+        ],
+        "oirHasta": 8,
+        "pulso": 1.5,
+        "lyFuente": "k331_1_1_tema.ly",
+        "ly": [
+          1,
+          null
+        ]
+      },
+      "V1": {
+        "midi": "k331/KV331_1_2_var1.mid",
+        "compas": [
+          6,
+          8
+        ],
+        "armadura": 3,
+        "bpm": 62,
+        "muestra": [
+          1,
+          4
+        ],
+        "oirHasta": 8,
+        "pulso": 1.5,
+        "deletreo": {
+          "c/5": "b#/4",
+          "eb/5": "d#/5",
+          "bb/4": "a#/4"
+        },
+        "lyFuente": "k331_1_2_var1.ly",
+        "ly": [
+          1,
+          null
+        ]
+      },
+      "V2": {
+        "midi": "k331/KV331_1_3_var2.mid",
+        "compas": [
+          6,
+          8
+        ],
+        "armadura": 3,
+        "bpm": 58,
+        "muestra": [
+          1,
+          4
+        ],
+        "oirHasta": 8,
+        "pulso": 1.5,
+        "deletreo": {
+          "eb/4": "d#/4"
+        },
+        "lyFuente": "k331_1_3_var2.ly",
+        "legato": [
+          "down"
+        ],
+        "ly": [
+          1,
+          null
+        ]
+      },
+      "V3": {
+        "midi": "k331/KV331_1_4_var3.mid",
+        "compas": [
+          6,
+          8
+        ],
+        "armadura": 0,
+        "bpm": 56,
+        "muestra": [
+          1,
+          4
+        ],
+        "oirHasta": 8,
+        "pulso": 1.5,
+        "deletreo": {
+          "eb/5": "d#/5",
+          "eb/4": "d#/4"
+        },
+        "lyFuente": "k331_1_4_var3.ly",
+        "legato": [
+          "down"
+        ],
+        "ly": [
+          1,
+          null
+        ]
+      },
+      "V4": {
+        "midi": "k331/KV331_1_5_var4.mid",
+        "compas": [
+          6,
+          8
+        ],
+        "armadura": 3,
+        "bpm": 58,
+        "muestra": [
+          1,
+          3
+        ],
+        "oirHasta": 8,
+        "pulso": 1.5,
+        "lyFuente": "k331_1_5_var4.ly",
+        "legato": [
+          "up"
+        ],
+        "ly": [
+          1,
+          null
+        ]
+      },
+      "V5": {
+        "midi": "k331/KV331_1_6_var5.mid",
+        "compas": [
+          6,
+          8
+        ],
+        "armadura": 3,
+        "bpm": 30,
+        "muestra": [
+          1,
+          2
+        ],
+        "oirHasta": 8,
+        "pulso": 1.5,
+        "deletreo": {
+          "eb/4": "d#/4",
+          "bb/3": "a#/3"
+        },
+        "lyFuente": "k331_1_6_var5.ly",
+        "ly": [
+          1,
+          null
+        ]
+      },
+      "V6": {
+        "midi": "k331/KV331_1_7_var6.mid",
+        "compas": [
+          4,
+          4
+        ],
+        "armadura": 3,
+        "bpm": 112,
+        "muestra": [
+          1,
+          2
+        ],
+        "oirHasta": 8,
+        "pulso": 1.0,
+        "deletreo": {
+          "bb/4": "a#/4"
+        },
+        "lyFuente": "k331_1_7_var6.ly",
+        "legato": [
+          "down"
+        ],
+        "ly": [
+          1,
+          null
+        ]
+      }
+    },
+    "secciones": [
+      {
+        "id": "T",
+        "etiqueta": "Tema",
+        "nombre": "Tema",
+        "color": "#1f5fa6",
+        "desc": "La mayor, 6/8, Andante grazioso. Una melodía sencilla y cantable de 18 compases en dos partes que se repiten (8 + 10). Fíjate en su perfil: Do sostenido–Re–Do sostenido–Mi… Todas las variaciones conservan su armonía y su forma.",
+        "nombre_en": "Theme",
+        "desc_en": "A major, 6/8, Andante grazioso. A simple, singing 18-bar melody in two repeated parts (8 + 10). Notice its outline: C sharp–D–C sharp–E… Every variation keeps its harmony and its form.",
+        "etiqueta_en": "Theme"
+      },
+      {
+        "id": "V1",
+        "etiqueta": "I",
+        "nombre": "Variación I",
+        "color": "#b3261e",
+        "desc": "La melodía se adorna con notas de paso y apoyaturas en semicorcheas: el tema sigue ahí, escondido en las notas que caen en los tiempos.",
+        "nombre_en": "Variation I",
+        "desc_en": "The melody is decorated with passing notes and appoggiaturas in semiquavers: the theme is still there, hidden in the notes that fall on the beats."
+      },
+      {
+        "id": "V2",
+        "etiqueta": "II",
+        "nombre": "Variación II",
+        "color": "#2e7d32",
+        "desc": "Ahora el protagonista es el acompañamiento: la mano izquierda se mueve en tresillos de semicorcheas mientras la derecha recuerda el tema.",
+        "nombre_en": "Variation II",
+        "desc_en": "Now the accompaniment takes the lead: the left hand moves in semiquaver triplets while the right hand recalls the theme."
+      },
+      {
+        "id": "V3",
+        "etiqueta": "III",
+        "nombre": "Variación III",
+        "color": "#6a3d9a",
+        "desc": "Cambio de modo: pasa a La menor. Las semicorcheas en legato y, después, las octavas le dan un carácter más serio: es la variación de contraste.",
+        "nombre_en": "Variation III",
+        "desc_en": "Change of mode: it moves to A minor. Legato semiquavers and, later, octaves give it a more serious character: this is the contrasting variation."
+      },
+      {
+        "id": "V4",
+        "etiqueta": "IV",
+        "nombre": "Variación IV",
+        "color": "#b25d00",
+        "desc": "Vuelve La mayor. La mano izquierda cruza por encima de la derecha para tocar el tema en el agudo: una variación de textura y registro.",
+        "nombre_en": "Variation IV",
+        "desc_en": "Back to A major. The left hand crosses over the right to play the theme high up: a variation of texture and register."
+      },
+      {
+        "id": "V5",
+        "etiqueta": "V",
+        "nombre": "Variación V",
+        "color": "#0f6e75",
+        "desc": "Adagio: la variación lenta. El tema se canta muy despacio y con adornos finos, casi como un aria de ópera.",
+        "nombre_en": "Variation V",
+        "desc_en": "Adagio: the slow variation. The theme is sung very slowly with fine ornaments, almost like an opera aria."
+      },
+      {
+        "id": "V6",
+        "etiqueta": "VI",
+        "nombre": "Variación VI",
+        "color": "#7a1f4d",
+        "desc": "Allegro y en 4/4: el tema se transforma en una danza rápida y brillante, y la obra termina con una coda. Cambian el compás y el tempo, pero la armonía del tema sigue debajo.",
+        "nombre_en": "Variation VI",
+        "desc_en": "Allegro and in 4/4: the theme becomes a fast, brilliant dance, and the movement ends with a coda. Metre and tempo change, but the harmony of the theme is still underneath."
+      }
+    ],
+    "arreglos": [
+      {
+        "seccion": "V6",
+        "compas": 1,
+        "ev": [
+          {
+            "key": "c#/5",
+            "d": "8"
+          },
+          {
+            "key": "d/5",
+            "d": "16",
+            "gracia": "acc"
+          },
+          {
+            "key": "c#/5",
+            "d": "16",
+            "barra": 1
+          },
+          {
+            "key": "b/4",
+            "d": "16",
+            "barra": 1
+          },
+          {
+            "key": "c#/5",
+            "d": "8",
+            "barra": 2
+          },
+          {
+            "key": "d/5",
+            "d": "8",
+            "barra": 2
+          },
+          {
+            "key": "f#/5",
+            "d": "8",
+            "barra": 3
+          },
+          {
+            "key": "e/5",
+            "d": "8",
+            "barra": 3
+          },
+          {
+            "key": "d/5",
+            "d": "8",
+            "barra": 4
+          },
+          {
+            "key": "c#/5",
+            "d": "8",
+            "barra": 4
+          }
+        ]
+      },
+      {
+        "seccion": "V6",
+        "compas": 2,
+        "ev": [
+          {
+            "key": "b/4",
+            "d": "8"
+          },
+          {
+            "key": "c#/5",
+            "d": "16",
+            "gracia": "acc"
+          },
+          {
+            "key": "b/4",
+            "d": "16",
+            "barra": 1
+          },
+          {
+            "key": "a#/4",
+            "d": "16",
+            "barra": 1
+          },
+          {
+            "key": "b/4",
+            "d": "8",
+            "barra": 2
+          },
+          {
+            "key": "c#/5",
+            "d": "8",
+            "barra": 2
+          },
+          {
+            "key": "e/5",
+            "d": "8",
+            "barra": 3
+          },
+          {
+            "key": "d/5",
+            "d": "8",
+            "barra": 3
+          },
+          {
+            "key": "c#/5",
+            "d": "8",
+            "barra": 4
+          },
+          {
+            "key": "b/4",
+            "d": "8",
+            "barra": 4
+          }
+        ]
+      },
+      {
+        "seccion": "V4",
+        "compas": 1,
+        "capas": [
+          [
+            {
+              "d": "8",
+              "espacio": true
+            },
+            {
+              "notas": [
+                "a/5",
+                "c#/6"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "b/5",
+                "d/6"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "c#/6",
+                "e/6"
+              ],
+              "d": "8",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "b/5",
+                "d/6"
+              ],
+              "d": "8",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "a/5",
+                "c#/6"
+              ],
+              "d": "8",
+              "barra": 2
+            }
+          ],
+          [
+            {
+              "notas": [
+                "a/4",
+                "c#/5"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "a/4",
+                "c#/5"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "b/4",
+                "d/5"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "c#/5",
+                "e/5"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "b/4",
+                "d/5"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "a/4",
+                "c#/5"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 2
+            }
+          ]
+        ]
+      },
+      {
+        "seccion": "V4",
+        "compas": 2,
+        "capas": [
+          [
+            {
+              "d": "8",
+              "espacio": true
+            },
+            {
+              "notas": [
+                "g#/5",
+                "b/5"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "a/5",
+                "c#/6"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "b/5",
+                "d/6"
+              ],
+              "d": "8",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "a/5",
+                "c#/6"
+              ],
+              "d": "8",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "g#/5",
+                "b/5"
+              ],
+              "d": "8",
+              "barra": 2
+            }
+          ],
+          [
+            {
+              "notas": [
+                "g#/4",
+                "b/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "g#/4",
+                "b/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "a/4",
+                "c#/5"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "b/4",
+                "d/5"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "a/4",
+                "c#/5"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "g#/4",
+                "b/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 2
+            }
+          ]
+        ]
+      },
+      {
+        "seccion": "V4",
+        "compas": 3,
+        "capas": [
+          [
+            {
+              "d": "8",
+              "espacio": true
+            },
+            {
+              "notas": [
+                "a/5"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "d": "8",
+              "espacio": true
+            },
+            {
+              "d": "8",
+              "espacio": true
+            },
+            {
+              "notas": [
+                "b/5"
+              ],
+              "d": "8",
+              "barra": 2
+            },
+            {
+              "d": "8",
+              "espacio": true
+            }
+          ],
+          [
+            {
+              "notas": [
+                "e/4",
+                "a/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "c#/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "e/4",
+                "a/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "c#/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "e/4",
+                "a/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "c#/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "g#/4",
+                "b/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "g#/4",
+                "b/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "g#/4",
+                "b/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 2
+            }
+          ]
+        ]
+      }
+    ],
+    "titulo_en": "Piano Sonata No. 11 in A major, K. 331: I. Andante grazioso (theme and variations)",
+    "autor_en": "Wolfgang Amadeus Mozart (c. 1783)",
+    "fuente_en": "Mutopia Project, edition by Stelios Samelis",
+    "licencia_en": "public domain",
+    "apoyaturas": true
+  },
+  "sonatina-clementi": {
+    "titulo": "Sonatina en Do mayor op. 36 n.º 1: I. Spiritoso",
+    "autor": "Muzio Clementi (1797)",
+    "fuente": "Mutopia Project, edición de Brian D. Rude",
+    "licencia": "dominio público",
+    "midi": "clem2/sonatina-1.mid",
+    "compas": [
+      2,
+      2
+    ],
+    "armadura": 0,
+    "bpm": 126,
+    "pulso": 2.0,
+    "recorrido": [
+      [
+        "T1",
+        1,
+        8
+      ],
+      [
+        "T2",
+        9,
+        15
+      ],
+      [
+        "T1",
+        1,
+        8
+      ],
+      [
+        "T2",
+        9,
+        15
+      ],
+      [
+        "D",
+        16,
+        23
+      ],
+      [
+        "R1",
+        24,
+        31
+      ],
+      [
+        "R2",
+        32,
+        38
+      ],
+      [
+        "D",
+        16,
+        23
+      ],
+      [
+        "R1",
+        24,
+        31
+      ],
+      [
+        "R2",
+        32,
+        38
+      ]
+    ],
+    "secciones": [
+      {
+        "id": "T1",
+        "etiqueta": "1",
+        "nombre": "Exposición: primer tema",
+        "desde": 1,
+        "hasta": 8,
+        "repite": true,
+        "color": "#1f5fa6",
+        "muestra": [
+          1,
+          4
+        ],
+        "desc": "Primer tema en Do mayor, la tónica: un arpegio de Do que baja y sube, muy marcado. En los compases 7 y 8 aparece el Fa sostenido y una escala que sube: es la transición que lleva a la tonalidad del segundo tema.",
+        "grupo": "Exposición",
+        "nombre_en": "Exposition: first theme",
+        "desc_en": "First theme in C major, the tonic: a C arpeggio going down and up, strongly marked. In bars 7 and 8 an F sharp and a rising scale appear: this is the transition that leads to the key of the second theme.",
+        "grupo_en": "Exposition",
+        "ly": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": "T2",
+        "etiqueta": "2",
+        "nombre": "Exposición: segundo tema",
+        "desde": 9,
+        "hasta": 15,
+        "repite": true,
+        "color": "#b3261e",
+        "muestra": [
+          9,
+          12
+        ],
+        "desc": "Segundo tema en Sol mayor, la dominante, con la mano izquierda en bajo Alberti. La exposición termina en Sol mayor y se repite entera.",
+        "grupo": "Exposición",
+        "nombre_en": "Exposition: second theme",
+        "desc_en": "Second theme in G major, the dominant, with an Alberti bass in the left hand. The exposition ends in G major and is repeated in full.",
+        "grupo_en": "Exposition",
+        "ly": [
+          9,
+          15
+        ]
+      },
+      {
+        "id": "D",
+        "etiqueta": "Des.",
+        "nombre": "Desarrollo",
+        "desde": 16,
+        "hasta": 23,
+        "repite": true,
+        "color": "#6a3d9a",
+        "muestra": [
+          16,
+          19
+        ],
+        "desc": "El desarrollo trabaja el primer tema y lo lleva lejos: aparece el Mi bemol (Do menor) y después un pedal sobre Sol, la dominante, que prepara la vuelta a casa. Es la parte más inestable.",
+        "grupo": "Desarrollo",
+        "nombre_en": "Development",
+        "desc_en": "The development works on the first theme and takes it far from home: E flat appears (C minor) and then a pedal on G, the dominant, prepares the way back. It is the most unstable part.",
+        "grupo_en": "Development",
+        "etiqueta_en": "Dev.",
+        "ly": [
+          16,
+          23
+        ]
+      },
+      {
+        "id": "R1",
+        "etiqueta": "1",
+        "nombre": "Reexposición: primer tema",
+        "desde": 24,
+        "hasta": 31,
+        "repite": true,
+        "color": "#1f5fa6",
+        "muestra": [
+          24,
+          27
+        ],
+        "desc": "Vuelve el primer tema en Do mayor, una octava más grave. La transición ya no modula: la escala del compás 31 se queda en Do.",
+        "grupo": "Reexposición",
+        "nombre_en": "Recapitulation: first theme",
+        "desc_en": "The first theme returns in C major, an octave lower. The transition no longer modulates: the scale in bar 31 stays in C.",
+        "grupo_en": "Recapitulation",
+        "ly": [
+          24,
+          31
+        ]
+      },
+      {
+        "id": "R2",
+        "etiqueta": "2",
+        "nombre": "Reexposición: segundo tema",
+        "desde": 32,
+        "hasta": 38,
+        "repite": true,
+        "color": "#b3261e",
+        "muestra": [
+          32,
+          35
+        ],
+        "desc": "El segundo tema vuelve, pero ahora en Do mayor, la tónica (en la exposición estaba en Sol). Esa es la clave de la forma sonata: lo que se presentó en dos tonalidades se resuelve en una. Desarrollo y reexposición se repiten juntos.",
+        "grupo": "Reexposición",
+        "nombre_en": "Recapitulation: second theme",
+        "desc_en": "The second theme comes back, but now in C major, the tonic (in the exposition it was in G). That is the key to sonata form: what was presented in two keys is resolved in one. Development and recapitulation are repeated together.",
+        "grupo_en": "Recapitulation",
+        "ly": [
+          32,
+          38
+        ]
+      }
+    ],
+    "titulo_en": "Sonatina in C major, Op. 36 No. 1: I. Spiritoso",
+    "autor_en": "Muzio Clementi (1797)",
+    "fuente_en": "Mutopia Project, edition by Brian D. Rude",
+    "licencia_en": "public domain",
+    "lyFuente": "clementi.ly",
+    "apoyaturas": true
+  },
+  "suite-francesa-5": {
+    "titulo": "Suite francesa n.º 5 en Sol mayor, BWV 816",
+    "autor": "Johann Sebastian Bach (c. 1722)",
+    "fuente": "Mutopia Project, edición de Joel Mayes",
+    "licencia": "dominio público",
+    "todaLaObra": false,
+    "movimientos": {
+      "AL": {
+        "midi": "fs5/french-suite-5-allemande.mid",
+        "compas": [
+          4,
+          4
+        ],
+        "anacrusa": 0.25,
+        "armadura": 1,
+        "bpm": 66,
+        "pulso": 1.0,
+        "muestra": [
+          0,
+          2
+        ],
+        "oirHasta": 8,
+        "lyFuente": "fs5/french-suite-5-lys/french-suite-5-allemande.ly",
+        "ly": [
+          0,
+          null
+        ]
+      },
+      "CO": {
+        "midi": "fs5/french-suite-5-courante.mid",
+        "compas": [
+          3,
+          4
+        ],
+        "anacrusa": 0.25,
+        "armadura": 1,
+        "bpm": 100,
+        "pulso": 1.0,
+        "muestra": [
+          0,
+          2
+        ],
+        "oirHasta": 8,
+        "lyFuente": "fs5/french-suite-5-lys/french-suite-5-courante.ly",
+        "ly": [
+          0,
+          null
+        ]
+      },
+      "SA": {
+        "midi": "fs5/french-suite-5-sarabande.mid",
+        "compas": [
+          3,
+          4
+        ],
+        "anacrusa": 0,
+        "armadura": 1,
+        "bpm": 60,
+        "pulso": 1.0,
+        "muestra": [
+          1,
+          2
+        ],
+        "oirHasta": 8,
+        "lyFuente": "fs5/french-suite-5-lys/french-suite-5-sarabande.ly",
+        "ly": [
+          1,
+          null
+        ]
+      },
+      "GA": {
+        "midi": "fs5/french-suite-5-gavotte.mid",
+        "compas": [
+          2,
+          2
+        ],
+        "anacrusa": 2.0,
+        "armadura": 1,
+        "bpm": 132,
+        "pulso": 2.0,
+        "muestra": [
+          0,
+          2
+        ],
+        "oirHasta": 8,
+        "lyFuente": "fs5/french-suite-5-lys/french-suite-5-gavotte.ly",
+        "ly": [
+          0,
+          null
+        ]
+      },
+      "BO": {
+        "midi": "fs5/french-suite-5-bourree.mid",
+        "compas": [
+          2,
+          2
+        ],
+        "anacrusa": 1.0,
+        "armadura": 1,
+        "bpm": 144,
+        "pulso": 2.0,
+        "muestra": [
+          0,
+          2
+        ],
+        "oirHasta": 8,
+        "lyFuente": "fs5/french-suite-5-lys/french-suite-5-bourree.ly",
+        "ly": [
+          0,
+          null
+        ]
+      },
+      "LO": {
+        "midi": "fs5/french-suite-5-loure.mid",
+        "compas": [
+          6,
+          4
+        ],
+        "anacrusa": 1.5,
+        "armadura": 1,
+        "bpm": 80,
+        "pulso": 3.0,
+        "muestra": [
+          0,
+          2
+        ],
+        "oirHasta": 8,
+        "lyFuente": "fs5/french-suite-5-lys/french-suite-5-loure.ly",
+        "ly": [
+          0,
+          null
+        ]
+      },
+      "GI": {
+        "midi": "fs5/french-suite-5-gigue.mid",
+        "compas": [
+          12,
+          16
+        ],
+        "anacrusa": 0.25,
+        "armadura": 1,
+        "bpm": 92,
+        "pulso": 0.75,
+        "muestra": [
+          0,
+          2
+        ],
+        "oirHasta": 8,
+        "lyFuente": "fs5/french-suite-5-lys/french-suite-5-gigue.ly",
+        "ly": [
+          0,
+          null
+        ]
+      }
+    },
+    "secciones": [
+      {
+        "id": "AL",
+        "etiqueta": "Allemande",
+        "nombre": "Allemande",
+        "color": "#1f5fa6",
+        "desc": "Danza alemana moderada en 4/4 que suele abrir la suite. Empieza con una anacrusa corta (aquí una semicorchea) y avanza en semicorcheas continuas, con las voces entrelazadas.",
+        "nombre_en": "Allemande",
+        "desc_en": "A moderate German dance in 4/4 that usually opens the suite. It begins with a short upbeat (here one semiquaver) and moves in continuous semiquavers, with the voices interwoven."
+      },
+      {
+        "id": "CO",
+        "etiqueta": "Courante",
+        "nombre": "Courante",
+        "color": "#b3261e",
+        "desc": "«Corriente»: una danza rápida en compás ternario. Bach escribe aquí la variante italiana (corrente), ligera y en movimiento continuo.",
+        "nombre_en": "Courante",
+        "desc_en": "“Running”: a quick dance in triple time. Here Bach writes the Italian variety (corrente), light and in constant motion."
+      },
+      {
+        "id": "SA",
+        "etiqueta": "Sarabande",
+        "nombre": "Sarabanda",
+        "color": "#6a3d9a",
+        "desc": "La danza lenta y solemne de la suite, en 3/4, con el apoyo característico en el segundo tiempo y muchos adornos (mordentes, apoyaturas).",
+        "nombre_en": "Sarabande",
+        "desc_en": "The slow, solemn dance of the suite, in 3/4, with the typical stress on the second beat and many ornaments (mordents, appoggiaturas)."
+      },
+      {
+        "id": "GA",
+        "etiqueta": "Gavotte",
+        "nombre": "Gavota",
+        "color": "#2e7d32",
+        "desc": "Danza francesa en compás binario (2/2) que empieza siempre a mitad de compás: con una anacrusa de dos tiempos. Es una de las danzas «opcionales» (galanterías) que se añaden entre la sarabanda y la giga.",
+        "nombre_en": "Gavotte",
+        "desc_en": "A French dance in duple time (2/2) that always starts in the middle of the bar, with a two-beat upbeat. It is one of the “optional” dances (galanteries) added between the sarabande and the gigue."
+      },
+      {
+        "id": "BO",
+        "etiqueta": "Bourrée",
+        "nombre": "Bourrée",
+        "color": "#b25d00",
+        "desc": "Otra galantería, alegre y en 2/2, que empieza con una anacrusa de un tiempo (aquí dos corcheas).",
+        "nombre_en": "Bourrée",
+        "desc_en": "Another galanterie, lively and in 2/2, beginning with a one-beat upbeat (here two quavers)."
+      },
+      {
+        "id": "LO",
+        "etiqueta": "Loure",
+        "nombre": "Loure",
+        "color": "#0f6e75",
+        "desc": "Una danza francesa poco frecuente, lenta y en 6/4, con ritmos con puntillo y una anacrusa (corchea y negra).",
+        "nombre_en": "Loure",
+        "desc_en": "A rare French dance, slow and in 6/4, with dotted rhythms and an upbeat (quaver and crotchet)."
+      },
+      {
+        "id": "GI",
+        "etiqueta": "Gigue",
+        "nombre": "Giga",
+        "color": "#7a1f4d",
+        "desc": "La danza rápida que cierra la suite, en 12/16 (compás compuesto). Empieza como una fuga: la mano derecha presenta el tema sola y la izquierda lo imita después.",
+        "nombre_en": "Gigue",
+        "desc_en": "The fast dance that closes the suite, in 12/16 (compound time). It begins like a fugue: the right hand presents the subject alone and the left hand imitates it later."
+      }
+    ],
+    "arreglos": [
+      {
+        "seccion": "SA",
+        "compas": 2,
+        "ev": [
+          {
+            "key": "d/5",
+            "d": "q"
+          },
+          {
+            "key": "d/5",
+            "d": "8",
+            "gracia": "acc"
+          },
+          {
+            "key": "e/5",
+            "d": "h"
+          }
+        ]
+      },
+      {
+        "seccion": "BO",
+        "compas": 1,
+        "ev": [
+          {
+            "key": "g/5",
+            "d": "q",
+            "puntillo": 1
+          },
+          {
+            "key": "a/5",
+            "d": "8"
+          },
+          {
+            "key": "a/5",
+            "d": "q",
+            "puntillo": 1
+          },
+          {
+            "key": "g/5",
+            "d": "16",
+            "barra": 1
+          },
+          {
+            "key": "a/5",
+            "d": "16",
+            "barra": 1
+          }
+        ]
+      },
+      {
+        "seccion": "LO",
+        "compas": 0,
+        "ev": [
+          {
+            "key": "d/5",
+            "d": "8"
+          },
+          {
+            "key": "b/4",
+            "d": "q"
+          }
+        ]
+      },
+      {
+        "seccion": "LO",
+        "compas": 1,
+        "ev": [
+          {
+            "key": "a/4",
+            "d": "8",
+            "gracia": "acc"
+          },
+          {
+            "key": "g/4",
+            "d": "h",
+            "puntillo": 1,
+            "union": "i"
+          },
+          {
+            "key": "g/4",
+            "d": "q",
+            "puntillo": 1,
+            "union": "t"
+          },
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "b/4",
+            "d": "q"
+          }
+        ]
+      },
+      {
+        "seccion": "LO",
+        "compas": 0,
+        "mano": 1,
+        "ev": [
+          {
+            "d": "8",
+            "silencio": true
+          },
+          {
+            "d": "q",
+            "silencio": true
+          }
+        ]
+      },
+      {
+        "seccion": "LO",
+        "compas": 1,
+        "mano": 1,
+        "ev": [
+          {
+            "d": "q",
+            "silencio": true
+          },
+          {
+            "d": "8",
+            "silencio": true
+          },
+          {
+            "notas": [
+              "d/4"
+            ],
+            "d": "8"
+          },
+          {
+            "notas": [
+              "b/3"
+            ],
+            "d": "q"
+          },
+          {
+            "notas": [
+              "a/3"
+            ],
+            "d": "8",
+            "gracia": "acc"
+          },
+          {
+            "notas": [
+              "g/3"
+            ],
+            "d": "q",
+            "puntillo": 1
+          },
+          {
+            "notas": [
+              "f#/3"
+            ],
+            "d": "8"
+          },
+          {
+            "notas": [
+              "g/3"
+            ],
+            "d": "16",
+            "barra": 1
+          },
+          {
+            "notas": [
+              "b/3"
+            ],
+            "d": "16",
+            "barra": 1
+          },
+          {
+            "notas": [
+              "d/4"
+            ],
+            "d": "16",
+            "barra": 1,
+            "cruza": 1
+          },
+          {
+            "notas": [
+              "g/4"
+            ],
+            "d": "16",
+            "barra": 1,
+            "cruza": 1
+          }
+        ]
+      },
+      {
+        "seccion": "LO",
+        "compas": 2,
+        "mano": 1,
+        "ev": [
+          {
+            "d": "q",
+            "silencio": true
+          },
+          {
+            "d": "8",
+            "silencio": true
+          },
+          {
+            "notas": [
+              "a/2"
+            ],
+            "d": "8"
+          },
+          {
+            "notas": [
+              "f#/2"
+            ],
+            "d": "q"
+          },
+          {
+            "notas": [
+              "e/2"
+            ],
+            "d": "8",
+            "gracia": "acc"
+          },
+          {
+            "notas": [
+              "d/2"
+            ],
+            "d": "q",
+            "puntillo": 1
+          },
+          {
+            "notas": [
+              "d/3"
+            ],
+            "d": "8"
+          },
+          {
+            "notas": [
+              "c/3"
+            ],
+            "d": "q"
+          }
+        ]
+      },
+      {
+        "seccion": "AL",
+        "compas": 1,
+        "mano": 0,
+        "capas": [
+          [
+            {
+              "notas": [
+                "b/4"
+              ],
+              "d": "8",
+              "puntillo": 1,
+              "barra": 1
+            },
+            {
+              "notas": [
+                "c/5"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "c/5"
+              ],
+              "d": "8",
+              "puntillo": 1,
+              "barra": 2
+            },
+            {
+              "notas": [
+                "b/4"
+              ],
+              "d": "32",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "c/5"
+              ],
+              "d": "32",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "d/5"
+              ],
+              "d": "q",
+              "union": "i"
+            },
+            {
+              "notas": [
+                "d/5"
+              ],
+              "d": "16",
+              "union": "t",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "d/5"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "f#/5"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "g/5"
+              ],
+              "d": "16",
+              "barra": 3
+            }
+          ],
+          [
+            {
+              "d": "16",
+              "espacio": true
+            },
+            {
+              "notas": [
+                "b/3"
+              ],
+              "d": "16",
+              "barra": 1,
+              "cruza": 2
+            },
+            {
+              "notas": [
+                "d/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "g/4"
+              ],
+              "d": "16",
+              "barra": 1,
+              "union": "i"
+            },
+            {
+              "notas": [
+                "g/4"
+              ],
+              "d": "16",
+              "barra": 2,
+              "union": "t"
+            },
+            {
+              "notas": [
+                "g/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "f#/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "d": "16",
+              "silencio": true
+            },
+            {
+              "notas": [
+                "d/4"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "f#/4"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "g/4"
+              ],
+              "d": "16",
+              "barra": 3,
+              "union": "i"
+            },
+            {
+              "notas": [
+                "g/4"
+              ],
+              "d": "q",
+              "union": "m"
+            }
+          ]
+        ]
+      },
+      {
+        "seccion": "AL",
+        "compas": 1,
+        "mano": 1,
+        "ev": [
+          {
+            "notas": [
+              "g/3"
+            ],
+            "d": "q"
+          },
+          {
+            "notas": [
+              "a/3"
+            ],
+            "d": "q"
+          },
+          {
+            "notas": [
+              "b/3"
+            ],
+            "d": "q",
+            "puntillo": 1
+          },
+          {
+            "notas": [
+              "b/3"
+            ],
+            "d": "8"
+          }
+        ]
+      },
+      {
+        "seccion": "AL",
+        "compas": 2,
+        "mano": 0,
+        "capas": [
+          [
+            {
+              "notas": [
+                "e/5"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "g/5"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "d/5"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "g/5"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "c/5"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "b/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "c/5"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "a/5"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "c/5"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "b/4"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "a/4"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "g/4"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "b/4"
+              ],
+              "d": "q"
+            }
+          ],
+          [
+            {
+              "notas": [
+                "g/4"
+              ],
+              "d": "q",
+              "puntillo": 1,
+              "union": "t"
+            },
+            {
+              "notas": [
+                "f#/4"
+              ],
+              "d": "8"
+            },
+            {
+              "d": "h",
+              "espacio": true
+            }
+          ]
+        ]
+      },
+      {
+        "seccion": "AL",
+        "compas": 2,
+        "mano": 1,
+        "capas": [
+          [
+            {
+              "notas": [
+                "c/4"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "b/3"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "a/3"
+              ],
+              "d": "q"
+            },
+            {
+              "d": "8",
+              "silencio": true
+            },
+            {
+              "notas": [
+                "b/3"
+              ],
+              "d": "8",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "d/4"
+              ],
+              "d": "8",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "g/4"
+              ],
+              "d": "8",
+              "barra": 2,
+              "cruza": 1
+            }
+          ],
+          [
+            {
+              "d": "h",
+              "espacio": true
+            },
+            {
+              "notas": [
+                "g/3"
+              ],
+              "d": "q",
+              "union": "i"
+            },
+            {
+              "notas": [
+                "g/3"
+              ],
+              "d": "16",
+              "union": "t",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "f#/3"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "e/3"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "d/3"
+              ],
+              "d": "16",
+              "barra": 3
+            }
+          ]
+        ]
+      },
+      {
+        "seccion": "CO",
+        "compas": 1,
+        "mano": 0,
+        "capas": [
+          [
+            {
+              "notas": [
+                "d/5",
+                "g/5"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "f#/5"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "e/5"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "d/5"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "c/5"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "b/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "a/4"
+              ],
+              "d": "16",
+              "barra": 2
+            },
+            {
+              "notas": [
+                "b/4"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "d/5"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "a/4"
+              ],
+              "d": "16",
+              "barra": 3
+            },
+            {
+              "notas": [
+                "c/5"
+              ],
+              "d": "16",
+              "barra": 3
+            }
+          ],
+          [
+            {
+              "notas": [
+                "b/4"
+              ],
+              "d": "q"
+            },
+            {
+              "d": "8",
+              "espacio": true
+            },
+            {
+              "notas": [
+                "d/4"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "g/4"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "f#/4"
+              ],
+              "d": "8",
+              "barra": 1
+            }
+          ]
+        ]
+      },
+      {
+        "seccion": "CO",
+        "compas": 1,
+        "mano": 1,
+        "ev": [
+          {
+            "notas": [
+              "g/3"
+            ],
+            "d": "q"
+          },
+          {
+            "d": "h",
+            "espacio": true
+          }
+        ]
+      },
+      {
+        "seccion": "CO",
+        "compas": 2,
+        "mano": 0,
+        "capas": [
+          [
+            {
+              "notas": [
+                "b/4"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "g/4"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "b/4"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "d/5"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "g/5"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "f#/5"
+              ],
+              "d": "8",
+              "barra": 1
+            }
+          ],
+          [
+            {
+              "notas": [
+                "g/4"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "f#/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "e/4"
+              ],
+              "d": "16",
+              "barra": 1
+            },
+            {
+              "d": "h",
+              "espacio": true
+            }
+          ]
+        ]
+      },
+      {
+        "seccion": "CO",
+        "compas": 2,
+        "mano": 1,
+        "ev": [
+          {
+            "d": "q",
+            "espacio": true
+          },
+          {
+            "notas": [
+              "d/4"
+            ],
+            "d": "16",
+            "barra": 1,
+            "cruza": 1
+          },
+          {
+            "notas": [
+              "c/4"
+            ],
+            "d": "16",
+            "barra": 1
+          },
+          {
+            "notas": [
+              "b/3"
+            ],
+            "d": "16",
+            "barra": 1
+          },
+          {
+            "notas": [
+              "a/3"
+            ],
+            "d": "16",
+            "barra": 1
+          },
+          {
+            "notas": [
+              "b/3"
+            ],
+            "d": "16",
+            "barra": 2
+          },
+          {
+            "notas": [
+              "d/4"
+            ],
+            "d": "16",
+            "barra": 2
+          },
+          {
+            "notas": [
+              "a/3"
+            ],
+            "d": "16",
+            "barra": 2
+          },
+          {
+            "notas": [
+              "c/4"
+            ],
+            "d": "16",
+            "barra": 2
+          }
+        ]
+      },
+      {
+        "seccion": "SA",
+        "compas": 1,
+        "mano": 1,
+        "capas": [
+          [
+            {
+              "d": "q",
+              "silencio": true
+            },
+            {
+              "notas": [
+                "g/3"
+              ],
+              "d": "h",
+              "union": "i"
+            }
+          ],
+          [
+            {
+              "notas": [
+                "g/2"
+              ],
+              "d": "h"
+            },
+            {
+              "notas": [
+                "e/3"
+              ],
+              "d": "q"
+            }
+          ]
+        ]
+      },
+      {
+        "seccion": "SA",
+        "compas": 2,
+        "mano": 1,
+        "capas": [
+          [
+            {
+              "notas": [
+                "g/3"
+              ],
+              "d": "q",
+              "puntillo": 1,
+              "union": "t"
+            },
+            {
+              "notas": [
+                "g/3"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "a/3"
+              ],
+              "d": "8",
+              "barra": 1
+            },
+            {
+              "notas": [
+                "b/3"
+              ],
+              "d": "8",
+              "barra": 1
+            }
+          ],
+          [
+            {
+              "notas": [
+                "b/2"
+              ],
+              "d": "q"
+            },
+            {
+              "notas": [
+                "c/3"
+              ],
+              "d": "h"
+            }
+          ]
+        ]
+      }
+    ],
+    "titulo_en": "French Suite No. 5 in G major, BWV 816",
+    "autor_en": "Johann Sebastian Bach (c. 1722)",
+    "fuente_en": "Mutopia Project, edition by Joel Mayes",
+    "licencia_en": "public domain",
+    "apoyaturas": true
+  },
+  "himno-alegria": {
+    "titulo": "«Himno de la alegría», Sinfonía n.º 9, IV",
+    "autor": "Ludwig van Beethoven (1824)",
+    "fuente": "melodía transcrita para esta página, con un bajo sencillo",
+    "licencia": "dominio público",
+    "manual": {
+      "compases": [
+        [
+          {
+            "key": "f#/4",
+            "d": "q"
+          },
+          {
+            "key": "f#/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "q"
+          },
+          {
+            "key": "a/4",
+            "d": "q"
+          }
+        ],
+        [
+          {
+            "key": "a/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "q"
+          },
+          {
+            "key": "f#/4",
+            "d": "q"
+          },
+          {
+            "key": "e/4",
+            "d": "q"
+          }
+        ],
+        [
+          {
+            "key": "d/4",
+            "d": "q"
+          },
+          {
+            "key": "d/4",
+            "d": "q"
+          },
+          {
+            "key": "e/4",
+            "d": "q"
+          },
+          {
+            "key": "f#/4",
+            "d": "q"
+          }
+        ],
+        [
+          {
+            "key": "f#/4",
+            "d": "q",
+            "puntillo": 1
+          },
+          {
+            "key": "e/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "h"
+          }
+        ],
+        [
+          {
+            "key": "f#/4",
+            "d": "q"
+          },
+          {
+            "key": "f#/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "q"
+          },
+          {
+            "key": "a/4",
+            "d": "q"
+          }
+        ],
+        [
+          {
+            "key": "a/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "q"
+          },
+          {
+            "key": "f#/4",
+            "d": "q"
+          },
+          {
+            "key": "e/4",
+            "d": "q"
+          }
+        ],
+        [
+          {
+            "key": "d/4",
+            "d": "q"
+          },
+          {
+            "key": "d/4",
+            "d": "q"
+          },
+          {
+            "key": "e/4",
+            "d": "q"
+          },
+          {
+            "key": "f#/4",
+            "d": "q"
+          }
+        ],
+        [
+          {
+            "key": "e/4",
+            "d": "q",
+            "puntillo": 1
+          },
+          {
+            "key": "d/4",
+            "d": "8"
+          },
+          {
+            "key": "d/4",
+            "d": "h"
+          }
+        ]
+      ],
+      "bajo": [
+        [
+          "d/3",
+          "d/3"
+        ],
+        [
+          "d/3",
+          "a/2"
+        ],
+        [
+          "d/3",
+          "a/2"
+        ],
+        [
+          "d/3",
+          "a/2"
+        ],
+        [
+          "d/3",
+          "d/3"
+        ],
+        [
+          "d/3",
+          "a/2"
+        ],
+        [
+          "d/3",
+          "a/2"
+        ],
+        [
+          "a/2",
+          "d/3"
+        ]
+      ]
+    },
+    "compas": [
+      4,
+      4
+    ],
+    "armadura": 2,
+    "bpm": 112,
+    "pulso": 1.0,
+    "recorrido": [
+      [
+        "ANT",
+        1,
+        4
+      ],
+      [
+        "CON",
+        5,
+        8
+      ]
+    ],
+    "secciones": [
+      {
+        "id": "ANT",
+        "etiqueta": "Antecedente",
+        "nombre": "Antecedente (pregunta)",
+        "desde": 1,
+        "hasta": 4,
+        "color": "#1f5fa6",
+        "muestra": [
+          1,
+          4
+        ],
+        "desc": "Cuatro compases que terminan en Mi, sobre el acorde de dominante (La mayor): una semicadencia. La frase se queda en el aire, como una pregunta.",
+        "etiqueta_en": "Antecedent",
+        "nombre_en": "Antecedent (question)",
+        "desc_en": "Four bars that end on E, over the dominant chord (A major): a half cadence. The phrase is left hanging, like a question."
+      },
+      {
+        "id": "CON",
+        "etiqueta": "Consecuente",
+        "nombre": "Consecuente (respuesta)",
+        "desde": 5,
+        "hasta": 8,
+        "color": "#b3261e",
+        "muestra": [
+          5,
+          8
+        ],
+        "desc": "Empieza igual que el antecedente, pero cambia el final: baja hasta Re, la tónica, con una cadencia perfecta. Es la respuesta que cierra la pregunta. Antecedente + consecuente = período.",
+        "etiqueta_en": "Consequent",
+        "nombre_en": "Consequent (answer)",
+        "desc_en": "It begins like the antecedent but changes the ending: it falls to D, the tonic, with a perfect cadence. It is the answer that closes the question. Antecedent + consequent = period."
+      }
+    ],
+    "titulo_en": "“Ode to Joy”, Symphony No. 9, IV",
+    "autor_en": "Ludwig van Beethoven (1824)",
+    "fuente_en": "melody transcribed for this page, with a simple bass",
+    "licencia_en": "public domain"
+  },
+  "invencion-1": {
+    "titulo": "Invención a dos voces n.º 1 en Do mayor, BWV 772",
+    "autor": "Johann Sebastian Bach (1723)",
+    "fuente": "Mutopia Project, edición de Jeff Covey",
+    "licencia": "CC BY-SA 3.0",
+    "midi": "bach-invention-01.mid",
+    "compas": [
+      4,
+      4
+    ],
+    "armadura": 0,
+    "bpm": 80,
+    "pulso": 1.0,
+    "lyFuente": "inv/bach-invention-01.ly",
+    "apoyaturas": true,
+    "recorrido": [
+      [
+        "A",
+        1,
+        2,
+        8
+      ],
+      [
+        "B",
+        3,
+        6,
+        16
+      ],
+      [
+        "C",
+        7,
+        8,
+        8
+      ],
+      [
+        "D",
+        9,
+        14,
+        24
+      ],
+      [
+        "E",
+        15,
+        18,
+        16
+      ],
+      [
+        "F",
+        19,
+        22,
+        16
+      ]
+    ],
+    "titulo_en": "Two-part Invention No. 1 in C major, BWV 772",
+    "autor_en": "Johann Sebastian Bach (1723)",
+    "fuente_en": "Mutopia Project, edition by Jeff Covey",
+    "licencia_en": "CC BY-SA 3.0",
+    "secciones": [
+      {
+        "id": "A",
+        "etiqueta": "1",
+        "nombre": "Exposición",
+        "desde": 1,
+        "hasta": 2,
+        "color": "#1f5fa6",
+        "muestra": [
+          1,
+          2
+        ],
+        "ly": [
+          1,
+          2
+        ],
+        "desc": "El sujeto es la idea que genera toda la pieza: una línea de semicorcheas que sube y baja por grados conjuntos y se cierra con corcheas. La mano derecha lo expone en Do mayor (c. 1) y la izquierda lo imita una octava más grave, empezando en el tercer tiempo. En el compás 2 las dos manos lo repiten, ahora en Sol, la dominante. En solo dos compases cada voz ha dicho el sujeto dos veces.",
+        "nombre_en": "Exposition",
+        "desc_en": "The subject is the idea that generates the whole piece: a line of sixteenth notes that rises and falls by step and closes with eighth notes. The right hand states it in C major (bar 1) and the left hand imitates it an octave lower, starting on the third beat. In bar 2 both hands repeat it, now in G, the dominant. In just two bars each voice has stated the subject twice."
+      },
+      {
+        "id": "B",
+        "etiqueta": "2",
+        "nombre": "Primer episodio",
+        "desde": 3,
+        "hasta": 6,
+        "color": "#b3261e",
+        "muestra": [
+          3,
+          4
+        ],
+        "ly": [
+          3,
+          6
+        ],
+        "desc": "Ya no suena el sujeto entero: la música se construye con fragmentos suyos, repetidos en secuencias (el mismo dibujo, cada vez más agudo o más grave) y en inversión (la mano derecha da la vuelta al sujeto: donde subía, ahora baja). La armonía modula de Do a Sol hasta afirmarse en Sol mayor (c. 6-7).",
+        "nombre_en": "First episode",
+        "desc_en": "The whole subject is no longer heard: the music is built from fragments of it, repeated in sequences (the same pattern, higher or lower each time) and in inversion (the right hand turns the subject upside down: where it rose, it now falls). The harmony modulates from C to G until it settles in G major (bars 6-7)."
+      },
+      {
+        "id": "C",
+        "etiqueta": "3",
+        "nombre": "Entradas en Sol y Re",
+        "desde": 7,
+        "hasta": 8,
+        "color": "#2e7d32",
+        "muestra": [
+          7,
+          8
+        ],
+        "ly": [
+          7,
+          8
+        ],
+        "desc": "El sujeto vuelve completo, ahora una quinta más alto: empieza la mano izquierda en Sol mayor (c. 7) y de nuevo en Re (c. 8), y la derecha lo imita medio compás después. Es la exposición del principio, pero con las manos cambiadas: ahora dirige la izquierda.",
+        "nombre_en": "Entries in G and D",
+        "desc_en": "The subject returns complete, now a fifth higher: the left hand starts in G major (bar 7) and again in D (bar 8), and the right hand imitates it half a bar later. It is the opening exposition, but with the hands swapped: now the left hand leads."
+      },
+      {
+        "id": "D",
+        "etiqueta": "4",
+        "nombre": "Segundo episodio",
+        "desde": 9,
+        "hasta": 14,
+        "color": "#6a3d9a",
+        "muestra": [
+          9,
+          10
+        ],
+        "ly": [
+          9,
+          14
+        ],
+        "desc": "De nuevo sin el sujeto entero: la mano izquierda lo toca invertido (c. 9-12) y las secuencias pasan por varias tonalidades (entre ellas Re menor) hasta llegar a La menor, donde el sujeto reaparece en la derecha (c. 13) y se confirma la nueva tonalidad (c. 14).",
+        "nombre_en": "Second episode",
+        "desc_en": "Again without the whole subject: the left hand plays it inverted (bars 9-12) and the sequences pass through several keys (D minor among them) until they reach A minor, where the subject reappears in the right hand (bar 13) and the new key is confirmed (bar 14)."
+      },
+      {
+        "id": "E",
+        "etiqueta": "5",
+        "nombre": "Secuencia descendente",
+        "desde": 15,
+        "hasta": 18,
+        "color": "#c2570c",
+        "muestra": [
+          15,
+          16
+        ],
+        "ly": [
+          15,
+          18
+        ],
+        "desc": "Cada compás trae el sujeto completo en una mano y la otra lo imita medio compás después: los compases impares lo dan invertido y los pares, directo. Mientras tanto la música baja de grado en grado hacia Do. Es la parte donde el sujeto y su inversión se alternan sin parar.",
+        "nombre_en": "Descending sequence",
+        "desc_en": "Each bar brings the complete subject in one hand and the other imitates it half a bar later: the odd bars give it inverted and the even bars direct. Meanwhile the music descends step by step towards C. This is the part where the subject and its inversion alternate without pause."
+      },
+      {
+        "id": "F",
+        "etiqueta": "6",
+        "nombre": "Regreso a Do",
+        "desde": 19,
+        "hasta": 22,
+        "color": "#8b6914",
+        "muestra": [
+          19,
+          20
+        ],
+        "ly": [
+          19,
+          22
+        ],
+        "desc": "El sujeto vuelve en la mano derecha (c. 19-20) y la pieza se cierra con una cadencia que llega a un acorde de Do mayor, con calderón y arpegiado (c. 22): termina en la tónica con la que empezó.",
+        "nombre_en": "Return to C",
+        "desc_en": "The subject returns in the right hand (bars 19-20) and the piece closes with a cadence that arrives at a C major chord, with a fermata and arpeggiated (bar 22): it ends on the same tonic it began with."
+      }
+    ]
+  },
+  "fuga-do-menor": {
+    "titulo": "Fuga n.º 2 en Do menor, BWV 847 (El clave bien temperado, libro I)",
+    "autor": "Johann Sebastian Bach (1722)",
+    "fuente": "Mutopia Project, edición de Urs Metzger",
+    "licencia": "CC BY-SA 4.0",
+    "midi": "fuga2.mid",
+    "compas": [
+      4,
+      4
+    ],
+    "armadura": -3,
+    "bpm": 76,
+    "pulso": 1.0,
+    "lyFuente": "fuga/fuga2.ly",
+    "apoyaturas": true,
+    "recorrido": [
+      [
+        "A",
+        1,
+        8,
+        32
+      ],
+      [
+        "B",
+        9,
+        14,
+        24
+      ],
+      [
+        "C",
+        15,
+        19,
+        20
+      ],
+      [
+        "D",
+        20,
+        25,
+        24
+      ],
+      [
+        "E",
+        26,
+        31,
+        24
+      ]
+    ],
+    "titulo_en": "Fugue No. 2 in C minor, BWV 847 (The Well-Tempered Clavier, Book I)",
+    "autor_en": "Johann Sebastian Bach (1722)",
+    "fuente_en": "Mutopia Project, edition by Urs Metzger",
+    "licencia_en": "CC BY-SA 4.0",
+    "secciones": [
+      {
+        "id": "A",
+        "etiqueta": "1",
+        "nombre": "Exposición",
+        "desde": 1,
+        "hasta": 8,
+        "color": "#1f5fa6",
+        "muestra": [
+          1,
+          2
+        ],
+        "ly": [
+          1,
+          8
+        ],
+        "grupo": "Exposición",
+        "grupo_en": "Exposition",
+        "desc": "Las tres voces entran por turnos con el tema: el alto presenta el sujeto en Do menor (c. 1), el soprano contesta con la respuesta, que empieza en Sol (c. 3), y el bajo vuelve al sujeto en Do (c. 7). La respuesta es tonal: el salto de cuarta del sujeto (do–sol) pasa a quinta (sol–do) para que la música no se aleje de la tonalidad. Entre la respuesta y la entrada del bajo (c. 5-6) hay un breve pasaje libre.",
+        "nombre_en": "Exposition",
+        "desc_en": "The three voices enter in turn with the theme: the alto presents the subject in C minor (bar 1), the soprano replies with the answer, which starts on G (bar 3), and the bass returns to the subject on C (bar 7). The answer is tonal: the subject’s leap of a fourth (C–G) becomes a fifth (G–C) so the music does not drift away from the key. Between the answer and the bass entry (bars 5-6) there is a short free passage."
+      },
+      {
+        "id": "B",
+        "etiqueta": "2",
+        "nombre": "Episodio y entrada en Mi♭",
+        "desde": 9,
+        "hasta": 14,
+        "color": "#b3261e",
+        "muestra": [
+          9,
+          10
+        ],
+        "ly": [
+          9,
+          14
+        ],
+        "grupo": "Parte central",
+        "grupo_en": "Middle section",
+        "desc": "Un episodio de semicorcheas en secuencia (c. 9-10) lleva a la tonalidad relativa, Mi♭ mayor, donde el soprano presenta una variante del sujeto (c. 11). Nuevas secuencias (c. 12-14), por Fa menor y Mi♭, preparan el regreso al tono principal.",
+        "nombre_en": "Episode and entry in E♭",
+        "desc_en": "An episode of sixteenth notes in sequence (bars 9-10) leads to the relative key, E♭ major, where the soprano presents a variant of the subject (bar 11). New sequences (bars 12-14), through F minor and E♭, prepare the return to the home key."
+      },
+      {
+        "id": "C",
+        "etiqueta": "3",
+        "nombre": "Respuesta en Sol",
+        "desde": 15,
+        "hasta": 19,
+        "color": "#2e7d32",
+        "muestra": [
+          15,
+          16
+        ],
+        "ly": [
+          15,
+          19
+        ],
+        "grupo": "Parte central",
+        "grupo_en": "Middle section",
+        "desc": "El alto presenta la respuesta, de nuevo desde Sol (c. 15), y la música se afirma en Sol menor, la dominante. Siguen unos compases de episodio (c. 17-19) hechos con fragmentos del sujeto, como su figura de semicorchea-semicorchea-corchea, que pasan de una voz a otra.",
+        "nombre_en": "Answer on G",
+        "desc_en": "The alto presents the answer, again from G (bar 15), and the music settles in G minor, the dominant. A few episode bars follow (bars 17-19) made of fragments of the subject, such as its sixteenth–sixteenth–eighth figure, passing from voice to voice."
+      },
+      {
+        "id": "D",
+        "etiqueta": "4",
+        "nombre": "Vuelta a Do menor",
+        "desde": 20,
+        "hasta": 25,
+        "color": "#6a3d9a",
+        "muestra": [
+          20,
+          21
+        ],
+        "ly": [
+          20,
+          25
+        ],
+        "grupo": "Parte central",
+        "grupo_en": "Middle section",
+        "desc": "El soprano dice otra vez el sujeto en Do menor (c. 20). Después, un episodio con secuencias (c. 22-25) pasa por Fa menor y Mi♭ y se acerca de nuevo a Do, para preparar el final.",
+        "nombre_en": "Back to C minor",
+        "desc_en": "The soprano states the subject once more in C minor (bar 20). Then an episode with sequences (bars 22-25) passes through F minor and E♭ and approaches C again, to prepare the ending."
+      },
+      {
+        "id": "E",
+        "etiqueta": "5",
+        "nombre": "Final",
+        "desde": 26,
+        "hasta": 31,
+        "color": "#8b6914",
+        "muestra": [
+          26,
+          27
+        ],
+        "ly": [
+          26,
+          31
+        ],
+        "grupo": "Final",
+        "grupo_en": "Ending",
+        "desc": "El sujeto suena en el bajo, hacia la mitad del compás 26, y por última vez en el soprano (c. 29), mientras el bajo sostiene un pedal de Do. La fuga termina con un acorde de Do con la tercera mayor (Mi natural): la llamada tercera de Picardía, frecuente al acabar en modo menor.",
+        "nombre_en": "Ending",
+        "desc_en": "The subject sounds in the bass, around the middle of bar 26, and for the last time in the soprano (bar 29), while the bass holds a pedal C. The fugue ends on a C chord with a major third (E natural): the so-called Picardy third, common when a minor-key piece closes."
+      }
+    ],
+    "cada": [
+      3,
+      2
+    ]
+  },
+  "sonata-patetica-rondo": {
+    "titulo": "Sonata «Patética» op. 13: III. Rondó (Allegro)",
+    "autor": "Ludwig van Beethoven (1798-1799)",
+    "fuente": "Mutopia Project, edición de Chris Sawer",
+    "licencia": "dominio público",
+    "midi": "pathetique-3.mid",
+    "compas": [
+      2,
+      2
+    ],
+    "armadura": -3,
+    "bpm": 192,
+    "pulso": 2.0,
+    "anacrusa": 1.5,
+    "lyFuente": "pat/pathetique-3.ly",
+    "apoyaturas": false,
+    "recorrido": [
+      [
+        "A",
+        1,
+        17,
+        69.5
+      ],
+      [
+        "B",
+        18,
+        61,
+        174.5
+      ],
+      [
+        "A2",
+        62,
+        78,
+        69.5
+      ],
+      [
+        "C",
+        79,
+        120,
+        166.5
+      ],
+      [
+        "A3",
+        121,
+        134,
+        57.5
+      ],
+      [
+        "B2",
+        135,
+        170,
+        142.5
+      ],
+      [
+        "A4",
+        171,
+        178,
+        33.5
+      ],
+      [
+        "D",
+        179,
+        210,
+        126.5
+      ]
+    ],
+    "titulo_en": "“Pathétique” Sonata, Op. 13: III. Rondo (Allegro)",
+    "autor_en": "Ludwig van Beethoven (1798-1799)",
+    "fuente_en": "Mutopia Project, edition by Chris Sawer",
+    "licencia_en": "public domain",
+    "secciones": [
+      {
+        "id": "A",
+        "etiqueta": "A",
+        "nombre": "Estribillo",
+        "desde": 1,
+        "hasta": 17,
+        "color": "#1f5fa6",
+        "muestra": [
+          5,
+          6
+        ],
+        "numeroDe": 5,
+        "ly": [
+          0,
+          17
+        ],
+        "grupo": "Exposición",
+        "grupo_en": "Exposition",
+        "desc": "El tema del rondó, en Do menor: una melodía cantable en la mano derecha, que empieza con anacrusa, sobre un acompañamiento de corcheas en la izquierda. Ocupa diecisiete compases y es el material que volverá cuatro veces.",
+        "nombre_en": "Refrain",
+        "desc_en": "The rondo theme, in C minor: a singing melody in the right hand, beginning with a pickup, over an eighth-note accompaniment in the left. It lasts seventeen bars and is the material that will return four times."
+      },
+      {
+        "id": "B",
+        "etiqueta": "B",
+        "nombre": "Primer episodio",
+        "desde": 18,
+        "hasta": 61,
+        "color": "#b3261e",
+        "muestra": [
+          19,
+          20
+        ],
+        "numeroDe": 19,
+        "ly": [
+          18,
+          [
+            61,
+            "5/8"
+          ]
+        ],
+        "grupo": "Exposición",
+        "grupo_en": "Exposition",
+        "desc": "Primer contraste, en Mi♭ mayor, la relativa mayor de Do menor. Es mucho más largo que el estribillo y tiene varias ideas seguidas. Los compases 51-61 son una retransición: sobre Sol, la dominante, un motivo de corcheas prepara la vuelta del estribillo, con un calderón justo antes de que llegue.",
+        "nombre_en": "First episode",
+        "desc_en": "First contrast, in E♭ major, the relative major of C minor. It is much longer than the refrain and has several ideas in a row. Bars 51-61 are a retransition: over G, the dominant, a motif in eighth notes prepares the return of the refrain, with a fermata just before it arrives."
+      },
+      {
+        "id": "A2",
+        "etiqueta": "A",
+        "nombre": "Vuelve el estribillo",
+        "desde": 62,
+        "hasta": 78,
+        "color": "#1f5fa6",
+        "muestra": [
+          66,
+          67
+        ],
+        "numeroDe": 66,
+        "ly": [
+          [
+            61,
+            "5/8"
+          ],
+          78
+        ],
+        "grupo": "Exposición",
+        "grupo_en": "Exposition",
+        "desc": "El estribillo regresa en Do menor, completo y casi igual, después de un episodio en otra tonalidad. Con esta vuelta termina la parte que equivale a la exposición del rondó (A B A).",
+        "nombre_en": "The refrain returns",
+        "desc_en": "The refrain comes back in C minor, complete and almost identical, after an episode in another key. This return ends the part that corresponds to the exposition of the rondo (A B A)."
+      },
+      {
+        "id": "C",
+        "etiqueta": "C",
+        "nombre": "Segundo episodio",
+        "desde": 79,
+        "hasta": 120,
+        "color": "#2e7d32",
+        "muestra": [
+          80,
+          81
+        ],
+        "numeroDe": 80,
+        "ly": [
+          79,
+          [
+            120,
+            "5/8"
+          ]
+        ],
+        "grupo": "Desarrollo",
+        "grupo_en": "Development",
+        "desc": "Segundo contraste, en La♭ mayor, el sexto grado de Do menor. Tras presentar su tema en notas largas y cantables (c. 79-88), el material se trabaja con modulaciones (c. 89-104) y desde el compás 105 una retransición de acordes fuertes sobre Sol lleva, con un calderón, al estribillo. Por hacer el papel de un desarrollo, muchos analistas ven aquí un rondó-sonata.",
+        "nombre_en": "Second episode",
+        "desc_en": "Second contrast, in A♭ major, the sixth degree of C minor. After presenting its theme in long, singing notes (bars 79-88), the material is worked out through modulations (bars 89-104) and from bar 105 a retransition of loud chords over G leads, with a fermata, to the refrain. Because it plays the role of a development, many analysts see a sonata-rondo here."
+      },
+      {
+        "id": "A3",
+        "etiqueta": "A",
+        "nombre": "Estribillo abreviado",
+        "desde": 121,
+        "hasta": 134,
+        "color": "#1f5fa6",
+        "muestra": [
+          125,
+          126
+        ],
+        "numeroDe": 125,
+        "ly": [
+          [
+            120,
+            "5/8"
+          ],
+          134
+        ],
+        "grupo": "Reexposición",
+        "grupo_en": "Recapitulation",
+        "desc": "El estribillo vuelve, pero más corto: tras ocho compases (c. 121-128) cambia de rumbo y, en los compases 129-134, la música se encamina hacia la vuelta del primer episodio.",
+        "nombre_en": "Shortened refrain",
+        "desc_en": "The refrain returns, but shorter: after eight bars (bars 121-128) it changes course and, in bars 129-134, the music heads towards the return of the first episode."
+      },
+      {
+        "id": "B2",
+        "etiqueta": "B",
+        "nombre": "Vuelve el primer episodio",
+        "desde": 135,
+        "hasta": 170,
+        "color": "#b3261e",
+        "muestra": [
+          136,
+          137
+        ],
+        "numeroDe": 136,
+        "ly": [
+          135,
+          [
+            170,
+            "5/8"
+          ]
+        ],
+        "grupo": "Reexposición",
+        "grupo_en": "Recapitulation",
+        "desc": "El primer episodio regresa, pero ahora en la tónica, Do (en modo mayor), en vez de en Mi♭. Es la señal del rondó-sonata: como el segundo tema de la forma sonata, lo que se presentó en otra tonalidad se repite en la principal. Los compases 153-170 son una retransición tranquila (calando) hacia el último estribillo.",
+        "nombre_en": "The first episode returns",
+        "desc_en": "The first episode comes back, but now on the tonic, C (in the major mode), instead of E♭. This is the sign of a sonata-rondo: like the second theme in sonata form, what was presented in another key is repeated in the home key. Bars 153-170 are a calm retransition (calando) towards the last refrain."
+      },
+      {
+        "id": "A4",
+        "etiqueta": "A",
+        "nombre": "Último estribillo",
+        "desde": 171,
+        "hasta": 178,
+        "color": "#1f5fa6",
+        "muestra": [
+          175,
+          176
+        ],
+        "numeroDe": 175,
+        "ly": [
+          [
+            170,
+            "5/8"
+          ],
+          178
+        ],
+        "grupo": "Reexposición",
+        "grupo_en": "Recapitulation",
+        "desc": "La última vuelta del estribillo, ahora en piano y con la melodía en acordes. Solo se oye la primera mitad, ocho compases, y enseguida la música se encamina a la coda.",
+        "nombre_en": "Last refrain",
+        "desc_en": "The last return of the refrain, now in piano and with the melody in chords. Only the first half is heard, eight bars, and the music soon heads for the coda."
+      },
+      {
+        "id": "D",
+        "etiqueta": "Cd",
+        "nombre": "Coda",
+        "desde": 179,
+        "hasta": 210,
+        "color": "#8b6914",
+        "muestra": [
+          180,
+          181
+        ],
+        "numeroDe": 180,
+        "ly": [
+          179,
+          210
+        ],
+        "grupo": "Coda",
+        "grupo_en": "Coda",
+        "etiqueta_en": "Cd",
+        "desc": "Un final brillante: con crescendo y acordes fortísimo (c. 183-199), el motivo del estribillo sube del grave al agudo. Tras un calderón, el tema suena otra vez muy suave y la sonata acaba de golpe, con acordes secos.",
+        "nombre_en": "Coda",
+        "desc_en": "A brilliant ending: with crescendo and fortissimo chords (bars 183-199), the refrain motif climbs from the bass to the treble. After a fermata, the theme sounds once more very softly and the sonata ends abruptly, with dry chords."
+      }
+    ]
+  }
+}

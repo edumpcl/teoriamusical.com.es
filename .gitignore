@@ -47,3 +47,4 @@ tools/credentials.json
 tools/token.json
 tools/adsense-token.json
 tools/gsc-service-account.json
+tools/formas/ly/**/*.2-24.ly

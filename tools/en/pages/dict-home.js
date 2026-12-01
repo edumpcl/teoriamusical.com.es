@@ -167,6 +167,11 @@ module.exports = dictionaryPage({
     <div class="tm-card-dic-titulo">The Musical Phrase</div>
     <div class="tm-card-dic-desc">Motive, semi-phrase, phrase and period; beginnings (downbeat, pickup, off-beat) and endings.</div>
   </a>
+  <a href="/diccionario-musical/formas-musicales/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">ABA</div>
+    <div class="tm-card-dic-titulo">Musical Forms</div>
+    <div class="tm-card-dic-desc">Binary, ternary, rondo, theme and variations, sonata form and suite, with maps you can listen to.</div>
+  </a>
 </div>
 
 <section class="tm-seccion">

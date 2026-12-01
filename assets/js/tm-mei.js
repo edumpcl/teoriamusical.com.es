@@ -157,8 +157,14 @@ const armaduraLibreMEI = (l) => (l.length ? `<keySig>${l.map((x) => `<keyAccid a
  *   { armadura, num?, den?, llave: true, barraFinal: 'end'?,
  *     pentagramas: [{ clave: 'sol', compases: [[ev, ev], [ev]] }, { clave: 'fa', compases: [...] }] }
  * ev = { notas: ['c/4', { key: 'e/4', color: '#8b6914' }], d: 'w', puntillo?, silencio?, color?, plica? }   (una sola nota: notas con un elemento).
+ * Ademas (mapas formales de obras reales): barra (las figuras seguidas con el mismo numero van unidas), union ('i'|'m'|'t': ligadura de
+ * prolongacion; «uniones»: una por nota del acorde), gracia ('acc'|'unacc'), espacio (hueco invisible que ocupa tiempo), t3 (figura de
+ * tresillo: cada 3 seguidas van en un grupo 3:2), cruza (numero del pentagrama donde se dibuja: una voz que salta al otro pentagrama).
+ * Un compas con DOS VOCES en un pentagrama se escribe
+ * como lista de capas: [[ev, ev], [ev]] (capa 1 plicas arriba, capa 2 abajo). Un compas incompleto (anacrusa) se marca solo.
  * Las notas se escriben con la alteracion que dice la armadura ('bb/4' en Si bemol mayor); la regla del compas (una alteracion
- * vale hasta la barra) se aplica por pentagrama.
+ * vale hasta la barra) se aplica por pentagrama, en el orden en que suenan las notas de todas las capas; una nota ligada que viene
+ * de antes no repite el signo. Con «cortesia: true», la nota que en el compas anterior iba alterada lleva su signo de cortesia.
  */
 function aMEIsistema(s) {
   let k = 0;
@@ -166,32 +172,86 @@ function aMEIsistema(s) {
   const claves = s.pentagramas.map((p) => CLAVES[p.clave || 'sol']);
   const nMed = s.pentagramas[0].compases.length;
   const metro = !s.num ? '' : ` meter.count="${s.num}" meter.unit="${s.den}"`;
+  const total = s.num ? s.num * (64 / s.den) : null;
   const defs = claves.map((c, i) => `<staffDef n="${i + 1}" lines="5" clef.shape="${c.shape}" clef.line="${c.line}"${armaduraMEI(arm)}${metro}/>`).join('');
   const grupo = `<staffGrp${s.llave ? ' symbol="brace" bar.thru="true"' : ''}>${defs}</staffGrp>`;
+  const capasDe = (c) => (c.length && Array.isArray(c[0]) ? c : [c]);
+  const durEv = (x) => durTotal(x) * (x.t3 ? 2 / 3 : 1);
+  const anterior = s.pentagramas.map(() => ({}));   // por pentagrama: las notas alteradas del compas anterior (para la cortesia)
   const pentagrama = (p, n, i) => {
-    const estado = {};
-    const evs = p.compases[i].map((x) => {
-      const dur = `dur="${DUR_MEI[x.d]}"${x.puntillo ? ` dots="${PUNTILLOS(x.puntillo)}"` : ''}`;
+    const capas = capasDe(p.compases[i]);
+    // signos: la regla del compas, en el orden en que suenan las notas de todas las capas
+    const estado = {}, signos = new Map(), orden = [], previo = anterior[n - 1], visto = {};
+    capas.forEach((capa, ci) => { let t = 0; capa.forEach((x) => { orden.push({ t, ci, x }); t += durEv(x); }); });
+    orden.sort((a, b) => a.t - b.t || a.ci - b.ci);
+    orden.forEach(({ x }) => {
+      if (x.silencio || x.espacio || x.mrest || !x.notas) return;
+      signos.set(x, x.notas.map((nota, nq) => {
+        const q = parseKey(typeof nota === 'string' ? nota : nota.key), id = q.letra + q.oct;
+        const vigente = id in estado ? estado[id] : altArmadura(arm, q.letra);
+        const u = x.uniones ? x.uniones[nq] : x.union, ligada = u === 't' || u === 'm';
+        const cortesia = s.cortesia && !(id in visto) && id in previo && previo[id] !== q.alt;
+        const muestra = !ligada && (q.alt !== vigente || !!x.becuadro || cortesia);
+        estado[id] = q.alt; visto[id] = true;
+        return muestra ? ACC_MEI[q.alt] : null;
+      }));
+    });
+    const evento = (x) => {
+      const dots = x.puntillo ? ` dots="${PUNTILLOS(x.puntillo)}"` : '';
+      const dur = `dur="${DUR_MEI[x.d]}"${dots}${x.gracia ? ` grace="${x.gracia}"` : ''}`;
+      if (x.mrest) return `<mRest xml:id="n${k++}"/>`;   // silencio de compas entero
+      if (x.espacio) return `<space xml:id="n${k++}" dur="${DUR_MEI[x.d]}"${dots}/>`;
       if (x.silencio) return `<rest xml:id="n${k++}" ${dur}${x.color ? ` color="${x.color}"` : ''}/>`;
-      const notas = x.notas.map((nota) => {
+      const sg = signos.get(x), cruza = x.cruza ? ` staff="${x.cruza}"` : '';
+      const notas = x.notas.map((nota, q) => {
+        const u = x.uniones ? x.uniones[q] : x.union, tie = u ? ` tie="${u}"` : '';
         // una nota es 'c/4' o { key: 'c/4', color } (para pintar una sola nota del acorde)
         const key = typeof nota === 'string' ? nota : nota.key, colorNota = typeof nota === 'string' ? x.color : (nota.color || x.color);
-        const q = parseKey(key), id = q.letra + q.oct;
-        const vigente = id in estado ? estado[id] : altArmadura(arm, q.letra);
-        const muestra = q.alt !== vigente || !!x.becuadro;
-        estado[id] = q.alt;
-        const comun = `pname="${q.letra}" oct="${q.oct}"${muestra ? ` accid="${ACC_MEI[q.alt]}"` : ''}${colorNota ? ` color="${colorNota}"` : ''}`;
-        return x.notas.length > 1 ? `<note xml:id="n${k++}" ${comun}/>` : `<note xml:id="n${k++}" ${comun} ${dur}${x.plica ? ` stem.dir="${x.plica}"` : ''}/>`;
+        const pk = parseKey(key);
+        const comun = `pname="${pk.letra}" oct="${pk.oct}"${sg[q] ? ` accid="${sg[q]}"` : ''}${colorNota ? ` color="${colorNota}"` : ''}${tie}`;
+        return x.notas.length > 1 ? `<note xml:id="n${k++}" ${comun}/>` : `<note xml:id="n${k++}" ${comun} ${dur}${x.plica ? ` stem.dir="${x.plica}"` : ''}${cruza}/>`;
       }).join('');
-      return x.notas.length > 1 ? `<chord xml:id="n${k++}" ${dur}${x.plica ? ` stem.dir="${x.plica}"` : ''}>${notas}</chord>` : notas;
-    }).join('');
-    return `<staff n="${n}"><layer n="1">${evs}</layer></staff>`;
+      return x.notas.length > 1 ? `<chord xml:id="n${k++}" ${dur}${x.plica ? ` stem.dir="${x.plica}"` : ''}${cruza}>${notas}</chord>` : notas;
+    };
+    // tresillos: cada 3 figuras «t3» seguidas, en un <tuplet> (con su 3 y sin corchete, que ya las une la barra)
+    const tresillos = (evs) => {
+      let txt = '';
+      for (let j = 0; j < evs.length;) {
+        if (!evs[j].t3) { txt += evento(evs[j++]); continue; }
+        const g = [];
+        while (j < evs.length && evs[j].t3 && g.length < 3) g.push(evento(evs[j++]));
+        txt += `<tuplet num="3" numbase="2" num.visible="true" num.place="above" bracket.visible="false">${g.join('')}</tuplet>`;
+      }
+      return txt;
+    };
+    const capaMEI = (capa, ci) => {
+      let txt = '';
+      for (let j = 0; j < capa.length;) {
+        const e = capa[j];
+        if (e.barra === undefined) {   // sueltas (seguidas, por si son tresillos sin barra)
+          const sueltas = [];
+          while (j < capa.length && capa[j].barra === undefined) sueltas.push(capa[j++]);
+          txt += tresillos(sueltas); continue;
+        }
+        const grupoB = [];
+        while (j < capa.length && capa[j].barra === e.barra) grupoB.push(capa[j++]);
+        txt += grupoB.length > 1 ? `<beam>${tresillos(grupoB)}</beam>` : tresillos(grupoB);
+      }
+      return `<layer n="${ci + 1}">${txt}</layer>`;   // un compás vacío se queda vacío (los ejercicios dejan pentagramas en blanco)
+    };
+    const txt = `<staff n="${n}">${capas.map(capaMEI).join('')}</staff>`;
+    anterior[n - 1] = {};
+    Object.keys(estado).forEach((id) => { if (estado[id] !== altArmadura(arm, id[0])) anterior[n - 1][id] = estado[id]; });
+    return txt;
   };
   const medidas = Array.from({ length: nMed }, (_, i) => {
     const b = (s.barras || [])[i] || {};
     const ultimo = i === nMed - 1;
     const der = b.fin === 'end' ? ' right="end"' : ultimo && s.barraFinal === 'end' ? ' right="end"' : '';
-    return `<measure n="${i + 1}"${der}>${s.pentagramas.map((p, j) => pentagrama(p, j + 1, i)).join('')}</measure>`;
+    const c0 = capasDe(s.pentagramas[0].compases[i])[0];
+    const dur = Math.round(c0.reduce((a, e) => a + durEv(e), 0) * 1e3) / 1e3;
+    const incompleto = total && c0.length && !c0.some((e) => e.mrest) && dur !== total ? ' metcon="false"' : '';
+    return `<measure n="${i + 1}"${der}${incompleto}>${s.pentagramas.map((p, j) => pentagrama(p, j + 1, i)).join('')}</measure>`;
   }).join('');
   return '<?xml version="1.0" encoding="UTF-8"?><mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0"><meiHead><fileDesc><titleStmt><title/></titleStmt><pubStmt/></fileDesc></meiHead><music><body><mdiv><score><scoreDef>'
     + grupo + `</scoreDef><section>${medidas}</section></score></mdiv></body></music></mei>`;

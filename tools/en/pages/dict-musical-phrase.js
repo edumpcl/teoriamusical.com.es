@@ -7,6 +7,7 @@ module.exports = dictionaryPage({
   h1: 'The Musical Phrase',
   crumbs: [['Music Dictionary', '/diccionario-musical/']],
   articleClass: 'tm-article tm-article--wide',
+  scripts: ['tm-piano-audio', 'tm-mei', 'tm-notacion', 'formas/himno-alegria', 'mapa-formal'],
   body: `<p><strong>Music is a language</strong> and, like any language, it organizes its discourse into larger and larger units. Just as letters form words, words form sentences and sentences form paragraphs, in music sounds are grouped into <strong>motives</strong>, <strong>sub-phrases</strong>, <strong>phrases</strong> and <strong>periods</strong>. Understanding this hierarchy, the <em>syntax of music</em>, is the basis for analyzing any piece.</p>
 
 <h2>The analogy with language</h2>
@@ -49,6 +50,11 @@ module.exports = dictionaryPage({
   </tbody>
 </table>
 </div>
+
+<h2>A real period: the “Ode to Joy”</h2>
+<p>The “Ode to Joy” melody from Beethoven’s Ninth Symphony is an eight-measure period that is perfect for seeing and hearing one. Both phrases begin the same way; what changes is the ending: the <strong>antecedent</strong> stops on E, over the dominant chord (a <a href="/diccionario-musical/cadencias/">half cadence</a>, like a question), and the <strong>consequent</strong> falls to D, the tonic (a perfect cadence, the answer). Press each phrase to see its melody with the bass and hear it:</p>
+<div class="tm-mf" data-obra="himno-alegria"></div>
+<p>Periods are grouped in turn into larger sections, and the sections make up the structure of the piece: see <a href="/diccionario-musical/formas-musicales/">musical forms</a>.</p>
 
 <h2>How a phrase is classified</h2>
 <p>Besides its length, a phrase is described by <strong>how it begins</strong> and <strong>how it ends</strong> in relation to the strong beats of the measure:</p>
