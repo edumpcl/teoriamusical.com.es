@@ -1,0 +1,62 @@
+<svg id="i6j7d8d" viewBox="0 0 247 94" width="377" height="144" role="img" xmlns="http://www.w3.org/2000/svg"><title>Orden de los sostenidos en clave de fa en 4.ª: Fa♯, Do♯, Sol♯, Re♯, La♯, Mi♯, Si♯. Bajo cada alteración está escrito su nombre.</title>
+   <defs>
+      <g id="E062-i6j7d8d">
+         <path transform="scale(1,-1)" d="M568 124c0 28 22 51 48 51s48 -23 48 -51s-22 -50 -48 -50s-48 22 -48 50zM254 251c180 0 274 -112 274 -286c0 -184 -158 -362 -298 -463c-91 -71 -205 -118 -206 -118s-4 -1 -5 -1c-6 0 -15 2 -18 12c0 2 -1 3 -1 5c0 12 12 19 12 19c1 0 99 45 203 140 c98 88 181 275 181 405c0 168 -50 250 -152 250c-35 0 -67 -6 -92 -20c-39 -21 -69 -65 -76 -109c8 7 25 17 35 21c9 3 20 5 32 5c56 0 106 -47 106 -104c0 -66 -50 -109 -114 -109c-74 0 -116 54 -116 127s38 139 97 182c1 0 62 44 138 44zM568 -123c0 28 22 51 48 51 s48 -23 48 -51s-22 -51 -48 -51s-48 23 -48 51z" />
+      </g>
+      <g id="E262-i6j7d8d">
+         <path transform="scale(1,-1)" d="M78 74v-166l89 19v165zM233 105l-38 -7v-165l33 7h2c8 0 14 -6 14 -14v-59c0 -6 -5 -13 -11 -14l-38 -7v-147h-28v141l-89 -18v-155h-28v149l-33 -7h-3c-8 0 -14 6 -14 14v58c0 6 5 13 11 14l39 8v165l-33 -7h-3c-8 0 -14 6 -14 14v58c0 6 5 13 11 14l39 8v147h28v-141 l89 18v155h28v-149l33 7h2c8 0 14 -6 14 -14v-59c0 -6 -5 -13 -11 -14z" />
+      </g>
+   </defs>
+   <style type="text/css">#i6j7d8d g.ending, #i6j7d8d g.fing, #i6j7d8d g.reh, #i6j7d8d g.tempo {font-weight:bold;}#i6j7d8d g.dir, #i6j7d8d g.dynam, #i6j7d8d g.mNum {font-style:italic;}#i6j7d8d g.label {font-weight:normal;}#i6j7d8d ellipse, #i6j7d8d path, #i6j7d8d polygon, #i6j7d8d polyline, #i6j7d8d rect {stroke:currentColor}#i6j7d8d g.cursor {fill:dodgerblue; color:dodgerblue;}#i6j7d8d g.cursor.chord {fill:limegreen; color:limegreen;}</style>
+   <svg class="definition-scale" color="black" font-family="Times, serif" viewBox="0 0 6168 2352">
+      <g class="page-margin" transform="translate(100, 100)">
+         <g id="jd9r3mg" class="mdiv pageMilestone" />
+         <g id="k7bshnv" class="score pageMilestone" />
+         <g id="p4sst9w" class="system">
+            <g id="ypb1h1f" class="section systemMilestone" />
+            <g id="zkh8fyc" class="measure">
+               <g id="ie3d6gl" class="staff">
+                  <path d="M0 540 L5968 540" stroke-width="13" />
+                  <path d="M0 720 L5968 720" stroke-width="13" />
+                  <path d="M0 900 L5968 900" stroke-width="13" />
+                  <path d="M0 1080 L5968 1080" stroke-width="13" />
+                  <path d="M0 1260 L5968 1260" stroke-width="13" />
+                  <g id="wua8odk" class="clef">
+                     <use href="#E062-i6j7d8d" transform="translate(90, 720) scale(0.72, 0.72)" />
+                  </g>
+                  <g id="x14yo07r" class="keySig">
+                     <g id="y1ip3m1v" class="keyAccid">
+                        <use href="#E262-i6j7d8d" transform="translate(748, 720) scale(0.72, 0.72)" />
+                     </g>
+                     <g id="z1ed9wfw" class="keyAccid">
+                        <use href="#E262-i6j7d8d" transform="translate(1468, 990) scale(0.72, 0.72)" />
+                     </g>
+                     <g id="ay67tv6" class="keyAccid">
+                        <use href="#E262-i6j7d8d" transform="translate(2188, 630) scale(0.72, 0.72)" />
+                     </g>
+                     <g id="b1gq4ncg" class="keyAccid">
+                        <use href="#E262-i6j7d8d" transform="translate(2908, 900) scale(0.72, 0.72)" />
+                     </g>
+                     <g id="c1rj488k" class="keyAccid">
+                        <use href="#E262-i6j7d8d" transform="translate(3628, 1170) scale(0.72, 0.72)" />
+                     </g>
+                     <g id="d1ydj8l6" class="keyAccid">
+                        <use href="#E262-i6j7d8d" transform="translate(4348, 810) scale(0.72, 0.72)" />
+                     </g>
+                     <g id="e1w7gkto" class="keyAccid">
+                        <use href="#E262-i6j7d8d" transform="translate(5068, 1080) scale(0.72, 0.72)" />
+                     </g>
+                  </g>
+                  <g id="jjadi9j" class="layer">
+                     <g id="km17ija" class="space" />
+                  </g>
+               </g>
+               <g id="hvpt0cu" class="barLine" />
+            </g>
+            <g id="s1hgldzx" class="systemMilestoneEnd ypb1h1f" />
+         </g>
+         <g id="t1clkcg6" class="pageMilestoneEnd k7bshnv" />
+         <g id="umfnnlx" class="pageMilestoneEnd jd9r3mg" />
+      </g>
+   <g transform="translate(100 100)"><g class="tm-etiquetas" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="300" text-anchor="middle"><text x="833" y="2052" fill="#1a1a1a">fa</text><text x="1553" y="2052" fill="#1a1a1a">do</text><text x="2273" y="2052" fill="#1a1a1a">sol</text><text x="2993" y="2052" fill="#1a1a1a">re</text><text x="3713" y="2052" fill="#1a1a1a">la</text><text x="4433" y="2052" fill="#1a1a1a">mi</text><text x="5153" y="2052" fill="#1a1a1a">si</text></g></g></svg>
+</svg>
