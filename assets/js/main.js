@@ -177,4 +177,94 @@
       a.setAttribute('rel', 'noopener noreferrer');
     }
   });
+
+  // INP: de dónde vienen las interacciones lentas (dic-2026).
+  // Guarda la interacción más lenta de la visita y, si tarda 200 ms o más, la manda a GA4 al salir de la
+  // página como evento «inp_lento»: elemento pulsado, tipo, reparto del tiempo y el script que más tardó
+  // (Long Animation Frames, solo Chrome). Sin librerías: Event Timing API. Es una ayuda temporal para
+  // encontrar la cola de >500 ms de CrUX; se puede quitar cuando esté resuelta.
+  (function () {
+    if (!('PerformanceObserver' in window) || !window.PerformanceEventTiming) return;
+    var UMBRAL = 200, peor = null, enviado = false, objetivos = [], frames = [];
+
+    function selector(el) {
+      if (!el || el.nodeType !== 1) return '';
+      var partes = [];
+      for (var i = 0; el && el.nodeType === 1 && i < 3; i++, el = el.parentElement) {
+        var s = el.tagName.toLowerCase();
+        if (el.id) { partes.unshift(s + '#' + el.id); break; }
+        var c = (typeof el.className === 'string' ? el.className : '').trim().split(/\s+/).filter(Boolean).slice(0, 2);
+        if (c.length) s += '.' + c.join('.');
+        partes.unshift(s);
+      }
+      return partes.join('>').slice(0, 100);
+    }
+    // El elemento se apunta en el momento del gesto: si el clic redibuja, entry.target llega ya vacío.
+    ['pointerdown', 'keydown', 'click'].forEach(function (tipo) {
+      document.addEventListener(tipo, function (e) {
+        objetivos.push({ t: e.timeStamp, sel: selector(e.target) });
+        if (objetivos.length > 20) objetivos.shift();
+      }, { capture: true, passive: true });
+    });
+    function selDe(entry) {
+      var s = selector(entry.target);
+      if (s) return s;
+      for (var i = objetivos.length - 1; i >= 0; i--) if (Math.abs(objetivos[i].t - entry.startTime) < 2) return objetivos[i].sel;
+      return '(desconocido)';
+    }
+    function scriptDe(entry) {
+      var ini = entry.startTime, fin = ini + entry.duration, mejor = null;
+      frames.forEach(function (f) {
+        if (f.startTime > fin || f.startTime + f.duration < ini) return;
+        (f.scripts || []).forEach(function (s) { if (!mejor || s.duration > mejor.duration) mejor = s; });
+      });
+      if (!mejor) return '';
+      var url = (mejor.sourceURL || '').split('?')[0].replace(/^https?:\/\/(www\.)?teoriamusical\.com\.es/, '');
+      return (url || mejor.invoker || mejor.invokerType || '').slice(0, 100);
+    }
+    try {
+      new PerformanceObserver(function (lista) {
+        lista.getEntries().forEach(function (e) {
+          if (!e.interactionId) return;
+          var proc = e.processingEnd - e.processingStart;
+          // Una interacción trae varias entradas (pointerdown, pointerup, click) con la misma duración:
+          // nos quedamos con la que tiene el trabajo de proceso, que es la que dice qué manejador tardó.
+          if (!peor || e.duration > peor.duracion + 8 || (e.interactionId === peor.id && proc > peor.proceso)) {
+            peor = {
+              id: e.interactionId,
+              duracion: Math.round(e.duration), tipo: e.name, sel: selDe(e), entry: e,
+              retraso: Math.round(e.processingStart - e.startTime),
+              proceso: Math.round(e.processingEnd - e.processingStart),
+              pintado: Math.round(e.startTime + e.duration - e.processingEnd)
+            };
+          }
+        });
+      }).observe({ type: 'event', durationThreshold: 40, buffered: true });
+    } catch (err) { return; }
+    try {
+      new PerformanceObserver(function (lista) {
+        frames = frames.concat(lista.getEntries()).slice(-30);
+      }).observe({ type: 'long-animation-frame', buffered: true });
+    } catch (err) {}
+
+    function enviar() {
+      if (enviado || !peor || peor.duracion < UMBRAL || typeof window.gtag !== 'function') return;
+      enviado = true;
+      window.gtag('event', 'inp_lento', {
+        value: peor.duracion,
+        inp_ms: peor.duracion,
+        inp_elemento: peor.sel,
+        inp_tipo: peor.tipo,
+        inp_retraso: peor.retraso,
+        inp_proceso: peor.proceso,
+        inp_pintado: peor.pintado,
+        inp_script: scriptDe(peor.entry) || '(sin datos)',
+        inp_rango: peor.duracion >= 500 ? 'malo' : 'mejorable',
+        transport_type: 'beacon',
+        non_interaction: true
+      });
+    }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') enviar(); });
+    window.addEventListener('pagehide', enviar);
+  })();
 })();
