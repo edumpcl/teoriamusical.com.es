@@ -3,7 +3,7 @@
 import os, re
 from pathlib import Path
 
-OUT = Path('/sessions/charming-sharp-bardeen/mnt/teoriamusical.com.es')
+OUT = Path(__file__).resolve().parent.parent  # raíz del repo
 
 # Collect all rendered URLs
 all_paths = set()

@@ -21,6 +21,7 @@ Datos en `data/oposiciones.json`; la página se pinta con `node tools/gen-oposic
    - si cuenta desde «la última publicación» (BOE/DOGC/BOP) y falta alguna, decir que la fecha puede ser más tarde.
 3. Añadir al JSON con `nota_plazo` explicando el cálculo («20 días hábiles desde el BOE del dd/mm. Contrastado con el boletín.») o «Fecha sin contrastar» si no se pudo. Tipos: `orquesta`, `banda`, `docencia` (se muestra «Conservatorio o escuela»).
 4. Estados raros (pendiente, en curso) van en `anunciadas`.
+5. **No entran las oposiciones de maestro de Música de primaria ni las de profesor de Música de secundaria** (decidido por Eduardo el 09-12-2026). Solo orquestas, bandas, conservatorios y escuelas de música. Si una plaza de conservatorio o de escuela municipal se llama «profesor de secundaria» solo por su categoría administrativa (p. ej. Sant Cugat, violín), sí entra.
 
 ## 3. Mantenimiento
 - Poner `comprobado` = fecha de hoy (alimenta «Última comprobación», dateModified y sitemap).

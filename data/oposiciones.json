@@ -1,5 +1,5 @@
 {
-  "comprobado": "2026-11-30",
+  "comprobado": "2026-12-09",
   "convocatorias": [
     {
       "id": "real-filharmonia-2026",
@@ -922,6 +922,413 @@
         }
       ],
       "nota_plazo": "20 días hábiles desde el día siguiente a la publicación en el BOP de Lleida (11/11/2026): del 12 de noviembre al jueves 10/12 (sábados, domingos y el 8 de diciembre son inhábiles; un festivo local podría alargarlo). Contrastado con el boletín."
+    },
+    {
+      "id": "vila-seca-canto-2026",
+      "entidad": "Patronat Municipal de Música de Vila-seca (Tarragona)",
+      "titulo": "Bolsa de profesorado de canto, Escola i Conservatori Municipal de Música",
+      "tipo": "docencia",
+      "instrumentos": [
+        "canto"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "Bolsa de trabajo de docentes (grupo A2)",
+      "acceso": "Bolsa de trabajo",
+      "inicio": "2026-11-19",
+      "fin": "2026-12-09",
+      "requisitos": "Título superior de música, especialidad interpretación, modalidad canto, o equivalente.",
+      "tasa": "36 €",
+      "nota_plazo": "20 días naturales desde el día siguiente a la publicación del extracto en el DOGC (18/11/2026): vencían el martes 8 de diciembre, festivo, y pasan al miércoles 9. Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "DOGC núm. 9797 del 18/11/2026 (extracto)",
+          "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?versionId=2180689&type=01&language=es_ES"
+        },
+        {
+          "texto": "BOP de Tarragona 10/11/2026 (bases)",
+          "url": "https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/366351"
+        },
+        {
+          "texto": "Sede electrónica del Patronat (solicitud)",
+          "url": "https://musicavila-seca.eadministracio.cat/info.0"
+        }
+      ]
+    },
+    {
+      "id": "institut-teatre-musica-voz-2026",
+      "entidad": "Institut del Teatre (Diputació de Barcelona)",
+      "titulo": "Bolsa de profesorado de música, voz y expresión oral",
+      "tipo": "docencia",
+      "instrumentos": [
+        "canto"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "Bolsa de trabajo para contrataciones laborales temporales (docente asociado)",
+      "acceso": "Bolsa de trabajo",
+      "inicio": "2026-12-01",
+      "fin": "2026-12-10",
+      "requisitos": "Titulación universitaria superior o título superior de enseñanzas artísticas (ver bases), y máster de formación pedagógica o equivalente.",
+      "nota_plazo": "10 días naturales desde el día siguiente a la publicación en el DOGC (lunes 30/11/2026): del 1 al jueves 10 de diciembre. Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "DOGC núm. 9805 del 30/11/2026 (convocatoria)",
+          "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?versionId=2182395&type=01&language=es_ES"
+        },
+        {
+          "texto": "BOP de Barcelona 12/11/2026 (bases)",
+          "url": "https://bop.diba.cat/anunci/descarrega-pdf/4014359"
+        },
+        {
+          "texto": "Sede electrónica del Institut del Teatre",
+          "url": "https://seu-e.cat/ca/web/institutdelteatre/tramits-i-gestions"
+        }
+      ]
+    },
+    {
+      "id": "badalona-pianista-repertorista-2026",
+      "entidad": "Patronat de la Música de Badalona (Conservatorio Profesional de Música)",
+      "titulo": "Bolsa de pianista repertorista de canto",
+      "tipo": "docencia",
+      "instrumentos": [
+        "piano"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "Bolsa de trabajo para necesidades temporales (grupo A1)",
+      "acceso": "Bolsa de trabajo",
+      "inicio": "2026-11-30",
+      "fin": "2026-12-14",
+      "requisitos": "Título superior de piano (planes 1966, LOGSE o LOE) o cualquier título superior de música con máster en piano o de repertorista. Catalán C1.",
+      "nota_plazo": "10 días hábiles desde el día siguiente a la publicación en el DOGC (viernes 27/11/2026): del 30 de noviembre al lunes 14 de diciembre (el 8 es festivo; en Cataluña el 7 es hábil). Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "DOGC núm. 9804 del 27/11/2026 (convocatoria)",
+          "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?versionId=2182204&type=01&language=es_ES"
+        },
+        {
+          "texto": "BOP de Barcelona 27/11/2026 (bases)",
+          "url": "https://bop.diba.cat/anunci/descarrega-pdf/4019972"
+        },
+        {
+          "texto": "Sede electrónica de Badalona",
+          "url": "https://seu.badalona.cat/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=PTS_CATSERV&DETALLE=6269000199208604607753&lang=CA"
+        }
+      ]
+    },
+    {
+      "id": "ortigueira-percusion-2026",
+      "entidad": "Concello de Ortigueira (A Coruña)",
+      "titulo": "Lista de espera de profesorado de percusión, Escola de Música Municipal",
+      "tipo": "docencia",
+      "instrumentos": [
+        "percusión"
+      ],
+      "comunidad": "Galicia",
+      "plazas": "Lista de espera para contrataciones temporales",
+      "acceso": "Concurso",
+      "inicio": "2026-11-30",
+      "fin": "2026-12-14",
+      "requisitos": "Título de Técnico de las Enseñanzas Profesionales de Música en la especialidad de percusión. CELGA 3 o prueba de gallego.",
+      "nota_plazo": "10 días hábiles desde el día siguiente a la publicación en el BOP de A Coruña (viernes 27/11/2026): del 30 de noviembre al lunes 14 de diciembre (el 8 es festivo; en Galicia el 7 es hábil). Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de A Coruña 27/11/2026 (bases y convocatoria)",
+          "url": "https://bop.dacoruna.gal/bopportal/publicado/2026/11/27/2026_0000007734.html"
+        },
+        {
+          "texto": "Sede electrónica de Ortigueira",
+          "url": "https://ortigueira.sedelectronica.es/"
+        }
+      ]
+    },
+    {
+      "id": "viveiro-cpm-bolsa-2026",
+      "entidad": "Concello de Viveiro (Lugo)",
+      "titulo": "Listas de sustitutos e interinos del Conservatorio Profesional de Música (14 especialidades)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "piano",
+        "guitarra",
+        "percusión",
+        "trompeta",
+        "trombón",
+        "clarinete",
+        "lenguaje musical",
+        "canto",
+        "gaita",
+        "violín",
+        "violonchelo",
+        "flauta",
+        "saxofón",
+        "composición"
+      ],
+      "comunidad": "Galicia",
+      "plazas": "Listas de empleo de piano, guitarra, percusión, composición, trompeta, trombón, clarinete, lenguaje musical, canto, gaita, violín, violonchelo, flauta y saxofón",
+      "acceso": "Bolsa de trabajo",
+      "inicio": "2026-12-07",
+      "fin": "2026-12-14",
+      "requisitos": "Título de Profesor Superior en la especialidad (o de Profesor del plan de 1966), según las bases.",
+      "nota_plazo": "5 días hábiles desde el día siguiente a la publicación en el BOP de Lugo (sábado 05/12/2026): 7, 9, 10, 11 y lunes 14 de diciembre (el 8 es festivo; en Galicia el 7 es hábil). Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de Lugo núm. 280 del 05/12/2026 (bases; anuncio de Viveiro)",
+          "url": "https://www.deputacionlugo.gal/sites/deputacionlugo.org/files/inline-files/05-12-2026.pdf"
+        },
+        {
+          "texto": "Concello de Viveiro",
+          "url": "https://www.viveiro.gal"
+        }
+      ]
+    },
+    {
+      "id": "jesus-trompeta-2026",
+      "entidad": "EMD de Jesús (Tortosa, Tarragona)",
+      "titulo": "Profesor/a de trompeta, Escola de Música",
+      "tipo": "docencia",
+      "instrumentos": [
+        "trompeta"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "1 plaza de personal laboral fijo discontinuo (subgrupo A2)",
+      "acceso": "Concurso-oposición, turno libre",
+      "inicio": "2026-12-04",
+      "fin": "2026-12-14",
+      "requisitos": "Título superior de la especialidad o equivalente. Catalán (ver bases).",
+      "tasa": "20 €",
+      "nota_plazo": "10 días naturales desde el día siguiente a la publicación en el BOP de Tarragona (03/12/2026): vencen el domingo 13 y pasan al lunes 14 de diciembre. Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de Tarragona 03/12/2026 (bases y convocatoria)",
+          "url": "https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/367277"
+        },
+        {
+          "texto": "Sede de la EMD de Jesús",
+          "url": "https://actio.dipta.cat/catalegserveis/id/7005110007/servei/ET059_ATENC_00001?origen=seu"
+        }
+      ]
+    },
+    {
+      "id": "molins-de-rei-bolsa-2026",
+      "entidad": "Ajuntament de Molins de Rei (Barcelona)",
+      "titulo": "Bolsa de profesorado de música (11 especialidades)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "trompeta",
+        "trombón",
+        "violonchelo",
+        "saxofón",
+        "flauta",
+        "clarinete",
+        "flauta de pico",
+        "acordeón",
+        "lenguaje musical",
+        "piano",
+        "violín",
+        "guitarra"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "Bolsa de trabajo temporal: trompeta y trombón, violonchelo, saxofón, flauta travesera/clarinete, flauta de pico, acordeón, lenguaje musical, piano, violín y guitarra",
+      "acceso": "Concurso-oposición (bolsa)",
+      "inicio": "2026-12-01",
+      "fin": "2026-12-15",
+      "requisitos": "Grado en enseñanzas artísticas superiores de música o equivalente.",
+      "tasa": "16,58 €",
+      "nota_plazo": "10 días hábiles desde el día siguiente a la publicación en el BOP de Barcelona (lunes 30/11/2026): del 1 al martes 15 de diciembre (el 8 es festivo; en Cataluña el 7 es hábil). Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de Barcelona 30/11/2026 (bases y convocatoria)",
+          "url": "https://bop.diba.cat/anunci/descarrega-pdf/4022196"
+        },
+        {
+          "texto": "Ajuntament de Molins de Rei (trámites)",
+          "url": "https://www.molinsderei.cat/tramitsonline/"
+        }
+      ]
+    },
+    {
+      "id": "casasimarro-bolsa-2026",
+      "entidad": "Ayuntamiento de Casasimarro (Cuenca)",
+      "titulo": "Bolsa de profesorado de la Escuela Municipal de Música y Danza (12 especialidades)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "piano",
+        "flauta",
+        "guitarra",
+        "saxofón",
+        "percusión",
+        "clarinete",
+        "lenguaje musical",
+        "canto"
+      ],
+      "comunidad": "Castilla-La Mancha",
+      "plazas": "Bolsa de empleo por especialidades: piano, flauta travesera, guitarra clásica, música y movimiento, música moderna, saxofón, viento metal, voz y canto moderno, percusión, clarinete, lenguaje musical y baile moderno/danza",
+      "acceso": "Bolsa de trabajo",
+      "inicio": "2026-12-01",
+      "fin": "2026-12-15",
+      "requisitos": "Título Profesional de Música en la especialidad (o la titulación que fijan las bases para cada una).",
+      "nota_plazo": "10 días hábiles desde el día siguiente a la publicación en el BOP de Cuenca (lunes 30/11/2026): del 1 al martes 15 de diciembre (el 8 es festivo; en Castilla-La Mancha el 7 es hábil). Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de Cuenca núm. 137 del 30/11/2026 (bases)",
+          "url": "https://www.dipucuenca.es/documents/34525/2280084/9.pdf/b092a27e-a74d-1616-3a13-5efab038f18c?t=1796031723748"
+        },
+        {
+          "texto": "Sede electrónica de Casasimarro",
+          "url": "https://casasimarro.sedelectronica.es"
+        }
+      ]
+    },
+    {
+      "id": "madrid-catedraticos-musica-2026",
+      "entidad": "Comunidad de Madrid (Consejería de Educación, Ciencia y Universidades)",
+      "titulo": "Ingreso al Cuerpo de Catedráticos de Música y Artes Escénicas: 34 plazas",
+      "tipo": "docencia",
+      "instrumentos": [
+        "canto",
+        "flauta de pico",
+        "percusión",
+        "tuba",
+        "violín",
+        "violonchelo",
+        "piano",
+        "musicología"
+      ],
+      "comunidad": "Comunidad de Madrid",
+      "plazas": "34 plazas (30 de acceso general y 4 de reserva por discapacidad). De música: canto, flauta de pico, historia de la música, percusión, repertorio con piano para voz (5), repertorio con piano para instrumentos (6), tuba, violín, violonchelo, cuerda pulsada del Renacimiento y Barroco, violín barroco, traverso barroco y producción y gestión; el resto son de danza e idiomas.",
+      "acceso": "Ingreso libre (concurso-oposición)",
+      "inicio": "2026-11-19",
+      "fin": "2026-12-18",
+      "requisitos": "Doctor, licenciado, grado o título superior de enseñanzas artísticas equivalente, y acreditar formación investigadora (doctorado, máster oficial que capacite para investigar, DEA o suficiencia investigadora).",
+      "tasa": "77,87 €",
+      "nota_plazo": "El BOE fija el plazo literalmente: del 19 de noviembre al 18 de diciembre de 2026, ambos inclusive. Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOE del 18/11/2026 (BOE-A-2026-24148)",
+          "url": "https://www.boe.es/boe/dias/2026/11/18/pdfs/BOE-A-2026-24148.pdf"
+        },
+        {
+          "texto": "BOCM del 18/11/2026 (convocatoria)",
+          "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/18/BOCM-20261118-12.PDF"
+        },
+        {
+          "texto": "Sede de la Comunidad de Madrid (solicitud)",
+          "url": "https://sede.comunidad.madrid/oferta-empleo/ingreso-catedras-musica-danza-2026"
+        }
+      ]
+    },
+    {
+      "id": "ocv-violin-tutti-2026",
+      "entidad": "Palau de Les Arts Reina Sofía (Orquestra de la Comunitat Valenciana)",
+      "titulo": "Tutti de violín I (2 puestos)",
+      "tipo": "orquesta",
+      "instrumentos": [
+        "violín"
+      ],
+      "comunidad": "Comunitat Valenciana",
+      "plazas": "2 puestos de personal laboral (n.º 4075 y 4106), OPE 2025 y 2026",
+      "acceso": "Oposición, turno libre",
+      "inicio": "2026-11-24",
+      "fin": "2026-12-22",
+      "requisitos": "Título superior de música en la especialidad. Valenciano B1, que puede acreditarse después de la contratación.",
+      "tasa": "25 €",
+      "nota_plazo": "20 días hábiles desde el día siguiente a la publicación en el DOGV (23/11/2026): del 24 de noviembre al martes 22 de diciembre (el 8 es festivo; en la Comunitat Valenciana el 7 es hábil). Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "DOGV núm. 10499 del 23/11/2026 (convocatoria 10/2026)",
+          "url": "https://dogv.gva.es/datos/2026/11/23/pdf/2026_36021_es.pdf"
+        },
+        {
+          "texto": "Orquestra de la Comunitat Valenciana en muv.ac",
+          "url": "https://www.muv.ac/orquestra-de-la-comunitat-valenciana"
+        }
+      ]
+    },
+    {
+      "id": "tarragona-diputacion-guitarra-2026",
+      "entidad": "Diputació de Tarragona (escuelas y conservatorios de música)",
+      "titulo": "Bolsa de profesor/a de guitarra",
+      "tipo": "docencia",
+      "instrumentos": [
+        "guitarra"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "Bolsa de trabajo ordinaria (A1)",
+      "acceso": "Bolsa de trabajo",
+      "inicio": "2026-12-04",
+      "fin": "2027-01-05",
+      "requisitos": "Grado en enseñanzas artísticas superiores de música, interpretación o pedagogía, modalidad guitarra, o equivalente. Catalán (ver bases).",
+      "tasa": "15 €",
+      "nota_plazo": "20 días hábiles desde el día siguiente a la publicación en el BOP de Tarragona (03/12/2026): hasta el martes 5 de enero de 2027, sin contar fines de semana ni los festivos del 8, 25 y 26 de diciembre ni el 1 de enero. Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de Tarragona 03/12/2026 (bases y convocatoria 26-031)",
+          "url": "https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/367278"
+        },
+        {
+          "texto": "Bolsas de trabajo de la Diputació de Tarragona",
+          "url": "https://www.dipta.cat/convocatories/borses-treball"
+        }
+      ]
+    },
+    {
+      "id": "cuenca-emmae-bolsa-2026",
+      "entidad": "Ayuntamiento de Cuenca (Escuela Municipal de Música y Artes Escénicas «Ismael Martínez Marín»)",
+      "titulo": "Bolsa de profesorado de trombón y tuba, y de percusión y musicoterapia",
+      "tipo": "docencia",
+      "instrumentos": [
+        "trombón",
+        "tuba",
+        "percusión",
+        "musicoterapia"
+      ],
+      "comunidad": "Castilla-La Mancha",
+      "plazas": "Bolsa de empleo de dos especialidades",
+      "acceso": "Oposición libre",
+      "inicio": "2026-12-05",
+      "fin": "2027-01-07",
+      "requisitos": "Percusión: título superior de percusión y máster en musicoterapia. Trombón y tuba: título superior de trombón y título profesional de tuba.",
+      "tasa": "14,49 €",
+      "nota_plazo": "Las bases fijan 20 días hábiles desde el día siguiente a la publicación del anuncio de la convocatoria en el BOP. Contando desde el BOP de Cuenca del viernes 04/12/2026, que publica las bases, el plazo acaba el jueves 7 de enero de 2027 (sin el 8, 25 de diciembre, 1 y 6 de enero). Si el Ayuntamiento publica después un anuncio aparte, el plazo correrá desde él.",
+      "fuentes": [
+        {
+          "texto": "BOP de Cuenca núm. 139 del 04/12/2026 (bases)",
+          "url": "https://www.dipucuenca.es/documents/34525/2282388/8.pdf/e8737b00-952d-8b6f-69d2-daa235788fb0?t=1796369156913"
+        },
+        {
+          "texto": "Sede electrónica de Cuenca",
+          "url": "https://sede.cuenca.es"
+        }
+      ]
+    },
+    {
+      "id": "islantilla-tecnico-musica-2026",
+      "entidad": "Mancomunidad de Islantilla (Huelva)",
+      "titulo": "Técnico/a Superior de Música (docencia, interpretación y dirección)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "dirección",
+        "varios"
+      ],
+      "comunidad": "Andalucía",
+      "plazas": "1 plaza de personal laboral fijo (grupo A2)",
+      "acceso": "Concurso-oposición, turno libre",
+      "inicio": "2026-12-10",
+      "fin": "2027-01-11",
+      "requisitos": "Título de grado en música. Se pide experiencia docente, de interpretación y de dirección.",
+      "nota_plazo": "20 días hábiles desde el día siguiente a la publicación del extracto en el BOE (miércoles 09/12/2026): hasta el lunes 11 de enero de 2027, sin contar fines de semana ni los festivos del 25 de diciembre, 1 y 6 de enero. Un festivo local podría alargarlo. Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOE del 09/12/2026 (BOE-A-2026-25872)",
+          "url": "https://www.boe.es/boe/dias/2026/12/09/pdfs/BOE-A-2026-25872.pdf"
+        },
+        {
+          "texto": "BOP de Huelva núm. 228 del 26/11/2026 (bases)",
+          "url": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_385972_BOP-228_2026.pdf"
+        },
+        {
+          "texto": "Sede electrónica de la Mancomunidad",
+          "url": "https://islantilla.sedelectronica.es/"
+        }
+      ]
     }
   ],
   "anunciadas": [
@@ -955,6 +1362,90 @@
         {
           "texto": "Sede electrónica de València (convocatorias)",
           "url": "https://sede.valencia.es/sede/?lang=1"
+        }
+      ]
+    },
+    {
+      "id": "alicante-trompeta-banda-2026",
+      "entidad": "Ayuntamiento de Alicante (Banda Sinfónica Municipal)",
+      "titulo": "Profesor/a superior de la Banda de Música, especialidad trompeta",
+      "tipo": "banda",
+      "instrumentos": [
+        "trompeta"
+      ],
+      "comunidad": "Comunitat Valenciana",
+      "estado": "Bases publicadas en el BOP de Alicante (14/10/2026) y anuncio en el DOGV (17/11/2026): 1 plaza de funcionario de carrera, turno libre. El plazo será de 20 días hábiles desde el extracto en el BOE, que a 9 de diciembre aún no ha salido.",
+      "fuentes": [
+        {
+          "texto": "BOP de Alicante 14/10/2026 (convocatoria y bases)",
+          "url": "https://www.dip-alicante.es/bop2/pdftotal/2026/10/14_195/2026_007316.pdf"
+        },
+        {
+          "texto": "DOGV del 17/11/2026 (anuncio)",
+          "url": "https://dogv.gva.es/datos/2026/11/17/pdf/2026_32321_es.pdf"
+        }
+      ]
+    },
+    {
+      "id": "girona-conservatori-4-plazas-2026",
+      "entidad": "Conservatori de Música Isaac Albéniz (Diputació de Girona)",
+      "titulo": "4 plazas de profesor titular: clave, violín, flauta travesera y guitarra eléctrica",
+      "tipo": "docencia",
+      "instrumentos": [
+        "clave",
+        "violín",
+        "flauta",
+        "guitarra eléctrica"
+      ],
+      "comunidad": "Cataluña",
+      "estado": "Bases y convocatoria publicadas en el BOP de Girona (07/12/2026): 4 plazas de personal laboral (A1), concurso-oposición, turno libre. El plazo será de 20 días hábiles desde el extracto en el DOGC, que aún no ha salido.",
+      "fuentes": [
+        {
+          "texto": "BOP de Girona núm. 235 del 07/12/2026 (bases)",
+          "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/235/2026235010695.pdf"
+        }
+      ]
+    },
+    {
+      "id": "lleida-conservatori-5-plazas-2026",
+      "entidad": "Ayuntamiento de Lleida (Conservatori i Escola Municipal de Música)",
+      "titulo": "5 plazas de profesor/a especial de conservatorio: violín, dirección coral, lenguaje musical o piano, fagot y canto",
+      "tipo": "docencia",
+      "instrumentos": [
+        "violín",
+        "dirección",
+        "lenguaje musical",
+        "piano",
+        "fagot",
+        "canto"
+      ],
+      "comunidad": "Cataluña",
+      "estado": "Bases publicadas en el BOP de Lleida (24/11/2026): 5 plazas de funcionario de carrera (A1), concurso-oposición libre, catalán C1. El plazo será de 20 días hábiles desde la convocatoria en el BOE, que aún no ha salido.",
+      "fuentes": [
+        {
+          "texto": "BOP de Lleida núm. 225 del 24/11/2026 (texto refundido de las bases)",
+          "url": "https://ebop.diputaciolleida.cat/aplicacions/bop/bopV1/fitxers/pdf/2026/225/202622509826.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ponts-violonchelo-2026",
+      "entidad": "Ayuntamiento de Ponts (Lleida)",
+      "titulo": "Profesor/a de violonchelo, escuela municipal de música",
+      "tipo": "docencia",
+      "instrumentos": [
+        "violonchelo"
+      ],
+      "comunidad": "Cataluña",
+      "estado": "Bases en el BOP de Lleida (02/10/2026) y anuncio en el DOGC (09/10/2026): 1 plaza de personal laboral fijo (A2) y bolsa. El plazo son 20 días hábiles desde la última publicación (DOGC o BOE); no hemos encontrado el anuncio en el BOE hasta el 9 de diciembre.",
+      "fuentes": [
+        {
+          "texto": "DOGC núm. 9770 del 09/10/2026 (anuncio)",
+          "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?versionId=2174768&type=01&language=es_ES"
+        },
+        {
+          "texto": "BOP de Lleida 02/10/2026 (bases)",
+          "url": "https://ebop.diputaciolleida.cat/aplicacions/bop/bopV1/fitxers/pdf/2026/188/202618808169.pdf"
         }
       ]
     }

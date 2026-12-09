@@ -1,5 +1,5 @@
 {
-  "comprobado": "2026-11-30",
+  "comprobado": "2026-12-09",
   "conciertos": [
     {
       "id": "bsmm-2026-11-03",
@@ -3495,7 +3495,7 @@
       "ciudad": "Oviedo",
       "comunidad": "Asturias",
       "tipo": "banda",
-      "nota": "Programa, director y precio no publicados en la ficha. Ciclo «Conciertos en el Auditorio»; el lugar procede del listado de la agenda (la ficha solo nombra el ciclo).",
+      "nota": "Precio no publicado en la ficha. Ciclo «Conciertos en el Auditorio».",
       "fuentes": [
         {
           "texto": "Ficha del concierto en la web de la Banda",
@@ -3505,7 +3505,8 @@
           "texto": "Agenda de la Banda",
           "url": "http://www.bandademusicaciudaddeoviedo.com/agenda/"
         }
-      ]
+      ],
+      "programa": "Director honorario: Francisco Vigil Sampedro. Suppé: Poeta y aldeano (obertura); Chaikovski: final de la Sinfonía n.º 4; A. Malando: El ciclo de los ríos; N. Rota: The Godfather Saga; J. P. Moncayo: Huapango; Beethoven/Pérez Prado: Sinfonía mambo n.º 5."
     },
     {
       "id": "banda-oviedo-trubia-2026-11-07",
@@ -9760,6 +9761,23 @@
       ]
     },
     {
+      "id": "cium-sot-de-chera-2026-12-12",
+      "agrupacion": "Banda del Centro Instructivo Unión Musical de Sot de Chera",
+      "titulo": "Concierto de Santa Cecilia 2026",
+      "fecha": "2026-12-12",
+      "hora": "19:00",
+      "lugar": "Salón de actos del CIUM Sot de Chera (calle San Sebastián, 22)",
+      "ciudad": "Sot de Chera",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "programa": "Dirige Manuel Castellano Vidal. A Day at the Circus; Melódico el Magnífico; Sot de Chera, pasodoble (Manuel Castellano Vidal); Concertino para trombón (Ferdinand David), con Gloria Atienza Pinazo como solista; Consuelo Vidal, pasodoble (Manuel Castellano Vidal); Poblats Marítims (Hugo Chinesta).",
+      "fuentes": [
+        {
+          "texto": "Programa facilitado por un músico de la banda (aún no publicado en su web)"
+        }
+      ]
+    },
+    {
       "id": "banda-circulo-catolico-torrent-2026-11-14",
       "agrupacion": "Banda Sinfónica Círculo Católico de Torrent",
       "titulo": "Concierto en honor a Santa Cecilia",
@@ -10234,6 +10252,853 @@
         {
           "texto": "Agenda de la FSMCV",
           "url": "https://fsmcv.org/agenda/xxiv-encuentro-comarcal-de-escuelas-de-musica-comarca-hoya-de-bunol-chiva/?occurrence=2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "fsmcv-vall-dels-alcalans-2026-12-13",
+      "agrupacion": "Bandas juvenil y comarcal de la Vall dels Alcalans (FSMCV)",
+      "titulo": "Concierto banda juvenil y comarcal – Comarca Vall dels Alcalans",
+      "fecha": "2026-12-13",
+      "lugar": "Real",
+      "ciudad": "Real",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "nota": "Todo el día, según la FSMCV (Actividades Comarcales). La fuente no detalla sala, hora ni programa.",
+      "fuentes": [
+        {
+          "texto": "Agenda de la FSMCV",
+          "url": "https://fsmcv.org/agenda/concierto-banda-juvenil-y-comarcal-comarca-vall-dels-alcalans/?occurrence=2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "musica-militar-moe-adda-2026-12-12",
+      "agrupacion": "Unidad de Música del Cuartel General Terrestre de Alta Disponibilidad",
+      "titulo": "Concierto de música militar",
+      "fecha": "2026-12-12",
+      "hora": "19:00",
+      "lugar": "ADDA - Auditorio de la Diputación de Alicante",
+      "ciudad": "Alicante",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "banda",
+      "entrada": "Gratuita con entrada (recogida en el ADDA del 2 al 4 de diciembre)",
+      "nota": "Organiza el Mando de Operaciones Especiales (MOE). La ficha no publica programa.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del ADDA",
+          "url": "https://addaalicante.es/concierto/concierto-musica-militar-unidad-de-musica-cuartel-general-terrestre-de-alta-disponibilidad-moe/"
+        }
+      ]
+    },
+    {
+      "id": "bsma-adda-2026-12-13",
+      "agrupacion": "Banda Sinfónica Municipal de Alicante (BSMA)",
+      "titulo": "Concierto en el ADDA (Nuestras bandas y orquestas)",
+      "fecha": "2026-12-13",
+      "hora": "12:00",
+      "lugar": "ADDA - Auditorio de la Diputación de Alicante",
+      "ciudad": "Alicante",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "banda",
+      "programa": "Pedro Lara Navarrete, director. J. Suñer Oriola: AMProBand Overture; A. Reed: Sinfonía n.º 3; R. Alcaraz Ramis: Paisajes de la Reconquista; J. G. Gómez Deval: Jaume I el conqueridor; M. Rózsa: Marcha de El Cid (arr. P. Olivas)",
+      "entrada": "Entrada libre, mediante invitación (Eventbrite)",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del ADDA",
+          "url": "https://addaalicante.es/concierto/banda-sinfonica-municipal-de-alicante-bsma-33/"
+        }
+      ]
+    },
+    {
+      "id": "jogv-adda-2027-01-03",
+      "agrupacion": "Jove Orquestra de la Generalitat Valenciana (JOGV)",
+      "titulo": "Concierto en el ADDA (ADDA Joven)",
+      "fecha": "2027-01-03",
+      "hora": "18:00",
+      "lugar": "ADDA - Auditorio de la Diputación de Alicante",
+      "ciudad": "Alicante",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "orquesta",
+      "programa": "Daniel Gil de Tejada, director. Oberturas, arias y dúos de Mozart, Verdi, Rossini, Puccini, Donizetti, Saint-Saëns y Delibes, y zarzuela (Moreno Torroba, Serrano, Chapí: La revoltosa, El barquillero).",
+      "entrada": "Entrada libre, mediante invitación (reserva por correo; máx. 4 por persona)",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del ADDA",
+          "url": "https://addaalicante.es/concierto/jove-orquestra-de-la-generalitat-valenciana-daniel-gil-de-tejada/"
+        }
+      ]
+    },
+    {
+      "id": "sfa-altea-concert-extraordinari-nadal-2026-12-23",
+      "agrupacion": "Banda Simfònica de la Societat Filharmònica Alteanense",
+      "titulo": "Concert Extraordinari de Nadal",
+      "fecha": "2026-12-23",
+      "hora": "20:30",
+      "lugar": "Palau Altea (Carrer d'Alcoi, 18)",
+      "ciudad": "Altea",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "nota": "Con la participación del cor de xiquets d'EsMuAltea y del Conservatori d'Altea. La ficha no indica programa ni precio.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de la SFA",
+          "url": "https://www.sfaltea.com/event/concert-extraordinari-de-nadal-2026/"
+        }
+      ]
+    },
+    {
+      "id": "esmualtea-gala-nadal-2026-12-17",
+      "agrupacion": "Escola de Música de la Societat Filharmònica Alteanense (EsMuAltea)",
+      "titulo": "Gala de Nadal d'EsMuAltea",
+      "fecha": "2026-12-17",
+      "hora": "19:30",
+      "lugar": "Palau Altea (Carrer d'Alcoi, 18)",
+      "ciudad": "Altea",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "escuela",
+      "entrada": "Entrada gratuita",
+      "nota": "La ficha no indica programa.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de la SFA",
+          "url": "https://www.sfaltea.com/event/gala-de-nadal-desmualtea-2026/"
+        }
+      ]
+    },
+    {
+      "id": "artistica-manisense-banda-nadal-2026-12-26",
+      "agrupacion": "Banda Simfònica de la Societat Musical L'Artística Manisense",
+      "titulo": "Concert de Nadal",
+      "fecha": "2026-12-26",
+      "hora": "19:00",
+      "lugar": "Auditori Germanies",
+      "ciudad": "Manises",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "programa": "Manuel Godoy, director.",
+      "nota": "La ficha no publica programa ni precio.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de L'Artística Manisense",
+          "url": "https://artisticamanisense.org/event/concert-de-nadal-banda-simfonica/"
+        }
+      ]
+    },
+    {
+      "id": "artistica-manisense-orquestra-2026-12-12",
+      "agrupacion": "Orquestra de la Societat Musical L'Artística Manisense",
+      "titulo": "Concert de l'Orquestra",
+      "fecha": "2026-12-12",
+      "hora": "20:00",
+      "lugar": "Església de Sant Joan Baptista (Plaça de l'Església)",
+      "ciudad": "Manises",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "programa": "José Vicente Leal, director.",
+      "nota": "La ficha no publica programa ni precio.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de L'Artística Manisense",
+          "url": "https://artisticamanisense.org/event/concert-de-lorquestra/"
+        }
+      ]
+    },
+    {
+      "id": "illa-benidorm-santa-cecilia-2026-12-12",
+      "agrupacion": "Societat Musical L'Illa de Benidorm",
+      "titulo": "Concierto Santa Cecilia 2026",
+      "fecha": "2026-12-12",
+      "hora": "19:00",
+      "lugar": "Auditorio del Centro Cultural",
+      "ciudad": "Benidorm",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "nota": "La fuente no publica programa ni precio.",
+      "fuentes": [
+        {
+          "texto": "Calendario de la Societat Musical L'Illa de Benidorm",
+          "url": "https://illabenidorm.com/calendario-de-eventos/2026-12-12/"
+        }
+      ]
+    },
+    {
+      "id": "banda-municipal-castello-nadal-2026-12-16",
+      "agrupacion": "Banda Municipal de Castelló",
+      "titulo": "Concierto de Navidad",
+      "fecha": "2026-12-16",
+      "hora": "19:30",
+      "lugar": "Auditori i Palau de Congressos de Castelló (Sala Sinfónica)",
+      "ciudad": "Castelló de la Plana",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "banda",
+      "programa": "José Vicente Ramón Segarra, director, con el cor de veus blanques de Carlos Pascual.",
+      "entrada": "Gratuita con entrada que se retira en la taquilla del Auditori",
+      "fuentes": [
+        {
+          "texto": "Ficha en la web del IVC (Auditori de Castelló)",
+          "url": "https://ivc.gva.es/es/escena/programacion-escena/auditorio-y-palacio-de-congresos-castello/banda-municipal-de-castellon-4t26"
+        }
+      ]
+    },
+    {
+      "id": "amcv-concert-nadal-2026-12-19",
+      "agrupacion": "Agrupació Musical de Cerdanyola del Vallès (AMCV)",
+      "titulo": "Concert de Nadal de l'AMCV",
+      "fecha": "2026-12-19",
+      "hora": "19:00",
+      "lugar": "Teatre de l'Ateneu Municipal de Cerdanyola",
+      "ciudad": "Cerdanyola del Vallès",
+      "comunidad": "Cataluña",
+      "tipo": "sociedad",
+      "programa": "Coral de l'AMCV (nadales tradicionales) y Banda de l'AMCV con el grupo Dinapontus de l'Escola de Grallers de Sitges (repertorio del disco «Essència Dinapontus»).",
+      "entrada": "6 €",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de l'AMCV",
+          "url": "https://www.amcv.cat/ca/esdeveniments/concert-de-nadal-de-l-amcv/"
+        }
+      ]
+    },
+    {
+      "id": "liceu-banda-simfonica-2026-12-11",
+      "agrupacion": "Banda Simfònica del Conservatori Liceu",
+      "titulo": "Concert Banda Simfònica Conservatori Liceu (cicle Liceu Cambra)",
+      "fecha": "2026-12-11",
+      "hora": "19:00",
+      "lugar": "Auditori Conservatori Liceu",
+      "ciudad": "Barcelona",
+      "comunidad": "Cataluña",
+      "tipo": "conservatorio",
+      "programa": "Xavier Pagès-Corella, director. Mussorgski: Una nit a la muntanya pelada (arr. W. A. Schaefer); A. Márquez: Danzón n.º 2 (transcr. O. Nickel); H. O. Reed: La Fiesta Mexicana.",
+      "entrada": "10 € (gratuita para alumnado del Liceu y de centros de l'ACCat, con código)",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del Conservatori Liceu",
+          "url": "https://www.conservatoriliceu.es/agenda/liceu-cambra/concert-banda-simfonica-2612/"
+        }
+      ]
+    },
+    {
+      "id": "bmb-nadal-musiques-pau-2026-12-13",
+      "agrupacion": "Banda Municipal de Barcelona (BMB)",
+      "titulo": "Concert de Nadal: músiques per la pau",
+      "fecha": "2026-12-13",
+      "hora": "18:00",
+      "lugar": "L'Auditori, Sala 1 Pau Casals",
+      "ciudad": "Barcelona",
+      "comunidad": "Cataluña",
+      "tipo": "banda",
+      "programa": "José R. Pascual-Vilaplana, director; Montse Guallar, narración. Chen Yi: Tu; Y. Ito: Peace, Peace, so Sing the Birds; M. Asins Arbó: Suite 1936; J. Van der Roost: Et in terra pax; S. Brotons: Nadales catalanes, op. 76.",
+      "entrada": "De 13 € a 18 €",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en L'Auditori",
+          "url": "https://www.auditori.cat/ca/esdeveniment/bmb-concert-nadal-musiques-pau-2026/"
+        }
+      ]
+    },
+    {
+      "id": "bmb-cap-any-2026-12-29",
+      "agrupacion": "Banda Municipal de Barcelona (BMB)",
+      "titulo": "El concert de Cap d'Any",
+      "fecha": "2026-12-29",
+      "hora": "19:00",
+      "lugar": "L'Auditori, Sala 1 Pau Casals",
+      "ciudad": "Barcelona",
+      "comunidad": "Cataluña",
+      "tipo": "banda",
+      "programa": "Marcel Ortega, director; Arnau Tordera, músico; Peyu, presentación. Música catalana: Casals (Sant Martí del Canigó), Sancho Marraco, Cant dels ocells (arr. Asins Arbó), Morera (L'any de la picor), A. Tordera (Cap d'any, estreno), entre otras.",
+      "entrada": "De 20 € a 25 €",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en L'Auditori",
+          "url": "https://www.auditori.cat/ca/esdeveniment/bmb-concert-cap-any-2026/"
+        }
+      ]
+    },
+    {
+      "id": "bmb-cap-any-2026-12-30",
+      "agrupacion": "Banda Municipal de Barcelona (BMB)",
+      "titulo": "El concert de Cap d'Any",
+      "fecha": "2026-12-30",
+      "hora": "19:00",
+      "lugar": "L'Auditori, Sala 1 Pau Casals",
+      "ciudad": "Barcelona",
+      "comunidad": "Cataluña",
+      "tipo": "banda",
+      "programa": "Marcel Ortega, director; Arnau Tordera, músico; Peyu, presentación. Música catalana: Casals (Sant Martí del Canigó), Sancho Marraco, Cant dels ocells (arr. Asins Arbó), Morera (L'any de la picor), A. Tordera (Cap d'any, estreno), entre otras.",
+      "entrada": "De 20 € a 25 €",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en L'Auditori",
+          "url": "https://www.auditori.cat/ca/esdeveniment/bmb-concert-cap-any-2026/"
+        }
+      ]
+    },
+    {
+      "id": "bmb-piazzolla-2027-01-17",
+      "agrupacion": "Banda Municipal de Barcelona (BMB)",
+      "titulo": "Piazzolla: María de Buenos Aires",
+      "fecha": "2027-01-17",
+      "hora": "18:00",
+      "lugar": "L'Auditori, Sala 1 Pau Casals",
+      "ciudad": "Barcelona",
+      "comunidad": "Cataluña",
+      "tipo": "banda",
+      "programa": "José R. Pascual-Vilaplana, director; Mercedes Gancedo, soprano; Gustavo De Gennaro, tenor; Marcelo Mercadante, bandoneón. Di Giusto: Malambo Grosso; Piazzolla: Libertango; Ginastera: Estancia (suite); Piazzolla: María de Buenos Aires (tango suite).",
+      "entrada": "De 13 € a 18 €",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en L'Auditori",
+          "url": "https://www.auditori.cat/ca/esdeveniment/bmb-piazzolla-maria-buenos-aires/"
+        }
+      ]
+    },
+    {
+      "id": "bmb-homenatge-albeniz-2027-01-31",
+      "agrupacion": "Banda Municipal de Barcelona (BMB)",
+      "titulo": "Homenatge a Albéniz",
+      "fecha": "2027-01-31",
+      "hora": "18:00",
+      "lugar": "L'Auditori, Sala 1 Pau Casals",
+      "ciudad": "Barcelona",
+      "comunidad": "Cataluña",
+      "tipo": "banda",
+      "programa": "Virginia Martínez, directora. Albéniz: El Albaicín (Iberia); L. Serrano Alarcón: Invocación; J. Barnes: Sinfonía n.º 3 «Trágica».",
+      "entrada": "De 13 € a 18 €",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en L'Auditori",
+          "url": "https://www.auditori.cat/ca/esdeveniment/bmb-homenatge-albeniz/"
+        }
+      ]
+    },
+    {
+      "id": "cmmb-orquestra-simfonica-nadal-2026-12-10",
+      "agrupacion": "Conservatori Municipal de Música de Barcelona",
+      "titulo": "Concert de Nadal de l'Orquestra Simfònica del Conservatori",
+      "fecha": "2026-12-10",
+      "hora": "20:00",
+      "lugar": "Església de Santa Maria del Mar",
+      "ciudad": "Barcelona",
+      "comunidad": "Cataluña",
+      "tipo": "conservatorio",
+      "nota": "Forma parte de los Concerts de Nadal 2026 del CMMB (del 10 al 21 de diciembre). La fuente no detalla programa ni precio.",
+      "fuentes": [
+        {
+          "texto": "Agenda 500 del Ajuntament de Barcelona: Concerts de Nadal 2026 del CMMB",
+          "url": "https://agenda500.barcelona.cat/en/detall/concerts-de-nadal-2026-al-conservatori-municipal-de-musica-de-barcelona_99400767004.html"
+        }
+      ]
+    },
+    {
+      "id": "cmmb-orquestra-corda-freixas-2026-12-14",
+      "agrupacion": "Conservatori Municipal de Música de Barcelona",
+      "titulo": "Orquestra de corda del Conservatori: centenario de Narcisa Freixas",
+      "fecha": "2026-12-14",
+      "hora": "19:30",
+      "lugar": "Auditori Eduard Toldrà (Carrer del Bruc, 110-112)",
+      "ciudad": "Barcelona",
+      "comunidad": "Cataluña",
+      "tipo": "conservatorio",
+      "nota": "Acto central de la conmemoración del centenario de la muerte de Narcisa Freixas i Cruells (1859-1926). La fuente no detalla programa ni precio.",
+      "fuentes": [
+        {
+          "texto": "Agenda 500 del Ajuntament de Barcelona: Concerts de Nadal 2026 del CMMB",
+          "url": "https://agenda500.barcelona.cat/en/detall/concerts-de-nadal-2026-al-conservatori-municipal-de-musica-de-barcelona_99400767004.html"
+        }
+      ]
+    },
+    {
+      "id": "cmmb-banda-2026-12-15",
+      "agrupacion": "Conservatori Municipal de Música de Barcelona",
+      "titulo": "Concert de la Banda del Conservatori",
+      "fecha": "2026-12-15",
+      "hora": "20:00",
+      "lugar": "Auditori Eduard Toldrà (Carrer del Bruc, 110-112)",
+      "ciudad": "Barcelona",
+      "comunidad": "Cataluña",
+      "tipo": "conservatorio",
+      "nota": "Dentro de los Concerts de Nadal 2026 del CMMB; se puede ver en línea. La fuente no detalla programa ni precio.",
+      "fuentes": [
+        {
+          "texto": "Agenda 500 del Ajuntament de Barcelona: Concerts de Nadal 2026 del CMMB",
+          "url": "https://agenda500.barcelona.cat/en/detall/concerts-de-nadal-2026-al-conservatori-municipal-de-musica-de-barcelona_99400767004.html"
+        }
+      ]
+    },
+    {
+      "id": "emm-eixample-bandes-orquestres-2026-12-21",
+      "agrupacion": "Escola Municipal de Música Eixample Joan Manuel Serrat",
+      "titulo": "Concert de bandes i orquestres de l'EMM Eixample",
+      "fecha": "2026-12-21",
+      "hora": "18:30",
+      "lugar": "Auditori Eduard Toldrà (Conservatori Municipal, Carrer del Bruc, 110-112)",
+      "ciudad": "Barcelona",
+      "comunidad": "Cataluña",
+      "tipo": "escuela",
+      "entrada": "Entrada gratuita",
+      "fuentes": [
+        {
+          "texto": "Agenda 500 del Ajuntament de Barcelona",
+          "url": "https://agenda500.barcelona.cat/en/detall/concert-de-bandes-i-orquestres-de-lemm-eixample_99400790185.html"
+        }
+      ]
+    },
+    {
+      "id": "cpm-palencia-orquesta-navidad-2026-12-10",
+      "agrupacion": "Conservatorio Profesional de Música de Palencia",
+      "titulo": "Concierto de Navidad de la Orquesta de Profesional del Conservatorio",
+      "fecha": "2026-12-10",
+      "hora": "19:00",
+      "lugar": "Auditorio del Conservatorio",
+      "ciudad": "Palencia",
+      "comunidad": "Castilla y León",
+      "tipo": "conservatorio",
+      "entrada": "Entrada libre hasta completar aforo",
+      "fuentes": [
+        {
+          "texto": "Web del CPM de Palencia (actividades)",
+          "url": "https://conservatoriopalencia.centros.educa.jcyl.es/sitio/index.cgi?wid_seccion=6"
+        }
+      ]
+    },
+    {
+      "id": "cpm-palencia-tuba-noel-2026-12-27",
+      "agrupacion": "Conservatorio Profesional de Música de Palencia",
+      "titulo": "III Tuba Noel Palencia",
+      "fecha": "2026-12-27",
+      "hora": "13:00",
+      "lugar": "Plaza Mayor",
+      "ciudad": "Palencia",
+      "comunidad": "Castilla y León",
+      "tipo": "conservatorio",
+      "entrada": "Entrada libre",
+      "fuentes": [
+        {
+          "texto": "Web del CPM de Palencia (actividades)",
+          "url": "https://conservatoriopalencia.centros.educa.jcyl.es/sitio/index.cgi?wid_seccion=6"
+        }
+      ]
+    },
+    {
+      "id": "gurska-estampas-cromaticas-2026-12-13",
+      "agrupacion": "Centro Superior Katarina Gurska",
+      "titulo": "Matinés musicales: Estampas cromáticas",
+      "fecha": "2026-12-13",
+      "hora": "12:30",
+      "lugar": "Teatro Canónigos (Calle Estebanilla s/n)",
+      "ciudad": "Real Sitio de San Ildefonso",
+      "comunidad": "Castilla y León",
+      "tipo": "conservatorio",
+      "programa": "Ensemble de Clarinetes CSKG, con dirección musical de Emilio Alonso y Javier Martínez.",
+      "nota": "Precio: «a consultar», según la ficha.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del Katarina Gurska",
+          "url": "https://katarinagurska.com/evento/matines-musicales-estampas-cromaticas/"
+        }
+      ]
+    },
+    {
+      "id": "gurska-escenario-joven-2026-12-15",
+      "agrupacion": "Centro Superior Katarina Gurska",
+      "titulo": "Escenario Joven: compositores CSKG",
+      "fecha": "2026-12-15",
+      "hora": "19:00",
+      "lugar": "Auditorio Galileo (Calle Galileo, 39)",
+      "ciudad": "Madrid",
+      "comunidad": "Comunidad de Madrid",
+      "tipo": "conservatorio",
+      "programa": "Estrenos y obras de alumnado de composición del centro: A. Lozano, A. Agudo, A. Yagüe, J. López Arce, B. Manglano, Y. Hu y M. Galicia.",
+      "entrada": "Gratis",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del Katarina Gurska",
+          "url": "https://katarinagurska.com/evento/escenario-joven-15-diciembre-2026/"
+        }
+      ]
+    },
+    {
+      "id": "cpm-joaquin-turina-navidad-2026-12-15",
+      "agrupacion": "Conservatorio Profesional de Música Joaquín Turina (Madrid)",
+      "titulo": "Concierto de Navidad de orquestas, banda y coro de Enseñanzas Profesionales",
+      "fecha": "2026-12-15",
+      "hora": "19:00",
+      "lugar": "Centro Cultural Eduardo Úrculo",
+      "ciudad": "Madrid",
+      "comunidad": "Comunidad de Madrid",
+      "tipo": "conservatorio",
+      "nota": "De 19:00 a 21:00 según el calendario del centro. La ficha no publica programa ni precio.",
+      "fuentes": [
+        {
+          "texto": "Ficha en la agenda del CPM Joaquín Turina",
+          "url": "https://site.educa.madrid.org/cpm.joaquinturina.madrid/index.php/events/concierto-navidad-orquestas-banda-y-coro-eepp/"
+        }
+      ]
+    },
+    {
+      "id": "orcam-resonancias-navidad-2026-12-21",
+      "agrupacion": "Orquesta y Coro de la Comunidad de Madrid (ORCAM)",
+      "titulo": "Resonancias de Navidad (Concierto n.º 4 del Ciclo Sinfónico)",
+      "fecha": "2026-12-21",
+      "hora": "19:30",
+      "lugar": "Auditorio Nacional de Música, Sala Sinfónica",
+      "ciudad": "Madrid",
+      "comunidad": "Comunidad de Madrid",
+      "tipo": "orquesta",
+      "programa": "Iván López-Reynoso, director; Javier Carmena, director del coro; Ana González, directora de los Pequeños Cantores de la ORCAM; Juan de la Rubia, órgano; Germán Olvera, barítono. Fauré: Cántico de Jean Racine, op. 11; Honegger: Una cantata de Navidad; Saint-Saëns: Sinfonía n.º 3 en do menor.",
+      "fuentes": [
+        {
+          "texto": "Temporada 2026-27 de la ORCAM",
+          "url": "https://fundacionorcam.org/temporada-2026-27/"
+        }
+      ]
+    },
+    {
+      "id": "orcam-ciclo-sinfonico-5-2027-01-25",
+      "agrupacion": "Orquesta de la Comunidad de Madrid (ORCAM)",
+      "titulo": "Evocación (Concierto n.º 5 del Ciclo Sinfónico)",
+      "fecha": "2027-01-25",
+      "hora": "19:30",
+      "lugar": "Auditorio Nacional de Música, Sala Sinfónica",
+      "ciudad": "Madrid",
+      "comunidad": "Comunidad de Madrid",
+      "tipo": "orquesta",
+      "fuentes": [
+        {
+          "texto": "Temporada 2026-27 de la ORCAM",
+          "url": "https://fundacionorcam.org/temporada-2026-27/"
+        }
+      ],
+      "programa": "Lina González-Granados, directora; Jorge Luis Prats, piano. Falla: Interludio y danza de La vida breve y Noches en los jardines de España; Debussy: Imágenes."
+    },
+    {
+      "id": "bm-getafe-ano-nuevo-2027-01-09",
+      "agrupacion": "Banda de Música de Getafe",
+      "titulo": "Conciertos de Año Nuevo 2027: «Diversión: la música como experiencia compartida»",
+      "fecha": "2027-01-09",
+      "hora": "19:00",
+      "lugar": "Teatro Federico García Lorca",
+      "ciudad": "Getafe",
+      "comunidad": "Comunidad de Madrid",
+      "tipo": "sociedad",
+      "programa": "José Luis Bueno Cardeñosa, director.",
+      "entrada": "Entrada libre hasta completar aforo",
+      "fuentes": [
+        {
+          "texto": "Programación de la Banda de Música de Getafe",
+          "url": "https://bandamusicagetafe.es/programacion/"
+        }
+      ]
+    },
+    {
+      "id": "bm-getafe-ano-nuevo-2027-01-10",
+      "agrupacion": "Banda de Música de Getafe",
+      "titulo": "Conciertos de Año Nuevo 2027: «Diversión: la música como experiencia compartida»",
+      "fecha": "2027-01-10",
+      "hora": "12:00",
+      "lugar": "Teatro Federico García Lorca",
+      "ciudad": "Getafe",
+      "comunidad": "Comunidad de Madrid",
+      "tipo": "sociedad",
+      "programa": "José Luis Bueno Cardeñosa, director.",
+      "entrada": "Entrada libre hasta completar aforo",
+      "fuentes": [
+        {
+          "texto": "Programación de la Banda de Música de Getafe",
+          "url": "https://bandamusicagetafe.es/programacion/"
+        }
+      ]
+    },
+    {
+      "id": "osrm-concierto-v-2026-12-22",
+      "agrupacion": "Orquesta Sinfónica de la Región de Murcia",
+      "titulo": "Concierto V",
+      "fecha": "2026-12-22",
+      "hora": "20:00",
+      "lugar": "Auditorio Víctor Villegas",
+      "ciudad": "Murcia",
+      "comunidad": "Región de Murcia",
+      "tipo": "orquesta",
+      "programa": "Emin Kiourktchian, piano; Manuel Hernández-Silva, director. Brahms: Concierto para piano n.º 1 y Sinfonía n.º 4.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de la OSRM",
+          "url": "https://osrm.es/eventos/concierto-v-2/"
+        }
+      ]
+    },
+    {
+      "id": "osrm-ano-nuevo-2027-01-02",
+      "agrupacion": "Orquesta Sinfónica de la Región de Murcia",
+      "titulo": "Navidad con Fundación Cajamurcia: Concierto de Año Nuevo",
+      "fecha": "2027-01-02",
+      "hora": "20:00",
+      "lugar": "Auditorio El Batel",
+      "ciudad": "Cartagena",
+      "comunidad": "Región de Murcia",
+      "tipo": "orquesta",
+      "programa": "María Ecker, soprano; Georg Mark, director. Heuberger, Johann Strauss, Lehár, Ziehrer y Kálmán.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de la OSRM",
+          "url": "https://osrm.es/eventos/navidad-con-fundacion-cajamurcia-concierto-de-ano-nuevo-2/"
+        }
+      ]
+    },
+    {
+      "id": "osrm-ano-nuevo-2027-01-03",
+      "agrupacion": "Orquesta Sinfónica de la Región de Murcia",
+      "titulo": "Navidad con Fundación Cajamurcia: Concierto de Año Nuevo",
+      "fecha": "2027-01-03",
+      "hora": "19:00",
+      "lugar": "Auditorio Víctor Villegas",
+      "ciudad": "Murcia",
+      "comunidad": "Región de Murcia",
+      "tipo": "orquesta",
+      "programa": "María Ecker, soprano; Georg Mark, director. Heuberger, Johann Strauss, Lehár, Ziehrer y Kálmán.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de la OSRM",
+          "url": "https://osrm.es/eventos/navidad-con-fundacion-cajamurcia-concierto-de-ano-nuevo/"
+        }
+      ]
+    },
+    {
+      "id": "osrm-ano-nuevo-2027-01-04",
+      "agrupacion": "Orquesta Sinfónica de la Región de Murcia",
+      "titulo": "Navidad con Fundación Cajamurcia: Concierto de Año Nuevo",
+      "fecha": "2027-01-04",
+      "hora": "20:30",
+      "lugar": "Auditorio Margarita Lozano",
+      "ciudad": "Lorca",
+      "comunidad": "Región de Murcia",
+      "tipo": "orquesta",
+      "programa": "María Ecker, soprano; Georg Mark, director. Heuberger, Johann Strauss, Lehár, Ziehrer y Kálmán.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de la OSRM",
+          "url": "https://osrm.es/eventos/navidad-con-fundacion-cajamurcia-concierto-de-ano-nuevo-3/"
+        }
+      ]
+    },
+    {
+      "id": "osrm-vive-beethoven-2027-01-10",
+      "agrupacion": "Orquesta Sinfónica de la Región de Murcia",
+      "titulo": "¿Vive Beethoven! (concierto en familia)",
+      "fecha": "2027-01-10",
+      "hora": "12:00",
+      "lugar": "Auditorio Víctor Villegas",
+      "ciudad": "Murcia",
+      "comunidad": "Región de Murcia",
+      "tipo": "orquesta",
+      "programa": "Extractos de obras de Beethoven. Pascual Cabanes, director; Zarco Teatro (dirección escénica de Manuel Mouliaá), con Javi Chou y Manuel de Reyes.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de la OSRM",
+          "url": "https://osrm.es/eventos/vive-beethoven/"
+        }
+      ]
+    },
+    {
+      "id": "osrm-concierto-ii-2027-01-23",
+      "agrupacion": "Orquesta Sinfónica de la Región de Murcia",
+      "titulo": "Concierto II",
+      "fecha": "2027-01-23",
+      "hora": "20:00",
+      "lugar": "Auditorio El Batel",
+      "ciudad": "Cartagena",
+      "comunidad": "Región de Murcia",
+      "tipo": "orquesta",
+      "programa": "Álvaro Lozano, violonchelo; Eduard Topchjan, director. Dvořák: Concierto para violonchelo en si menor; Brahms: Sinfonía n.º 2.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de la OSRM",
+          "url": "https://osrm.es/eventos/concierto-ii-4/"
+        }
+      ]
+    },
+    {
+      "id": "osrm-concierto-vi-2027-01-28",
+      "agrupacion": "Orquesta Sinfónica de la Región de Murcia",
+      "titulo": "Concierto VI",
+      "fecha": "2027-01-28",
+      "hora": "20:00",
+      "lugar": "Auditorio Víctor Villegas",
+      "ciudad": "Murcia",
+      "comunidad": "Región de Murcia",
+      "tipo": "orquesta",
+      "programa": "José Antonio López, barítono; Shi-Yeon Sung, directora. Mendelssohn: Mar en calma y viaje próspero; Mahler: Canciones de un caminante; Brahms: Sinfonía n.º 3.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de la OSRM",
+          "url": "https://osrm.es/eventos/concierto-vi-2/"
+        }
+      ]
+    },
+    {
+      "id": "bsm-huelva-navidad-2026-12-22",
+      "agrupacion": "Banda Sinfónica Municipal de Huelva",
+      "titulo": "Concierto de Navidad",
+      "fecha": "2026-12-22",
+      "lugar": "Auditorio Casa Colón",
+      "ciudad": "Huelva",
+      "comunidad": "Andalucía",
+      "tipo": "banda",
+      "programa": "Con la soprano Aurora Gómez y el tenor Francisco Escala: páginas del repertorio lírico, valses y polcas.",
+      "nota": "La fuente no indica la hora ni el precio.",
+      "fuentes": [
+        {
+          "texto": "Ficha en la web de entradas del Ayuntamiento de Huelva",
+          "url": "https://entradas.huelva.es/es/productos/descripcion/concierto-de-navidad-banda-sinfonica-municipal-de-huelva"
+        }
+      ]
+    },
+    {
+      "id": "banda-san-fernando-manos-unidas-2026-12-11",
+      "agrupacion": "Banda Sinfónica de San Fernando (Sociedad Filarmónica de San Fernando)",
+      "titulo": "Concierto navideño Manos Unidas",
+      "fecha": "2026-12-11",
+      "hora": "19:30",
+      "lugar": "Salón de actos del colegio Compañía de María",
+      "ciudad": "San Fernando",
+      "comunidad": "Andalucía",
+      "tipo": "sociedad",
+      "nota": "La ficha es de la Sociedad Filarmónica y no especifica la formación ni el programa.",
+      "fuentes": [
+        {
+          "texto": "Ficha en la web de la Sociedad Filarmónica de San Fernando",
+          "url": "https://sfmsf.es/event/concierto-navideno-manos-unidas/"
+        }
+      ]
+    },
+    {
+      "id": "banda-san-fernando-navideno-2026-12-12",
+      "agrupacion": "Banda Sinfónica de San Fernando (Sociedad Filarmónica de San Fernando)",
+      "titulo": "Concierto navideño",
+      "fecha": "2026-12-12",
+      "hora": "20:30",
+      "lugar": "Parroquia San José Artesano",
+      "ciudad": "San Fernando",
+      "comunidad": "Andalucía",
+      "tipo": "sociedad",
+      "nota": "La ficha es de la Sociedad Filarmónica y no especifica la formación ni el programa.",
+      "fuentes": [
+        {
+          "texto": "Ficha en la web de la Sociedad Filarmónica de San Fernando",
+          "url": "https://sfmsf.es/event/concierto-navideno-3/"
+        }
+      ]
+    },
+    {
+      "id": "bsm-las-palmas-real-audiencia-2026-12-10",
+      "agrupacion": "Banda Sinfónica Municipal de Las Palmas de Gran Canaria",
+      "titulo": "Música para los 500 de la Real Audiencia",
+      "fecha": "2026-12-10",
+      "hora": "19:00",
+      "lugar": "Plaza de Santa Ana",
+      "ciudad": "Las Palmas de Gran Canaria",
+      "comunidad": "Canarias",
+      "tipo": "banda",
+      "programa": "Luis García Santana, director. Obras de Reed, Cesarini, Barnes, Broughton y Márquez (Conga del Fuego Nuevo); segunda parte canaria: Barrio de Vegueta, La Alberca, Chipude y Vientos del Norte.",
+      "fuentes": [
+        {
+          "texto": "Ficha en LPA Cultura (Ayuntamiento de Las Palmas de Gran Canaria)",
+          "url": "https://www.lpacultura.com/events/musica-para-los-500-de-la-real-audiencia"
+        }
+      ]
+    },
+    {
+      "id": "bsm-las-palmas-navideno-2026-12-17",
+      "agrupacion": "Banda Sinfónica Municipal de Las Palmas de Gran Canaria",
+      "titulo": "Concierto navideño",
+      "fecha": "2026-12-17",
+      "hora": "19:00",
+      "lugar": "Plaza de Santa Ana",
+      "ciudad": "Las Palmas de Gran Canaria",
+      "comunidad": "Canarias",
+      "tipo": "banda",
+      "programa": "Erik Rodríguez, director, con el cantante Fasur Rodríguez: bandas sonoras de Harry Potter y canciones navideñas.",
+      "fuentes": [
+        {
+          "texto": "Ficha en LPA Cultura (Ayuntamiento de Las Palmas de Gran Canaria)",
+          "url": "https://www.lpacultura.com/events/concierto-navideno"
+        }
+      ]
+    },
+    {
+      "id": "banda-palma-ressonancies-2027-01-22",
+      "agrupacion": "Banda Municipal de Música de Palma",
+      "titulo": "Ressonàncies del pensament",
+      "fecha": "2027-01-22",
+      "hora": "19:30",
+      "lugar": "Auditori del Conservatori Superior de Música de les Illes Balears",
+      "ciudad": "Palma",
+      "comunidad": "Islas Baleares",
+      "tipo": "banda",
+      "programa": "José Enrique Martínez Esteve, director titular.",
+      "entrada": "Entrada libre con reserva previa",
+      "fuentes": [
+        {
+          "texto": "PalmaCultura (Ajuntament de Palma)",
+          "url": "https://palmacultura.es/ca/noticia/14997/banda-municipal-de-musica-de-palma-ressonancies-del-pensament"
+        }
+      ]
+    },
+    {
+      "id": "banda-palma-forca-ressonar-2027-01-29",
+      "agrupacion": "Banda Municipal de Música de Palma",
+      "titulo": "La Força del Ressonar",
+      "fecha": "2027-01-29",
+      "hora": "19:30",
+      "lugar": "Auditori del Conservatori Superior de Música de les Illes Balears",
+      "ciudad": "Palma",
+      "comunidad": "Islas Baleares",
+      "tipo": "banda",
+      "programa": "José Enrique Martínez Esteve, director titular; Jessica Tamarit Fernández, clarinete solista.",
+      "entrada": "Entrada libre con reserva previa",
+      "fuentes": [
+        {
+          "texto": "PalmaCultura (Ajuntament de Palma)",
+          "url": "https://palmacultura.es/ca/noticia/14998/banda-municipal-de-musica-de-palma-la-forca-del-ressonar"
+        }
+      ]
+    },
+    {
+      "id": "banda-oviedo-auditorio-2027-01-17",
+      "agrupacion": "Banda de Música Ciudad de Oviedo",
+      "titulo": "Ciclo «Conciertos en el Auditorio» (concierto matinal)",
+      "fecha": "2027-01-17",
+      "hora": "12:00",
+      "lugar": "Auditorio Príncipe Felipe (sala principal)",
+      "ciudad": "Oviedo",
+      "comunidad": "Asturias",
+      "tipo": "banda",
+      "nota": "Programa, director y precio no publicados en la ficha.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de la Banda",
+          "url": "http://www.bandademusicaciudaddeoviedo.com/agenda-banda-sala-principal-auditorio-principe-felipe-515/"
+        }
+      ]
+    },
+    {
+      "id": "banda-oviedo-auditorio-2027-01-31",
+      "agrupacion": "Banda de Música Ciudad de Oviedo",
+      "titulo": "Ciclo «Conciertos en el Auditorio»",
+      "fecha": "2027-01-31",
+      "hora": "19:00",
+      "lugar": "Auditorio Príncipe Felipe (sala principal)",
+      "ciudad": "Oviedo",
+      "comunidad": "Asturias",
+      "tipo": "banda",
+      "nota": "Programa, director y precio no publicados en la ficha.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web de la Banda",
+          "url": "http://www.bandademusicaciudaddeoviedo.com/agenda-banda-sala-principal-auditorio-principe-felipe-516/"
         }
       ]
     }
