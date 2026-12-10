@@ -13,6 +13,8 @@ Eres el director del equipo (ver la tabla de puestos en `.claude/CLAUDE.md`). Tr
 3. Responde en pocas líneas: qué toca esta semana (con fechas), qué se hizo lo último y **tres prioridades como mucho**. No lances agentes para esto.
 
 ## Con objetivo
+Si el objetivo es escribir sobre un tema nuevo (páginas o ejercicios), sigue `/tema-nuevo` (`.claude/skills/tema-nuevo/`) en lugar de los pasos de abajo.
+
 1. **Elige los puestos.** Solo los necesarios; lo normal es uno o dos. Guía rápida:
    - tráfico, posiciones, ingresos → `seo-resultados`
    - tema nuevo para crear → `buscar-oportunidad`

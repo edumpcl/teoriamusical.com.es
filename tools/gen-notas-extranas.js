@@ -46,8 +46,8 @@ const TIPOS = {
   fl: { es: 'floreo', en: 'neighbor tone', abr: { es: 'fl.', en: 'NT' }, color: '#2e7d32' },
   ap: { es: 'apoyatura', en: 'appoggiatura', abr: { es: 'ap.', en: 'APP' }, color: '#c62828' },
   ret: { es: 'retardo', en: 'suspension', abr: { es: 'ret.', en: 'SUS' }, color: '#6a1b9a' },
-  ant: { es: 'anticipación', en: 'anticipation', abr: { es: 'ant.', en: 'ANT' }, color: '#e65100' },
-  esc: { es: 'escapada', en: 'escape tone', abr: { es: 'esc.', en: 'ET' }, color: '#00838f' },
+  ant: { es: 'anticipación', en: 'anticipation', abr: { es: 'ant.', en: 'ANT' }, color: '#bf4300' },
+  esc: { es: 'escapada', en: 'escape tone', abr: { es: 'esc.', en: 'ET' }, color: '#006b76' },
   ped: { es: 'nota pedal', en: 'pedal point', abr: { es: 'ped.', en: 'Ped.' }, color: '#5d4037' },
 };
 const VOZ_EN = { soprano: 'soprano', contralto: 'alto', tenor: 'tenor', bajo: 'bass', melodía: 'melody', 'voz superior': 'upper voice', 'voz interior': 'inner voice' };

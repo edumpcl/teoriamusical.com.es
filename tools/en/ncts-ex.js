@@ -246,8 +246,8 @@ const CARDS = [
   ['floreo', 'fl', '#2e7d32', 'Neighbor Tones', 'Find the neighbor tones: they leave a note by step and return to it.'],
   ['apoyatura', 'ap', '#c62828', 'Appoggiaturas', 'Accented, unprepared non-chord tones that resolve by step.'],
   ['retardo', 'ret', '#6a1b9a', 'Suspensions', 'Preparation, suspension and resolution. The answer shows their figures: 4-3, 9-8, 7-6…'],
-  ['anticipacion', 'ant', '#e65100', 'Anticipations', 'A note of the next chord that arrives early and is repeated.'],
-  ['escapada', 'esc', '#00838f', 'Escape Tones', 'Approached by step and left by leap in the opposite direction.'],
+  ['anticipacion', 'ant', '#bf4300', 'Anticipations', 'A note of the next chord that arrives early and is repeated.'],
+  ['escapada', 'esc', '#006b76', 'Escape Tones', 'Approached by step and left by leap in the opposite direction.'],
   ['nota-pedal', 'ped', '#5d4037', 'Pedal Point', 'In the bass, on the tonic or the dominant, or in the soprano: find it and see which chords it clashes with.'],
   ['todas', 'todos', '#1a1a1a', 'All Mixed', 'Three to five non-chord tones of different types: find them and name each one.'],
 ];

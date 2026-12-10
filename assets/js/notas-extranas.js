@@ -18,7 +18,7 @@
     real: T('Nota real', 'Chord tone'), np: T('Nota de paso', 'Passing tone'), npa: T('Nota de paso acentuada', 'Accented passing tone'), fl: T('Floreo', 'Neighbor tone'),
     ap: T('Apoyatura', 'Appoggiatura'), ret: T('Retardo', 'Suspension'), ant: T('Anticipación', 'Anticipation'), esc: T('Escapada', 'Escape tone'), ped: T('Nota pedal', 'Pedal point')
   };
-  var COLOR = { np: '#1565c0', npa: '#1565c0', fl: '#2e7d32', ap: '#c62828', ret: '#6a1b9a', ant: '#e65100', esc: '#00838f', ped: '#5d4037', real: '#333' };
+  var COLOR = { np: '#1565c0', npa: '#1565c0', fl: '#2e7d32', ap: '#c62828', ret: '#6a1b9a', ant: '#bf4300', esc: '#006b76', ped: '#5d4037', real: '#333' };
 
   var css = '.tm-ne{margin:1.5rem 0}.tm-ne-caja{overflow-x:auto;-webkit-overflow-scrolling:touch}' +
     '.tm-ne svg.tm-ne-svg{max-width:100%;height:auto;display:block;margin:0 auto;touch-action:manipulation}' +
@@ -34,9 +34,9 @@
     '.tm-ne .tm-ne-suena .notehead use{filter:drop-shadow(0 0 70px #42a5f5) drop-shadow(0 0 35px #42a5f5)}' +
     '.tm-ne--reto svg [class*=" ne-"] .notehead use,.tm-ne--reto svg [class*=" ne-"] .stem path,.tm-ne--reto svg [class*=" ne-"] .accid use,.tm-ne--reto svg [class*=" ne-"] .dots ellipse{fill:currentColor!important;stroke:currentColor!important}' +
     '.tm-ne--reto svg .dir.ne-r{display:none}' +
-    '.tm-ne--reto svg .tm-ne-marca .notehead use{fill:#f9a825!important}' +
+    '.tm-ne--reto svg .tm-ne-marca .notehead use{fill:#f9a825!important;stroke:#6d4c00;stroke-width:28px}' +
     '.tm-ne svg .tm-ne-mal .notehead use{fill:#9e9e9e!important}' +
-    '.tm-ne-resumen{text-align:center;font-weight:600;margin:.4rem 0}.tm-nota{font-size:.95rem;color:#555}.tm-ne svg.tm-ne-svg:focus{outline:none}.tm-ne svg.tm-ne-svg:focus-visible{outline:2px solid #f9a825;outline-offset:4px}';
+    '.tm-ne-resumen{text-align:center;font-weight:600;margin:.4rem 0}.tm-nota{font-size:.95rem;color:#555}.tm-ne svg.tm-ne-svg:focus{outline:none}.tm-ne svg.tm-ne-svg:focus-visible{outline:3px solid #b26a00;outline-offset:4px}';
 
   function estilo() {
     if (document.getElementById('tm-ne-css')) return;
@@ -69,9 +69,12 @@
     var svg = caja.querySelector('svg');
     if (!svg) return;
     svg.setAttribute('tabindex', '0');
+    svg.setAttribute('role', 'group');
+    var tituloSvg = svg.querySelector('title');
     var ancho = parseFloat(svg.getAttribute('width')) || 0;
     if (ancho) svg.style.minWidth = Math.round(ancho * 0.8) + 'px';   // en móvil no se encoge tanto que no se pueda pulsar una nota: se desplaza
-    svg.setAttribute('aria-label', img.getAttribute('alt') + ' ' + T('Pulsa una nota (o usa las flechas) para saber qué es.', 'Tap a note (or use the arrow keys) to find out what it is.'));
+    svg.setAttribute('aria-label', (tituloSvg ? tituloSvg.textContent : img.getAttribute('alt')) + ' ' + (fig.hasAttribute('data-ejercicio') ? T('Muévete por las notas con las flechas y márcalas con Intro o Espacio.', 'Move through the notes with the arrow keys and mark them with Enter or Space.') : T('Pulsa una nota (o usa las flechas) para saber qué es.', 'Tap a note (or use the arrow keys) to find out what it is.')));
+    var vivo = document.createElement('span'); vivo.className = 'sr-only'; vivo.setAttribute('aria-live', 'polite'); caja.appendChild(vivo);
     img.parentNode.replaceChild(caja, img);
 
     var porId = {}; datos.notas.forEach(function (n) { porId[n.id] = n; });
@@ -130,11 +133,17 @@
     svg.addEventListener('click', function (e) { var x = cercana(e.clientX, e.clientY); if (x) mostrar(x); });
     function ordenadas() { return notasSvg.slice().sort(function (a, b) { var ca = centro(a), cb = centro(b); return Math.abs(ca.x - cb.x) > 4 ? ca.x - cb.x : ca.y - cb.y; }); }
     svg.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && estado.modo === 'reto' && estado.sel) {
+        e.preventDefault(); marcar(estado.sel);
+        if (opciones) { var pb = tipos.querySelector('button'); if (pb) pb.focus(); }
+        else vivo.textContent = estado.sel.n.cab + ': ' + (estado.marcas[estado.sel.n.id] ? T('marcada', 'marked') : T('sin marcar', 'unmarked'));
+        return;
+      }
       if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].indexOf(e.key) < 0) return;
       e.preventDefault();
       var o = ordenadas(); var i = estado.sel ? o.indexOf(estado.sel) : -1;
       i = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? Math.min(o.length - 1, i + 1) : Math.max(0, i - 1);
-      if (estado.modo === 'reto') { if (estado.sel) estado.sel.g.classList.remove('tm-ne-sel'); estado.sel = o[i]; o[i].g.classList.add('tm-ne-sel'); } else mostrar(o[i]);
+      if (estado.modo === 'reto') { if (estado.sel) estado.sel.g.classList.remove('tm-ne-sel'); estado.sel = o[i]; o[i].g.classList.add('tm-ne-sel'); vivo.textContent = o[i].n.cab + (estado.marcas[o[i].n.id] ? ' · ' + T('marcada', 'marked') : ''); } else mostrar(o[i]);
     });
 
     /* ---- ponte a prueba ---- */
@@ -154,6 +163,8 @@
           if (op === 'real') { delete estado.marcas[x.n.id]; x.g.classList.remove('tm-ne-marca'); }
           else { estado.marcas[x.n.id] = op; x.g.classList.add('tm-ne-marca'); }
           tipos.hidden = true;
+          vivo.textContent = x.n.cab + ': ' + UNO[op];
+          if (document.activeElement === b) svg.focus({ preventScroll: true });
         });
         b.setAttribute('aria-pressed', String((estado.marcas[x.n.id] || 'real') === op));
         tipos.appendChild(b);

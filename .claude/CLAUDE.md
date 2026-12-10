@@ -8,6 +8,7 @@ Web estática de teoría musical en español (diccionario, ejercicios, juegos, m
 - Solfeo y terminología de la tradición española (Do, Re, Mi…; cuatrillo = 6). Comprobar en fuentes españolas.
 - Notación con VexFlow o Verovio, nunca dibujada a mano. Fragmentos de obras: desde la fuente notada (.ly, MusicXML), no desde el MIDI.
 - Agenda, oposiciones y boletines: solo datos comprobados en la fuente oficial, con enlace. Lo que no esté confirmado se dice.
+- Todo lo que se publique pasa antes por el agente `revisor-tecnico` (y por `traductor` si lleva inglés).
 - No hacer commit ni push sin que Eduardo lo pida. No borrar páginas, ni tocar Vercel, AdSense, Analytics o bases de datos sin su permiso.
 - Las páginas nuevas se crean con `/nueva-pagina`. Lo que no deba publicarse se añade a `.vercelignore`.
 
@@ -25,6 +26,8 @@ Eduardo dirige y aprueba. Claude, en la conversación principal, es el **directo
 | Traductor | agente `traductor` | ¿El inglés dice lo mismo y suena natural? |
 | Vídeos | `/video` (`.claude/skills/video/`) | ¿Cómo lo contamos en redes? |
 
-Procedimientos que ya existían: `/nueva-pagina` y `/revisar-oposiciones` (revisión semanal de agenda y oposiciones).
+**Tema nuevo** («vamos a escribir sobre…»): `/tema-nuevo` (`.claude/skills/tema-nuevo/`) encadena plan, páginas ES, versión EN, revisor musical, traductor y revisor técnico, y solo pregunta a Eduardo al aprobar el plan y antes de publicar.
+
+Procedimientos que ya existían: `/nueva-pagina` (una página) y `/revisar-oposiciones` (revisión semanal de agenda y oposiciones).
 
 Cada puesto cuesta cupo de Claude, porque empieza de cero y tiene que leer lo que necesita. Lo que pueda hacer un script (enlaces rotos, informes de Google) se hace con el script.

@@ -54,8 +54,10 @@
     bSig.addEventListener('click', function () { siguiente(); hueco.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
     fetch('/assets/js/notas-extranas/ejercicios/indice.json').then(function (r) { return r.json(); }).then(function (ind) {
       total = ind[tipo] || 0;
-      if (!total || !window.tmNotasExtranas) return;
+      if (!total || !window.tmNotasExtranas) throw new Error('sin banco');
       pinta(); siguiente();
+    }).catch(function () {
+      hueco.innerHTML = '<p class="tm-nota">' + T('No se ha podido cargar el ejercicio. Recarga la página.', 'The exercise could not be loaded. Please reload the page.') + '</p>';
     });
   }
   function init() { Array.prototype.forEach.call(document.querySelectorAll('.tm-nee[data-tipo]'), iniciar); }
