@@ -15,7 +15,7 @@
 (function () {
   'use strict';
 
-  var INDICE_V = '5d3616db';   // lo escribe tools/build-search-index.js
+  var INDICE_V = '6e55120a';   // lo escribe tools/build-search-index.js
   var EN = document.documentElement.lang === 'en';
   var T = function (es, en) { return EN ? en : es; };
 

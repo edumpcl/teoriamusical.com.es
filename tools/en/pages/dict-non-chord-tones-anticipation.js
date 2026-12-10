@@ -37,6 +37,9 @@ ${howTo}
 <h2>Anticipation, suspension and syncopation</h2>
 <p>The anticipation is the opposite of the <a href="${H}retardo/">suspension</a>: in a suspension a note of the previous chord stays when it should have gone; in an anticipation a note of the next chord arrives before it should. When the anticipation is tied to its repetition, the rhythmic result is a <a href="/diccionario-musical/compases/sincopa/">syncopation</a>, which is why it is so common in popular music: in jazz and pop the melody constantly arrives ahead of the chord.</p>
 
+<h2>Practice: find the anticipations</h2>
+<p>The <a href="/ejercicios/notas-extranas/anticipacion/">anticipation exercise</a> gives you four-part chorales in many keys: mark the ones you find, check, and each note explains why it is a chord tone or a non-chord tone. Once you have mastered them all, try the <a href="/ejercicios/notas-extranas/todas/">exercise with all of them mixed</a>.</p>
+
 <h2>Compared with the other non-chord tones</h2>
 ${table('anticipacion')}
 

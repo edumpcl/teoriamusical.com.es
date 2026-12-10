@@ -56,6 +56,9 @@ ${howTo}
   <li><strong>Forgetting passing tones in the bass.</strong> A bass that moves through a non-chord tone does not change the inversion of the chord; the chord is labeled with the bass note on the strong beat.</li>
 </ul>
 
+<h2>Practice: find the passing tones</h2>
+<p>The <a href="/ejercicios/notas-extranas/nota-de-paso/">passing tone exercise</a> gives you four-part chorales in many keys: mark the ones you find, check, and each note explains why it is a chord tone or a non-chord tone. Once you have mastered them all, try the <a href="/ejercicios/notas-extranas/todas/">exercise with all of them mixed</a>.</p>
+
 <h2>Compared with the other non-chord tones</h2>
 ${table('nota-de-paso')}
 

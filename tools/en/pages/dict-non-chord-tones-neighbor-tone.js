@@ -11,7 +11,7 @@ module.exports = dictionaryPage({
   articleClass: 'tm-article tm-article--wide',
   datePublished: '2026-12-09', dateModified: '2026-12-09',
   scripts,
-  body: `<p>A <strong>neighbor tone</strong> (UK: <strong>auxiliary note</strong>) is a <a href="${H}">non-chord tone</a> that <strong>steps away from a chord tone and returns to the same note</strong>. It decorates a repeated note as if it were circling it: E – F – E or C – B – C. It falls on a <strong>weak beat</strong>, after the chord has sounded.</p>
+  body: `<p>A <strong>neighbor tone</strong> (also called an <strong>auxiliary tone</strong> or <strong>auxiliary note</strong>) is a <a href="${H}">non-chord tone</a> that <strong>steps away from a chord tone and returns to the same note</strong>. It decorates a repeated note as if it were circling it: E – F – E or C – B – C. It falls on a <strong>weak beat</strong>, after the chord has sounded.</p>
 
 ${F('fl-superior', 'C major: the soprano steps up from E to F and back to E. F does not belong to the I chord: it is an upper neighbor.', 'fl')}
 
@@ -48,12 +48,15 @@ ${howTo}
 <h2>Neighbor tone and mordent</h2>
 <p>A neighbor tone written out in normal notes and a <a href="/diccionario-musical/ornamentos-musicales/">mordent</a> are very similar: a mordent is exactly a note decorated with its neighbor and back. The difference is in the notation: a mordent is a sign the player realizes, quickly and almost without duration; a neighbor tone is written with its full value and is part of the harmony of the piece.</p>
 
+<h2>Practice: find the neighbor tones</h2>
+<p>The <a href="/ejercicios/notas-extranas/floreo/">neighbor tone exercise</a> gives you four-part chorales in many keys: mark the ones you find, check, and each note explains why it is a chord tone or a non-chord tone. Once you have mastered them all, try the <a href="/ejercicios/notas-extranas/todas/">exercise with all of them mixed</a>.</p>
+
 <h2>Compared with the other non-chord tones</h2>
 ${table('floreo')}
 
 ${faq([
   ['What is a neighbor tone in music?', 'It is a non-chord tone that steps away from a chord tone and returns to the same note, like the F in E, F, E over a C major chord. It falls on a weak beat.'],
-  ['Is a neighbor tone the same as an auxiliary note?', 'Yes. Neighbor tone is the usual American term; auxiliary note is common in British usage.'],
+  ['Is a neighbor tone the same as an auxiliary note?', 'Yes. Neighbor tone is the usual American term; auxiliary tone and auxiliary note are also used, and Spanish-language books say <em>floreo</em> or <em>bordadura</em>.'],
   ['What is a double neighbor?', 'It is the decoration of a chord tone with both of its neighbors, one after the other, before returning to it: E, F, D, E. It is also called a neighbor group or changing tones.'],
   ['What is the difference between a neighbor tone and a passing tone?', 'A neighbor tone returns to the note it left (C, D, C); a passing tone keeps going in the same direction to another note (C, D, E).'],
 ])}`,

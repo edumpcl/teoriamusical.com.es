@@ -22,6 +22,7 @@ Eduardo dirige y aprueba. Claude, en la conversación principal, es el **directo
 | Competencia | agente `competencia` | ¿Qué hacen otros que nos falta o hacen mejor? |
 | Revisor musical | agente `revisor-musical` | ¿Está bien en lo musical? |
 | Revisor técnico | agente `revisor-tecnico` | ¿Funciona y está bien hecho? |
+| Traductor | agente `traductor` | ¿El inglés dice lo mismo y suena natural? |
 | Vídeos | `/video` (`.claude/skills/video/`) | ¿Cómo lo contamos en redes? |
 
 Procedimientos que ya existían: `/nueva-pagina` y `/revisar-oposiciones` (revisión semanal de agenda y oposiciones).

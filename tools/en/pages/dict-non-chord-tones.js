@@ -13,7 +13,7 @@ module.exports = dictionaryPage({
   scripts,
   body: `<p><strong>Non-chord tones</strong> (also called <strong>nonharmonic tones</strong> or <strong>embellishing tones</strong>) are notes that sound in one voice <strong>without belonging to the chord</strong> of that moment. The notes that do form the chord are the <strong>chord tones</strong>. If the melody moves through a D over a C major chord (C, E, G), that D is a non-chord tone: it is not in the chord, it clashes with it, and it soon moves on to a note that is.</p>
 
-<p>In tonal harmony they almost never appear at random: they are approached and left in a particular way, and that way gives each one its name. Recognizing them is essential to <strong>label the chords correctly</strong> in an analysis: if you do not set the non-chord tones aside, you will see chords that are not there.</p>
+<p>In tonal harmony they almost never appear at random: they are approached and left in a particular way, and that way gives each one its name. Recognizing them is essential for <strong>labeling chords correctly</strong> in an analysis: if you do not set the non-chord tones aside, you will see chords that are not there.</p>
 
 <h2>Six non-chord tones in one phrase</h2>
 
@@ -29,7 +29,8 @@ ${howTo}
 
 ${table(null)}
 
-<p>Names vary a little between textbooks: the neighbor tone is called an <em>auxiliary note</em> in British usage, the escape tone is also known by its French name <em>échappée</em>, and not every book defines the escape tone in the same way (see its page).</p>
+<p>Names vary a little between textbooks. The neighbor tone is also called an <em>auxiliary tone</em> or <em>auxiliary note</em>; Spanish-language manuals say <em>floreo</em> or <em>bordadura</em>, and some use <em>nota de adorno</em> for any non-chord tone. The escape tone is also known by its French name <em>échappée</em>, and not every book defines it in the same way (see its page).</p>
+<p class="tm-nota"><strong>A note on conventions.</strong> This site follows the Spanish conservatory tradition, so a few choices may differ from the American textbooks you know: the cadential six-four is labeled I 6/4 (many American books write V 6-4 or “Cad 6/4”), the tonic over a dominant pedal is labeled I, and the escape tone follows the definition explained on its page. Each page says where this matters. Roman numerals in the scores follow American usage: upper case for major, lower case for minor, ° for diminished.</p>
 
 <h2>Accented and unaccented</h2>
 
@@ -66,6 +67,9 @@ ${F('bach-103', 'J. S. Bach, closing chorale of Cantata BWV 103 (mm. 3-4), in B 
   <li><strong>They keep the rhythm going</strong>: when one voice stops, another moves with a passing or neighbor tone, and the music does not stand still.</li>
   <li><strong>They are expressive</strong>: the appoggiatura and the suspension, which delay the expected note, account for much of the emotion of a cadence.</li>
 </ul>
+
+<h2>Non-chord tone exercises</h2>
+<p>To practice, the <a href="/ejercicios/notas-extranas/">non-chord tone exercises</a> have one for each type and one with all of them mixed: four-part chorales with the Roman numerals of the chords, where you find the non-chord tones and check your answers instantly.</p>
 
 <h2>Each type on its own page</h2>
 <ul>

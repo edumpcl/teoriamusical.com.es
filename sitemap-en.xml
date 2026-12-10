@@ -1265,6 +1265,51 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/tonalidades/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/tonalidades/"/>
   </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/non-chord-tones/anticipations/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/non-chord-tones/anticipations/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/anticipacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/anticipacion/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/non-chord-tones/appoggiaturas/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/non-chord-tones/appoggiaturas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/apoyatura/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/apoyatura/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/non-chord-tones/escape-tones/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/non-chord-tones/escape-tones/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/escapada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/escapada/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/non-chord-tones/mixed/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/non-chord-tones/mixed/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/todas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/todas/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/non-chord-tones/neighbor-tones/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/non-chord-tones/neighbor-tones/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/floreo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/floreo/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/non-chord-tones/passing-tones/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/non-chord-tones/passing-tones/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/nota-de-paso/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/nota-de-paso/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/non-chord-tones/pedal-point/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/non-chord-tones/pedal-point/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/nota-pedal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/nota-pedal/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/non-chord-tones/suspensions/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/non-chord-tones/suspensions/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/retardo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/retardo/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/non-chord-tones/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/non-chord-tones/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/notas-extranas/"/>
+  </url>
   <url><loc>https://www.teoriamusical.com.es/en/exercises/note-names/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/note-names/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/equivalencias-de-notas/"/>

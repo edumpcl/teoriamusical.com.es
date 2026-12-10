@@ -41,7 +41,10 @@ ${F('ap-doble', 'C major: over the bass G, the soprano and alto attack E and C (
 ${howTo}
 
 <h2>The appoggiatura as an ornament</h2>
-<p>The word appoggiatura also names an <a href="/diccionario-musical/ornamentos-musicales/">ornament</a>: the small note written before the main one that takes away part of its duration. Except for the short appoggiatura (acciaccatura), which is a quick ornament, they are not two different things but two ways of writing the same thing: in the Baroque and Classical periods the appoggiatura was often written as a small note so that the score showed which note was the real chord tone, but it was played on the beat, taking from the main note the value shown by the small note (usually half, or two thirds if the main note is dotted), exactly like a harmonic appoggiatura. In Mozart's music, for example, it appears constantly at the ends of phrases.</p>
+<p>The word appoggiatura also names an <a href="/diccionario-musical/ornamentos-musicales/">ornament</a>: the small note written before the main one that takes away part of its duration. Except for the short appoggiatura (acciaccatura), which is a quick ornament, they are not two different things but two ways of writing the same thing. In the Baroque and Classical periods the appoggiatura was often written as a small note, so that the score showed which note was the real chord tone. It was played on the beat and took from the main note the value shown by the small note (usually half, or two thirds if the main note is dotted), exactly like a harmonic appoggiatura. In Mozart's music, for example, it appears constantly at the ends of phrases.</p>
+
+<h2>Practice: find the appoggiaturas</h2>
+<p>The <a href="/ejercicios/notas-extranas/apoyatura/">appoggiatura exercise</a> gives you four-part chorales in many keys: mark the ones you find, check, and each note explains why it is a chord tone or a non-chord tone. Once you have mastered them all, try the <a href="/ejercicios/notas-extranas/todas/">exercise with all of them mixed</a>.</p>
 
 <h2>Compared with the other non-chord tones</h2>
 ${table('apoyatura')}

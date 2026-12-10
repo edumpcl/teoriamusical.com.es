@@ -22,6 +22,9 @@ ${F('ped-tonica', 'C major: the bass holds C while I, IV, V7 and I sound above i
   <li>It <strong>begins and ends as a chord tone</strong>.</li>
   <li>When analyzing, the chords above are labeled as if the pedal were not there (so over a dominant pedal the tonic chord is labeled I even though it sounds as a 6/4, and it is not a cadential six-four); the pedal is marked separately with the word <em>pedal</em> and the note.</li>
 </ul>
+<p class="tm-nota">Convention: here the chords above a dominant pedal are labeled as if the pedal were not there, so the tonic is labeled I even though, with the dominant in the bass, it sounds as a second-inversion (6/4) chord. Some American textbooks would write I 6/4 or V 6-4 there.</p>
+<ul>
+</ul>
 <p>Unlike the other <a href="${H}">non-chord tones</a>, a pedal does not decorate a melody: it is a fixed background over which the harmony moves.</p>
 
 <h2>Tonic pedal and dominant pedal</h2>
@@ -42,6 +45,9 @@ ${howTo}
   <li>In a <a href="/diccionario-musical/formas-musicales/fuga/">fugue</a> a dominant pedal before the last entry of the subject and a tonic pedal in the final measures are very common.</li>
   <li>In Classical <a href="/diccionario-musical/formas-musicales/forma-sonata/">sonatas</a>, the end of the development often rests on the dominant to prepare the recapitulation.</li>
 </ul>
+
+<h2>Practice: find the pedal point</h2>
+<p>The <a href="/ejercicios/notas-extranas/nota-pedal/">pedal point exercise</a> gives you four-part chorales in many keys: mark the ones you find, check, and each note explains why it is a chord tone or a non-chord tone. Once you have mastered them all, try the <a href="/ejercicios/notas-extranas/todas/">exercise with all of them mixed</a>.</p>
 
 <h2>Compared with the other non-chord tones</h2>
 ${table('nota-pedal')}

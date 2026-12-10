@@ -56,6 +56,9 @@ ${howTo}
 <h2>Suspension and the sus4 chord</h2>
 <p>The chord written <strong>sus4</strong> in chord symbols (for example Csus4: C, F, G) is, in origin, a 4-3 suspension without its resolution. In classical music the F has to move down to E; in pop and jazz the suspended chord can stay as it is, as a color of its own. We explain it in <a href="/blog/como-leer-cifrado-de-acordes/">how to read chord symbols</a>.</p>
 
+<h2>Practice: find the suspensions</h2>
+<p>The <a href="/ejercicios/notas-extranas/retardo/">suspension exercise</a> gives you four-part chorales in many keys: mark the ones you find, check, and each note explains why it is a chord tone or a non-chord tone. Once you have mastered them all, try the <a href="/ejercicios/notas-extranas/todas/">exercise with all of them mixed</a>.</p>
+
 <h2>Compared with the other non-chord tones</h2>
 ${table('retardo')}
 

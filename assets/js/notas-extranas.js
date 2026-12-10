@@ -201,7 +201,7 @@
         svg.querySelectorAll('.tm-ne-marca').forEach(function (g) { g.classList.remove('tm-ne-marca'); });
         resumen.textContent =
           T('Aciertos: ', 'Correct: ') + bien + ' · ' + T('Errores: ', 'Wrong: ') + mal + ' · ' + T('Sin encontrar: ', 'Missed: ') + faltan +
-          (mal || faltan ? T('. En color, la solución (las que marcaste mal, en gris). Pulsa cada nota para ver por qué.', '. The answer is now in color (your wrong picks in grey). Tap each note to see why.') : T('. ¡Perfecto!', '. Perfect!'));
+          (mal || faltan ? T('. En color, la solución (las que marcaste mal, en gris). Pulsa cada nota para ver por qué.', '. The answer is now in color (your wrong picks in gray). Tap each note to see why.') : T('. ¡Perfecto!', '. Perfect!'));
         info.textContent = T('Pulsa cualquier nota para ver qué es y por qué.', 'Tap any note to see what it is and why.');
         if (bSin) bSin.hidden = false;
         fig.dispatchEvent(new CustomEvent('tm-ne-comprobado', { detail: { bien: bien, mal: mal, faltan: faltan } }));

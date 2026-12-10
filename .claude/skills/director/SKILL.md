@@ -19,6 +19,7 @@ Eres el director del equipo (ver la tabla de puestos en `.claude/CLAUDE.md`). Tr
    - comparar con otras webs → `competencia`
    - texto o ejercicio con contenido musical → `revisor-musical`
    - código, enlaces, móvil, datos estructurados, antes de publicar → `revisor-tecnico`
+   - páginas o textos en inglés (/en/), antes de publicar o para traducir → `traductor`
    - vídeo para redes → `/video` (lo haces tú, con Eduardo)
 2. **Cuenta el plan** a Eduardo en dos o tres líneas (qué puestos y para qué) antes de lanzarlos, salvo que el objetivo sea pequeño y evidente.
 3. **Encarga el trabajo.** Cada encargo debe valerse solo, porque el agente no ve esta conversación: qué se busca, qué páginas o archivos, qué decisiones ya están tomadas y qué formato de respuesta quieres. Si dos encargos no dependen uno del otro, lánzalos a la vez.
