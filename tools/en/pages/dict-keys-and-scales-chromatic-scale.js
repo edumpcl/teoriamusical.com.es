@@ -41,7 +41,7 @@ module.exports = dictionaryPage({
 
 <h2>What it is used for</h2>
 <ul>
-  <li><strong>Chromatic passing notes:</strong> connecting two notes of the diatonic scale through the note in between, very common in melodies and bass lines.</li>
+  <li><strong><a href="/diccionario-musical/notas-extranas/nota-de-paso/">Chromatic passing tones</a>:</strong> connecting two notes of the diatonic scale through the note in between, very common in melodies and bass lines.</li>
   <li><strong>Color and tension:</strong> adding chromaticism to a tonal phrase without changing key.</li>
   <li><strong>Voice leading:</strong> approaching the target note of a chord by half step, a central device in jazz and Romantic music.</li>
   <li><strong>Technique:</strong> it is the warm-up exercise par excellence on any instrument.</li>

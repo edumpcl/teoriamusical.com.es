@@ -1,0 +1,379 @@
+{
+ "np-descendente": {
+  "pagina": "nota-de-paso",
+  "es": {
+   "w": 481,
+   "h": 281,
+   "alt": "Nota de paso descendente en la soprano, Do mayor. Acordes: I, IV, V7, I. Notas extrañas: Re5 (soprano): nota de paso."
+  },
+  "en": {
+   "w": 481,
+   "h": 281,
+   "alt": "Descending passing tone in the soprano, C major. Chords: I, IV, V7, I. Non-chord tones: D5 (soprano): passing tone."
+  }
+ },
+ "ret-4-3": {
+  "pagina": "retardo",
+  "es": {
+   "w": 481,
+   "h": 290,
+   "alt": "Retardo 4-3 en la cadencia, Do mayor. Acordes: I, IV, V, I. Notas extrañas: Do5 (soprano): retardo 4-3."
+  },
+  "en": {
+   "w": 481,
+   "h": 290,
+   "alt": "4-3 suspension at the cadence, C major. Chords: I, IV, V, I. Non-chord tones: C5 (soprano): suspension 4-3."
+  }
+ },
+ "ant-cadencia": {
+  "pagina": "anticipacion",
+  "es": {
+   "w": 498,
+   "h": 278,
+   "alt": "Anticipación de la tónica en la soprano, Do mayor. Acordes: I, IV, V, V7, I. Notas extrañas: Do5 (soprano): anticipación."
+  },
+  "en": {
+   "w": 498,
+   "h": 278,
+   "alt": "Anticipation of the tonic in the soprano, C major. Chords: I, IV, V, V7, I. Non-chord tones: C5 (soprano): anticipation."
+  }
+ },
+ "bach-103": {
+  "pagina": "notas-extranas",
+  "es": {
+   "w": 654,
+   "h": 327,
+   "alt": "Bach, coral BWV 103/6, compases 3 y 4 (Si menor). Acordes: V, VI, IV, I, V, I. Notas extrañas: Do♯5 (soprano): anticipación; Mi4 (contralto): nota de paso; Sol♯4 (contralto): nota de paso; Si4 (contralto): floreo; Do♯4 (tenor): nota de paso; Mi4 (tenor): nota de paso; Mi4 (tenor): nota de paso; Fa♯3 (bajo): nota de paso."
+  },
+  "en": {
+   "w": 654,
+   "h": 315,
+   "alt": "Bach, chorale BWV 103/6, measures 3 and 4 (B minor). Chords: V, VI, iv, i, V, i. Non-chord tones: C♯5 (soprano): anticipation; E4 (alto): passing tone; G♯4 (alto): passing tone; B4 (alto): neighbor tone; C♯4 (tenor): passing tone; E4 (tenor): passing tone; E4 (tenor): passing tone; F♯3 (bass): passing tone."
+  }
+ },
+ "np-ascendente": {
+  "pagina": "nota-de-paso",
+  "es": {
+   "w": 506,
+   "h": 278,
+   "alt": "Nota de paso ascendente en el bajo, Do mayor. Acordes: I, IV, V, I. Notas extrañas: Re3 (bajo): nota de paso."
+  },
+  "en": {
+   "w": 506,
+   "h": 278,
+   "alt": "Ascending passing tone in the bass, C major. Chords: I, IV, V, I. Non-chord tones: D3 (bass): passing tone."
+  }
+ },
+ "np-cromatica": {
+  "pagina": "nota-de-paso",
+  "es": {
+   "w": 481,
+   "h": 278,
+   "alt": "Nota de paso cromática (Do – Do sostenido – Re), Do mayor. Acordes: I, II, V, I. Notas extrañas: Do♯5 (soprano): nota de paso."
+  },
+  "en": {
+   "w": 481,
+   "h": 278,
+   "alt": "Chromatic passing tone (C – C sharp – D), C major. Chords: I, ii, V, I. Non-chord tones: C♯5 (soprano): passing tone."
+  }
+ },
+ "np-acentuada": {
+  "pagina": "nota-de-paso",
+  "es": {
+   "w": 481,
+   "h": 278,
+   "alt": "Nota de paso acentuada: cae a la vez que el acorde, Do mayor. Acordes: I, II, V, I. Notas extrañas: Do5 (soprano): nota de paso acentuada."
+  },
+  "en": {
+   "w": 481,
+   "h": 278,
+   "alt": "Accented passing tone: it falls together with the chord, C major. Chords: I, ii, V, I. Non-chord tones: C5 (soprano): accented passing tone."
+  }
+ },
+ "bach-180": {
+  "pagina": "nota-de-paso",
+  "es": {
+   "w": 633,
+   "h": 298,
+   "alt": "Bach, coral BWV 180/7, compases 4 y 5 (Fa mayor). Acordes: IV, I, IV, I, V7, I. Notas extrañas: Sol4 (soprano): nota de paso; Sol4 (soprano): nota de paso; Mi4 (contralto): nota de paso; Mi4 (contralto): nota de paso; Fa4 (contralto): retardo 4-3; La3 (tenor): floreo; Mi3 (bajo): nota de paso; Si♭2 (bajo): nota de paso."
+  },
+  "en": {
+   "w": 633,
+   "h": 298,
+   "alt": "Bach, chorale BWV 180/7, measures 4 and 5 (F major). Chords: IV, I, IV, I, V7, I. Non-chord tones: G4 (soprano): passing tone; G4 (soprano): passing tone; E4 (alto): passing tone; E4 (alto): passing tone; F4 (alto): suspension 4-3; A3 (tenor): neighbor tone; E3 (bass): passing tone; B♭2 (bass): passing tone."
+  }
+ },
+ "fl-superior": {
+  "pagina": "floreo",
+  "es": {
+   "w": 498,
+   "h": 298,
+   "alt": "Floreo superior en la soprano (Mi – Fa – Mi), Do mayor. Acordes: I, IV, V, I. Notas extrañas: Fa5 (soprano): floreo."
+  },
+  "en": {
+   "w": 498,
+   "h": 296,
+   "alt": "Upper neighbor in the soprano (E – F – E), C major. Chords: I, IV, V, I. Non-chord tones: F5 (soprano): neighbor tone."
+  }
+ },
+ "fl-inferior": {
+  "pagina": "floreo",
+  "es": {
+   "w": 498,
+   "h": 290,
+   "alt": "Floreo inferior en la soprano (Do – Si – Do), Do mayor. Acordes: I, IV, V, I. Notas extrañas: Si4 (soprano): floreo."
+  },
+  "en": {
+   "w": 498,
+   "h": 290,
+   "alt": "Lower neighbor in the soprano (C – B – C), C major. Chords: I, IV, V, I. Non-chord tones: B4 (soprano): neighbor tone."
+  }
+ },
+ "fl-cromatico": {
+  "pagina": "floreo",
+  "es": {
+   "w": 498,
+   "h": 290,
+   "alt": "Floreo cromático en la contralto (Sol – Fa sostenido – Sol), Do mayor. Acordes: I, IV, V, I. Notas extrañas: Fa♯4 (contralto): floreo."
+  },
+  "en": {
+   "w": 498,
+   "h": 290,
+   "alt": "Chromatic neighbor in the alto (G – F sharp – G), C major. Chords: I, IV, V, I. Non-chord tones: F♯4 (alto): neighbor tone."
+  }
+ },
+ "fl-doble": {
+  "pagina": "floreo",
+  "es": {
+   "w": 513,
+   "h": 298,
+   "alt": "Doble floreo en la soprano (Mi – Fa – Re – Mi), Do mayor. Acordes: I, IV, V, I. Notas extrañas: Fa5 (soprano): floreo; Re5 (soprano): floreo."
+  },
+  "en": {
+   "w": 513,
+   "h": 296,
+   "alt": "Double neighbor in the soprano (E – F – D – E), C major. Chords: I, IV, V, I. Non-chord tones: F5 (soprano): neighbor tone; D5 (soprano): neighbor tone."
+  }
+ },
+ "bach-266": {
+  "pagina": "floreo",
+  "es": {
+   "w": 463,
+   "h": 286,
+   "alt": "Bach, coral BWV 266, compases 12 y 13 (Mi menor). Acordes: I, V. Notas extrañas: Re♯4 (contralto): floreo; Mi4 (contralto): retardo 4-3."
+  },
+  "en": {
+   "w": 463,
+   "h": 286,
+   "alt": "Bach, chorale BWV 266, measures 12 and 13 (E minor). Chords: i, V. Non-chord tones: D♯4 (alto): neighbor tone; E4 (alto): suspension 4-3."
+  }
+ },
+ "ap-superior": {
+  "pagina": "apoyatura",
+  "es": {
+   "w": 481,
+   "h": 292,
+   "alt": "Apoyatura superior por salto sobre el acorde final, Do mayor. Acordes: I, IV, V, I. Notas extrañas: Re5 (soprano): apoyatura."
+  },
+  "en": {
+   "w": 481,
+   "h": 293,
+   "alt": "Upper appoggiatura approached by leap on the final chord, C major. Chords: I, IV, V, I. Non-chord tones: D5 (soprano): appoggiatura."
+  }
+ },
+ "ap-doble": {
+  "pagina": "apoyatura",
+  "es": {
+   "w": 487,
+   "h": 284,
+   "alt": "Cuarta y sexta cadencial (I 6/4 – V): doble apoyatura, Do mayor. Acordes: I, II6, I 6/4, V, I. Notas extrañas: Mi5 (soprano): apoyatura; Do5 (contralto): apoyatura."
+  },
+  "en": {
+   "w": 487,
+   "h": 286,
+   "alt": "Cadential six-four (I 6/4 – V): double appoggiatura, C major. Chords: I, ii6, I 6/4, V, I. Non-chord tones: E5 (soprano): appoggiatura; C5 (alto): appoggiatura."
+  }
+ },
+ "ret-7-6": {
+  "pagina": "retardo",
+  "es": {
+   "w": 506,
+   "h": 278,
+   "alt": "Retardo 7-6 sobre un acorde en primera inversión, Do mayor. Acordes: I, VII, I, V, I. Notas extrañas: Do5 (soprano): retardo 7-6."
+  },
+  "en": {
+   "w": 506,
+   "h": 278,
+   "alt": "7-6 suspension over a first-inversion chord, C major. Chords: I, vii°, I, V, I. Non-chord tones: C5 (soprano): suspension 7-6."
+  }
+ },
+ "ret-2-3": {
+  "pagina": "retardo",
+  "es": {
+   "w": 506,
+   "h": 303,
+   "alt": "Retardo en el bajo (2-3), Do mayor. Acordes: I, V, I, V, I. Notas extrañas: Do3 (bajo): retardo 2-3."
+  },
+  "en": {
+   "w": 506,
+   "h": 303,
+   "alt": "Bass suspension (2-3), C major. Chords: I, V, I, V, I. Non-chord tones: C3 (bass): suspension 2-3."
+  }
+ },
+ "ret-ascendente": {
+  "pagina": "retardo",
+  "es": {
+   "w": 481,
+   "h": 290,
+   "alt": "Retardo ascendente de la sensible (7-8), Do mayor. Acordes: I, IV, V, I. Notas extrañas: Si4 (soprano): retardo 7-8."
+  },
+  "en": {
+   "w": 481,
+   "h": 290,
+   "alt": "Rising suspension of the leading tone (7-8), C major. Chords: I, IV, V, I. Non-chord tones: B4 (soprano): suspension 7-8."
+  }
+ },
+ "ant-contralto": {
+  "pagina": "anticipacion",
+  "es": {
+   "w": 498,
+   "h": 278,
+   "alt": "Anticipación en una voz interior (contralto), Do mayor. Acordes: I, IV, V, V7, I. Notas extrañas: Mi4 (contralto): anticipación."
+  },
+  "en": {
+   "w": 498,
+   "h": 278,
+   "alt": "Anticipation in an inner voice (alto), C major. Chords: I, IV, V, V7, I. Non-chord tones: E4 (alto): anticipation."
+  }
+ },
+ "ped-tonica": {
+  "pagina": "nota-pedal",
+  "es": {
+   "w": 457,
+   "h": 284,
+   "alt": "Pedal de tónica en el bajo, Do mayor. Acordes: I, IV, V7, I. Notas extrañas: Do3 (bajo): nota pedal."
+  },
+  "en": {
+   "w": 457,
+   "h": 284,
+   "alt": "Tonic pedal in the bass, C major. Chords: I, IV, V7, I. Non-chord tones: C3 (bass): pedal point."
+  }
+ },
+ "ped-dominante": {
+  "pagina": "nota-pedal",
+  "es": {
+   "w": 585,
+   "h": 292,
+   "alt": "Pedal de dominante en el bajo antes de la cadencia, Do mayor. Acordes: V, I, IV, V, I. Notas extrañas: Sol2 (bajo): nota pedal."
+  },
+  "en": {
+   "w": 585,
+   "h": 292,
+   "alt": "Dominant pedal in the bass before the cadence, C major. Chords: V, I, IV, V, I. Non-chord tones: G2 (bass): pedal point."
+  }
+ },
+ "ped-superior": {
+  "pagina": "nota-pedal",
+  "es": {
+   "w": 457,
+   "h": 290,
+   "alt": "Pedal superior (invertida) en la soprano, Do mayor. Acordes: I, IV, V, I. Notas extrañas: Sol4 (soprano): nota pedal."
+  },
+  "en": {
+   "w": 457,
+   "h": 290,
+   "alt": "Inverted pedal in the soprano, C major. Chords: I, IV, V, I. Non-chord tones: G4 (soprano): pedal point."
+  }
+ },
+ "ped-doble": {
+  "pagina": "nota-pedal",
+  "es": {
+   "w": 457,
+   "h": 284,
+   "alt": "Pedal doble de tónica y dominante (Do y Sol), Do mayor. Acordes: I, IV, V7, I. Notas extrañas: Sol3 (tenor): nota pedal; Do3 (bajo): nota pedal."
+  },
+  "en": {
+   "w": 457,
+   "h": 284,
+   "alt": "Double pedal on tonic and dominant (C and G), C major. Chords: I, IV, V7, I. Non-chord tones: G3 (tenor): pedal point; C3 (bass): pedal point."
+  }
+ },
+ "todas": {
+  "pagina": "notas-extranas",
+  "es": {
+   "w": 911,
+   "h": 281,
+   "alt": "Frase en Do mayor con seis notas extrañas distintas. Acordes: I, IV, V7, I, IV, V, V7, I. Notas extrañas: Re5 (soprano): nota de paso; Do5 (soprano): retardo 4-3; Re5 (soprano): escapada; Re5 (soprano): apoyatura; Mi4 (contralto): anticipación; Re4 (tenor): floreo."
+  },
+  "en": {
+   "w": 911,
+   "h": 281,
+   "alt": "Phrase in C major with six different non-chord tones. Chords: I, IV, V7, I, IV, V, V7, I. Non-chord tones: D5 (soprano): passing tone; C5 (soprano): suspension 4-3; D5 (soprano): escape tone; D5 (soprano): appoggiatura; E4 (alto): anticipation; D4 (tenor): neighbor tone."
+  }
+ },
+ "np-doble": {
+  "pagina": "nota-de-paso",
+  "es": {
+   "w": 498,
+   "h": 306,
+   "alt": "Dos notas de paso seguidas (Sol – La – Si – Do), Do mayor. Acordes: I, VI, V7, I. Notas extrañas: La4 (soprano): nota de paso; Si4 (soprano): nota de paso."
+  },
+  "en": {
+   "w": 498,
+   "h": 290,
+   "alt": "Two passing tones in a row (G – A – B – C), C major. Chords: I, vi, V7, I. Non-chord tones: A4 (soprano): passing tone; B4 (soprano): passing tone."
+  }
+ },
+ "ap-inferior": {
+  "pagina": "apoyatura",
+  "es": {
+   "w": 481,
+   "h": 278,
+   "alt": "Apoyatura inferior por salto que resuelve subiendo (Si – Do), Do mayor. Acordes: I, IV, V7, I. Notas extrañas: Si4 (soprano): apoyatura."
+  },
+  "en": {
+   "w": 481,
+   "h": 278,
+   "alt": "Lower appoggiatura approached by leap, resolving upward (B – C), C major. Chords: I, IV, V7, I. Non-chord tones: B4 (soprano): appoggiatura."
+  }
+ },
+ "ret-9-8": {
+  "pagina": "retardo",
+  "es": {
+   "w": 481,
+   "h": 281,
+   "alt": "Retardo 9-8 sobre el acorde final, Do mayor. Acordes: I, II, V, I. Notas extrañas: Re5 (soprano): retardo 9-8."
+  },
+  "en": {
+   "w": 481,
+   "h": 281,
+   "alt": "9-8 suspension on the final chord, C major. Chords: I, ii, V, I. Non-chord tones: D5 (soprano): suspension 9-8."
+  }
+ },
+ "esc-superior": {
+  "pagina": "escapada",
+  "es": {
+   "w": 481,
+   "h": 284,
+   "alt": "Escapada superior en la cadencia (Re – Mi – Do), Do mayor. Acordes: I, II, V, I. Notas extrañas: Mi5 (soprano): escapada."
+  },
+  "en": {
+   "w": 481,
+   "h": 284,
+   "alt": "Upper escape tone at the cadence (D – E – C), C major. Chords: I, ii, V, I. Non-chord tones: E5 (soprano): escape tone."
+  }
+ },
+ "esc-inferior": {
+  "pagina": "escapada",
+  "es": {
+   "w": 481,
+   "h": 278,
+   "alt": "Escapada inferior (Re – Do – Mi), Do mayor. Acordes: I, II, V, I. Notas extrañas: Do5 (soprano): escapada."
+  },
+  "en": {
+   "w": 481,
+   "h": 278,
+   "alt": "Lower escape tone (D – C – E), C major. Chords: I, ii, V, I. Non-chord tones: C5 (soprano): escape tone."
+  }
+ }
+}

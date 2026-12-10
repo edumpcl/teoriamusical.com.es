@@ -18,6 +18,7 @@ module.exports = dictionaryPage({
   <li><strong>Seventh chords</strong>: especially the <a href="/diccionario-musical/acordes/acorde-de-septima-de-dominante/">dominant seventh (V7)</a> and the <a href="/diccionario-musical/acordes/acorde-de-septima-de-sensible/">leading-tone seventh chord</a>.</li>
   <li><strong>Scale degrees</strong>: I (tonic), IV (subdominant), V (dominant). See <a href="/diccionario-musical/nombres-de-los-grados-de-la-escala/">names of the scale degrees</a>.</li>
   <li><strong>Inversions</strong>: how the figured bass changes when the third or the fifth moves to the bass.</li>
+  <li><strong>Non-chord tones</strong>: passing tones, neighbor tones, suspensions and appoggiaturas that decorate the voices without changing the chord. See <a href="/diccionario-musical/notas-extranas/">non-chord tones</a>.</li>
 </ul>
 
 <h2>Available harmony exercises</h2>

@@ -33,7 +33,7 @@ module.exports = dictionaryPage({
 <p>The <strong>blues scale</strong> is a <strong>six-note scale</strong> made by adding one expressive note, the famous <strong>blue note</strong>, to the <a href="/diccionario-musical/tonalidades/escala-pentatonica/">pentatonic scale</a>. It is the heart of blues, jazz, rock and soul.</p>
 
 <h2>What is the blue note?</h2>
-<p>The <strong>blue note</strong> is the <strong>flat fifth</strong> (♭5, a diminished 5th above the tonic), a passing note outside the pentatonic scale that gives the blues its characteristic "sad" or tense color. In the A minor blues scale, that note is <strong>E♭</strong>.</p>
+<p>The <strong>blue note</strong> is the <strong>flat fifth</strong> (♭5, a diminished 5th above the tonic), a chromatic note outside the pentatonic scale, often used as a <a href="/diccionario-musical/notas-extranas/nota-de-paso/">passing tone</a> between the 4th and the 5th, that gives the blues its characteristic "sad" or tense color. In the A minor blues scale, that note is <strong>E♭</strong>.</p>
 
 <h2>Minor blues scale</h2>
 <p>It is the minor pentatonic scale (1 · ♭3 · 4 · 5 · ♭7) with the blue note (♭5) inserted between the 4th degree and the perfect 5th. On <strong>A</strong>: A · C · D · <strong>E♭</strong> · E · G.</p>
@@ -94,7 +94,7 @@ ${figs}
 </div>
 <div class="tm-faq-item">
 <div class="tm-faq-q">Where does the blues scale come from?</div>
-<div class="tm-faq-a">From the minor pentatonic scale, with one passing note added (the blue note). That is why learning the pentatonic scale first makes it much easier to master the blues.</div>
+<div class="tm-faq-a">From the minor pentatonic scale, with one chromatic note added: the blue note (♭5). That is why learning the pentatonic scale first makes it much easier to master the blues.</div>
 </div>
 </div>
 </div>

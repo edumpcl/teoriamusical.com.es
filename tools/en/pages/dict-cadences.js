@@ -41,6 +41,8 @@ module.exports = dictionaryPage({
 
 <figure class="tm-staff" data-tm-chord-notes="G B D F | C E G C"><img src="/assets/img/notacion/cadencias/cadencia-autentica.svg" width="319" height="122" alt="Authentic cadence V7–I in C major on the staff: a G seventh chord resolving to C" loading="lazy" decoding="async"><figcaption>Authentic cadence in C major: V7 (G-B-D-F) → I (C-E-G-C).</figcaption></figure>
 
+<p>In the authentic cadence the dominant is very often decorated with <a href="/diccionario-musical/notas-extranas/">non-chord tones</a>: a <a href="/diccionario-musical/notas-extranas/retardo/">4-3 suspension</a> in one of the voices, an <a href="/diccionario-musical/notas-extranas/anticipacion/">anticipation</a> of the tonic in the upper voice, or the <strong>cadential six-four</strong> before V, which can be understood as a <a href="/diccionario-musical/notas-extranas/apoyatura/">double appoggiatura</a> over the dominant.</p>
+
 <h2>Plagal cadence (IV – I)</h2>
 
 <p>It connects the <strong>subdominant (IV)</strong> with the tonic (I). It sounds softer, more solemn and more “old-fashioned” than the authentic cadence, because it does not contain the tension of the tritone. It is the famous <strong>“Amen”</strong> cadence that ends many hymns.</p>

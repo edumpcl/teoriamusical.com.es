@@ -75,7 +75,7 @@ for (const pg of pages) {
   const orig = h;
   const links = `${MARK_A}<link rel="alternate" hreflang="es" href="${SITE + pg.esPath}">\n<link rel="alternate" hreflang="en" href="${SITE + pg.path}">\n<link rel="alternate" hreflang="x-default" href="${SITE + pg.esPath}">${MARK_B}\n`;
   h = h.replace(/<!--i18n-->[\s\S]*?<!--\/i18n-->\r?\n?/g, '');   // all blocks (global): reruns never pile up
-  h = h.replace(/(<link rel="canonical"[^>]*>\n)/, `$1${links}`);
+  h = h.replace(/(<link rel="canonical"[^>]*>\r?\n)/, `$1${links}`);
   const li = `<li class="tm-lang"><a href="${pg.path}" hreflang="en" lang="en" title="View this page in English">English</a></li>`;
   h = h.replace(/\s*<li class="tm-lang">.*?<\/li>/g, '');
   h = h.replace(/(\s*<\/ul>\s*<\/nav>)/, `\n        ${li}$1`);

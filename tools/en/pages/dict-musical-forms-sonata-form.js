@@ -20,7 +20,7 @@ module.exports = dictionaryPage({
   <thead><tr><th>Part</th><th>What it contains</th><th>Key (in a major key)</th></tr></thead>
   <tbody>
     <tr><td><strong>Exposition</strong></td><td><strong>First theme</strong>; a <strong>bridge</strong> or transition, which modulates; a <strong>second theme</strong>, often more lyrical; and a <strong>codetta</strong> that closes it. It is normally repeated.</td><td>First theme in the tonic (I); second theme in the dominant (V). In a minor key, the second theme goes to the relative major (III).</td></tr>
-    <tr><td><strong>Development</strong></td><td>Fragments of the themes combined, sequences, quick modulations. It ends with a <strong>retransition</strong>, often over a dominant pedal point.</td><td>Unstable: it travels through near and distant keys.</td></tr>
+    <tr><td><strong>Development</strong></td><td>Fragments of the themes combined, sequences, quick modulations. It ends with a <strong>retransition</strong>, often over a dominant <a href="/diccionario-musical/notas-extranas/nota-pedal/">pedal point</a>.</td><td>Unstable: it travels through near and distant keys.</td></tr>
     <tr><td><strong>Recapitulation</strong></td><td>The first theme, the bridge (no longer modulating) and the second theme return.</td><td><strong>All in the tonic</strong>.</td></tr>
     <tr><td><strong>Coda</strong> (optional)</td><td>A final close that confirms the tonic. In Beethoven it can almost be a second development.</td><td>Tonic.</td></tr>
   </tbody>

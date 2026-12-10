@@ -21,7 +21,7 @@ module.exports = dictionaryPage({
 <table class="tm-table">
   <thead><tr><th>Type of variation</th><th>What changes</th></tr></thead>
   <tbody>
-    <tr><td><strong>Melodic or ornamental</strong></td><td>The melody fills with passing notes, neighbor notes and <a href="/diccionario-musical/ornamentos-musicales/">ornaments</a>; the notes of the theme stay on the strong beats.</td></tr>
+    <tr><td><strong>Melodic or ornamental</strong></td><td>The melody fills with <a href="/diccionario-musical/notas-extranas/nota-de-paso/">passing tones</a>, <a href="/diccionario-musical/notas-extranas/floreo/">neighbor tones</a> and <a href="/diccionario-musical/ornamentos-musicales/">ornaments</a>; the notes of the theme stay on the strong beats.</td></tr>
     <tr><td><strong>Rhythmic</strong></td><td>The note values get faster (quavers, triplets, semiquavers…) or change pattern.</td></tr>
     <tr><td><strong>Harmonic</strong></td><td>The melody stays, but with new chords underneath.</td></tr>
     <tr><td><strong>Of mode</strong></td><td>The theme moves from major to minor (<em>minore</em> variation) or the other way round (<em>maggiore</em>).</td></tr>

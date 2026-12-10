@@ -162,6 +162,11 @@ module.exports = dictionaryPage({
     <div class="tm-card-dic-titulo">Modulation</div>
     <div class="tm-card-dic-desc">Changing key: pivot chord, diatonic, chromatic and enharmonic modulation.</div>
   </a>
+  <a href="/diccionario-musical/notas-extranas/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">♪↘</div>
+    <div class="tm-card-dic-titulo">Non-Chord Tones</div>
+    <div class="tm-card-dic-desc">Passing and neighbor tones, appoggiatura, suspension, anticipation, escape tone and pedal point, with scores you can hear.</div>
+  </a>
   <a href="/diccionario-musical/la-frase-musical/" class="tm-card-dic">
     <div class="tm-card-dic-icono">⌒</div>
     <div class="tm-card-dic-titulo">The Musical Phrase</div>

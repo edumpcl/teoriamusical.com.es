@@ -20,6 +20,8 @@ module.exports = dictionaryPage({
 
 <figure class="tm-staff" data-tm-melody="a/4:8 g/4:8" data-tm-bpm="76"><img src="/assets/img/notacion/ornamentos/apoyatura.svg" width="236" height="153" alt="Appoggiatura: small note A slurred to a G, and its realization, A and G as eighth notes" loading="lazy" decoding="async"><figcaption>Left: how it is written (appoggiatura A before G). Right: how it is played. Press ▶.</figcaption></figure>
 
+<p>The appoggiatura written as a small note and the one studied in harmony are, almost always, the same thing written in two ways: a note outside the chord that falls on the strong beat and resolves by step. That is why harmony counts it among the <a href="/diccionario-musical/notas-extranas/">non-chord tones</a>; we explain it with examples you can hear in <a href="/diccionario-musical/notas-extranas/apoyatura/">the appoggiatura as a non-chord tone</a>.</p>
+
 <h2>The acciaccatura (short appoggiatura)</h2>
 
 <p>The <strong>acciaccatura</strong> or <strong>short appoggiatura</strong> is a small note with a <strong>slash</strong> through its flag, played <strong>as fast as possible</strong>, taking almost no time from the main note: it sounds like a quick tap just before the beat.</p>

@@ -37,7 +37,7 @@ module.exports = dictionaryPage({
 
 <h2>Example: Beethoven’s Für Elise</h2>
 
-<p>The bagatelle <em>Für Elise</em> (WoO 59) is a five-part rondo. The refrain everybody knows, in A minor, appears <strong>three times</strong>; in between there are two very different episodes: the first in <strong>F major</strong>, singing and ornamented, and the second with chords over a <strong>pedal point</strong> on A that the bass repeats without a break. Press each block to see the whole section in the score and hear it, or listen to the whole piece following the map:</p>
+<p>The bagatelle <em>Für Elise</em> (WoO 59) is a five-part rondo. The refrain everybody knows, in A minor, appears <strong>three times</strong>; in between there are two very different episodes: the first in <strong>F major</strong>, singing and ornamented, and the second with chords over a <strong><a href="/diccionario-musical/notas-extranas/nota-pedal/">pedal point</a></strong> on A that the bass repeats without a break. Press each block to see the whole section in the score and hear it, or listen to the whole piece following the map:</p>
 
 <div class="tm-mf" data-obra="para-elisa"></div>
 

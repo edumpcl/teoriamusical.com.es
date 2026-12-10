@@ -57,7 +57,7 @@ module.exports = dictionaryPage({
 
 <h3 id="strong-dissonances">Strong dissonances</h3>
 
-<p>These are the <strong>major 2nd</strong>, <strong>minor 2nd</strong>, <strong>major 7th</strong> and <strong>minor 7th</strong>. They create tension that asks for resolution, whatever the context. In classical counterpoint, dissonances are carefully prepared or approached and then resolved, usually by step. Far from being "bad", they drive tonal music forward: the <a href="/diccionario-musical/acordes/acorde-de-septima-de-dominante/">dominant seventh</a> chord (V7) contains a minor 7th and a tritone, and its resolution to the tonic is the strongest cadence in the key.</p>
+<p>These are the <strong>major 2nd</strong>, <strong>minor 2nd</strong>, <strong>major 7th</strong> and <strong>minor 7th</strong>. They create tension that asks for resolution, whatever the context. In classical counterpoint, dissonances are carefully prepared or approached and then resolved, usually by step, as in <a href="/diccionario-musical/notas-extranas/nota-de-paso/">passing tones</a>, <a href="/diccionario-musical/notas-extranas/floreo/">neighbor tones</a> and the other <a href="/diccionario-musical/notas-extranas/">non-chord tones</a>. Far from being "bad", they drive tonal music forward: the <a href="/diccionario-musical/acordes/acorde-de-septima-de-dominante/">dominant seventh</a> chord (V7) contains a minor 7th and a tritone, and its resolution to the tonic is the strongest cadence in the key.</p>
 
 <h3 id="conditional-dissonances">Conditional dissonances</h3>
 
