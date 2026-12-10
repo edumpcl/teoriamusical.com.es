@@ -18,7 +18,7 @@ module.exports = dictionaryPage({
 
 <h3>Modulation or a passing accidental?</h3>
 
-<p>Not every chord with a new accidental is a modulation. If the new center lasts only a moment and is not confirmed by a cadence, most authors speak of a <strong>tonicization</strong> or a secondary dominant: the music “points” to another tonic but does not settle there. In a modulation, by contrast, the new key is established.</p>
+<p>Not every chord with a new accidental is a modulation. If the new center lasts only a moment and is not confirmed by a cadence, most authors speak of a <strong>tonicization</strong> or a <a href="/diccionario-musical/armonia-avanzada/dominantes-secundarias/">secondary dominant</a>: the music “points” to another tonic but does not settle there. In a modulation, by contrast, the new key is established.</p>
 
 <h2>How a modulation happens</h2>
 

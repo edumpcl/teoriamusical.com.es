@@ -115,7 +115,7 @@ module.exports = dictionaryPage({
 
 <h2>Before and after this exercise</h2>
 
-<p>It helps to know <a href="/diccionario-musical/nombres-de-los-grados-de-la-escala/">the degrees of the scale</a> and how to build <a href="/diccionario-musical/acordes/acordes-triadas/">triads</a>. To see the role each chord plays in the key, continue with the <a href="/ejercicios/funciones-tonales/">harmonic functions</a> exercise and the <a href="/ejercicios/cadencias/">cadences</a> exercise.</p>
+<p>It helps to know <a href="/diccionario-musical/nombres-de-los-grados-de-la-escala/">the degrees of the scale</a> and how to build <a href="/diccionario-musical/acordes/acordes-triadas/">triads</a>. To see the role each chord plays in the key, continue with the <a href="/ejercicios/funciones-tonales/">harmonic functions</a> exercise and the <a href="/ejercicios/cadencias/">cadences</a> exercise. If you want four-part voice-leading exercises, see the <a href="/blog/armonia/">harmony exercises</a>. Once you have mastered diatonic chords, move on to chromatic ones (secondary dominants, the Neapolitan and augmented sixths) in the <a href="/ejercicios/armonia-cromatica/">chromatic chords exercise</a>.</p>
 <section class="tm-seccion">
 <div class="tm-seccion-inner">
 <div class="tm-seccion-cabecera">

@@ -19,6 +19,7 @@ module.exports = dictionaryPage({
   <li><strong>Scale degrees</strong>: I (tonic), IV (subdominant), V (dominant). See <a href="/diccionario-musical/nombres-de-los-grados-de-la-escala/">names of the scale degrees</a>.</li>
   <li><strong>Inversions</strong>: how the figured bass changes when the third or the fifth moves to the bass.</li>
   <li><strong>Non-chord tones</strong>: passing tones, neighbor tones, suspensions and appoggiaturas that decorate the voices without changing the chord. See <a href="/diccionario-musical/notas-extranas/">non-chord tones</a>.</li>
+  <li><strong>Chromatic harmony</strong>: secondary dominants, borrowed chords, the Neapolitan sixth and augmented sixth chords. See <a href="/diccionario-musical/armonia-avanzada/">chromatic harmony</a> and its <a href="/ejercicios/armonia-cromatica/">exercise</a>.</li>
 </ul>
 
 <h2>Available harmony exercises</h2>

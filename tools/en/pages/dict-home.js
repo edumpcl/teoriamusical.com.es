@@ -162,6 +162,11 @@ module.exports = dictionaryPage({
     <div class="tm-card-dic-titulo">Modulation</div>
     <div class="tm-card-dic-desc">Changing key: pivot chord, diatonic, chromatic and enharmonic modulation.</div>
   </a>
+  <a href="/diccionario-musical/armonia-avanzada/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">♯♭</div>
+    <div class="tm-card-dic-titulo">Chromatic Harmony</div>
+    <div class="tm-card-dic-desc">Secondary dominants, borrowed chords, the Neapolitan sixth and augmented sixth chords, with scores you can hear.</div>
+  </a>
   <a href="/diccionario-musical/notas-extranas/" class="tm-card-dic">
     <div class="tm-card-dic-icono">♪↘</div>
     <div class="tm-card-dic-titulo">Non-Chord Tones</div>

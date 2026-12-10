@@ -99,6 +99,10 @@ module.exports = dictionaryPage({
 
 <p>There are many variants (for example, ending measure 12 on V as a “turnaround” into the repeat), but that is the idea: T – S – T – D – S – T.</p>
 
+<h2>Beyond diatonic chords</h2>
+
+<p>The three functions are also carried out by chords with notes from outside the key. A <a href="/diccionario-musical/armonia-avanzada/dominantes-secundarias/">secondary dominant</a> acts as the dominant of another degree (V7/V prepares V); the <a href="/diccionario-musical/armonia-avanzada/sexta-napolitana/">Neapolitan sixth</a> and the <a href="/diccionario-musical/armonia-avanzada/sextas-aumentadas/">augmented sixth chords</a> have a subdominant (also called predominant) function, because they prepare the dominant; and <a href="/diccionario-musical/armonia-avanzada/intercambio-modal/">borrowed chords</a> from the minor mode replace the diatonic ones without changing their function. They are gathered on the <a href="/diccionario-musical/armonia-avanzada/">chromatic harmony</a> page.</p>
+
 <h2>Practice harmonic functions</h2>
 
 <p>To recognize functions at a glance, practice with the exercise <a href="/ejercicios/funciones-tonales/"><strong>Which harmonic function does this chord have?</strong></a>: chords written in seven keys, with substitutes, inversions and the dominant seventh, and an instant explanation of each answer.</p>

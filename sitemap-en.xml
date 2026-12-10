@@ -80,6 +80,31 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/alteraciones/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/alteraciones/"/>
   </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/advanced-harmony/augmented-sixth-chords/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/advanced-harmony/augmented-sixth-chords/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/armonia-avanzada/sextas-aumentadas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/armonia-avanzada/sextas-aumentadas/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/advanced-harmony/modal-mixture/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/advanced-harmony/modal-mixture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/armonia-avanzada/intercambio-modal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/armonia-avanzada/intercambio-modal/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/advanced-harmony/neapolitan-sixth/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/advanced-harmony/neapolitan-sixth/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/armonia-avanzada/sexta-napolitana/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/armonia-avanzada/sexta-napolitana/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/advanced-harmony/secondary-dominants/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/advanced-harmony/secondary-dominants/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/armonia-avanzada/dominantes-secundarias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/armonia-avanzada/dominantes-secundarias/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/advanced-harmony/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/advanced-harmony/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/armonia-avanzada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/armonia-avanzada/"/>
+  </url>
   <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/agogics/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/agogics/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/agogica/"/>
@@ -1099,6 +1124,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/chords/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/acordes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/acordes/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/chromatic-harmony/</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/chromatic-harmony/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/armonia-cromatica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/armonia-cromatica/"/>
   </url>
   <url><loc>https://www.teoriamusical.com.es/en/exercises/dynamics/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/dynamics/"/>

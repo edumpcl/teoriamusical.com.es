@@ -1402,3 +1402,54 @@ figcaption, .wp-element-caption {
 .tm-esq .tm-esq-x { background: #6b5b45; }
 .tm-esq .tm-esq-r { background: none; color: #1a1a1a; min-width: 0; padding: 0 .1em; font-size: 1.1rem; }
 p.tm-esq-linea { text-align: center; margin: 1rem 0; }
+
+/* ===== Armonía cromática (assets/js/armonia-cromatica.js): explorador y partituras con cifrado ===== */
+.tm-ac{background:#fff;border:1px solid #d8d0b8;border-radius:12px;padding:22px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.05);margin:24px 0;color:#1a1a1a}
+.tm-ac::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:#8b6914;border-radius:12px 12px 0 0}
+.tm-ac-titulo{font-size:1.05rem;font-weight:800;margin:0 0 4px}
+.tm-ac-ayuda{font-size:.95rem;color:#444;margin:0 0 10px}
+.tm-ac-grupo{margin:12px 0 4px;font-size:.9rem;font-weight:700}
+.tm-ac-filab{display:flex;flex-wrap:wrap;gap:8px}
+.tm-ac-btn{font:inherit;font-size:1rem;font-weight:700;min-width:44px;min-height:44px;padding:6px 12px;border:1px solid #d8d0b8;background:#f5f2ea;color:#1a1a1a;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tm-ac-btn:hover{border-color:#8b6914}
+.tm-ac-btn[aria-pressed="true"]{background:#8b6914;border-color:#8b6914;color:#fff;box-shadow:0 4px 10px rgba(139,105,20,.3)}
+.tm-ac-btn:focus-visible,.tm-ac-play:focus-visible{outline:3px solid #1f5fa6;outline-offset:2px}
+.tm-ac-pent{background:#fdfcf9;border:1px solid #e8e0cc;border-radius:8px;margin:16px 0 8px;min-height:190px;padding:6px;text-align:center;overflow-x:auto}
+.tm-ac-cargando{display:block;color:#555;font-size:.95rem;padding:70px 0}
+.tm-ac-score{display:inline-block;max-width:100%;vertical-align:top}
+.tm-ac-score svg{display:block;max-width:100%;height:auto}
+.tm-ac-cifs{position:relative;height:3.3em;margin-top:-4px}
+.tm-ac-cif{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;line-height:1.1;display:inline-flex;align-items:flex-start;padding:1px 3px;border-radius:4px}
+.tm-ac-cif.tm-ac-foco{background:#fbeaea;outline:1px solid #e3b4b0}
+.tm-ac-rom{font-weight:700}
+.tm-ac-fig{display:inline-flex;flex-direction:column;align-items:center;font-weight:700;font-size:.78em;line-height:1.02;margin-left:.15em}
+.tm-ac-fig>span{position:relative;display:block;padding:0 .1em;min-width:.7em;text-align:center}
+.tm-ac-fig i{position:absolute;right:100%;font-style:normal}
+.tm-ac-fig:has(i){margin-left:.6em}
+.tm-ac-t{text-decoration:line-through;text-decoration-thickness:2px}
+.tm-ac-s{font-weight:700}
+.tm-ac-datos{margin:12px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:1rem}
+.tm-ac-datos dt{font-weight:700}.tm-ac-datos dd{margin:0}
+.tm-ac-crom{color:#b3261e;font-weight:700}
+.tm-ac-audio{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tm-ac-play{font:inherit;font-weight:800;padding:12px 18px;border:none;border-radius:6px;background:#1a1a1a;color:#fff;cursor:pointer;min-height:44px}
+.tm-ac-play.tm-sec{background:#f5f2ea;color:#1a1a1a;border:1px solid #d8d0b8}
+.tm-ac-play[aria-pressed="true"]{background:#8b6914;color:#fff;border-color:#8b6914}
+.tm-ac-fig-wrap{position:relative}
+figure.tm-ac-fig{text-align:center}
+figure.tm-ac-fig .tm-ac-score img{display:block;max-width:100%;height:auto}
+@media(max-width:520px){.tm-ac{padding:16px}.tm-ac-datos{grid-template-columns:1fr}.tm-ac-datos dt{margin-top:6px}.tm-ac-cif{font-size:.9rem}}
+
+/* ejercicio de armonía cromática (assets/js/ejercicio-armonia-cromatica.js) */
+.tm-eac{background:#fff;border:1px solid #d8d0b8;border-radius:12px;padding:22px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.05);margin:24px 0;color:#1a1a1a}
+.tm-eac::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:#8b6914;border-radius:12px 12px 0 0}
+.tm-eac-enunciado{font-weight:700;margin:14px 0 0}
+.tm-eac-op .tm-ac-cif{font-size:1.15rem}
+.tm-eac-op:disabled{cursor:default;opacity:1}
+.tm-eac-fb{margin-top:12px}
+.tm-eac-bien{color:#1b5e20}.tm-eac-mal{color:#8a1c14}
+.tm-eac-bien .tm-ac-crom,.tm-eac-mal .tm-ac-crom{color:#b3261e}
+.tm-eac-mov{font-size:.95rem;color:#333}
+.tm-eac-marcador{font-weight:700;margin:10px 0 0}
+@media(max-width:520px){.tm-eac{padding:16px}}
+.tm-ac-cif.tm-ac-suelto{position:static;transform:none;padding:0;vertical-align:middle}

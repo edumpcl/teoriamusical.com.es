@@ -71,6 +71,8 @@ module.exports = dictionaryPage({
 
 <p>All cadences are built with chords raised on the <a href="/diccionario-musical/nombres-de-los-grados-de-la-escala/">degrees of the scale</a>: the <strong>tonic</strong> (I), the <strong>subdominant</strong> (IV) and above all the <strong>dominant</strong> (V), the three tonal degrees that support the harmony (this is what is studied in <a href="/diccionario-musical/funciones-tonales/">harmonic functions</a>: tonic, subdominant and dominant). To go deeper into the chords involved, see <a href="/diccionario-musical/acordes/acordes-de-septima/">seventh chords</a> and <a href="/diccionario-musical/acordes/acordes-triadas/">triads</a>.</p>
 
+<p>Before the V of a cadence you often find a chromatic chord that strengthens the arrival on the dominant: the <a href="/diccionario-musical/armonia-avanzada/dominantes-secundarias/">dominant of the dominant</a> (V7/V), the <a href="/diccionario-musical/armonia-avanzada/sexta-napolitana/">Neapolitan sixth</a> or an <a href="/diccionario-musical/armonia-avanzada/sextas-aumentadas/">augmented sixth</a>. And in the plagal cadence, IV can be minor even in a major key: it is a <a href="/diccionario-musical/armonia-avanzada/intercambio-modal/">borrowed chord</a>.</p>
+
 <p>To practice, there is an <a href="/ejercicios/cadencias/">exercise on recognizing the type of cadence</a> from its last two chords, written at the piano as in a four-part chorale.</p>
 
 <section class="tm-seccion">
