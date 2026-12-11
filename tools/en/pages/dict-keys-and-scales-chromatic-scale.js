@@ -45,6 +45,7 @@ module.exports = dictionaryPage({
   <li><strong>Color and tension:</strong> adding chromaticism to a tonal phrase without changing key.</li>
   <li><strong>Voice leading:</strong> approaching the target note of a chord by half step, a central device in jazz and Romantic music.</li>
   <li><strong>Technique:</strong> it is the warm-up exercise par excellence on any instrument.</li>
+  <li><strong><a href="/diccionario-musical/dodecafonismo/">Twelve-tone technique</a>:</strong> in the twentieth century, Schoenberg ordered the twelve notes of the chromatic scale into a row, with no tonic, and built whole pieces from it.</li>
 </ul>
 
 <h2>The chromatic scale in every key</h2>

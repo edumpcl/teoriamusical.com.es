@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve-Tone Exercises: Row Forms and the Matrix</title>
+<meta name="description" content="Twelve-tone exercises with instant feedback: tell whether a form is the prime, retrograde, inversion or retrograde inversion, name its number, and complete the matrix.">
+<link rel="canonical" href="https://www.teoriamusical.com.es/en/exercises/twelve-tone/">
+<link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/twelve-tone/">
+<link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/dodecafonismo/">
+<link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/dodecafonismo/">
+<meta property="og:title" content="Twelve-Tone Exercises: Row Forms and the Matrix">
+<meta property="og:description" content="Twelve-tone exercises with instant feedback: tell whether a form is the prime, retrograde, inversion or retrograde inversion, name its number, and complete the matrix.">
+<meta property="og:image" content="https://www.teoriamusical.com.es/assets/img/og-pages/og-en-exercises-twelve-tone.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.teoriamusical.com.es/en/exercises/twelve-tone/">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Music Theory">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Twelve-Tone Exercises: Row Forms and the Matrix">
+<meta name="twitter:description" content="Twelve-tone exercises with instant feedback: tell whether a form is the prime, retrograde, inversion or retrograde inversion, name its number, and complete the matrix.">
+<meta name="twitter:image" content="https://www.teoriamusical.com.es/assets/img/og-pages/og-en-exercises-twelve-tone.png">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+
+<!-- Google Search Console verification -->
+<meta name="google-site-verification" content="-bWygyA80PPsmSsmf6FQ_oZs6YeGjN95HzprqD07fos">
+
+<!-- Google Consent Mode v2 — defaults denied until user consents -->
+<script>
+  window['googlefc'] = window['googlefc'] || {};
+  window['googlefc'].controlledMessagingFunction = function(m){ m.proceed(false); };
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage':            'denied',
+    'ad_user_data':          'denied',
+    'ad_personalization':    'denied',
+    'analytics_storage':     'denied',
+    'functionality_storage': 'granted',
+    'security_storage':      'granted',
+    'wait_for_update':       500
+  });
+  try {
+    var m = document.cookie.match('(?:^|; )tm_cookie_consent=([^;]*)');
+    if (m) {
+      var p = JSON.parse(decodeURIComponent(m[1]));
+      gtag('consent', 'update', {
+        analytics_storage:  p.analytics   ? 'granted' : 'denied',
+        ad_storage:         p.advertising ? 'granted' : 'denied',
+        ad_user_data:       p.advertising ? 'granted' : 'denied',
+        ad_personalization: p.advertising ? 'granted' : 'denied'
+      });
+    }
+  } catch (e) {}
+</script>
+
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=25a04ea0">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Twelve-Tone Exercises","description":"Twelve-tone exercises with instant feedback: tell whether a form is the prime, retrograde, inversion or retrograde inversion, name its number, and complete the matrix.","inLanguage":"en","mainEntityOfPage":"https://www.teoriamusical.com.es/en/exercises/twelve-tone/","image":"https://www.teoriamusical.com.es/assets/img/og-pages/og-en-exercises-twelve-tone.png","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/en/about/"},"publisher":{"@type":"Organization","name":"Music Theory","url":"https://www.teoriamusical.com.es/en/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.teoriamusical.com.es/en/"},{"@type":"ListItem","position":2,"name":"Music Exercises","item":"https://www.teoriamusical.com.es/en/exercises/"},{"@type":"ListItem","position":3,"name":"Twelve-Tone Exercises","item":"https://www.teoriamusical.com.es/en/exercises/twelve-tone/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I tell a retrograde from an inversion?","acceptedAnswer":{"@type":"Answer","text":"Compare the intervals with those of the prime row. The inversion has the same intervals in the opposite direction, read in the same order. The retrograde has the same intervals as the prime, but read from the end. The retrograde inversion, read from the end, has the intervals in the opposite direction."}},{"@type":"Question","name":"Which number does each form get?","acceptedAnswer":{"@type":"Answer","text":"The number counts the half steps upward from the first note of the prime row (P0). For P and I, look at the first note of the form; for R and RI, the last one, because Rn is Pn read backwards and RIn is In read backwards."}},{"@type":"Question","name":"How do I fill in a row of the matrix?","acceptedAnswer":{"@type":"Answer","text":"Each row is the prime row transposed to start on the note in the first column. Look at the intervals of the top row (for example, down a half step, up four…) and repeat them from the note on the left. Columns are filled in the same way, with the intervals of the first column."}}]}
+</script>
+</head>
+<body class="tm-page">
+<a class="tm-skip" href="#main">Skip to content</a>
+<!-- Cookie consent (GDPR). Same cookie as the Spanish site: the choice carries over. -->
+<div id="tm-cookie-overlay" role="dialog" aria-modal="true" aria-labelledby="tm-cookie-title">
+  <div id="tm-cookie-modal">
+    <div id="tm-cookie-icon" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18.5" stroke="#b8860b" stroke-width="1.5" fill="#faf8f4"/>
+        <circle cx="14" cy="15" r="2.2" fill="#b8860b"/>
+        <circle cx="24" cy="13" r="1.7" fill="#b8860b"/>
+        <circle cx="27" cy="24" r="2.2" fill="#b8860b"/>
+        <circle cx="16" cy="26" r="1.7" fill="#b8860b"/>
+        <circle cx="21" cy="20" r="1.1" fill="#b8860b"/>
+      </svg>
+    </div>
+    <h2 id="tm-cookie-title">We use cookies</h2>
+    <p id="tm-cookie-desc">
+      We use our own cookies, which the site needs to work, and third-party cookies
+      for traffic analysis and advertising. You can accept them, reject the optional
+      ones, or choose which to allow.
+      <a href="/en/cookie-policy/" id="tm-privacy-link" rel="noopener noreferrer">Cookie policy</a>.
+    </p>
+    <div id="tm-cookie-panel" hidden>
+      <div class="tm-toggle-row">
+        <div class="tm-toggle-info">
+          <strong>Necessary</strong>
+          <span>Required for the site to work. They cannot be turned off.</span>
+        </div>
+        <div class="tm-toggle-wrap tm-toggle-forced">
+          <input type="checkbox" id="tm-chk-necessary" checked disabled>
+          <label for="tm-chk-necessary" class="tm-switch-label"></label>
+        </div>
+      </div>
+      <div class="tm-toggle-row">
+        <div class="tm-toggle-info">
+          <strong>Analytics</strong>
+          <span>Measure traffic and browsing behavior (Google Analytics 4).</span>
+        </div>
+        <div class="tm-toggle-wrap">
+          <input type="checkbox" id="tm-chk-analytics">
+          <label for="tm-chk-analytics" class="tm-switch-label"></label>
+        </div>
+      </div>
+      <div class="tm-toggle-row">
+        <div class="tm-toggle-info">
+          <strong>Advertising</strong>
+          <span>Show ads relevant to your interests (Google AdSense).</span>
+        </div>
+        <div class="tm-toggle-wrap">
+          <input type="checkbox" id="tm-chk-advertising">
+          <label for="tm-chk-advertising" class="tm-switch-label"></label>
+        </div>
+      </div>
+    </div>
+    <div id="tm-cookie-actions">
+      <button id="tm-btn-accept"    class="tm-btn tm-btn-primary">Accept all</button>
+      <button id="tm-btn-necessary" class="tm-btn tm-btn-secondary">Necessary only</button>
+      <button id="tm-btn-configure" class="tm-btn tm-btn-link">Customize</button>
+      <button id="tm-btn-save"      class="tm-btn tm-btn-primary" hidden>Save preferences</button>
+    </div>
+  </div>
+</div>
+<button id="tm-cookie-trigger" aria-label="Manage cookies" title="Manage cookies" hidden>
+  <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="2" fill="none"/>
+    <circle cx="14" cy="15" r="2.2" fill="currentColor"/>
+    <circle cx="24" cy="13" r="1.7" fill="currentColor"/>
+    <circle cx="27" cy="24" r="2.2" fill="currentColor"/>
+    <circle cx="16" cy="26" r="1.7" fill="currentColor"/>
+    <circle cx="21" cy="20" r="1.1" fill="currentColor"/>
+  </svg>
+</button>
+<script src="/assets/js/consent.js?v=bf8ddf19" defer></script>
+
+<header class="tm-site-header">
+  <div class="tm-container tm-header-inner">
+    <a class="tm-brand" href="/en/">
+      <span class="tm-brand-mark"><img src="/assets/img/favicon-32.png" width="32" height="32" alt=""></span>
+      <span class="tm-brand-text">Music Theory</span>
+    </a>
+    <button class="tm-nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="tm-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="tm-nav" class="tm-nav" aria-label="Main">
+      <ul class="tm-nav-list">
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/en/music-dictionary/">Music Dictionary</a></li>
+        <li><a href="/en/exercises/">Exercises</a></li>
+        <li><a href="/en/games/">Games</a></li>
+        <li class="tm-has-sub"><a href="/en/tools/">Tools</a>
+        <ul class="tm-subnav">
+          <li><a href="/en/tools/metronome/">Metronome</a></li>
+          <li><a href="/en/tools/tuner/">Tuner</a></li>
+        </ul>
+      </li>
+        <li><a href="/en/blog/">Blog</a></li>
+        <li class="tm-lang"><a href="/ejercicios/dodecafonismo/" hreflang="es" lang="es" title="Ver esta página en español">Español</a></li>
+      </ul>
+    </nav>
+    <a class="tm-buscar-btn" href="/en/search/" data-tm-buscar aria-label="Search the site" title="Search (press /)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+  </div>
+</header>
+
+<main id="main" class="tm-main">
+
+  <nav class="tm-breadcrumb" aria-label="Breadcrumb">
+    <div class="tm-container">
+      <a href="/en/">Home</a><span class="tm-crumb-sep">›</span><a href="/en/exercises/">Music Exercises</a><span class="tm-crumb-sep">›</span><span aria-current="page">Twelve-Tone Exercises</span>
+    </div>
+  </nav>
+
+<header class="tm-page-header"><div class="tm-container"><h1>Twelve-Tone Exercises</h1></div></header>
+<div class="tm-container tm-article-wrap">
+  <article class="tm-article tm-article--wide">
+
+<p>Practice the <strong>forms of a twelve-tone row</strong> and the <strong>matrix</strong>. Each question uses a different row: usually a random one and, now and then, the row of a piece by Webern or Berg. You can play the rows and show the note names if you find them hard to read. The theory is on the <a href="/en/music-dictionary/twelve-tone-technique/">twelve-tone technique</a> page.</p>
+
+<div class="tm-dde" data-nivel="tipo"></div>
+
+<h2>The three exercises</h2>
+<ul>
+  <li><strong>Which form is it?</strong> At the top is the prime row (P<sub>0</sub>) and below it, another form of the same row. Say whether it is the prime transposed, the retrograde, the inversion or the retrograde inversion.</li>
+  <li><strong>Form and number:</strong> the same, but you also choose the number of the transposition (for example, I<sub>7</sub> or RI<sub>3</sub>).</li>
+  <li><strong>Complete the matrix:</strong> you have the top row (the row itself) and the first column (its inversion). Fill in, note by note, the row or column you are asked for.</li>
+</ul>
+
+<div class="tm-ad">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1186627650857489" data-ad-slot="9764000798" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+
+<h2>How to think it through</h2>
+<ol>
+  <li><strong>Look at how it begins.</strong> If its first intervals are those at the start of the row, in the same or the opposite direction, it is a P or an I form. If they are those at the end of the row read backwards, it is an R or an RI form.</li>
+  <li><strong>Look at the direction.</strong> With the same intervals in the same direction, it is the prime (P) or its retrograde (R); in the opposite direction (where the row goes up, this goes down), the inversion (I) or its retrograde (RI).</li>
+  <li><strong>Find the number.</strong> For P and I it is the distance in half steps, upward, from the first note of the row to the first note of the form. For R and RI, look at the last note, because R<sub>n</sub> is P<sub>n</sub> backwards and RI<sub>n</sub> is I<sub>n</sub> backwards.</li>
+  <li><strong>In the matrix</strong>, every row repeats the intervals of the top row and every column the intervals of the first column. Count the half steps of each step and copy them from the note you are given.</li>
+</ol>
+<p>The answers are worked out by the same program as the <a href="/en/music-dictionary/twelve-tone-technique/#calculadora">twelve-tone matrix calculator</a>, checked against an independent calculation in all 48 forms. If a row is symmetrical and two forms have the same notes (in Webern’s Symphony, Op. 21, P<sub>0</sub> and R<sub>6</sub>), either one is correct, and they never appear together as options.</p>
+
+<div class="tm-ad">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1186627650857489" data-ad-slot="6104169415" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+
+<section class="tm-seccion">
+<div class="tm-seccion-inner">
+<div class="tm-seccion-cabecera">
+<h2 class="tm-seccion-titulo">Frequently Asked <span>Questions</span></h2>
+</div>
+<div>
+<div class="tm-faq-list">
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">How do I tell a retrograde from an inversion?</div>
+      <div class="tm-faq-a">Compare the intervals with those of the prime row. The inversion has the same intervals in the opposite direction, read in the same order. The retrograde has the same intervals as the prime, but read from the end. The retrograde inversion, read from the end, has the intervals in the opposite direction.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">Which number does each form get?</div>
+      <div class="tm-faq-a">The number counts the half steps upward from the first note of the prime row (P0). For P and I, look at the first note of the form; for R and RI, the last one, because Rn is Pn read backwards and RIn is In read backwards.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">How do I fill in a row of the matrix?</div>
+      <div class="tm-faq-a">Each row is the prime row transposed to start on the note in the first column. Look at the intervals of the top row (for example, down a half step, up four…) and repeat them from the note on the left. Columns are filled in the same way, with the intervals of the first column.</div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+  </article>
+</div>
+<script src="/assets/js/tm-piano-audio.js?v=5d4cdd02" defer></script>
+<script src="/assets/js/tm-mei.js?v=aab6408d" defer></script>
+<script src="/assets/js/tm-notacion.js?v=ae62911d" defer></script>
+<script src="/assets/js/dodecafonismo.js?v=2ed813cc" defer></script>
+<script src="/assets/js/ejercicio-dodecafonismo.js?v=620751a9" defer></script>
+</main>
+
+<footer class="tm-site-footer">
+  <div class="tm-container tm-footer-inner">
+    <div class="tm-footer-col">
+      <h3>Music Theory</h3>
+      <p>Music from the ground up: a dictionary, interactive exercises and free tools.</p>
+    </div>
+    <div class="tm-footer-col">
+      <h3>Sections</h3>
+      <ul>
+        <li><a href="/en/music-dictionary/">Music Dictionary</a></li>
+        <li><a href="/en/exercises/">Exercises</a></li>
+        <li><a href="/en/games/">Games</a></li>
+        <li class="tm-has-sub"><a href="/en/tools/">Tools</a>
+        <ul class="tm-subnav">
+          <li><a href="/en/tools/metronome/">Metronome</a></li>
+          <li><a href="/en/tools/tuner/">Tuner</a></li>
+        </ul>
+      </li>
+        <li><a href="/en/blog/">Blog</a></li>
+      </ul>
+    </div>
+    <div class="tm-footer-col">
+      <h3>Information</h3>
+      <ul>
+        <li><a href="/en/about/">About</a></li><li><a href="/contacto/">Contact (in Spanish)</a></li>
+        <li><a href="/en/legal-notice/">Legal notice</a></li>
+        <li><a href="/en/privacy-policy/">Privacy policy</a></li>
+        <li><a href="/en/cookie-policy/">Cookie policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="tm-footer-bottom">
+    <p>© <span id="tm-year"></span> Music Theory — Eduardo Escrig Zomeño. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js?v=9c6957a8" defer></script>
+</body>
+</html>

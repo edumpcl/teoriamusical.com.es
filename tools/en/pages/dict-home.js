@@ -182,6 +182,11 @@ module.exports = dictionaryPage({
     <div class="tm-card-dic-titulo">Musical Forms</div>
     <div class="tm-card-dic-desc">Binary, ternary, rondo, theme and variations, sonata form and suite, with maps you can listen to.</div>
   </a>
+  <a href="/diccionario-musical/dodecafonismo/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">12</div>
+    <div class="tm-card-dic-titulo">Twelve-Tone Technique</div>
+    <div class="tm-card-dic-desc">The twelve-tone row, its 48 forms and the matrix, with a calculator that draws it and plays it.</div>
+  </a>
 </div>
 
 <section class="tm-seccion">

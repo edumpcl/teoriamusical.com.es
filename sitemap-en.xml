@@ -965,6 +965,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/grupos-de-valoracion-especial/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/grupos-de-valoracion-especial/"/>
   </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/twelve-tone-technique/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/twelve-tone-technique/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/dodecafonismo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/dodecafonismo/"/>
+  </url>
   <url><loc>https://www.teoriamusical.com.es/en/exercises/articulation/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/articulation/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/articulacion/"/>
@@ -1686,6 +1691,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/tonal-functions/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/funciones-tonales/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/funciones-tonales/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/twelve-tone/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/twelve-tone/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/dodecafonismo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/dodecafonismo/"/>
   </url>
   <url><loc>https://www.teoriamusical.com.es/en/games/singing/100-metres-dash/</loc><lastmod>2026-11-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/games/singing/100-metres-dash/"/>

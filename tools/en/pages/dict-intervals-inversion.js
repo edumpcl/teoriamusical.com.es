@@ -45,6 +45,8 @@ module.exports = dictionaryPage({
   <li><strong>Reducing compound intervals.</strong> A major 9th is a major 2nd plus an octave, so its reduction gives the same interval as the major 2nd. See the guide to <a href="/diccionario-musical/intervalos/ampliacion-reduccion-de-intervalos/">augmenting and reducing intervals</a>.</li>
 </ul>
 
+<p>Do not confuse it with the <strong>inversion of a melody</strong> (or of a <a href="/diccionario-musical/dodecafonismo/">twelve-tone</a> row), which is something else: each interval moves in the opposite direction, so if the melody goes up a third, the inversion goes down a third.</p>
+
 <h2>How to invert simple intervals</h2>
 
 <p>To invert a simple interval, the first note stays fixed and the second note moves one octave in the opposite direction to the interval: if the interval is ascending, the second note drops an octave; if it is descending, the second note rises an octave. (The same result comes from moving the lower note up an octave.)</p>

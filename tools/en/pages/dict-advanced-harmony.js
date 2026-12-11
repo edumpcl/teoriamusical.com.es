@@ -40,6 +40,8 @@ ${NOTE}
 
 <p>A chromatic chord <strong>does not change the key</strong>: it lasts one or two chords and the music stays on the same tonic. If the new accidental stays, and cadences appear in another key where the music settles, it is no longer a chromatic chord but a <a href="/diccionario-musical/modulacion/">modulation</a>. Between the two lies <strong>tonicization</strong>: a secondary dominant makes a degree sound like a tonic for a moment, with no cadence to confirm it. The modulation page explains how to tell a <a href="/diccionario-musical/modulacion/">modulation from a passing alteration</a>.</p>
 
+<p>Taken to the extreme, chromaticism ends up dissolving tonality. In the early twentieth century Schoenberg gave up the tonic, and later he organized the twelve notes with the <a href="/diccionario-musical/dodecafonismo/">twelve-tone technique</a>.</p>
+
 <h2>Explorer: every chromatic chord</h2>
 
 <p>Choose a chord and a key. Each progression is written in four parts (soprano, alto, tenor and bass) following the rules of common-practice harmony, and an automatic checker has tested it in all eighteen keys: the chord is the one the Roman numeral says, and every voice resolves as it should.</p>
