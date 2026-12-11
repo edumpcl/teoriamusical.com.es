@@ -1722,6 +1722,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/funciones-tonales/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/funciones-tonales/"/>
   </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/transposition/</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/transposition/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/transporte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/transporte/"/>
+  </url>
   <url><loc>https://www.teoriamusical.com.es/en/exercises/twelve-tone/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/twelve-tone/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/dodecafonismo/"/>

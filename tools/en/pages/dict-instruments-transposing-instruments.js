@@ -15,6 +15,7 @@ module.exports = dictionaryPage({
 <p>Choose an instrument and a note. In the first mode you enter the note shown in the part and see what sounds; in the second, you enter the note you want to hear and see what must be written. Concert pitch is the one used when everyone plays together, for example with the piano.</p>
 <div class="tm-tr"></div>
 <p><small>The converter works out the transposition; it does not check whether the note fits the instrument's range.</small></p>
+<p>To practice, in the <a href="/ejercicios/transporte/">transposition exercises</a> you write each instrument's part from concert pitch yourself (and the other way round), checked note by note, and transpose melodies to another key.</p>
 
 <h2>What "in B♭", "in E♭" or "in F" means</h2>
 <p>The name of a transposing instrument tells you the note that sounds when the player reads a <strong>written C</strong>. A clarinet "in B♭" sounds B♭ when it reads C; an alto saxophone "in E♭" sounds E♭; a horn "in F" sounds F. That is why transposition is always measured between what is written and what sounds:</p>

@@ -143,6 +143,15 @@ module.exports = dictionaryPage({
     </div>
 
     <div class="ej-card">
+      <div class="ej-card-icon" style="background:#2c5f7a">
+        <svg fill="white" width="30" height="30" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+      </div>
+      <h2>Transposition</h2>
+      <p>Transpose melodies to another key, write the part for B♭ clarinet, F horn or alto sax from concert pitch (and the other way round) and work out the new key. With audio.</p>
+      <a href="/ejercicios/transporte/" class="ej-btn" style="background: #2c5f7a;">Go to Transposition</a>
+    </div>
+
+    <div class="ej-card">
       <div class="ej-card-icon" aria-hidden="true" style="background:#4a3070">
         <svg fill="white" width="30" height="30" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/><circle cx="8" cy="19" r="2" fill="white" opacity="0.6"/><circle cx="16" cy="7" r="1.5" fill="white" opacity="0.6"/></svg>
       </div>

@@ -42,7 +42,7 @@ module.exports = dictionaryPage({
 </table></div>
 
 <p>Notice the pattern: the saxophones <strong>in B♭</strong> (soprano and tenor) and the ones <strong>in E♭</strong> (alto and baritone) alternate, and each pair is an octave apart. It is the same transposition logic you saw with the <a href="/diccionario-musical/notas-del-clarinete/">clarinet</a> and the <a href="/diccionario-musical/notas-del-clarinete-bajo/">bass clarinet</a>. The sounding ranges follow from the written range B♭3–F♯6 minus each transposition.</p>
-<p>To see <strong>all the transposing instruments</strong> side by side and try the converter from written to sounding pitch, see the table of <a href="/diccionario-musical/instrumentos-transpositores/">transposing instruments</a>.</p>
+<p>To see <strong>all the transposing instruments</strong> side by side and try the converter from written to sounding pitch, see the table of <a href="/diccionario-musical/instrumentos-transpositores/">transposing instruments</a>. To practice, the <a href="/ejercicios/transporte/">transposition exercises</a> ask you to write what the instrument reads from concert pitch, and the other way round.</p>
 
 <h2>How do the four saxophones differ?</h2>
 
