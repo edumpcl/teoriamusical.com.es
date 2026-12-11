@@ -25,6 +25,7 @@ module.exports = dictionaryPage({
 <p>The most unusual property of this chord is that <strong>all its notes are a minor third apart</strong> (exactly 3 half steps each). This makes the chord <em>symmetrical</em>: all four of its inversions have the same structure of intervals. In practice, a diminished seventh chord can be spelled in four ways, because the same four pitches can be named from any of them as the root: G♯°7, B°7, D°7 and F°7 contain the same sounds (with <a href="/diccionario-musical/intervalos/unisono-y-notas-enarmonicas/">enharmonic</a> respelling of the notes).</p>
 
 <p>This ambiguity makes it one of the most common chords for <strong>modulating</strong> suddenly to distant keys: from any of its four notes it can be resolved as the leading-tone chord of a different key.</p>
+<p>G♯ – B – D – F are also the top four notes of E – G♯ – B – D – F, the <a href="/diccionario-musical/acordes/acorde-de-novena-de-dominante/">dominant ninth</a> of A minor, with a minor ninth. That is why some textbooks describe it as a rootless dominant ninth, and why it sounds so strongly like a dominant.</p>
 
 <h2>Comparison with the half-diminished chord</h2>
 

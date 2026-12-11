@@ -22,7 +22,7 @@
   function sinOct(k) { return AC.nombreNota(k, LANG).replace(/\d+$/, ''); }
   function notasUnicas(ac) {
     var vistas = {}, r = [];
-    ac.notas.forEach(function (n) { var s = sinOct(n.key); if (!vistas[s]) { vistas[s] = 1; r.push({ s: s, crom: n.crom }); } });
+    ac.notas.forEach(function (n) { var s = sinOct(n.key); if (!vistas[s]) { vistas[s] = 1; r.push({ s: s, crom: n.crom, dest: n.dest }); } });
     return r;
   }
   function filaCifrados(real, op) {
@@ -60,8 +60,11 @@
   function montar(el) {
     var uid = 'ac' + (++cuenta);
     var tipo = el.getAttribute('data-tipo') || 'secundarias';
-    var lista = AC.PLANTILLAS.filter(function (p) { return tipo === 'todos' || p.tipo === tipo; });
+    // data-tipo: secundarias | prestados | napolitana | sextas | todos (las cuatro cromáticas) | novena | extendido (o varios, con comas)
+    var tipos = tipo === 'todos' ? ['secundarias', 'prestados', 'napolitana', 'sextas'] : tipo.split(',');
+    var lista = AC.PLANTILLAS.filter(function (p) { return tipos.indexOf(p.tipo) >= 0; });
     if (!lista.length) return;
+    var novena = lista.every(function (p) { return p.tipo === 'novena' || p.tipo === 'extendido'; });
     var ini = AC.plantilla(el.getAttribute('data-ini'));
     var estado = { pl: ini && lista.indexOf(ini) >= 0 ? ini : lista[0], ton: null, gemelo: false };
     estado.ton = el.getAttribute('data-ton') || (estado.pl.modo === 'M' ? 'C' : 'cm');
@@ -73,13 +76,15 @@
     }).join('');
     el.innerHTML =
       '<p class="tm-ac-titulo">' + T('Explorador: escucha el acorde en su progresión', 'Explorer: hear the chord in its progression') + '</p>' +
-      '<p class="tm-ac-ayuda">' + T('Elige el acorde y la tonalidad. Las notas que no son de la tonalidad salen en rojo; debajo, qué hace cada voz al salir del acorde.', 'Choose the chord and the key. Notes that do not belong to the key are shown in red; below, what each voice does as it leaves the chord.') + '</p>' +
+      '<p class="tm-ac-ayuda">' + (novena
+        ? (lista.every(function (p) { return p.tipo === 'extendido'; }) ? T('Elige la tonalidad. La trecena sale en rojo, igual que las notas que no son de la tonalidad; debajo, qué hace cada voz al salir del acorde.', 'Choose the key. The thirteenth is shown in red, like notes that do not belong to the key; below, what each voice does as it leaves the chord.') : lista.every(function (p) { return p.tipo === 'novena'; }) ? T('Elige el acorde y la tonalidad. La novena sale en rojo, igual que las notas que no son de la tonalidad; debajo, qué hace cada voz al salir del acorde.', 'Choose the chord and the key. The ninth is shown in red, like notes that do not belong to the key; below, what each voice does as it leaves the chord.') : T('Elige el acorde y la tonalidad. La novena (o la trecena) sale en rojo, igual que las notas que no son de la tonalidad; debajo, qué hace cada voz al salir del acorde.', 'Choose the chord and the key. The ninth (or the thirteenth) is shown in red, like notes that do not belong to the key; below, what each voice does as it leaves the chord.'))
+        : T('Elige el acorde y la tonalidad. Las notas que no son de la tonalidad salen en rojo; debajo, qué hace cada voz al salir del acorde.', 'Choose the chord and the key. Notes that do not belong to the key are shown in red; below, what each voice does as it leaves the chord.')) + '</p>' +
       (lista.length > 1 ? '<div class="tm-ac-grupo" id="' + uid + '_p">' + T('Acorde', 'Chord') + '</div><div class="tm-ac-filab" role="group" aria-labelledby="' + uid + '_p">' + botonesPl + '</div>' : '') +
       '<div class="tm-ac-grupo" id="' + uid + '_t">' + T('Tonalidad', 'Key') + '</div><div class="tm-ac-filab tm-ac-tons" role="group" aria-labelledby="' + uid + '_t"></div>' +
       '<div class="tm-ac-pent"><span class="tm-ac-cargando">' + T('Cargando la partitura…', 'Loading the score…') + '</span></div>' +
       '<dl class="tm-ac-datos" aria-live="polite"></dl>' +
       '<div class="tm-ac-audio"><button type="button" class="tm-ac-play" data-a="tocar">▶ ' + T('Escuchar', 'Play') + '</button>' +
-      '<button type="button" class="tm-ac-play tm-sec" data-a="gemelo" aria-pressed="false" hidden>' + T('Comparar con el acorde diatónico', 'Compare with the diatonic chord') + '</button></div>';
+      '<button type="button" class="tm-ac-play tm-sec" data-a="gemelo" aria-pressed="false" hidden>' + (novena ? T('Comparar con el V7 (sin novena)', 'Compare with V7 (no ninth)') : T('Comparar con el acorde diatónico', 'Compare with the diatonic chord')) + '</button></div>';
 
     var tons = el.querySelector('.tm-ac-tons'), pent = el.querySelector('.tm-ac-pent'), datos = el.querySelector('.tm-ac-datos');
     var bGem = el.querySelector('[data-a="gemelo"]');
@@ -94,7 +99,13 @@
     function textos() {
       var f = focoIdx(), a = real.acordes[f], g = estado.gemelo && a.gemelo ? a.gemelo : null, ac = g || a, sig = real.acordes[f + 1];
       var notas = notasUnicas(ac).map(function (n) { return n.crom ? '<span class="tm-ac-crom">' + esc(n.s) + '</span>' : esc(n.s); }).join(' – ');
-      var ajenas = notasUnicas(ac).filter(function (n) { return n.crom; }).map(function (n) { return n.s; });
+      var ajenas = notasUnicas(ac).filter(function (n) { return n.crom && !n.dest; }).map(function (n) { return n.s; });
+      var ext = '', xd = ac.notas.filter(function (n) { return n.dest; })[0];
+      if (xd) {
+        var semi = ((xd.midi - ac.notas[0].midi) % 12 + 12) % 12;
+        var nombreExt = semi === 9 ? T('trecena mayor', 'major thirteenth') : semi === 2 ? T('novena mayor', 'major ninth') : T('novena menor', 'minor ninth');
+        ext = '<dt>' + (semi === 9 ? T('Trecena', 'Thirteenth') : T('Novena', 'Ninth')) + '</dt><dd><span class="tm-ac-crom">' + esc(sinOct(xd.key)) + '</span> (' + nombreExt + T(' sobre la fundamental, ', ' above the root, ') + esc(sinOct(ac.notas[0].key)) + ')</dd>';
+      }
       var mov = '';
       if (sig) mov = [3, 2, 1, 0].map(function (v) {
         var x = ac.notas[v], y = sig.notas[v], d = y.midi - x.midi;
@@ -104,7 +115,8 @@
       var prog = real.acordes.map(function (x, i) { return AC.cifTexto(estado.gemelo && i === f && x.gemelo ? x.gemelo.cif : x.cif); }).join(' – ');
       datos.innerHTML =
         '<dt>' + T('Progresión', 'Progression') + '</dt><dd>' + esc(real.ton.nombre[LANG]) + ': ' + esc(prog) + '</dd>' +
-        '<dt>' + (g ? T('Acorde diatónico', 'Diatonic chord') : esc(estado.pl.nombre[LANG])) + '</dt><dd>' + notas + '</dd>' +
+        '<dt>' + (g ? (novena ? T('Sin novena', 'Without the ninth') : T('Acorde diatónico', 'Diatonic chord')) : esc(estado.pl.nombre[LANG])) + '</dt><dd>' + notas + '</dd>' +
+        ext +
         '<dt>' + T('Ajenas a la tonalidad', 'Outside the key') + '</dt><dd>' + (ajenas.length ? esc(ajenas.join(', ')) : (estado.pl.id === 'm-V7-III' && !g ? T('ninguna: en menor, este acorde usa el 7.º grado natural (sin sensible)', 'none: in minor, this chord uses the natural 7th degree (no leading tone)') : T('ninguna', 'none'))) + '</dd>' +
         (sig ? '<dt>' + T('Al salir del acorde', 'Leaving the chord') + '</dt><dd><ul style="margin:0;padding-left:1.1em">' + mov + '</ul></dd>' : '');
     }

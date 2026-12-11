@@ -61,7 +61,8 @@
       var otras = [];
       // primero las del mismo nivel y el mismo modo, luego cualquier otra del mismo modo; las del otro modo solo si faltan
       var mismo = function (p) { return p.modo === ton.modo; };
-      barajar(pls.filter(mismo)).concat(barajar(AC.PLANTILLAS.filter(mismo)), barajar(pls), barajar(AC.PLANTILLAS)).forEach(function (p) {
+      var cromaticas = AC.PLANTILLAS.filter(function (p) { return NIVELES.todos.tipos.indexOf(p.tipo) >= 0; });   // nunca novenas
+      barajar(pls.filter(mismo)).concat(barajar(cromaticas.filter(mismo)), barajar(pls), barajar(cromaticas)).forEach(function (p) {
         var k = textoEt(etiquetaFoco(p));
         if (vistos[k] || otras.length >= 3) return;
         var r = AC.realizar(p, p.modo === 'M' ? (ton.modo === 'M' ? ton.id : 'C') : (ton.modo === 'm' ? ton.id : 'am'), LANG);

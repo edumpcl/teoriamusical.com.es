@@ -32,7 +32,7 @@ ${F('ret-4-3', 'C major: the soprano C, a chord tone of IV, is tied over when V 
 <p>Suspensions are named with two numbers: the <strong>interval between the suspended note and the bass</strong>, and the interval <strong>after it resolves</strong>. In the example above, C is a fourth above the bass (G) and resolves to B, a third: a <strong>4-3</strong> suspension, the most common of all. The other usual ones are these:</p>
 
 <h3>9-8 suspension</h3>
-<p>A ninth above the bass that resolves to the octave. Here the soprano D is held when the final C chord arrives and moves down to C:</p>
+<p>A ninth above the bass that resolves to the octave. Here the soprano D is held when the final C chord arrives and moves down to C. This is not a ninth chord: the ninth is a non-chord tone that resolves within the same chord, whereas in a <a href="/diccionario-musical/acordes/acorde-de-novena-de-dominante/">dominant ninth chord</a> the ninth belongs to the chord and resolves with it.</p>
 ${F('ret-9-8', 'C major: the soprano D, a chord tone of V, is held over the final chord (a ninth above the bass C) and resolves to C (the octave). 9-8 suspension.')}
 
 <h3>7-6 suspension</h3>

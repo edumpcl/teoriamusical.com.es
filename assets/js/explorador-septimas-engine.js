@@ -4,6 +4,8 @@
 
    Uso en una página:  <div class="tm-xs" data-tipo="maj7"></div>   (data-tipo: maj7 | m7 | 7 | ø7 | o7 → el tipo inicial)
    Tríadas:  <div class="tm-xs" data-familia="triada" data-tipo="M"></div>   (data-tipo: M | m | aug | dim)
+   Acordes de novena, oncena y trecena:  <div class="tm-xs" data-familia="extendido" data-lista="9,7b9,7#9,maj9,m9,add9" data-tipo="9"></div>
+     (solo estado fundamental, en sistema de piano; data-lista: los tipos que se ofrecen, de TIPOS_EXT)
    data-fijo: sin selector de tipo (páginas de un solo acorde)
    Verovio (1,7 MB) no se descarga hasta que el explorador está a punto de verse en pantalla. */
 (function () {
@@ -58,7 +60,27 @@
     { nombre: T('2ª inversión', '2nd inversion'), cifra: '6/4' }
   ];
   var ROLES_TRI = T(['Fundamental', '3ª', '5ª'], ['Root', '3rd', '5th']);
-  var COLORES = ['#8b6914', '#1f5fa6', '#1a7a43', '#b3261e'];
+  var COLORES = ['#8b6914', '#1f5fa6', '#1a7a43', '#b3261e', '#6a1b9a', '#00695c', '#455a64'];
+
+  /* Acordes de novena, oncena y trecena (estado fundamental). grados: pasos diatónicos sobre la fundamental (0 fund., 2 3.ª, 4 5.ª,
+     6 7.ª, 8 9.ª, 10 11.ª, 12 13.ª); rol: índice en ROLES_EXT y COLORES */
+  var ROLES_EXT = T(['Fundamental', '3ª', '5ª', '7ª', '9ª', '11ª', '13ª'], ['Root', '3rd', '5th', '7th', '9th', '11th', '13th']);
+  var I3M = T('3ª mayor', 'major 3rd'), I3m = T('3ª menor', 'minor 3rd'), I5 = T('5ª justa', 'perfect 5th'), I7m = T('7ª menor', 'minor 7th'), I7M = T('7ª mayor', 'major 7th');
+  var I9M = T('9ª mayor', 'major 9th'), I9m = T('9ª menor', 'minor 9th'), I9a = T('9ª aumentada', 'augmented 9th'), I11 = T('11ª justa', 'perfect 11th'), I11a = T('11ª aumentada', 'augmented 11th'), I13 = T('13ª mayor', 'major 13th');
+  var TIPOS_EXT = [
+    { id: '9', grados: [0, 2, 4, 6, 8], semis: [0, 4, 7, 10, 14], suf: ['9'], nombre: T('Novena de dominante', 'Dominant ninth'), ints: [I3M, I5, I7m, I9M] },
+    { id: '7b9', grados: [0, 2, 4, 6, 8], semis: [0, 4, 7, 10, 13], suf: ['7♭9', '7(♭9)'], nombre: T('Dominante con novena menor', 'Dominant seventh flat nine'), ints: [I3M, I5, I7m, I9m] },
+    { id: '7#9', grados: [0, 2, 4, 6, 8], semis: [0, 4, 7, 10, 15], suf: ['7♯9', '7(♯9)'], nombre: T('Dominante con novena aumentada', 'Dominant seventh sharp nine'), ints: [I3M, I5, I7m, I9a] },
+    { id: 'maj9', grados: [0, 2, 4, 6, 8], semis: [0, 4, 7, 11, 14], suf: ['maj9', 'Δ9'], nombre: T('Novena mayor (con séptima mayor)', 'Major ninth'), ints: [I3M, I5, I7M, I9M] },
+    { id: 'm9', grados: [0, 2, 4, 6, 8], semis: [0, 3, 7, 10, 14], suf: ['m9', 'min9'], nombre: T('Novena menor (acorde menor con 7ª y 9ª)', 'Minor ninth'), ints: [I3m, I5, I7m, I9M] },
+    { id: 'add9', grados: [0, 2, 4, 8], semis: [0, 4, 7, 14], suf: ['add9', '(9)'], nombre: T('Acorde con novena añadida (sin séptima)', 'Added ninth (no seventh)'), ints: [I3M, I5, I9M] },
+    { id: '11', grados: [0, 4, 6, 8, 10], semis: [0, 7, 10, 14, 17], suf: ['11', '9sus4'], nombre: T('Oncena de dominante (sin tercera)', 'Dominant eleventh (no third)'), ints: [I5, I7m, I9M, I11] },
+    { id: 'm11', grados: [0, 2, 4, 6, 8, 10], semis: [0, 3, 7, 10, 14, 17], suf: ['m11', 'min11'], nombre: T('Oncena menor', 'Minor eleventh'), ints: [I3m, I5, I7m, I9M, I11] },
+    { id: 'maj7#11', grados: [0, 2, 4, 6, 8, 10], semis: [0, 4, 7, 11, 14, 18], suf: ['maj9♯11', 'Δ9(♯11)'], nombre: T('Novena mayor con oncena aumentada', 'Major ninth sharp eleven'), ints: [I3M, I5, I7M, I9M, I11a] },
+    { id: '13', grados: [0, 2, 4, 6, 8, 12], semis: [0, 4, 7, 10, 14, 21], suf: ['13'], nombre: T('Trecena de dominante (sin oncena)', 'Dominant thirteenth (no eleventh)'), ints: [I3M, I5, I7m, I9M, I13] },
+    { id: 'maj13', grados: [0, 2, 4, 6, 8, 12], semis: [0, 4, 7, 11, 14, 21], suf: ['maj13', 'Δ13'], nombre: T('Trecena mayor', 'Major thirteenth'), ints: [I3M, I5, I7M, I9M, I13] }
+  ];
+  var POS_EXT = [{ nombre: T('Fundamental', 'Root position'), cifra: '' }];
 
   function dec(l, a) { return NOMBRE[l] + SIGNO[a]; }
   function decCifra(l, a) { return LETRA_CIFRADO[l] + SIGNO[a]; }
@@ -67,15 +89,18 @@
   function acorde(tipo, raiz, pos) {
     var l = RAICES[raiz][0], a = RAICES[raiz][1];
     var rpc = PC[l] + a;
+    var ext = !!tipo.grados;   // novena, oncena, trecena: fundamental en la 3.ª octava, en sistema de piano
     var notas = tipo.semis.map(function (s, k) {
-      var letra = (l + 2 * k) % 7;
+      var g = ext ? tipo.grados[k] : 2 * k;
+      var letra = (l + g) % 7;
       var alt = ((rpc + s - PC[letra] + 18) % 12) - 6;
-      var paso = 4 * 7 + l + 2 * k;   // fundamental en la 4.ª octava (empieza en Do4..Si4)
-      return { letra: letra, alt: alt, paso: paso, rol: k };
+      var paso = (ext ? 3 : 4) * 7 + l + g;   // fundamental en la 4.ª octava (empieza en Do4..Si4); las extendidas, en la 3.ª
+      return { letra: letra, alt: alt, paso: paso, rol: ext ? g / 2 : k };
     });
+    if (ext) pos = 0;
     for (var i = 0; i < pos; i++) notas[i].paso += 7;
     var max = Math.max.apply(null, notas.map(function (n) { return n.paso; }));
-    if (max > 5 * 7 + 5) notas.forEach(function (n) { n.paso -= 7; });   // nada por encima del La5
+    if (!ext && max > 5 * 7 + 5) notas.forEach(function (n) { n.paso -= 7; });   // nada por encima del La5
     notas.sort(function (x, y) { return x.paso - y.paso; });
     notas.forEach(function (n) {
       n.oct = Math.floor(n.paso / 7);
@@ -115,8 +140,12 @@
 
   function montar(el) {
     var uid = 'xs' + (++cuenta);
-    var triada = el.getAttribute('data-familia') === 'triada';
+    var triada = el.getAttribute('data-familia') === 'triada', ext = el.getAttribute('data-familia') === 'extendido';
     var TIPOS = triada ? TIPOS_TRI : TIPOS7, POSICIONES = triada ? POS_TRI : POS7, ROLES = triada ? ROLES_TRI : ROLES7;
+    if (ext) {
+      var pide = (el.getAttribute('data-lista') || '').split(',');
+      TIPOS = TIPOS_EXT.filter(function (t) { return !pide[0] || pide.indexOf(t.id) >= 0; }); POSICIONES = POS_EXT; ROLES = ROLES_EXT;
+    }
     var ini = el.getAttribute('data-tipo');
     var fijo = el.hasAttribute('data-fijo');   // una página de un solo acorde: sin selector de tipo
     var estado = { tipo: Math.max(0, TIPOS.map(function (t) { return t.id; }).indexOf(ini)), raiz: 0, pos: 0 };
@@ -133,11 +162,11 @@
 
     var tt = TIPOS[estado.tipo];
     el.innerHTML =
-      '<p class="tm-xs-titulo">' + (fijo ? T('Explorador: ' + tt.nombre.toLowerCase() + ' sobre cualquier nota', tt.nombre + ' on any note') : (triada ? T('Explorador de acordes triadas', 'Triad explorer') : T('Explorador de acordes de séptima', 'Seventh-chord explorer'))) + '</p>' +
-      '<p class="tm-xs-ayuda">' + (fijo ? T('Elige la nota fundamental y la posición: el acorde se dibuja en el pentagrama.', 'Choose the root and the position: the chord is drawn on the staff.') : T('Elige el tipo de acorde, la nota fundamental y la posición: el acorde se dibuja en el pentagrama.', 'Choose the chord type, the root and the position: the chord is drawn on the staff.')) + '</p>' +
+      '<p class="tm-xs-titulo">' + (fijo ? T('Explorador: ' + tt.nombre.toLowerCase() + ' sobre cualquier nota', tt.nombre + ' on any note') : (triada ? T('Explorador de acordes triadas', 'Triad explorer') : ext ? (TIPOS.every(function (t) { return /9$/.test(t.id); }) ? T('Explorador de acordes de novena', 'Ninth chord explorer') : TIPOS.every(function (t) { return !/9$/.test(t.id); }) ? T('Explorador de acordes de oncena y trecena', 'Eleventh and thirteenth chord explorer') : T('Explorador de acordes de novena, oncena y trecena', 'Ninth, eleventh and thirteenth chord explorer')) : T('Explorador de acordes de séptima', 'Seventh-chord explorer'))) + '</p>' +
+      '<p class="tm-xs-ayuda">' + (fijo ? T('Elige la nota fundamental y la posición: el acorde se dibuja en el pentagrama.', 'Choose the root and the position: the chord is drawn on the staff.') : (ext ? T('Elige el tipo de acorde y la nota fundamental: el acorde se dibuja en estado fundamental, con cada nota del color de su función.', 'Choose the chord type and the root: the chord is drawn in root position, each note in the color of its role.') : T('Elige el tipo de acorde, la nota fundamental y la posición: el acorde se dibuja en el pentagrama.', 'Choose the chord type, the root and the position: the chord is drawn on the staff.'))) + '</p>' +
       (fijo ? '' : '<div class="tm-xs-grupo" id="' + uid + '_t">' + T('Tipo de acorde', 'Chord type') + '</div><div class="tm-xs-fila" role="group" aria-labelledby="' + uid + '_t">' + botonesTipo + '</div>') +
       '<div class="tm-xs-grupo" id="' + uid + '_r">' + T('Nota fundamental', 'Root note') + '</div><div class="tm-xs-fila" role="group" aria-labelledby="' + uid + '_r">' + botonesRaiz + '</div>' +
-      '<div class="tm-xs-grupo" id="' + uid + '_p">' + T('Posición', 'Position') + '</div><div class="tm-xs-fila" role="group" aria-labelledby="' + uid + '_p">' + botonesPos + '</div>' +
+      (ext ? '' : '<div class="tm-xs-grupo" id="' + uid + '_p">' + T('Posición', 'Position') + '</div><div class="tm-xs-fila" role="group" aria-labelledby="' + uid + '_p">' + botonesPos + '</div>') +
       '<div class="tm-xs-pent" aria-live="polite"><span class="tm-xs-cargando">' + T('Cargando el pentagrama…', 'Loading the staff…') + '</span></div>' +
       '<ul class="tm-xs-chips" aria-label="' + T('Función de cada nota', 'Role of each note') + '"></ul>' +
       '<dl class="tm-xs-datos"></dl>' +
@@ -162,7 +191,7 @@
         '<dt>' + T('Notas (de grave a agudo)', 'Notes (low to high)') + '</dt><dd>' + esc(nombres.join(' – ')) + '</dd>' +
         '<dt>' + T('Intervalos sobre la fundamental', 'Intervals above the root') + '</dt><dd>' + esc(tipo.ints.join(' · ')) + '</dd>' +
         '<dt>' + T('Cifrado americano', 'Chord symbol') + '</dt><dd>' + esc(cif.join(' · ')) + (pos ? ' — ' + esc(T('en esta posición: ', 'in this position: ')) + '<strong>' + esc(primero) + '</strong>' : '') + '</dd>' +
-        '<dt>' + T('Cifrado de bajo', 'Figured bass') + '</dt><dd>' + esc(POSICIONES[pos].nombre) + ': <strong>' + POSICIONES[pos].cifra + '</strong></dd>';
+        (ext ? '' : '<dt>' + T('Cifrado de bajo', 'Figured bass') + '</dt><dd>' + esc(POSICIONES[pos].nombre) + ': <strong>' + POSICIONES[pos].cifra + '</strong></dd>');
       return nombres;
     }
 
@@ -182,8 +211,11 @@
       var tipo = r.tipo, notas = r.notas, nombres = r.nombres;
       var alt = T((triada ? tipo.nombre : 'Acorde de ' + tipo.nombre.toLowerCase()) + ' sobre ' + dec(RAICES[estado.raiz][0], RAICES[estado.raiz][1]) + ', ' + POSICIONES[estado.pos].nombre.toLowerCase() + ', en el pentagrama: ',
         tipo.nombre + (triada ? ' on ' : ' chord on ') + dec(RAICES[estado.raiz][0], RAICES[estado.raiz][1]) + ', ' + POSICIONES[estado.pos].nombre.toLowerCase() + ', on the staff: ') + nombres.join(', ');
-      var fila = { pentagramas: [{ clave: 'sol', compases: [[{ notas: notas.map(function (n) { return { key: n.tecla, color: COLORES[n.rol] }; }), d: 'w' }]] }] };
-      window.tmNotacion.dibujar(pent, fila, { escala: 1.5, separacion: 0.15, noLineal: 0.2, id: uid, alt: alt }).catch(function () {
+      var ev = function (ns) { return ns.length ? { notas: ns.map(function (n) { return { key: n.tecla, color: COLORES[n.rol] }; }), d: 'w' } : { mrest: true }; };
+      var fila = ext
+        ? { llave: true, pentagramas: [{ clave: 'sol', compases: [[ev(notas.filter(function (n) { return n.midi >= 60; }))]] }, { clave: 'fa', compases: [[ev(notas.filter(function (n) { return n.midi < 60; }))]] }] }
+        : { pentagramas: [{ clave: 'sol', compases: [[ev(notas)]] }] };
+      window.tmNotacion.dibujar(pent, fila, ext ? { escala: 1.2, separacion: 0.15, noLineal: 0.2, margenIzq: 60, id: uid, alt: alt } : { escala: 1.5, separacion: 0.15, noLineal: 0.2, id: uid, alt: alt }).catch(function () {
         pent.innerHTML = '<span class="tm-xs-cargando">' + T('No se ha podido dibujar el pentagrama. Notas: ', 'The staff could not be drawn. Notes: ') + esc(nombres.join(', ')) + '</span>';
       });
     }
@@ -211,7 +243,7 @@
       // aunque aún no esté a la vista, los textos y botones ya reflejan el acorde inicial
       if (!fijo) el.querySelectorAll('[data-t]')[estado.tipo].setAttribute('aria-pressed', 'true');
       el.querySelectorAll('[data-r]')[0].setAttribute('aria-pressed', 'true');
-      el.querySelectorAll('[data-p]')[0].setAttribute('aria-pressed', 'true');
+      if (!ext) el.querySelectorAll('[data-p]')[0].setAttribute('aria-pressed', 'true');
       textos(acorde(TIPOS[estado.tipo], 0, 0), TIPOS[estado.tipo], 0, 0);
     } else arrancar();
   }
@@ -224,5 +256,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 
-  if (typeof module === 'object' && module.exports) module.exports = { acorde: acorde, TIPOS: TIPOS7, TIPOS_TRI: TIPOS_TRI, RAICES: RAICES, dec: dec };
+  if (typeof module === 'object' && module.exports) module.exports = { acorde: acorde, TIPOS: TIPOS7, TIPOS_TRI: TIPOS_TRI, TIPOS_EXT: TIPOS_EXT, RAICES: RAICES, dec: dec };
 })();

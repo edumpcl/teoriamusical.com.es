@@ -63,7 +63,7 @@ module.exports = dictionaryPage({
   <li><strong>Csus4</strong>: the 3rd is replaced by the 4th (C–F–G); <strong>Csus2</strong> replaces it with the 2nd (C–D–G). A plain <strong>Csus</strong> usually means sus4. In classical music the sus4 comes from the <a href="/diccionario-musical/notas-extranas/retardo/">4-3 suspension</a>: the 4th was a non-chord tone that resolved down to the 3rd.</li>
   <li><strong>C6</strong>: a major chord with an added 6th (C–E–G–A).</li>
   <li><strong>Cadd9</strong>: a major chord with an added 9th and no 7th (C–E–G–D).</li>
-  <li><strong>C9, C11, C13</strong>: dominant seventh chords with higher extensions. C9 includes the 7th (C–E–G–B♭–D), unlike add9. With maj or m in front (Cmaj9, Cm9), the 7th is major or minor accordingly.</li>
+  <li><strong>C9, C11, C13</strong>: dominant seventh chords with higher extensions. C9 includes the 7th (C–E–G–B♭–D), unlike add9. With maj or m in front (Cmaj9, Cm9), the 7th is major or minor accordingly. See <a href="/diccionario-musical/acordes/acorde-de-novena-de-dominante/">dominant ninth chord</a> and <a href="/diccionario-musical/acordes/acordes-extendidos/">extended chords</a>.</li>
   <li><strong>C5</strong> (<em>power chord</em>): only the root and the 5th, <strong>with no 3rd</strong> (C–G). Without a 3rd it is neither major nor minor; it is the signature chord of rock and distorted electric guitar.</li>
 </ul>
 <figure class="tm-staff"><img src="/assets/img/notacion/acordes/acorde-c5.svg" width="200" height="122" alt="C5 power chord on the staff: C and G, no third" loading="lazy" decoding="async"><figcaption>C5: only the root and the 5th (C–G).</figcaption></figure>

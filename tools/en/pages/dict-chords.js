@@ -75,6 +75,20 @@ module.exports = dictionaryPage({
   </a>
 </div>
 
+<h3>Ninth, eleventh and thirteenth chords</h3>
+<div class="tm-grid-diccionario tm-grid-diccionario--fill">
+  <a href="/diccionario-musical/acordes/acorde-de-novena-de-dominante/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">9</div>
+    <div class="tm-card-dic-titulo">Dominant Ninth</div>
+    <div class="tm-card-dic-desc">The dominant seventh with a ninth on top (V9): major and minor ninth, and how it resolves.</div>
+  </a>
+  <a href="/diccionario-musical/acordes/acordes-extendidos/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">13</div>
+    <div class="tm-card-dic-titulo">Extended Chords</div>
+    <div class="tm-card-dic-desc">Eleventh and thirteenth chords, in classical harmony and in lead-sheet symbols.</div>
+  </a>
+</div>
+
 <h2 id="h-symbols">Intervals and symbols for each chord type</h2>
 
 <p>The table below sums up the intervals and the usual symbols of the chords studied in this section. Lead-sheet chord symbols (letter names) are used in jazz and popular music; Roman numerals are used in harmonic analysis.</p>
@@ -87,13 +101,15 @@ module.exports = dictionaryPage({
     <tr><th>Chord</th><th>Intervals above the root</th><th>Lead-sheet symbol</th><th>Roman numeral (in C)</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Major triad</strong></td><td>Major 3rd + perfect 5th</td><td>C</td><td>I</td></tr>
-    <tr><td><strong>Minor triad</strong></td><td>Minor 3rd + perfect 5th</td><td>Cm / C-</td><td>i</td></tr>
-    <tr><td><strong>Augmented triad</strong></td><td>Major 3rd + augmented 5th</td><td>C+ / Caug</td><td>III+ (in A minor)</td></tr>
-    <tr><td><strong>Diminished triad</strong></td><td>Minor 3rd + diminished 5th</td><td>C° / Cdim</td><td>vii°</td></tr>
-    <tr><td><strong>Dominant seventh</strong></td><td>Major 3rd + perfect 5th + minor 7th</td><td>G7</td><td>V7</td></tr>
-    <tr><td><strong>Leading-tone seventh</strong> (half-diminished, viiø7)</td><td>Minor 3rd + diminished 5th + minor 7th</td><td>Bø / Bm7♭5</td><td>viiø7</td></tr>
-    <tr><td><strong>Diminished seventh</strong> (vii°7)</td><td>Minor 3rd + diminished 5th + diminished 7th</td><td>G♯° / G♯dim7</td><td>vii°7</td></tr>
+    <tr><td><strong><a href="/diccionario-musical/acordes/acorde-perfecto-mayor/">Major triad</a></strong></td><td>Major 3rd + perfect 5th</td><td>C</td><td>I</td></tr>
+    <tr><td><strong><a href="/diccionario-musical/acordes/acorde-perfecto-menor/">Minor triad</a></strong></td><td>Minor 3rd + perfect 5th</td><td>Cm / C-</td><td>i</td></tr>
+    <tr><td><strong><a href="/diccionario-musical/acordes/acorde-aumentado/">Augmented triad</a></strong></td><td>Major 3rd + augmented 5th</td><td>C+ / Caug</td><td>III+ (in A minor)</td></tr>
+    <tr><td><strong><a href="/diccionario-musical/acordes/acorde-disminuido/">Diminished triad</a></strong></td><td>Minor 3rd + diminished 5th</td><td>C° / Cdim</td><td>vii°</td></tr>
+    <tr><td><strong><a href="/diccionario-musical/acordes/acorde-de-septima-de-dominante/">Dominant seventh</a></strong></td><td>Major 3rd + perfect 5th + minor 7th</td><td>G7</td><td>V7</td></tr>
+    <tr><td><strong><a href="/diccionario-musical/acordes/acorde-de-septima-de-sensible/">Leading-tone seventh</a></strong> (half-diminished, viiø7)</td><td>Minor 3rd + diminished 5th + minor 7th</td><td>Bø / Bm7♭5</td><td>viiø7</td></tr>
+    <tr><td><strong><a href="/diccionario-musical/acordes/acorde-de-septima-disminuida/">Diminished seventh</a></strong> (vii°7)</td><td>Minor 3rd + diminished 5th + diminished 7th</td><td>G♯° / G♯dim7</td><td>vii°7</td></tr>
+    <tr><td><strong><a href="/diccionario-musical/acordes/acorde-de-novena-de-dominante/">Dominant ninth</a></strong> (V9)</td><td>Major 3rd + perfect 5th + minor 7th + major 9th</td><td>G9</td><td>V9</td></tr>
+    <tr><td><strong><a href="/diccionario-musical/acordes/acordes-extendidos/">Dominant thirteenth</a></strong> (V13)</td><td>Major 3rd + minor 7th + major 13th (5th, 9th and 11th omitted)</td><td>G13</td><td>V13</td></tr>
   </tbody>
 </table>
 </div>

@@ -18,8 +18,8 @@
   </url>
 
   <!-- Acordes -->
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/</loc><lastmod>2026-06-11</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/acordes-de-septima/</loc><lastmod>2026-11-24</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/acordes-de-septima/</loc><lastmod>2026-12-11</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes/septima-dominante.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes/septima-mayor.svg</image:loc></image:image>
@@ -108,7 +108,7 @@
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes/septima-menor.svg</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/acorde-de-septima-de-dominante/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/acorde-de-septima-de-dominante/</loc><lastmod>2026-12-11</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes-septimas/dom-fundamental-acorde.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes-septimas/dom-fundamental-par1.svg</image:loc></image:image>
@@ -143,7 +143,7 @@
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes-septimas/dom-3a-cifrado-3.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes-septimas/dom-3a-cifrado-4.svg</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/acorde-de-septima-de-sensible/</loc><lastmod>2026-11-24</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/acorde-de-septima-de-sensible/</loc><lastmod>2026-12-11</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes-septimas/sen-fundamental-acorde.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes-septimas/sen-fundamental-par1.svg</image:loc></image:image>
@@ -178,7 +178,9 @@
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes-septimas/sen-3a-cifrado-3.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes-septimas/sen-3a-cifrado-4.svg</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/acorde-de-septima-disminuida/</loc><lastmod>2026-11-24</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/acorde-de-septima-disminuida/</loc><lastmod>2026-12-11</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/acorde-de-novena-de-dominante/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/acordes/acordes-extendidos/</loc><lastmod>2026-12-11</lastmod></url>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes-septimas/dis-fundamental-acorde.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes-septimas/dis-fundamental-par1.svg</image:loc></image:image>
@@ -900,7 +902,7 @@
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/intervalos/movimiento-conjunto.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/intervalos/movimiento-disjunto.svg</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/intervalos/intervalos-simples-y-compuestos/</loc><lastmod>2026-06-12</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/intervalos/intervalos-simples-y-compuestos/</loc><lastmod>2026-12-11</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/intervalos/intervalo-simple.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/intervalos/intervalo-compuesto.svg</image:loc></image:image>
@@ -1705,7 +1707,7 @@
 
   <!-- ── BLOG ── -->
   <url><loc>https://www.teoriamusical.com.es/blog/</loc><lastmod>2026-06-17</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/blog/como-leer-cifrado-de-acordes/</loc><lastmod>2026-06-17</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/blog/como-leer-cifrado-de-acordes/</loc><lastmod>2026-12-11</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes/blog-triada-mayor.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes/blog-triada-menor.svg</image:loc></image:image>
@@ -2309,7 +2311,7 @@
 <url><loc>https://www.teoriamusical.com.es/diccionario-musical/funciones-tonales/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/diccionario-musical/modulacion/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/ejercicios/funciones-tonales/</loc><lastmod>2026-11-25</lastmod></url>
-<url><loc>https://www.teoriamusical.com.es/ejercicios/cifrado-romano/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://www.teoriamusical.com.es/ejercicios/cifrado-romano/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/diccionario-musical/efectos-de-ejecucion/glissando/</loc><lastmod>2026-10-19</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/diccionario-musical/efectos-de-ejecucion/portamento/</loc><lastmod>2026-10-19</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/diccionario-musical/efectos-de-ejecucion/arpegiado/</loc><lastmod>2026-10-19</lastmod></url>
@@ -2323,7 +2325,7 @@
 <url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-extranas/nota-de-paso/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-extranas/floreo/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-extranas/apoyatura/</loc><lastmod>2026-12-09</lastmod></url>
-<url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-extranas/retardo/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-extranas/retardo/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-extranas/anticipacion/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-extranas/escapada/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-extranas/nota-pedal/</loc><lastmod>2026-12-09</lastmod></url>

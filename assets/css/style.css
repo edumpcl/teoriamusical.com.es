@@ -491,6 +491,8 @@ figure.tm-staff img { display: inline-block; }
   display: grid; gap: 1.25rem;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
+/* pocas tarjetas: mismo ancho que en las filas completas, sin estirarse */
+.tm-grid-diccionario--fill { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .tm-card-dic {
   position: relative;
   display: flex; flex-direction: column; gap: .4rem;
@@ -1453,3 +1455,11 @@ figure.tm-ac-fig .tm-ac-score img{display:block;max-width:100%;height:auto}
 .tm-eac-marcador{font-weight:700;margin:10px 0 0}
 @media(max-width:520px){.tm-eac{padding:16px}}
 .tm-ac-cif.tm-ac-suelto{position:static;transform:none;padding:0;vertical-align:middle}
+
+/* Cifrado romano del sitio (número en mayúscula y cifras apiladas) fuera del ejercicio; las mismas reglas que inyecta cifrado-romano-engine.js */
+.tm-cr-rom{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.4rem;line-height:1;vertical-align:middle;}
+.tm-cr-fig{display:inline-flex;flex-direction:column;align-items:center;line-height:1.02;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:.95rem;margin-left:.35em;vertical-align:middle;}
+.tm-cr-fig i{position:absolute;right:100%;font-style:normal;padding-right:.04em;}
+.tm-cr-fig > span{position:relative;display:block;padding:0 .12em;min-width:.7em;text-align:center;}
+.tm-cr-t::after{content:"";position:absolute;left:-.05em;right:-.05em;top:50%;border-top:.1em solid currentColor;transform:rotate(-38deg);}
+.tm-cifra-celda{white-space:nowrap;}.tm-cifra-celda .tm-cr-rom{font-size:1.1rem;}.tm-cifra-celda .tm-cr-fig{font-size:.8rem;}.tm-cifra-celda small{margin-left:.4em;color:var(--text-muted);}

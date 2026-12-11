@@ -39,6 +39,7 @@ module.exports = dictionaryPage({
 </table></div>
 
 <p>The same chord can be built on other degrees so that it acts as their dominant: in C major, D – F♯ – A – C is the dominant of G. These are <a href="/diccionario-musical/armonia-avanzada/dominantes-secundarias/">secondary dominants</a> (V7/V, V7/ii…), and they resolve just like V7: the third rises and the seventh falls.</p>
+<p>Add another third on top of the seventh and the chord has five notes: the <a href="/diccionario-musical/acordes/acorde-de-novena-de-dominante/">dominant ninth chord</a> (V9), which resolves the same way, with the ninth also falling by step.</p>
 
 <h2>Explore the dominant seventh chord on any note</h2>
 <p>Choose the root and the position to see how it is written on the staff: each note has the color of its function (root, 3rd, 5th and 7th) and you can hear it as a block chord or as an arpeggio.</p>

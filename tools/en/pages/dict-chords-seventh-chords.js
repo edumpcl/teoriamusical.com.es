@@ -48,6 +48,7 @@ module.exports = dictionaryPage({
 
 <h3>5. Diminished seventh (C°7)</h3>
 <p>A diminished triad with a diminished seventh. It is <strong>symmetrical</strong> (all minor thirds) and the most tense of all; it is widely used as a passing chord and to modulate. You will find how it works and its inversions on the page about the <a href="/diccionario-musical/acordes/acorde-de-septima-disminuida/">diminished seventh chord</a>.</p>
+<p>Keep stacking thirds above the seventh and you get the <a href="/diccionario-musical/acordes/acorde-de-novena-de-dominante/">dominant ninth</a> and the <a href="/diccionario-musical/acordes/acordes-extendidos/">extended chords</a> (eleventh and thirteenth).</p>
 <figure class="tm-staff"><img src="/assets/img/notacion/acordes/septima-disminuida.svg" width="220" height="122" alt="Diminished seventh chord on C on the staff: C, E flat, G flat, B double flat" loading="lazy" decoding="async"><figcaption>Diminished seventh: C E♭ G♭ B𝄫 (C°7).</figcaption></figure>
 
 <h2>The five seventh chords on the staff, note by note</h2>

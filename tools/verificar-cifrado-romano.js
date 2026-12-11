@@ -104,6 +104,37 @@ for (const t of E.TONALIDADES) {
   }
 }
 
+// ---- 2b) novena de dominante (nivel 6): V9 en estado fundamental en todas las tonalidades
+for (const t of E.TONALIDADES) {
+  const semis = t.modo === 'M' ? SEMI_MAYOR : SEMI_MENOR_ARM, tpc = tonicaPc(t);
+  const it = E.generarUno({ nivel: 6, tonalidad: t.id, novena: true }, E.mulberry32(9));
+  items++;
+  const etq = `${t.id} V9`;
+  const pcs = [0, 2, 4, 6, 8].map((k) => (tpc + semis[(4 + k) % 7]) % 12);
+  const reales = it.notas.map((n) => ((NATURAL[LET[n.letra]] + n.alt) % 12 + 12) % 12);
+  ok(reales.join() === pcs.join(), `${etq}: notas ${reales} ≠ ${pcs}`);
+  const novenaSemis = ((pcs[4] - pcs[0]) % 12 + 12) % 12;
+  ok(novenaSemis === (t.modo === 'M' ? 2 : 1), `${etq}: la novena debe ser mayor en mayor y menor en menor (${novenaSemis})`);
+  ok(((pcs[1] - pcs[0]) % 12 + 12) % 12 === 4 && ((pcs[3] - pcs[0]) % 12 + 12) % 12 === 10, `${etq}: tercera mayor y séptima menor`);
+  ok(pcs[1] === (tpc + 11) % 12, `${etq}: la tercera es la sensible`);
+  const l0 = (t.tonica + 4) % 7;
+  ok(it.notas.map((n) => n.letra).join() === [0, 2, 4, 6, 8].map((k) => (l0 + k) % 7).join(), `${etq}: letras (terceras apiladas)`);
+  ok(it.calidad === (t.modo === 'M' ? 'D9' : 'D9m'), `${etq}: calidad ${it.calidad}`);
+  const pasos = it.notas.map((n) => n.paso);
+  ok(pasos.every((p, i) => i === 0 || p > pasos[i - 1]) && pasos[0] >= 27 && pasos[0] <= 33 && pasos[4] <= 41, `${etq}: registro ${pasos}`);
+  ok(E.cifTexto(it.cif) === 'V 9/7/+', `${etq}: cifrado ${E.cifTexto(it.cif)}`);
+  for (let sd = 1; sd <= 3; sd++) {
+    const ops = E.alternativas(it, E.mulberry32(sd), 6), textos = ops.map((o) => o.t);
+    ok(new Set(textos).size === textos.length && ops.filter((o) => o.ok).length === 1 && ops.length >= 4, `${etq}: alternativas ${textos}`);
+  }
+  // en el nivel 6, las séptimas llevan el V9 entre las opciones (para distinguirlos)
+  for (const g of [5, 7]) {
+    const s7 = E.generarUno({ nivel: 6, tonalidad: t.id, grado: g, septima: true, inversion: 0, novena: false }, E.mulberry32(g));
+    const ops = E.alternativas(s7, E.mulberry32(g), 6);
+    ok(!s7.novena && ops.some((o) => o.t === 'V 9/7/+') && ops.filter((o) => o.ok).length === 1, `${t.id} nivel 6, ${g}7: falta el V9 entre las opciones o hay más de una correcta`);
+  }
+}
+
 // ---- 3) casos concretos conocidos (por nombre de nota sin octava) y cifra
 function caso(tid, g, sept, inv) { return E.generarUno({ nivel: 5, tonalidad: tid, grado: g, septima: sept, inversion: inv }, E.mulberry32(1)); }
 const sinOct = (it) => it.notas.map((n) => E.notaClave(n).split('/')[0]).join(' ');
@@ -128,11 +159,13 @@ for (const [tid, g, s, inv, notasEsp, cifEsp, txt] of conocidos) {
 }
 
 // ---- 4) lotes por nivel
+let novenasN6 = 0;
 for (const lv of E.NIVELES) {
   for (let semilla = 1; semilla <= 60; semilla++) {
     const lote = E.generarLote({ nivel: lv.n, n: 6 }, semilla);
     ok(lote.length === 6, `nivel ${lv.n} semilla ${semilla}: ${lote.length} preguntas`);
-    const claves = lote.map((x) => `${x.tonalidad}|${x.grado}|${x.septima}|${x.inversion}`);
+    const claves = lote.map((x) => `${x.tonalidad}|${x.grado}|${x.septima}|${x.inversion}|${!!x.novena}`);
+    if (lv.n === 6) novenasN6 += lote.filter((x) => x.novena).length;
     ok(new Set(claves).size === claves.length, `nivel ${lv.n}: acordes repetidos`);
     lote.forEach((x, i) => {
       if (i) ok(x.tonalidad !== lote[i - 1].tonalidad, `nivel ${lv.n}: tonalidad repetida seguida`);
@@ -141,9 +174,12 @@ for (const lv of E.NIVELES) {
       if (lv.n === 3 || lv.n === 4) ok(x.septima, `nivel ${lv.n}: debe ser séptima`);
       ok(x.grado !== 3, `el III grado no se pregunta`);
       if (x.septima) ok(x.grado === 5 || x.grado === 7, `séptimas: solo V7 y VII7`);
+      if (x.novena) ok(lv.n === 6 && x.grado === 5 && x.inversion === 0, `novena fuera del nivel 6 o invertida`);
+      if (lv.n === 6) ok(x.septima && x.inversion === 0, `nivel 6: solo V9, V7 y VII7 en estado fundamental`);
     });
   }
 }
 
+ok(novenasN6 > 90 && novenasN6 < 270, `nivel 6: ${novenasN6} novenas en 360 preguntas (deberían ser cerca de la mitad)`);
 console.log(`\n${items} acordes comprobados (todas las tonalidades × grados × inversiones) · ${comprobaciones} comprobaciones · ${fallos} fallos`);
 process.exit(fallos ? 1 : 0);

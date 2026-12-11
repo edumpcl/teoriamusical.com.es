@@ -11,6 +11,10 @@
         sexta aumentada se abre a la octava, la nota rebajada de la napolitana baja.
      4. Las notas pintadas como cromáticas son exactamente las que no son de la tonalidad; los gemelos son diatónicos.
      5. La alteración del cifrado ({3}) es la que lleva la tercera sobre el bajo.
+     6. Novena y trecena de dominante (V9, V♭9, V13): fundamental en el bajo, solo notas del acorde bien escritas (3.ª mayor, 7.ª menor,
+        9.ª mayor o menor según el modo y el cifrado, 13.ª mayor), la novena o la trecena por encima de la sensible y a más de una
+        novena del bajo; resoluciones (al I: sensible sube, séptima y novena bajan por grado, la trecena baja una tercera o se
+        mantiene; al V7: la novena baja a la fundamental); se pintan la novena o la trecena y las notas ajenas a la tonalidad.
    Uso: node tools/verificar-armonia-cromatica.js [--sabotaje] */
 const AC = require('../assets/js/armonia-cromatica-datos.js');
 
@@ -86,7 +90,37 @@ function revisa(pl, t, sab) {
   if (!es || !en) return;
   if (sab) sab(es, en);
   const A = es.acordes, V = A.map((a) => a.notas.map((n) => parse(n.key)));
+  const destDe = {};   // índice de acorde → índices de voz de la novena o la trecena
   A.forEach((a, i) => {
+    const cifEn = en.acordes[i].cif, fEn = cifEn.f.map((x) => x.t);
+    if (cifEn.r === 'V' && !cifEn.s && fEn.some((x) => /9|13/.test(x))) {   // 6. novena y trecena de dominante
+      const nom = `${id}, acorde ${i + 1} (${AC.cifTexto(cifEn)})`, xs = V[i];
+      const rPc = mod(tonicaPc(t) + 7), rL = mod(LET.indexOf(t.letra) + 4, 7);
+      const trece = fEn.includes('13'), nov9 = fEn.includes('♭9') || t.modo === 'm' ? 1 : 2;
+      const ROL = { 0: 0, 2: 4, 4: 7, 6: 10 }; if (trece) ROL[5] = 9; else ROL[1] = nov9;
+      ok(mod(xs[0].midi - rPc) === 0 && LET.indexOf(xs[0].l) === rL, `${nom}: la fundamental de la dominante no está en el bajo`);
+      const rol = xs.map((x) => { const st = mod(LET.indexOf(x.l) - rL, 7); return ROL[st] !== undefined && mod(x.midi - rPc) === ROL[st] ? st : -1; });
+      ok(rol.every((r) => r >= 0), `${nom}: hay notas que no son del acorde o están mal escritas (${xs.map((x) => x.l + x.a).join(' ')})`);
+      const ext = trece ? 5 : 1;
+      [0, 2, 6, ext].forEach((r) => ok(rol.includes(r), `${nom}: falta la nota ${{ 0: 'fundamental', 2: 'tercera', 6: 'séptima', 1: 'novena', 5: 'trecena' }[r]}`));
+      const iE = rol.indexOf(ext), i3 = rol.indexOf(2);
+      if (iE >= 0 && i3 >= 0) ok(xs[iE].midi > xs[i3].midi && xs[iE].midi - xs[0].midi >= 13, `${nom}: la ${trece ? 'trecena' : 'novena'} no está por encima de la sensible a distancia de novena`);
+      destDe[i] = [iE];
+      const sig = V[i + 1], cifSig = en.acordes[i + 1] && en.acordes[i + 1].cif;
+      if (sig) {
+        const aV7 = cifSig.r === 'V' && cifSig.f.length && cifSig.f[0].t === '7';
+        rol.forEach((r, v) => { const x = xs[v], y = sig[v];
+          if (aV7) { if (r === 1) ok(y.paso === x.paso - 1 && mod(y.midi - rPc) === 0, `${nom}: la novena no baja a la fundamental`); return; }
+          if (r === 2) ok(y.midi === x.midi + 1 && y.paso === x.paso + 1, `${nom}: la sensible no sube a la tónica`);
+          if (r === 6 || r === 1) ok(y.paso === x.paso - 1 && x.midi - y.midi <= 2, `${nom}: la ${r === 6 ? 'séptima' : 'novena'} no baja por grado`);
+          if (r === 5) ok(y.midi === x.midi || (y.paso === x.paso - 2 && x.midi - y.midi <= 4), `${nom}: la trecena ni baja una tercera ni se mantiene`);
+        });
+        if (!aV7) ok(mod(sig[0].midi - tonicaPc(t)) === 0, `${nom}: no resuelve en la tónica`);
+      }
+    }
+  });
+  A.forEach((a, i) => {
+    if (destDe[i]) { revisaComun(a, i); return; }
     const an = analiza(a.notas.map((n) => n.key));
     const exp = esperado(t, en.acordes[i].cif, i);
     const nom = `${id}, acorde ${i + 1} (${AC.cifTexto(en.acordes[i].cif)})`;
@@ -133,8 +167,13 @@ function revisa(pl, t, sab) {
         if (sig && sig.raizPc === tonicaPc(t)) V[i].forEach((x, v) => { if (mod(x.midi - tonicaPc(t)) === 11) ok(V[i + 1][v].midi === x.midi + 1, `${nom}: la sensible no sube a la tónica`); });
       }
     }
-    // 4. pintadas = no diatónicas
-    a.notas.forEach((n) => ok(n.crom === !diatonicaPropia(t, parse(n.key)), `${nom}: ${n.key} ${n.crom ? 'pintada y es' : 'sin pintar y no es'} de la tonalidad`));
+    revisaComun(a, i);
+  });
+  function revisaComun(a, i) {
+    const nom = `${id}, acorde ${i + 1} (${AC.cifTexto(en.acordes[i].cif)})`;
+    // 4. pintadas = no diatónicas (y la novena o la trecena de la dominante)
+    a.notas.forEach((n, v) => { const d = !!destDe[i] && destDe[i].includes(v);
+      ok(n.crom === (d || !diatonicaPropia(t, parse(n.key))), `${nom}: ${n.key} ${n.crom ? 'pintada sin motivo' : 'sin pintar'}`); });
     if (a.crom && !a.sinCrom) ok(a.notas.some((n) => n.crom), `${nom}: el acorde cromático no tiene ninguna nota cromática`);
     if (a.gemelo) ok(a.gemelo.notas.every((n) => diatonicaPropia(t, parse(n.key))), `${nom}: el gemelo no es diatónico`);
     // 5. alteración del cifrado
@@ -147,7 +186,7 @@ function revisa(pl, t, sab) {
     v.forEach((x, k) => ok(x.midi >= R[k][0] && x.midi <= R[k][1], `${nom}: voz ${k} fuera de tesitura (${x.l}${x.o})`));
     ok(v[0].midi < v[1].midi && v[1].midi < v[2].midi && v[2].midi < v[3].midi, `${nom}: voces cruzadas`);
     ok(v[3].midi - v[2].midi <= 12 && v[2].midi - v[1].midi <= 12, `${nom}: más de una octava entre voces superiores`);
-  });
+  }
   // 2-3. enlaces
   for (let i = 1; i < V.length; i++) {
     const p = V[i - 1], q = V[i], nom = `${id}, enlace ${i}→${i + 1}`;
@@ -184,6 +223,10 @@ if (!sabotaje) {
     ['sexta alemana directa al V (quintas paralelas)', 'Al6', 'cm', (es, en) => { es.acordes[3] = es.acordes[4]; en.acordes[3] = en.acordes[4]; }],
     ['nota cromática sin pintar', 'iv', 'C', (es) => { es.acordes[2].notas[3].crom = false; }],
     ['alteración del cifrado equivocada', 'iv', 'E', (es) => { es.acordes[2].cif.f[0].t = '♭'; }],
+    ['novena por debajo de la sensible', 'V9-M', 'C', cambia(2, 3, 'a/3')],
+    ['novena mayor en modo menor (La en vez de La♭)', 'V9-m', 'cm', cambia(2, 3, 'a/4')],
+    ['la novena no baja (se mantiene)', 'V9-M', 'C', cambia(3, 3, 'a/4')],
+    ['novena sin pintar', 'V9-M', 'G', (es) => { es.acordes[2].notas.find((n) => n.dest).crom = false; }],
   ];
   let mal = 0;
   for (const [desc, id, ton, f] of pruebas) {

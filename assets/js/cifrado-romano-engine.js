@@ -4,8 +4,9 @@
      · IDENTIFICAR: se ve un acorde escrito (con la armadura y el nombre de la tonalidad) y se elige su cifrado.
      · CONSTRUIR:   se da la tonalidad y el cifrado y se escribe el acorde en el pentagrama (la nota del bajo viene dada).
 
-   Cinco niveles, por tipo de acorde: 1 tríadas en estado fundamental · 2 tríadas invertidas · 3 séptimas en estado fundamental ·
-   4 séptimas invertidas · 5 todo mezclado.
+   Seis niveles, por tipo de acorde: 1 tríadas en estado fundamental · 2 tríadas invertidas · 3 séptimas en estado fundamental ·
+   4 séptimas invertidas · 5 todo mezclado · 6 novena de dominante (V9 en estado fundamental: novena mayor en modo mayor, menor en
+   modo menor; cifrado 9/7/+, completo, con sus cinco notas).
 
    EL CIFRADO es el del sitio (páginas de acordes tríadas y de séptimas; datos en tools/notacion/datos/acordes-septimas.js):
      · El número romano indica el GRADO y se escribe SIEMPRE en mayúscula: la calidad del acorde no se marca con mayúsculas o minúsculas.
@@ -84,13 +85,14 @@
 
   var CALIDADES_TRIADA = { '4,7': 'M', '3,7': 'm', '3,6': 'd', '4,8': 'a' };
   var CALIDADES_SEPTIMA = { '4,7,10': 'D7', '3,7,10': 'm7', '3,6,10': 'ø7', '3,6,9': 'o7', '4,7,11': 'M7' };
+  var CALIDADES_NOVENA = { '4,7,10,2': 'D9', '4,7,10,1': 'D9m' };   // novena de dominante: novena mayor o menor
 
-  function acordeEn(tonal, g, septima) {
-    var gs = [g, g + 2, g + 4].concat(septima ? [g + 6] : []).map(function (x) { return grado(tonal, ((x - 1) % 7) + 1); });
+  function acordeEn(tonal, g, septima, novena) {
+    var gs = [g, g + 2, g + 4].concat(septima || novena ? [g + 6] : [], novena ? [g + 8] : []).map(function (x) { return grado(tonal, ((x - 1) % 7) + 1); });
     var r = gs[0].pc;
     var sem = gs.slice(1).map(function (n) { return ((n.pc - r) % 12 + 12) % 12; });
-    var cal = (septima ? CALIDADES_SEPTIMA : CALIDADES_TRIADA)[sem.join(',')];
-    return { grado: g, septima: !!septima, notas: gs, calidad: cal, tonal: tonal };
+    var cal = (novena ? CALIDADES_NOVENA : septima ? CALIDADES_SEPTIMA : CALIDADES_TRIADA)[sem.join(',')];
+    return { grado: g, septima: !!(septima || novena), novena: !!novena, notas: gs, calidad: cal, tonal: tonal };
   }
 
   /* ---------------------------------------------------------- Cifrado */
@@ -118,8 +120,9 @@
   }
 
   /* Cifrado: { num: 'V', fig: [{ t:'7' }, { t:'+' }] } (las cifras de arriba abajo) */
+  var CIFRAS_NOVENA = [F('9'), F('7'), F('+')];   // en menor la novena es la del 6.º grado, que ya lleva la armadura: sin alteración
   function cifrado(ac, inv) {
-    var fig = ac.septima ? CIFRAS_SEPTIMA[ac.calidad][inv] : cifrasTriada(ac, inv);
+    var fig = ac.novena ? CIFRAS_NOVENA : ac.septima ? CIFRAS_SEPTIMA[ac.calidad][inv] : cifrasTriada(ac, inv);
     return { num: ROMANOS[ac.grado - 1], fig: fig.map(function (f) { return f.tachado ? { t: f.t, tachado: true } : { t: f.t }; }) };
   }
   function figTexto(f) { return f.tachado ? f.t + '̸' : f.t; }
@@ -143,7 +146,8 @@
     { n: 2, t: T('Tríadas invertidas', 'Inverted triads'), d: T('Primera inversión (6) y segunda inversión (6/4)', 'First inversion (6) and second inversion (6/4)'), sept: false, trias: true, invs: [1, 2] },
     { n: 3, t: T('Séptimas en estado fundamental', 'Seventh chords in root position'), d: T('Séptima de dominante (V7) y de sensible o disminuida (VII7)', 'Dominant seventh (V7) and leading-tone or diminished seventh (VII7)'), sept: true, trias: false, invs: [0] },
     { n: 4, t: T('Séptimas invertidas', 'Inverted seventh chords'), d: T('Primera, segunda y tercera inversión', 'First, second and third inversion'), sept: true, trias: false, invs: [1, 2, 3] },
-    { n: 5, t: T('Todo mezclado', 'Everything mixed'), d: T('Tríadas y séptimas, en todas las posiciones', 'Triads and seventh chords, in every position'), sept: true, trias: true, invs: [0, 1, 2, 3] }
+    { n: 5, t: T('Todo mezclado', 'Everything mixed'), d: T('Tríadas y séptimas, en todas las posiciones', 'Triads and seventh chords, in every position'), sept: true, trias: true, invs: [0, 1, 2, 3] },
+    { n: 6, t: T('Novena de dominante', 'Dominant ninth'), d: T('El V9 en estado fundamental, mezclado con el V7 y el VII7: hay que distinguirlos', 'V9 in root position, mixed with V7 and VII7: tell them apart'), sept: true, trias: false, novena: true, invs: [0] }
   ];
   function nivel(n) { return NIVELES.filter(function (x) { return x.n === n; })[0]; }
 
@@ -174,6 +178,10 @@
   function generarUno(o, rnd) {
     var A = azar(rnd), lv = nivel(o.nivel || 1);
     var tonal = o.tonalidad ? tonalidad(o.tonalidad) : A.uno(TONALIDADES);
+    if (o.novena || (lv.novena && o.novena === undefined && rnd() < 0.5)) {   // nivel 6: la mitad, novenas; el resto, V7 y VII7
+      var acN = acordeEn(tonal, 5, false, true);
+      return { nivel: lv.n, tonalidad: tonal.id, grado: 5, septima: true, novena: true, inversion: 0, calidad: acN.calidad, cif: cifrado(acN, 0), notas: colocar(acN, 0), acorde: acN };
+    }
     var sept = o.septima !== undefined ? !!o.septima : (lv.sept && lv.trias ? rnd() < 0.5 : lv.sept);
     var gs = (sept ? SEPTIMAS_GRADOS : TRIADAS_GRADOS)[tonal.modo];
     var g = o.grado || A.uno(gs);
@@ -184,7 +192,7 @@
     return { nivel: lv.n, tonalidad: tonal.id, grado: g, septima: sept, inversion: inv, calidad: ac.calidad, cif: cifrado(ac, inv), notas: notas, acorde: ac };
   }
 
-  function clave(it) { return it.tonalidad + '|' + it.grado + '|' + it.septima + '|' + it.inversion; }
+  function clave(it) { return it.tonalidad + '|' + it.grado + '|' + it.septima + '|' + it.inversion + (it.novena ? '|9' : ''); }
 
   function generarLote(o, semilla) {
     var rnd = mulberry32(semilla === undefined ? Math.floor(Math.random() * 4294967296) : semilla);
@@ -204,6 +212,14 @@
     var A = azar(rnd), lv = nivel(it.nivel), tonal = tonalidad(it.tonalidad);
     var correcto = cifTexto(it.cif), pool = [];
     function add(cf, tipo) { var t = cifTexto(cf); if (t !== correcto) pool.push({ cf: cf, t: t, tipo: tipo }); }
+    if (it.novena) {   // la novena: sin la novena, sin la sensible, sin la séptima, el VII7 (la novena sin fundamental) o la novena sola
+      [[F('7'), F('+')], [F('9'), F('7')], [F('9'), F('+')], [F('9')]].forEach(function (fs_) { add({ num: 'V', fig: fs_ }, 'cifra'); });
+      add(cifrado(acordeEn(tonal, 7, true), 0), 'grado');
+      add(cifrado(acordeEn(tonal, 5, true), 0), 'grado');
+      var vistosN = {}; pool = pool.filter(function (p) { if (vistosN[p.t]) return false; vistosN[p.t] = 1; return true; });
+      var An = azar(rnd), opsN = An.barajar(pool).slice(0, Math.min(max || 6, pool.length + 1) - 1);
+      return An.barajar([{ cf: it.cif, t: correcto, ok: true }].concat(opsN.map(function (p) { return { cf: p.cf, t: p.t, ok: false }; })));
+    }
     lv.invs.forEach(function (i) {
       if (i === it.inversion || (!it.septima && i === 3)) return;
       add(cifrado(acordeEn(tonal, it.grado, it.septima), i), 'inv');
@@ -224,6 +240,7 @@
     c.fig.forEach(function (f, i) { if (f.tachado) add({ num: c.num, fig: limpia(c.fig.map(function (g, j) { return j === i ? { t: g.t } : g; })) }, 'cifra'); });
     var gs = (it.septima ? SEPTIMAS_GRADOS : TRIADAS_GRADOS)[tonal.modo];
     gs.forEach(function (g) { if (g !== it.grado) add(cifrado(acordeEn(tonal, g, it.septima), it.inversion), 'grado'); });
+    if (lv.novena && it.inversion === 0) add(cifrado(acordeEn(tonal, 5, false, true), 0), 'inv');   // en el nivel de la novena, el V9 siempre entre las opciones
     var vistos = {}; pool = pool.filter(function (p) { if (vistos[p.t]) return false; vistos[p.t] = 1; return true; });
     var elegidas = [];
     ['inv', 'cifra', 'grado'].forEach(function (tp) { A.barajar(pool.filter(function (p) { return p.tipo === tp; })).forEach(function (p) { elegidas.push(p); }); });
@@ -239,7 +256,8 @@
   var CALIDAD_TXT = {
     M: T('tríada mayor', 'major triad'), m: T('tríada menor', 'minor triad'), d: T('tríada disminuida', 'diminished triad'), a: T('tríada aumentada', 'augmented triad'),
     D7: T('séptima de dominante', 'dominant seventh'), m7: T('séptima menor', 'minor seventh'), 'ø7': T('séptima de sensible (semidisminuida)', 'leading-tone (half-diminished) seventh'),
-    o7: T('séptima disminuida', 'diminished seventh'), M7: T('séptima mayor', 'major seventh')
+    o7: T('séptima disminuida', 'diminished seventh'), M7: T('séptima mayor', 'major seventh'),
+    D9: T('novena de dominante con novena mayor', 'dominant ninth with a major ninth'), D9m: T('novena de dominante con novena menor', 'dominant ninth with a minor ninth')
   };
   var POS_TXT = [T('estado fundamental', 'root position'), T('primera inversión', 'first inversion'), T('segunda inversión', 'second inversion'), T('tercera inversión', 'third inversion')];
   var BAJO_TXT = [T('la fundamental', 'the root'), T('la 3.ª', 'the 3rd'), T('la 5.ª', 'the 5th'), T('la 7.ª', 'the 7th')];
@@ -247,6 +265,8 @@
   /* Qué significa cada cifra, para este acorde y esta posición. */
   function porQueCifra(it) {
     var ac = it.acorde, tonal = ac.tonal, sens = nombreDe(grado(tonal, 7)), inv = it.inversion, cf = it.cif;
+    if (ac.novena) return T('el 9 indica la novena entre las notas extremas (' + nombreDe(ac.notas[4]) + '), el 7 la séptima y el + la sensible (' + sens + '), que es la 3.ª del acorde; la novena no lleva alteración en el cifrado porque es la del 6.º grado de la tonalidad',
+      'the 9 shows the ninth between the outer notes (' + nombreDe(ac.notas[4]) + '), the 7 the seventh and the + the leading tone (' + sens + '), the 3rd of the chord; the ninth has no accidental in the figures because it is the 6th degree of the key');
     if (ac.septima) {
       var K = ac.calidad;
       var t = {

@@ -22,11 +22,12 @@ Eduardo dirige y aprueba. Claude, en la conversación principal, es el **directo
 | Buscador de oportunidades | agente `buscar-oportunidad` | ¿Cuál es la siguiente página? |
 | Competencia | agente `competencia` | ¿Qué hacen otros que nos falta o hacen mejor? |
 | Revisor musical | agente `revisor-musical` | ¿Está bien en lo musical? |
+| Revisor del alumno | agente `revisor-alumno` | ¿Lo que ve el alumno es lo que promete y está donde debe? |
 | Revisor técnico | agente `revisor-tecnico` | ¿Funciona y está bien hecho? |
 | Traductor | agente `traductor` | ¿El inglés dice lo mismo y suena natural? |
 | Vídeos | `/video` (`.claude/skills/video/`) | ¿Cómo lo contamos en redes? |
 
-**Tema nuevo** («vamos a escribir sobre…»): `/tema-nuevo` (`.claude/skills/tema-nuevo/`) encadena plan, páginas ES, versión EN, revisor musical, traductor y revisor técnico, y solo pregunta a Eduardo al aprobar el plan y antes de publicar.
+**Tema nuevo** («vamos a escribir sobre…»): `/tema-nuevo` (`.claude/skills/tema-nuevo/`) encadena plan, páginas ES, versión EN, revisor musical, traductor, revisor del alumno y revisor técnico, y solo pregunta a Eduardo al aprobar el plan y antes de publicar.
 
 Procedimientos que ya existían: `/nueva-pagina` (una página) y `/revisar-oposiciones` (revisión semanal de agenda y oposiciones).
 

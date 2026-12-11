@@ -9,4 +9,6 @@ module.exports = [
   ['N6-m', 'am'], ['N6-64-m', 'am'], ['N6-M', 'C'],
   // sextas aumentadas
   ['It6', 'am'], ['Fr6', 'am'], ['Al6', 'am'],
+  // novena y trecena de dominante (páginas de acordes)
+  ['V9-M', 'C'], ['V9-m', 'cm'], ['V9b-M', 'C'], ['V9-V7', 'C'], ['V13-M', 'C'],
 ];

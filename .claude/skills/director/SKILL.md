@@ -20,6 +20,7 @@ Si el objetivo es escribir sobre un tema nuevo (páginas o ejercicios), sigue `/
    - tema nuevo para crear → `buscar-oportunidad`
    - comparar con otras webs → `competencia`
    - texto o ejercicio con contenido musical → `revisor-musical`
+   - lo que ve el alumno (títulos de exploradores y ejercicios, sitio en el índice), antes de publicar → `revisor-alumno`
    - código, enlaces, móvil, datos estructurados, antes de publicar → `revisor-tecnico`
    - páginas o textos en inglés (/en/), antes de publicar o para traducir → `traductor`
    - vídeo para redes → `/video` (lo haces tú, con Eduardo)

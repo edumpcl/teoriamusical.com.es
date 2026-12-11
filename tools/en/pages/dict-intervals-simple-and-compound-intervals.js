@@ -32,6 +32,7 @@ module.exports = dictionaryPage({
 <img src="/assets/img/notacion/intervalos/intervalo-novena.svg" width="330" height="122" alt="Compound interval of a 9th: from C to D an octave higher" loading="lazy" decoding="async">
 <figcaption>The 9th (C to D): a 2nd plus an octave.</figcaption>
 </figure>
+<p>On the fifth degree, that ninth gives its name to a five-note chord: the <a href="/diccionario-musical/acordes/acorde-de-novena-de-dominante/">dominant ninth chord</a>. The 11th and the 13th make up the <a href="/diccionario-musical/acordes/acordes-extendidos/">extended chords</a>.</p>
 
 <h2>How to reduce a compound interval to a simple one</h2>
 <p>To find which simple interval a compound one equals, just <strong>subtract 7</strong> from its number. The <strong>quality</strong> (major, minor, perfect, augmented or diminished) <strong>does not change</strong>: a major 9th reduces to a major 2nd, a perfect 12th to a perfect 5th, and so on.</p>

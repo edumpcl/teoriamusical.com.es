@@ -1,6 +1,6 @@
 ---
 name: tema-nuevo
-description: Cadena completa para un tema nuevo de teoriamusical.com.es, de la idea a la publicación, con los puestos del equipo en orden. Úsalo cuando Eduardo diga «vamos a escribir sobre…», «hagamos la página de…», «quiero los ejercicios de…» o escriba /tema-nuevo. Coordina buscar-oportunidad, /nueva-pagina, la versión inglesa, revisor-musical, traductor y revisor-tecnico, y solo para a preguntar a Eduardo en dos momentos.
+description: Cadena completa para un tema nuevo de teoriamusical.com.es, de la idea a la publicación, con los puestos del equipo en orden. Úsalo cuando Eduardo diga «vamos a escribir sobre…», «hagamos la página de…», «quiero los ejercicios de…» o escriba /tema-nuevo. Coordina buscar-oportunidad, /nueva-pagina, la versión inglesa, revisor-musical, traductor, revisor-alumno y revisor-tecnico, y solo para a preguntar a Eduardo en dos momentos.
 ---
 
 # Tema nuevo: de la idea a la web
@@ -30,9 +30,11 @@ Reglas que no cambian: las de `.claude/CLAUDE.md` (castellano, tradición españ
 - Aplica lo que esté claro. Lo discutible: si el revisor da una opción recomendada y razonada, aplícala y anótala para Eduardo; si es una cuestión de escuela o de su práctica docente, va a la lista del paso 7.
 - Si un cambio toca un generador, regenera y vuelve a pasar el verificador.
 
-## 5. Revisión técnica (puesto: `revisor-tecnico`)
-- Sobre el resultado final en local (`node tools/serve.js 8771`): móvil y ordenador, consola, enlaces, metaetiquetas, hreflang, JSON-LD, sitemaps, accesibilidad, peso y `.vercelignore`.
-- Corrige lo que encuentre. Si algo grave se corrigió, vuelve a pasarle solo eso.
+## 5. Revisión del alumno y revisión técnica, a la vez (puestos: `revisor-alumno` y `revisor-tecnico`)
+- Las dos sobre el resultado final en local (`node tools/serve.js 8771`).
+- `revisor-alumno`: recorre en el navegador las páginas nuevas, las gemelas inglesas y el índice o hub que las enlaza. Comprueba que cada título, explorador o ejercicio enseña lo que promete, que no repite lo de una página hermana, que la tarjeta está en el apartado correcto del índice y que se entiende qué hacer.
+- `revisor-tecnico`: móvil y ordenador, consola, enlaces, metaetiquetas, hreflang, JSON-LD, sitemaps, accesibilidad, peso y `.vercelignore`.
+- Corrige lo que encuentren. Si algo grave se corrigió, vuelve a pasárselo solo eso.
 
 ## 6. Prueba propia
 - Playwright a 1280 y 390 px de cada página nueva: H1, sin desbordamiento, sin errores de consola y, en los ejercicios, que se pueda responder, corregir y pasar al siguiente. El aviso de cookies tapa los botones: quítalo en la prueba.
@@ -40,8 +42,8 @@ Reglas que no cambian: las de `.claude/CLAUDE.md` (castellano, tradición españ
 
 ## 7. Presentar y publicar
 - Mensaje a Eduardo con: qué se ha hecho (páginas y URL), qué han dicho los revisores y qué se ha corregido, lo que se aplicó por recomendación, la lista «a decidir por Eduardo» y los enlaces de localhost. **Pregunta 2**: «¿Publico?».
-- Con su sí: commit (solo los archivos del tema; nada de archivos sueltos de otros días), push, espera con Monitor a que la web responda 200 en las URL nuevas, `python tools/indexnow.py <URL nuevas y portadas que las enlazan>`.
+- Con su sí: commit (solo los archivos del tema; nada de archivos sueltos de otros días), push, espera con Monitor a que la web responda 200 en las URL nuevas, `python tools/indexnow.py --commit` (saca del commit todas las páginas con cambios reales; nunca una lista a mano, que es como se quedaron fuera páginas el 10-12).
 - Actualiza la memoria: un archivo de proyecto del tema con lo hecho, lo decidido y lo pendiente, y su línea en `MEMORY.md`.
 
 ## Coste
-Cada puesto empieza de cero. Encargos que se valgan solos (rutas, decisiones tomadas, formato de respuesta) y en paralelo cuando no dependan uno de otro. Para una página suelta sin ejercicios basta con `revisor-musical`, `traductor` y `revisor-tecnico`; `buscar-oportunidad` puede ser un encargo corto si el tema ya está claro.
+Cada puesto empieza de cero. Encargos que se valgan solos (rutas, decisiones tomadas, formato de respuesta) y en paralelo cuando no dependan uno de otro. Para una página suelta sin ejercicios basta con `revisor-musical`, `traductor`, `revisor-alumno` y `revisor-tecnico`; `buscar-oportunidad` puede ser un encargo corto si el tema ya está claro.

@@ -89,6 +89,15 @@ const X = {
   Al6: A(['ab', 'c', 'eb', 'f#'], 'ab', { t: { ab: 'abreAbajo', 'f#': 'abreArriba' } }),
 };
 
+// novena y trecena de dominante (a cuatro voces se omite la quinta; la novena o la trecena, por encima de la sensible o de la
+// séptima y a más de una novena de la fundamental: «arriba»)
+const N = {
+  V9: A(['g', 'b', 'd', 'f', 'a'], 'g', { t: { b: 'sube', f: 'baja', a: 'baja' }, omite: 'd', arriba: { nota: 'a', sobre: 'b' } }),
+  V9m: A(['g', 'b', 'd', 'f', 'ab'], 'g', { t: { b: 'sube', f: 'baja', ab: 'baja' }, omite: 'd', arriba: { nota: 'ab', sobre: 'b' } }),
+  V9ret: A(['g', 'b', 'd', 'f', 'a'], 'g', { t: { a: 'baja' }, omite: 'd', arriba: { nota: 'a', sobre: 'b' } }),
+  V13: A(['g', 'b', 'f', 'e'], 'g', { t: { b: 'sube', f: 'baja', e: 'trecena' }, arriba: { nota: 'e', sobre: 'b' } }),
+};
+
 /* etiquetas */
 const L = {
   I: et(E('I'), E('I')), Im: et(E('I'), E('i')), I6: et(E('I', ['6']), E('I', ['6'])),
@@ -109,6 +118,8 @@ const L = {
   N6: et(E('N', ['6']), E('N', ['6'])),
   It6: et(E('It', ['+6']), E('It', ['+6'])), Fr6: et(E('Fr', ['+6']), E('Fr', ['+6'])), Al6: et(E('Al', ['+6']), E('Ger', ['+6'])),
   IIø43m: et(E('II', ['4', '3']), E('iiø', ['4', '3'])),
+  V7: et(E('V', ['7', '+']), E('V', ['7'])),
+  V9: et(E('V', ['9', '7', '+']), E('V', ['9'])), V9b: et(E('V', ['♭9', '7', '+']), E('V', ['♭9'])), V13: et(E('V', ['13', '7', '+']), E('V', ['13'])),
 };
 
 /* ---------- las plantillas ---------- */
@@ -164,6 +175,17 @@ const PLANTILLAS = [
     [c(m.I, L.Im), c(m.IV6, L.IV6m), c(X.Fr6, L.Fr6, { crom: true }), c(m.V, L.V), c(m.I, L.Im)]),
   P('Al6', 'sextas', 'm', et('Sexta aumentada alemana', 'German augmented sixth'),
     [c(m.I, L.Im), c(m.IV6, L.IV6m), c(X.Al6, L.Al6, { crom: true }), c(m.I64, L.I64m), c(m.V, L.V)]),
+  // ---- novena y trecena de dominante (dest: grado de la escala de la nota que se pinta: la novena del V es el 6.º grado, la trecena el 3.º)
+  P('V9-M', 'novena', 'M', et('Novena de dominante (novena mayor)', 'Dominant ninth (major ninth)'),
+    [c(M.I, L.I), c(M.IV, L.IV), c(N.V9, L.V9, { crom: true, dest: [5], gemelo: [M.V7, L.V7] }), c(M.I, L.I)]),
+  P('V9-m', 'novena', 'm', et('Novena de dominante en modo menor (novena menor)', 'Dominant ninth in minor (minor ninth)'),
+    [c(m.I, L.Im), c(m.IV, L.IVm), c(N.V9m, L.V9, { crom: true, dest: [5], gemelo: [M.V7, L.V7] }), c(m.I, L.Im)]),
+  P('V9b-M', 'novena', 'M', et('Novena menor en modo mayor', 'Minor ninth in a major key'),
+    [c(M.I, L.I), c(M.II6, L.II6), c(N.V9m, L.V9b, { crom: true, dest: [5], gemelo: [M.V7, L.V7] }), c(M.I, L.I)]),
+  P('V9-V7', 'novena', 'M', et('La novena baja a la fundamental: V9 – V7', 'The ninth falls to the root: V9 – V7'),
+    [c(M.I, L.I), c(M.IV, L.IV), c(N.V9ret, L.V9, { crom: true, dest: [5] }), c(M.V7, L.V7), c(M.I, L.I)]),
+  P('V13-M', 'extendido', 'M', et('Trecena de dominante', 'Dominant thirteenth'),
+    [c(M.I, L.I), c(M.IV, L.IV), c(N.V13, L.V13, { crom: true, dest: [2] }), c(M.I, L.I)]),
 ];
 
 /* ---------- armonizador ---------- */
@@ -195,7 +217,11 @@ function disposiciones(ac, escala) {
           const doblada = Object.keys(cuenta).filter((n) => cuenta[n] > 1);
           const preferida = ac.dobla || ac.notas[0];
           doblada.forEach((n) => { if (n !== preferida && n !== ac.bajo) coste += 4; });
-          if (faltan.length && cuenta[ac.notas[0]] < 2) continue;   // si falta la quinta, se dobla la fundamental
+          if (faltan.length && ac.notas.length < 5 && cuenta[ac.notas[0]] < 2) continue;
+          if (ac.arriba) {   // la novena (o la trecena) por encima de la sensible (o de la séptima) y a más de una novena del bajo
+            const x = v.find((y) => y.n === ac.arriba.nota), y = v.find((z) => z.n === ac.arriba.sobre);
+            if (!x || !y || x.midi <= y.midi || x.midi - b.midi < 13) continue;
+          }   // si falta la quinta, se dobla la fundamental
           if (Object.keys(cuenta).some((n) => cuenta[n] > 2)) coste += 12;   // nada triplicado salvo que no haya otra
           // registro cómodo: soprano entre Sol4 y Re5, bajo por debajo de Mi3 (penalización suave)
           coste += 0.3 * (Math.max(0, 67 - s.midi) + Math.max(0, s.midi - 74) + Math.max(0, b.midi - 52) + Math.max(0, t.midi - 62));
@@ -223,6 +249,7 @@ function enlaceOk(p, q, acP) {
     if (tend === 'bajaN' && !((pasos === -1 && (d === -1 || d === -2)) || (pasos === -2 && d === -2))) return false;
     if (tend === 'abreArriba' && !(d === 1 && pasos === 1)) return false;
     if (tend === 'abreAbajo' && !(d === -1 && pasos === -1)) return false;
+    if (tend === 'trecena' && !((pasos === -2 && (d === -3 || d === -4)) || d === 0)) return false;   // la trecena baja por tercera (a la tónica) o se mantiene
   }
   for (let i = 0; i < 4; i++) {
     const d = q[i].midi - p[i].midi;
@@ -261,7 +288,7 @@ function transNombre(n, tonica) {
 function transAcorde(ac, tonica) {
   const tr = (n) => transNombre(n, tonica), t = {};
   Object.keys(ac.t).forEach((k) => { t[tr(k)] = ac.t[k]; });
-  return Object.assign({}, ac, { notas: ac.notas.map(tr), bajo: tr(ac.bajo), t, omite: ac.omite && tr(ac.omite), dobla: ac.dobla && tr(ac.dobla) });
+  return Object.assign({}, ac, { notas: ac.notas.map(tr), bajo: tr(ac.bajo), t, omite: ac.omite && tr(ac.omite), dobla: ac.dobla && tr(ac.dobla), arriba: ac.arriba && { nota: tr(ac.arriba.nota), sobre: tr(ac.arriba.sobre) } });
 }
 function armonizar(pl0, tonica = 'c') {
   const escala = ESCALA[pl0.modo].map((n) => transNombre(n, tonica));
@@ -323,6 +350,7 @@ if (require.main === module) {
         const o = { et: c.eti };
         if (c.crom) o.crom = true;
         if (c.sinCrom) o.sinCrom = true;
+        if (c.dest) o.dest = c.dest;
         if (Object.keys(c.ac.t).length) o.tend = c.ac.t;
         if (c.gemelo) o.etGemelo = c.gemelo[1];
         return o;

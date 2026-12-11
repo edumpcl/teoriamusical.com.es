@@ -7,7 +7,7 @@ module.exports = dictionaryPage({
   h1: 'Roman Numeral Analysis Exercises',
   crumbs: [['Music Exercises', '/ejercicios/']],
   scripts: ['tm-piano-audio', 'tm-mei', 'tm-notacion', 'cifrado-romano-engine'],
-  body: `<p>In this exercise you practice <strong>Roman numeral analysis</strong>: writing each chord with the Roman numeral of its <a href="/diccionario-musical/nombres-de-los-grados-de-la-escala/">scale degree</a> in the key, followed by the <strong>figures</strong> that show its position and special notes. You get two exercises in one: <strong>identify</strong> the figures of a written chord, or <strong>build</strong> the chord from its figures. The levels progress by type of chord: triads in root position, inverted triads, seventh chords in root position, inverted seventh chords and everything mixed.</p>
+  body: `<p>In this exercise you practice <strong>Roman numeral analysis</strong>: writing each chord with the Roman numeral of its <a href="/diccionario-musical/nombres-de-los-grados-de-la-escala/">scale degree</a> in the key, followed by the <strong>figures</strong> that show its position and special notes. You get two exercises in one: <strong>identify</strong> the figures of a written chord, or <strong>build</strong> the chord from its figures. The levels progress by type of chord: triads in root position, inverted triads, seventh chords in root position, inverted seventh chords, everything mixed, and the dominant ninth.</p>
 
 <div id="tmcr"></div>
 
@@ -106,6 +106,9 @@ module.exports = dictionaryPage({
 </div>
 
 <p>The diminished seventh has its own figures: the struck-through 7 and 5, +6 and a struck-through 5, +4 and ♭3, and +2. They are explained in <a href="/diccionario-musical/acordes/acorde-de-septima-de-dominante/">dominant seventh</a>, <a href="/diccionario-musical/acordes/acorde-de-septima-de-sensible/">leading-tone seventh</a> and <a href="/diccionario-musical/acordes/acorde-de-septima-disminuida/">diminished seventh</a>.</p>
+
+<h3>Level 6: the dominant ninth</h3>
+<p>The last level mixes the <a href="/diccionario-musical/acordes/acorde-de-novena-de-dominante/">dominant ninth chord</a> with V7 and VII7, always in root position. V9 is labeled with 9, 7 and + stacked (in C major, G – B – D – F – A). In minor the label is the same: the ninth is minor, but it is already in the key signature, so the 9 takes no accidental (in A minor, E – G♯ – B – D – F). Look at the top note: if it is a ninth above the bass, the chord is V9, not V7.</p>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {

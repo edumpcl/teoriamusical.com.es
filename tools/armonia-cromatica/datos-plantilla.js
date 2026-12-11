@@ -64,12 +64,18 @@
   function realizar(pl, tonId, lang) {
     var ton = tonalidad(tonId); lang = lang === 'en' ? 'en' : 'es';
     if (!ton || ton.modo !== pl.modo || !pl.voces[tonId]) return null;
-    var nota = function (k) { var x = leer(k); return { key: k, midi: x.midi, crom: !diatonica(ton, x.letra, x.alt) }; };
+    // dest: grados de la escala que se pintan aunque sean de la tonalidad (la novena o la trecena de la dominante)
+    var nota = function (k, dest) {
+      var x = leer(k), d = !!dest && dest.indexOf(((LETRAS.indexOf(x.letra) - LETRAS.indexOf(ton.letra)) % 7 + 7) % 7) >= 0;
+      var r = { key: k, midi: x.midi, crom: d || !diatonica(ton, x.letra, x.alt) };
+      if (d) r.dest = true;
+      return r;
+    };
     var gem = pl.gemelos[tonId] || {};
     var acordes = pl.acordes.map(function (a, i) {
       var n = pl.voces[tonId][i].split(' ');
-      var res = { notas: n.map(nota), cif: cifrado(a.et[lang], n, ton, lang), crom: !!a.crom, sinCrom: !!a.sinCrom };
-      if (gem[i]) { var g = gem[i].split(' '); res.gemelo = { notas: g.map(nota), cif: cifrado(a.etGemelo[lang], g, ton, lang) }; }
+      var res = { notas: n.map(function (k) { return nota(k, a.dest); }), cif: cifrado(a.et[lang], n, ton, lang), crom: !!a.crom, sinCrom: !!a.sinCrom };
+      if (gem[i]) { var g = gem[i].split(' '); res.gemelo = { notas: g.map(function (k) { return nota(k); }), cif: cifrado(a.etGemelo[lang], g, ton, lang) }; }
       return res;
     });
     return { plantilla: pl, ton: ton, lang: lang, acordes: acordes };

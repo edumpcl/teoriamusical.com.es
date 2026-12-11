@@ -23,6 +23,7 @@ module.exports = dictionaryPage({
 </ul>
 
 <p>Its harmonic function is similar to that of the <a href="/diccionario-musical/acordes/acorde-de-septima-de-dominante/">V7</a>: both contain the same tritone (B–F in C major) and both tend to resolve to the tonic. The difference is the interval content: the half-diminished chord has a minor 3rd and a diminished 5th where V7 has a major 3rd and a perfect 5th, which makes it somewhat less bright but just as unstable.</p>
+<p>There is another way to see it: B – D – F – A are the top four notes of G – B – D – F – A, the <a href="/diccionario-musical/acordes/acorde-de-novena-de-dominante/">dominant ninth chord</a> with a major ninth. That is why some textbooks explain it as a rootless dominant ninth.</p>
 
 <p>Do not confuse it with the <a href="/diccionario-musical/acordes/acorde-de-septima-disminuida/">diminished seventh chord</a>, which is built on the seventh degree of the harmonic minor scale and has a diminished 7th, making it completely symmetrical. Here, in major, the seventh is minor and the chord is not symmetrical.</p>
 
