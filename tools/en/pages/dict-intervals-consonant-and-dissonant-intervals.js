@@ -39,7 +39,7 @@ module.exports = dictionaryPage({
 
 <h3 id="perfect-consonances">Perfect consonances</h3>
 
-<p>These are the most stable intervals: the <strong>unison</strong>, the <strong>perfect 4th</strong>, the <strong>perfect 5th</strong> and the <strong>perfect octave</strong>. They are called perfect because their quality is always "perfect" (never major or minor), and because their inversions are also perfect intervals (4th ↔ 5th, unison ↔ octave). They are also the first intervals of the natural harmonic series. In classical counterpoint, perfect consonances serve as points of rest.</p>
+<p>These are the most stable intervals: the <strong>unison</strong>, the <strong>perfect 4th</strong>, the <strong>perfect 5th</strong> and the <strong>perfect octave</strong>. They are called perfect because their quality is always "perfect" (never major or minor), and because their inversions are also perfect intervals (4th ↔ 5th, unison ↔ octave). They are also the first intervals of the natural harmonic series. In classical <a href="/diccionario-musical/contrapunto/">counterpoint</a>, perfect consonances serve as points of rest.</p>
 
 <p>One practical exception: the perfect 4th is treated as a dissonance when it appears between the bass and an upper voice. In that case it asks to be resolved, usually to a 3rd.</p>
 

@@ -43,7 +43,7 @@ module.exports = dictionaryPage({
 <p>The row is not a melody: it is an ordering. The composer decides the rhythm, the octave of each note and the texture. The row can be shared among several voices, several of its notes can sound at once to make chords, and a note can be repeated straight away (a repeated note, a tremolo) without that counting as going back to it.</p>
 
 <h2>The four forms of the row</h2>
-<p>From the original row come three more forms. They are the same imitation devices used in <a href="/diccionario-musical/formas-musicales/fuga/">counterpoint</a> (imitation in contrary motion, that is, by inversion, and retrograde imitation):</p>
+<p>From the original row come three more forms. They are the same imitation devices used in <a href="/diccionario-musical/contrapunto/imitacion-y-canon/">counterpoint</a> (imitation in contrary motion, that is, by inversion, and retrograde imitation):</p>
 <div class="tm-table-wrap">
 <table class="tm-table">
   <thead><tr><th>Form</th><th>Label</th><th>What you do</th><th>Webern, Op. 24</th></tr></thead>

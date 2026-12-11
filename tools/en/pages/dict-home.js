@@ -187,6 +187,11 @@ module.exports = dictionaryPage({
     <div class="tm-card-dic-titulo">Twelve-Tone Technique</div>
     <div class="tm-card-dic-desc">The twelve-tone row, its 48 forms and the matrix, with a calculator that draws it and plays it.</div>
   </a>
+  <a href="/diccionario-musical/contrapunto/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">5:3</div>
+    <div class="tm-card-dic-titulo">Counterpoint</div>
+    <div class="tm-card-dic-desc">Motion between voices, the rules, Fux’s five species, imitation and canon, with examples to listen to.</div>
+  </a>
 </div>
 
 <section class="tm-seccion">

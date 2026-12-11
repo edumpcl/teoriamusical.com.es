@@ -57,6 +57,7 @@ module.exports = dictionaryPage({
 </ol>
 
 <h2>Next steps</h2>
+<p>Imitating a motive between two voices, the heart of the invention, is explained in <a href="/diccionario-musical/contrapunto/imitacion-y-canon/">imitation and canon</a>, and the rules for writing two independent voices in <a href="/diccionario-musical/contrapunto/">counterpoint</a>.</p>
 <p>After the invention comes the <a href="/diccionario-musical/formas-musicales/fuga/">fugue</a>, with the same idea but with more voices and a stricter exposition. All the forms are in the <a href="/diccionario-musical/formas-musicales/">musical forms</a> index.</p>
 
 ${faq([

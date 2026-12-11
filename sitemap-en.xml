@@ -210,6 +210,21 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/claves-musicales/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/claves-musicales/"/>
   </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/counterpoint/imitation-and-canon/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/counterpoint/imitation-and-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/contrapunto/imitacion-y-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/contrapunto/imitacion-y-canon/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/counterpoint/species-counterpoint/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/counterpoint/species-counterpoint/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/contrapunto/especies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/contrapunto/especies/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/counterpoint/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/counterpoint/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/contrapunto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/contrapunto/"/>
+  </url>
   <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/dotted-notes/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/dotted-notes/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/puntillo/"/>
@@ -1144,6 +1159,21 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/chromatic-harmony/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/armonia-cromatica/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/armonia-cromatica/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/counterpoint/imitation-and-canon/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/counterpoint/imitation-and-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/contrapunto/imitacion-y-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/contrapunto/imitacion-y-canon/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/counterpoint/species/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/counterpoint/species/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/contrapunto/especies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/contrapunto/especies/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/counterpoint/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/counterpoint/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/contrapunto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/contrapunto/"/>
   </url>
   <url><loc>https://www.teoriamusical.com.es/en/exercises/dynamics/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/dynamics/"/>

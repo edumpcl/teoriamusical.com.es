@@ -87,6 +87,7 @@ module.exports = dictionaryPage({
 <p>The <a href="/diccionario-musical/formas-musicales/invencion/">invention</a> is a shorter, freer contrapuntal piece for two voices. The fugue is stricter: it has an exposition in a fixed order (subject, answer…) and usually three or more voices.</p>
 
 <h2>Next steps</h2>
+<p>The techniques the fugue relies on, such as the rules between voices and imitation, are explained in <a href="/diccionario-musical/contrapunto/">counterpoint</a> and <a href="/diccionario-musical/contrapunto/imitacion-y-canon/">imitation and canon</a>.</p>
 <p>The fugue is the culmination of contrapuntal music; if you want to see other forms with a plan of sections, they are all in the <a href="/diccionario-musical/formas-musicales/">musical forms</a> index.</p>
 
 ${faq([

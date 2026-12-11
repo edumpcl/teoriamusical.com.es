@@ -200,6 +200,12 @@ module.exports = dictionaryPage({
       <p>Identify the forms of a row (prime, retrograde, inversion and retrograde inversion) with their numbers and complete the twelve-tone matrix, with audio.</p>
       <a href="/ejercicios/dodecafonismo/" class="ej-btn" style="background: #2a5a4a;">Go to Twelve-Tone Exercises</a>
     </div>
+    <div class="ej-card">
+      <div class="ej-card-icon" style="background:#2a5a4a;color:#fff;font:800 1rem Georgia,'Times New Roman',serif" aria-hidden="true">c.f.</div>
+      <h2>Counterpoint</h2>
+      <p>Motion between voices and consecutive fifths and octaves; first- to fourth-species counterpoint over Fux’s cantus firmi, with a checker that explains every mistake; and imitation and canon. With audio.</p>
+      <a href="/ejercicios/contrapunto/" class="ej-btn" style="background: #2a5a4a;">Go to Counterpoint Exercises</a>
+    </div>
 
     <div class="ej-card">
       <div class="ej-card-icon" style="background:#14213d">
