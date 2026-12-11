@@ -29,6 +29,7 @@ Si el objetivo es escribir sobre un tema nuevo (páginas o ejercicios), sigue `/
 4. **Revisa lo que entregan.** Comprueba las afirmaciones importantes antes de pasarlas: un dato, un enlace, una cifra. Descarta lo que no aporte. Si dos puestos se contradicen, dilo.
 5. **Presenta la propuesta**: qué haríamos, por qué y en qué orden, con lo que cada cambio cuesta. Espera la aprobación de Eduardo antes de tocar nada.
 6. Al aplicar lo aprobado, si el cambio es importante, pasa el resultado al revisor que corresponda antes de dar el trabajo por terminado.
+7. **Revisión semanal de SEO: siempre acaba en el panel** (decidido por Eduardo el 12-12-2026). Con el bloque «Para el panel» de `seo-resultados`, más lo que se haya decidido o medido esa semana (oposiciones y agenda, mediciones cerradas, cambios publicados), actualiza `const NOTAS` en `panel/index.html` y súbelo en el mismo commit que el resto de la revisión. Una revisión sin las notas del panel al día no está terminada.
 
 ## Límites
 - Los puestos no escriben archivos ni publican; los cambios los haces tú, con permiso.
