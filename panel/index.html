@@ -993,7 +993,13 @@ async function cargar(){
     fusionar(v.dias||[]);
     for(const k of ["gsc","adsense","ga4"]) if(v.hasta&&v.hasta[k]) META[k]=v.hasta[k];
     if($("app").hidden) arrancarUI();
-    else { $("desde").max=$("hasta").max=DIAS[DIAS.length-1].d; pintarTodo(); }
+    else {
+      $("desde").max=$("hasta").max=DIAS[DIAS.length-1].d;
+      // El panel arranca con el histórico de datos.json (que puede tener semanas); al llegar el vivo,
+      // el botón elegido (28 días por defecto) se recalcula hasta el último día real. Si se eligieron
+      // fechas a mano, se respetan.
+      if(presetActivo) aplicarPreset(presetActivo); else pintarTodo();
+    }
     const hora=new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
     if(v.errores){ sello("en vivo a las "+hora+" · falla "+Object.keys(v.errores).join(", "),true);
                    console.warn("panel · errores del servidor:",v.errores); }
