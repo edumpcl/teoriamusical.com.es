@@ -1337,6 +1337,7 @@ figcaption, .wp-element-caption {
 .tm-op-estado { color: var(--text-muted); }
 .tm-op--cerrada { opacity: .75; }
 .tm-op-tipo--sociedad { background: #5b3f7a; }
+.tm-op-tipo--camara { background: #75520f; }
 .co-mes { margin-top: 1.5rem; }
 .co-ccaa { display: block; color: inherit; text-decoration: none; }
 .co-ccaa h3 { color: var(--heading); }

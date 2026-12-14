@@ -67,7 +67,7 @@
   // ---- Búsqueda en todos los conciertos (portal) ----
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-  var TIPOS = { orquesta: 'Orquesta', banda: 'Banda profesional', sociedad: 'Banda de música', conservatorio: 'Conservatorio', escuela: 'Escuela de música' };
+  var TIPOS = { orquesta: 'Orquesta', banda: 'Banda profesional', sociedad: 'Banda de música', conservatorio: 'Conservatorio', escuela: 'Escuela de música', camara: 'Grupo de cámara' };
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; });
   }

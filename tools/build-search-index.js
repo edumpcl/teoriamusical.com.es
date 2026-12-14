@@ -26,7 +26,7 @@ const OMITIR_RUTA = [
   /^(aviso-legal|politica-de-privacidad|politica-de-cookies|contacto|buscar)\//, /^404/,
   /^en\/(legal-notice|privacy-policy|cookie-policy|search)\//,
   /\/juego\//, /\/play\//,
-  /^agenda-conciertos-bandas-orquestas\/[a-z0-9-]+\//,   // fichas por agrupación y por comunidad: solo entra la página principal de la agenda
+  /^agenda-conciertos-bandas-orquestas\/(?!agrupaciones\/$)[a-z0-9-]+\//,   // fichas por agrupación y por comunidad: solo entran la página principal de la agenda y el índice de agrupaciones
 ];
 
 function archivos(dir, acc) {
@@ -62,7 +62,10 @@ function seccion(ruta, en) {
 function leer(f) {
   const ruta = path.relative(ROOT, f).replace(/\\/g, '/').replace(/index\.html$/, '');
   const en = ruta.startsWith('en/');
-  if (OMITIR_RUTA.some((re) => re.test(ruta))) return null;
+  // Excepción: las fichas de grupos de cámara sí entran (son pocas y se buscan por su nombre: «Spanish Brass»).
+  const esCamara = /^agenda-conciertos-bandas-orquestas\/agrupaciones\/[a-z0-9-]+\/$/.test(ruta) &&
+    fs.readFileSync(f, 'utf8').includes('<p class="co-meta"><strong>Grupo de cámara</strong>');
+  if (!esCamara && OMITIR_RUTA.some((re) => re.test(ruta))) return null;
   const h = fs.readFileSync(f, 'utf8');
   if (/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(h)) return null;
   if (/http-equiv=["']refresh["']/i.test(h)) return null;

@@ -5,7 +5,7 @@
  *  - Portal:      /agenda-conciertos-bandas-orquestas/            (elige comunidad + próximos conciertos)
  *  - Comunidades: /agenda-conciertos-bandas-orquestas/<slug>/     (una página por comunidad)
  *  - Agrupaciones:/agenda-conciertos-bandas-orquestas/agrupaciones/<slug>/  (una página por orquesta, banda,
- *                 sociedad o conservatorio con datos suficientes; índice en .../agrupaciones/)
+ *                 sociedad, conservatorio o grupo de cámara con datos suficientes; índice en .../agrupaciones/)
  *                 Une nombres de una misma entidad con data/entidades.json. Umbral: 3 conciertos (2 en bandas,
  *                 sociedades y escuelas), contando los pasados de los últimos 12 meses.
  *
@@ -30,7 +30,7 @@ const MIN_PAGINA = 3;
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const TIPOS = { orquesta: 'Orquesta', banda: 'Banda profesional', sociedad: 'Banda de música', conservatorio: 'Conservatorio', escuela: 'Escuela de música' };
+const TIPOS = { orquesta: 'Orquesta', banda: 'Banda profesional', sociedad: 'Banda de música', conservatorio: 'Conservatorio', escuela: 'Escuela de música', camara: 'Grupo de cámara' };
 
 // Nombre (el del JSON) -> slug y expresión «en ...» para títulos
 const CCAA = {
@@ -118,7 +118,7 @@ for (const o of Object.values(ents)) {
   o.tipo = masFrecuente(o.conciertos.map(c => c.tipo));
   o.ccaa = masFrecuente(o.conciertos.map(c => c.comunidad));
   o.todasCcaa = [...new Set(o.conciertos.map(c => c.comunidad))];
-  o.umbral = ['banda', 'sociedad', 'escuela'].includes(o.tipo) ? 2 : 3;
+  o.umbral = ['banda', 'sociedad', 'escuela', 'camara'].includes(o.tipo) ? 2 : 3;
   o.pagina = o.conciertos.length >= o.umbral || fs.existsSync(path.join(dirAgr(o.slug), 'index.html'));
 }
 const entPagina = Object.values(ents).filter(o => o.pagina).sort((a, b) => limpio(a.nombre).localeCompare(limpio(b.nombre), 'es'));
@@ -238,7 +238,7 @@ function agrupacionesDe(nombre) {
   const agrs = entPagina.filter(o => o.ccaa === nombre);
   if (!agrs.length) return '';
   return `
-<h2>Orquestas, bandas y conservatorios ${CCAA[nombre][1]}</h2>
+<h2>Orquestas, bandas, conservatorios y grupos de cámara ${CCAA[nombre][1]}</h2>
 <p>Estas agrupaciones tienen su propia página, con sus próximos conciertos y su programación anterior.</p>
 <ul>
 ${agrs.map(o => `<li><a href="${urlAgr(o.slug)}">${esc(o.nombre)}</a> <span class="tm-op-nota">(${o.proximos.length} ${o.proximos.length === 1 ? 'próximo' : 'próximos'})</span></li>`).join('\n')}
@@ -300,7 +300,7 @@ ${fuentes.slice(0, 14).map(f => `<li><a href="${esc(f.url)}" rel="noopener">${es
 <h2>Más en la agenda</h2>
 <ul>
 ${enlacesCcaa}
-<li><a href="/${BASE_AGR}/">Todas las orquestas, bandas y conservatorios</a></li>
+<li><a href="/${BASE_AGR}/">Todas las orquestas, bandas, conservatorios y grupos de cámara</a></li>
 <li><a href="/${BASE}/">Agenda de conciertos de toda España</a></li>
 </ul>
 <!-- CO:END -->`;
@@ -355,7 +355,7 @@ ${avisoEnvio()}
 <div class="tm-op-lista co-ccaas">
 ${cards}
 </div>
-<p>¿Buscas una agrupación concreta? <a href="/${BASE_AGR}/">Mira todas las orquestas, bandas y conservatorios</a> (${entPagina.length} con página propia).</p>
+<p>¿Buscas una agrupación concreta? <a href="/${BASE_AGR}/">Mira todas las orquestas, bandas, conservatorios y grupos de cámara</a> (${entPagina.length} con página propia).</p>
 ${pendientes.length ? `<p class="tm-op-nota">Aún sin conciertos confirmados: ${pendientes.map(esc).join(', ')}. Si tu agrupación está en una de ellas, <a href="/${ENVIAR}/">envíanos su concierto</a>.</p>` : ''}
 
 
@@ -441,7 +441,7 @@ function crearEntidad(o) {
       { q: '¿Cómo se comprueban estos conciertos?', a: 'Solo se incluyen conciertos que figuran en la web oficial de la agrupación, del auditorio o del ayuntamiento. Cada ficha enlaza a esa fuente.' },
       { q: '¿Los conciertos anteriores se celebraron?', a: 'Son los que figuraban en la programación oficial. Si hubo cambios o cancelaciones, manda la fuente enlazada en cada ficha.' },
     ],
-    related: [...relacion, { text: 'Todas las orquestas, bandas y conservatorios', url: `/${BASE_AGR}/` }, ...RELACIONADAS],
+    related: [...relacion, { text: 'Todas las orquestas, bandas, conservatorios y grupos de cámara', url: `/${BASE_AGR}/` }, ...RELACIONADAS],
   }, `<!-- CO:START -->
 <!-- CO:END -->
 
@@ -493,6 +493,7 @@ function crearEnvio() {
       <option>Banda de música o sociedad musical</option>
       <option>Banda sinfónica profesional o municipal</option>
       <option>Orquesta</option>
+      <option>Grupo de cámara</option>
       <option>Conservatorio o escuela de música</option>
       <option>Otra</option>
     </select>
@@ -566,12 +567,12 @@ function crearGracias() {
 function crearIndice() {
   scaffold({
     dir: BASE_AGR,
-    title: 'Orquestas, bandas y conservatorios de la agenda de conciertos',
-    desc: 'Orquestas, bandas de música, sociedades musicales y conservatorios con página propia en la agenda de conciertos: próximos conciertos y programación.',
-    h1: 'Orquestas, bandas y conservatorios de la agenda de conciertos',
+    title: 'Orquestas, bandas, conservatorios y grupos de cámara',
+    desc: 'Orquestas, bandas de música, sociedades musicales, conservatorios y grupos de cámara con página propia en la agenda de conciertos: próximos conciertos y programación.',
+    h1: 'Orquestas, bandas, conservatorios y grupos de cámara de la agenda de conciertos',
     breadcrumb: [{ name: 'Agenda de conciertos', url: `/${BASE}/` }],
     faq: [
-      { q: '¿Qué agrupaciones tienen página propia?', a: 'Las orquestas, bandas, sociedades musicales y conservatorios que reúnen suficientes conciertos en la agenda. La lista crece a medida que se publican más programaciones.' },
+      { q: '¿Qué agrupaciones tienen página propia?', a: 'Las orquestas, bandas, sociedades musicales, conservatorios y grupos de cámara que reúnen suficientes conciertos en la agenda. La lista crece a medida que se publican más programaciones.' },
       { q: '¿Cómo puedo conseguir una página para mi banda u orquesta?', a: 'Mándanos sus conciertos con el formulario de envío y un enlace a la web oficial (o a la publicación oficial de la agrupación en redes) donde figuren. Cuando haya suficientes, tendrá su página.' },
     ],
     related: RELACIONADAS,

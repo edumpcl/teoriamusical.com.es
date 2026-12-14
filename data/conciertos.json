@@ -11177,6 +11177,180 @@
           "url": "https://artisticamanisense.org/event/nadalenques-pel-cor-polifonic/"
         }
       ]
+    },
+    {
+      "id": "spanish-brass-palau-valencia-2027-01-28",
+      "agrupacion": "Spanish Brass",
+      "titulo": "Beautiful Journey, con Allen Vizzutti (Cambra al Palau)",
+      "fecha": "2027-01-28",
+      "hora": "19:30",
+      "lugar": "Palau de la Música de València",
+      "ciudad": "València",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "camara",
+      "programa": "Quinteto de metales con Allen Vizzutti, trompeta. Programa «Beautiful Journey».",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del Palau de la Música",
+          "url": "https://palauvalencia.com/event?id=2806"
+        },
+        {
+          "texto": "Agenda de Spanish Brass",
+          "url": "https://spanishbrass.com/calendario/"
+        }
+      ]
+    },
+    {
+      "id": "spanish-brass-adda-2027-01-29",
+      "agrupacion": "Spanish Brass",
+      "titulo": "Beautiful Journey, con Allen Vizzutti (Ciclo Cámara del ADDA)",
+      "fecha": "2027-01-29",
+      "hora": "19:00",
+      "lugar": "ADDA - Auditorio de la Diputación de Alicante",
+      "ciudad": "Alicante",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "camara",
+      "programa": "Carlos Benetó y Juanjo Serna (trompetas), Manuel Pérez (trompa), Indalecio Bonet (trombón), Sergio Finca (tuba), con Allen Vizzutti (trompeta). D. Jenkins: The Kitchen Sink; A. Vizzutti: Beautiful Journey y Concertino para trompeta solista y quinteto de metales (estreno absoluto); L. Vega: Al Wadi; T. Catalán: Ez Betiko; P. Jurado: Don al Rey; M. Legrand, R. Labbé, P. Piqueras, Paco de Lucía y A. Rapa (arreglos)",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del ADDA",
+          "url": "https://addaalicante.es/concierto/spanish-brass-allen-vizzutti-beautiful-journey/"
+        },
+        {
+          "texto": "Agenda de Spanish Brass",
+          "url": "https://spanishbrass.com/calendario/"
+        }
+      ]
+    },
+    {
+      "id": "cosmos-quartet-murcia-2026-12-16",
+      "agrupacion": "Cosmos Quartet",
+      "titulo": "Promúsica, Ciclo de Cámara",
+      "fecha": "2026-12-16",
+      "lugar": "Teatro Romea",
+      "ciudad": "Murcia",
+      "comunidad": "Región de Murcia",
+      "tipo": "camara",
+      "programa": "Beethoven: Cuarteto n.º 1 en fa mayor, op. 18, n.º 1, y Cuarteto n.º 8 en mi menor «Razumovski», op. 59, n.º 2.",
+      "nota": "La agenda del cuarteto no indica la hora ni el precio.",
+      "fuentes": [
+        {
+          "texto": "Agenda del Cosmos Quartet",
+          "url": "https://www.cosmosquartet.com/agenda"
+        }
+      ]
+    },
+    {
+      "id": "cosmos-quartet-auditorio-nacional-2027-01-08",
+      "agrupacion": "Cosmos Quartet",
+      "titulo": "Universo Beethoven (CNDM)",
+      "fecha": "2027-01-08",
+      "lugar": "Auditorio Nacional de Música",
+      "ciudad": "Madrid",
+      "comunidad": "Comunidad de Madrid",
+      "tipo": "camara",
+      "programa": "Beethoven: Cuarteto n.º 1 en fa mayor, op. 18, n.º 1; Cuarteto n.º 8 en mi menor «Razumovski», op. 59, n.º 2; Cuarteto n.º 15 en la menor, op. 132.",
+      "nota": "La agenda del cuarteto no indica la hora; consúltala en la web del Centro Nacional de Difusión Musical.",
+      "fuentes": [
+        {
+          "texto": "Agenda del Cosmos Quartet",
+          "url": "https://www.cosmosquartet.com/agenda"
+        }
+      ]
+    },
+    {
+      "id": "trio-arbos-caceres-2027-01-27",
+      "agrupacion": "Trío Arbós",
+      "titulo": "El héroe del río, de Buster Keaton, con música en directo",
+      "fecha": "2027-01-27",
+      "lugar": "Gran Teatro de Cáceres",
+      "ciudad": "Cáceres",
+      "comunidad": "Extremadura",
+      "tipo": "camara",
+      "programa": "Proyección de «El héroe del río» (Buster Keaton) con música de Stephen Prutsman interpretada en directo.",
+      "nota": "La agenda del trío no indica la hora ni el precio.",
+      "fuentes": [
+        {
+          "texto": "Agenda del Trío Arbós",
+          "url": "https://trioarbos.com/event/caceres-27-de-enero/"
+        }
+      ]
+    },
+    {
+      "id": "forma-antiqva-caixaforum-sevilla-2026-12-18",
+      "agrupacion": "Forma Antiqva",
+      "titulo": "De sópitu (temporada musical de CaixaForum)",
+      "fecha": "2026-12-18",
+      "lugar": "CaixaForum Sevilla",
+      "ciudad": "Sevilla",
+      "comunidad": "Andalucía",
+      "tipo": "camara",
+      "programa": "Programa «De sópitu».",
+      "nota": "La ficha del grupo no indica la hora; consúltala en CaixaForum.",
+      "fuentes": [
+        {
+          "texto": "Agenda de Forma Antiqva",
+          "url": "https://www.formaantiqva.com/agenda/agever.php?conID=2632"
+        }
+      ]
+    },
+    {
+      "id": "forma-antiqva-caixaforum-valencia-2026-12-20",
+      "agrupacion": "Forma Antiqva",
+      "titulo": "De sópitu (temporada musical de CaixaForum)",
+      "fecha": "2026-12-20",
+      "lugar": "CaixaForum València",
+      "ciudad": "València",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "camara",
+      "programa": "Programa «De sópitu».",
+      "nota": "La ficha del grupo no indica la hora; consúltala en CaixaForum.",
+      "fuentes": [
+        {
+          "texto": "Agenda de Forma Antiqva",
+          "url": "https://www.formaantiqva.com/agenda/agever.php?conID=2633"
+        }
+      ]
+    },
+    {
+      "id": "forma-antiqva-oviedo-2027-01-21",
+      "agrupacion": "Forma Antiqva",
+      "titulo": "La corte in gioco (Conciertos del Auditorio)",
+      "fecha": "2027-01-21",
+      "hora": "19:30",
+      "lugar": "Auditorio Príncipe Felipe",
+      "ciudad": "Oviedo",
+      "comunidad": "Asturias",
+      "tipo": "camara",
+      "programa": "Aarón Zapico, clave y dirección; Pilar Alva-Martín, soprano; Ferrán Albrich, bajo; Pablo García-López, tenor. N. Jommelli: Il giocatore; B. Felici: Don Frullone.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la agenda del Ayuntamiento de Oviedo",
+          "url": "https://www.oviedo.es/agenda/-/calendarsuite/event/conciertos-del-auditorio-alva-martin-blanco-forma-antiqva-zapico/2475643/laljwGltSNTX"
+        },
+        {
+          "texto": "Agenda de Forma Antiqva",
+          "url": "https://www.formaantiqva.com/agenda/agever.php?conID=2673"
+        }
+      ]
+    },
+    {
+      "id": "forma-antiqva-caixaforum-palma-2027-01-26",
+      "agrupacion": "Forma Antiqva",
+      "titulo": "De sópitu (temporada musical de CaixaForum)",
+      "fecha": "2027-01-26",
+      "lugar": "CaixaForum Palma",
+      "ciudad": "Palma",
+      "comunidad": "Islas Baleares",
+      "tipo": "camara",
+      "programa": "Programa «De sópitu».",
+      "nota": "La ficha del grupo no indica la hora; consúltala en CaixaForum.",
+      "fuentes": [
+        {
+          "texto": "Agenda de Forma Antiqva",
+          "url": "https://www.formaantiqva.com/agenda/agever.php?conID=2679"
+        }
+      ]
     }
   ]
 }
