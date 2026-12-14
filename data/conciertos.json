@@ -11370,6 +11370,68 @@
           "url": "https://spanishbrass.com/calendario/"
         }
       ]
+    },
+    {
+      "id": "spanish-brass-citguad-guadassuar-2026-12-28",
+      "agrupacion": "Spanish Brass",
+      "titulo": "CITGUAD, Congreso Internacional de Trompas de Guadassuar",
+      "fecha": "2026-12-28",
+      "lugar": "",
+      "ciudad": "Guadassuar",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "camara",
+      "programa": "Concierto dentro del VI Congreso Internacional de Trompas de Guadassuar (CITGUAD).",
+      "nota": "Hora y lugar por confirmar: la agenda del grupo solo da la fecha y la web del congreso aún no publica el programa de conciertos.",
+      "fuentes": [
+        {
+          "texto": "Agenda de Spanish Brass",
+          "url": "https://spanishbrass.com/calendario/"
+        },
+        {
+          "texto": "CITGUAD",
+          "url": "https://citguad.com/"
+        }
+      ]
+    },
+    {
+      "id": "spanish-brass-teatro-monumental-madrid-2027-02-02",
+      "agrupacion": "Spanish Brass",
+      "titulo": "Madrid Fusión. 25.º aniversario de la Banda Sinfónica Municipal de Madrid",
+      "fecha": "2027-02-02",
+      "lugar": "Teatro Monumental",
+      "ciudad": "Madrid",
+      "comunidad": "Comunidad de Madrid",
+      "tipo": "camara",
+      "programa": "«Madrid Fusión», en el 25.º aniversario de la Banda Sinfónica Municipal de Madrid.",
+      "nota": "Hora y entradas por confirmar: la agenda del grupo lo anuncia como «próximamente».",
+      "fuentes": [
+        {
+          "texto": "Agenda de Spanish Brass",
+          "url": "https://spanishbrass.com/calendario/"
+        }
+      ]
+    },
+    {
+      "id": "spanish-brass-brassurround-torrent-2027-02-12",
+      "agrupacion": "Spanish Brass",
+      "titulo": "Festival Spanish Brassurround Torrent (XX aniversario)",
+      "fecha": "2027-02-12",
+      "lugar": "",
+      "ciudad": "Torrent",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "camara",
+      "programa": "Concierto del festival Spanish Brassurround (12-14 de febrero de 2027): Spanish Brass con el trombonista Fabrice Millischer y el trompetista Antoine Colin.",
+      "nota": "Hora y lugar por confirmar: la agenda del grupo da el 12 de febrero; la web del festival aún no publica el horario de los conciertos.",
+      "fuentes": [
+        {
+          "texto": "Agenda de Spanish Brass",
+          "url": "https://spanishbrass.com/calendario/"
+        },
+        {
+          "texto": "Festival Spanish Brassurround Torrent",
+          "url": "https://brassurround.com/"
+        }
+      ]
     }
   ]
 }
