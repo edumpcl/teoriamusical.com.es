@@ -40,7 +40,7 @@
     '.tm-mf-orig{padding:10px 8px;background:#fff}',
     '.tm-mf-orig img{display:block;width:100%;height:auto;margin:0 auto}',
     '.tm-mf-lienzo{position:relative;margin:0 auto}',
-    '.tm-mf-cur{position:absolute;width:3px;margin-left:-1px;background:#b3261e;border-radius:2px;box-shadow:0 0 0 3px rgba(179,38,30,.16);pointer-events:none;display:none;z-index:2}',
+    '.tm-mf-cur{position:absolute;width:22px;margin-left:-11px;background:rgba(31,95,166,.16);border-radius:4px;pointer-events:none;display:none;z-index:2}',
     '.tm-mf-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;position:sticky;top:4.6rem;z-index:30;background:#fff;padding:6px 0}',
     '.tm-mf-num{font-size:.75rem;color:#6b5b45;min-width:2.6em;padding-top:30px;text-align:right}',
     '.tm-mf-dib{flex:1;min-width:0}',

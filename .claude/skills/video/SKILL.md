@@ -11,7 +11,7 @@ Proyecto: `C:\Users\edues\Documents\Claude\Projects\teoriamusical-reels` (reposi
 1. Solo contenido real y comprobado; las fuentes van en el texto de la publicación.
 2. Texto en pantalla grande (secundario 40 px o más, importante 46 px o más) y tiempo para leerlo; nada menos de unos 2 s.
 3. Una sola llamada a la acción por vídeo (comentar, guardar, seguir o practicar en la web).
-4. Música original y distinta cada vez. Nunca glissando de arpa.
+4. Música original y distinta cada vez. Nunca glissando de arpa. Excepción: la serie «Teoría rápida» lleva siempre su sintonía, la música del n.º 1 (estilo «ligero» de `tools/score36.py`, `v2/public/v36/musica/ligero_video.*`); solo se ajusta la duración. Y siempre el mismo cierre: «TEORÍA RÁPIDA · Un concepto cada semana · Sígueme» con la toma `v2/public/v36/tomas/Cf_3.wav` (el objetivo en redes es ganar seguidores).
 5. «teoriamusical.com.es» se escribe junto para que la voz lo lea seguido.
 6. **Antes de generar nada, enseñar el guion pantalla a pantalla** (texto en pantalla, voz, música) y esperar la aprobación.
 7. Retos de oído: no se revela la respuesta ni hay pistas visuales. Intervalos en tonos y semitonos.

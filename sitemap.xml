@@ -770,7 +770,7 @@
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/compases/acentuacion-12-8.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/compases/seis-corcheas-34-vs-68.svg</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/compases/compas-de-6-8/</loc><lastmod>2026-06-29</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/compases/compas-de-6-8/</loc><lastmod>2026-12-14</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/compases/compas-6-8-pulso.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/compases/compas-6-8-subdivision.svg</image:loc></image:image>
@@ -1706,7 +1706,8 @@
   <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/timbales/</loc><lastmod>2026-05-29</lastmod></url>
 
   <!-- ── BLOG ── -->
-  <url><loc>https://www.teoriamusical.com.es/blog/</loc><lastmod>2026-06-17</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/blog/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/blog/noche-de-paz-analisis/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/blog/como-leer-cifrado-de-acordes/</loc><lastmod>2026-12-11</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/acordes/blog-triada-mayor.svg</image:loc></image:image>
