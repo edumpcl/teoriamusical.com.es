@@ -2,7 +2,7 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/time-signatures/9-8-time/',
   esPath: '/diccionario-musical/compases/compas-de-9-8/',
-  title: '9/8 Time Signature: How to Count It, With Examples',
+  title: '9/8 Time Signature: How to Count It (With Audio)',
   description: '9/8 is a compound meter with three dotted-quarter-note beats per measure. Learn how to count it, how it differs from 3/4, and hear a melody in 9/8.',
   h1: '9/8 Time Signature',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Time Signatures', '/diccionario-musical/compases/']],

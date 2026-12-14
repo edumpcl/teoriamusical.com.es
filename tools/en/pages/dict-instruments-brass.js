@@ -2,8 +2,8 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/instruments/brass/',
   esPath: '/diccionario-musical/instrumentos-de-viento-metal/',
-  title: 'Brass Instruments: Types, Range and How They Work',
-  description: 'Brass instruments: trumpet, flugelhorn, horn, trombone, bass trombone, euphonium and tuba. How they change notes, a comparison chart and their role.',
+  title: 'Brass Instruments: Complete List With Pictures & Ranges',
+  description: 'List of brass instruments: trumpet, French horn, trombone, euphonium and tuba. See each range, how valves and slides work, and a comparison chart.',
   h1: 'Brass Instruments',
   crumbs: [['Music Dictionary', '/diccionario-musical/']],
   scripts: [],
