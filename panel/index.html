@@ -239,22 +239,25 @@ footer .ficha code{ font-family:"IBM Plex Mono",monospace; color:var(--ink-2); }
    sale de las APIs.
    ====================================================================== */
 const NOTAS = {
-  fecha: "9 de diciembre de 2026",
+  fecha: "14 de diciembre de 2026",
   estado: [
-    { t:"w",  h:"Español a la baja: 1.721 clics (−7,7 %)", p:"Del 30 de noviembre al 6 de diciembre. Impresiones −6,3 % y posición 7,1 (6,7 antes). Bajan sobre todo los ejercicios (tonalidades −22 %, índice de ejercicios −30 %), probablemente por el final del trimestre; casi ninguna página pierde más de un puesto. Total del sitio 2.176 clics (−2,6 %). Frente al año pasado, el español multiplica por 6 los clics (287 en la misma semana de 2025)." },
-    { t:"w",  h:"Inglés: +50 % de impresiones, pero CTR del 0,34 %", p:"469 clics (+21,5 %) con 137.705 impresiones. La mitad vienen de España (10.255) y casi otras tantas de EE. UU. (9.953). «types-of-scale» tiene 8.896 impresiones y 0 clics en posición 9,5. Pendiente revisar los hreflang es/en." },
-    { t:"w",  h:"Clave de fa y clave de do: la mayor bolsa de CTR", p:"«clave de fa» 1.161 impresiones con CTR 0,3 % en posición 5,1; «clave de do» 718 con 0,4 % en la 5,7. Los títulos ya son correctos: antes de tocar nada, mirar qué sale en Google por encima (imágenes o respuesta de la IA). También notas de la trompeta y de la guitarra (~480 impresiones cada una, CTR < 1 %)." },
-    { t:"ok", h:"Mediciones cerradas: H1 de ejercicios, sostenidos y bemoles, CWV", p:"H1 del 20-nov: fichas PDF de intervalos +68 % de clics y tonalidades +24 %; índice e intervalos neutros. Sostenidos y bemoles: URL nueva indexada y 301 bien, mismos clics (20). CWV en verde: INP móvil 158 ms (p75), pero la cola de interacciones de más de 500 ms sigue en el 3,4 %. Desde el 9-dic, GA4 recibe el evento «inp_lento» con la página, el botón y el script culpable." },
-    { t:"ok", h:"Oposiciones y agenda al día (9 de diciembre)", p:"13 convocatorias nuevas contrastadas con el boletín (34 plazas de catedrático en Madrid hasta el 18-dic, 2 violines de la OCV hasta el 22-dic, técnico de música en Islantilla hasta el 11-ene…) y 4 anunciadas (Banda de Alicante, conservatorios de Girona y Lleida, Ponts). No entran primaria ni secundaria. Agenda: 46 conciertos nuevos de Navidad y enero en 9 comunidades y 6 páginas de agrupación nuevas. Bing: examen de sitios sin errores; 15 títulos largos (aparcado)." }
+    { t:"w",  h:"Semana más floja: 1.986 clics (−12 %)", p:"Del 6 al 12 de diciembre frente a la semana anterior. Impresiones −4 %. Español 1.523 clics (−17 %, posición 7,2 casi igual) e inglés 477 (+7 %). Bajan sobre todo los ejercicios (completar compás 38→15, ejercicios de compases 39→19, escalas 31→11), con la posición estable: la causa probable es el puente de la Constitución y el final de trimestre. Frente al año pasado, el sitio multiplica por 12 los clics (161 en la misma semana de 2025)." },
+    { t:"ok", h:"Lo publicado se indexa: 52 de 76 páginas nuevas ya están en Google", p:"Notas extrañas, armonía cromática, novenas, dodecafonismo, contrapunto y transporte, en español y en inglés, indexadas en 1-3 días y con primeras impresiones (1-7 por página, sin clics aún). Faltan las 8 páginas del 14-dic (enlace de acordes y bajo cifrado), la novena de dominante en español y 13 de las notas extrañas e inglés, que Google aún no ha rastreado." },
+    { t:"w",  h:"Inglés: CTR del 0,33 % con 143.563 impresiones", p:"477 clics (+7 %), posición 9,5 (10,4 antes). «brass instruments» sube a posición 1,6 (6 clics). Pero «types of scales» sigue en ~9.000 impresiones y 0 clics, y marimba-notes baja a posición 12,7. Pendiente revisar títulos y descripciones de las más vistas. Los hreflang de types-of-scales están bien." },
+    { t:"ok", h:"AdSense 18,96 € en 7 días (+42 %), pero con un día atípico", p:"El domingo 13-dic dio 4,72 € con solo 978 páginas vistas; sin ese día serían 14,2 € (+7 %). Páginas vistas 7.790 (7.434), RPM de página 2,43 € frente a 1,79 €. En 30 días, 59,78 € (1,80 € por 1.000 páginas vistas). GA4: 4.906 páginas vistas (−7 %), 77 sesiones llegadas desde asistentes de IA (29 a mediados de nov)." },
+    { t:"ok", h:"Core Web Vitals en verde", p:"Móvil: LCP 1.196 ms, INP 161 ms, CLS 0,00. Ordenador: 816 ms, 70 ms, 0,01. GA4 recoge 244 eventos inp_lento esta semana; el análisis por página y botón sigue fijado para el 23-dic." },
+    { t:"ok", h:"Oposiciones y agenda al día (14 de diciembre)", p:"7 convocatorias nuevas contrastadas con el boletín (guitarra en Granollers hasta el 15-dic, dirección del conservatorio de Redondela, bolsa de tuba de Castelló, oboe, txistu y lutería en Musikene, bolsa de Abrera); 19 abiertas. Agenda: 166 conciertos próximos; nuevos los de Navidad de la Escuela y la Banda Sinfónica del Círculo Católico de Torrent, el Cor Polifònic de Manises y la Banda Sinfónica Municipal de Alicante en el ADDA, con 2 páginas de agrupación nuevas." }
   ],
   proximas: [
-    ["14-16 dic","revisión semanal: oposiciones y agenda, y medir la semana"],
+    ["15-18 dic","pedir indexación de las páginas ES del 14-dic y de la novena de dominante; IndexNow tras el push"],
+    ["18 dic","si las notas extrañas en inglés siguen desconocidas para Google, pedir indexación del hub y 2-3 páginas"],
     ["18-22 dic","vencen Madrid (catedráticos) y la OCV: pasan a cerradas"],
+    ["21 dic","revisión semanal: última semana antes de Navidad; esperar caída por vacaciones"],
     ["23 dic","leer en GA4 el evento inp_lento (interacciones malas por página y botón)"],
     ["finales dic","comprobar «sostenidos y bemoles» y «orden de los sostenidos» con las imágenes nuevas"],
-    ["principios ene","primeras conclusiones de las formas musicales (publicadas el 2-dic)"]
+    ["7-11 ene","primera semana lectiva: medir si los ejercicios del español recuperan los clics de noviembre, y primeras conclusiones de las formas musicales"]
   ],
-  pie: "Bing 7 días: 677 clics (−69); español 534. Último rastreo: 5 URL con 4xx y 7 con error, sin enlaces rotos en la web (comprobado con check_links.py: 54.000 enlaces). AdSense 7 días: 12,81 € (−9 %, sigue al tráfico), RPM de página 1,79 € en 14 días; 49,54 € en 28 días."
+  pie: "Bing 28 días: 2.963 clics (−235; las impresiones bajan porque salió de la ventana el pico de «tipos de saxofones» del 30-31 oct); español 2.389, inglés 4. Último rastreo 13-dic: 8 URL con 4xx y 11 con error (5 y 7 el 9-dic, a vigilar). AdSense 7 días: 18,96 € (+42 %; 14,2 € sin el domingo atípico del 13-dic), RPM de página 2,43 €; 59,78 € en 30 días."
 };
 
 /* ======================================================================

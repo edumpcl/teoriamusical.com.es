@@ -98,6 +98,24 @@
       "agrupaciones": [
         "Bilboko Udal Musika Banda (Banda Municipal de Bilbao)"
       ]
+    },
+    {
+      "nombre": "Societat Musical L'Artística Manisense",
+      "agrupaciones": [
+        "Societat Musical L'Artística Manisense",
+        "Banda Juvenil de la Societat Musical L'Artística Manisense",
+        "Banda Simfònica de la Societat Musical L'Artística Manisense",
+        "Orquestra de la Societat Musical L'Artística Manisense",
+        "Cor Polifònic de la Societat Musical L'Artística Manisense"
+      ]
+    },
+    {
+      "nombre": "Escuela de Música y Banda Sinfónica del Círculo Católico de Torrent",
+      "agrupaciones": [
+        "Escuela de Música del Círculo Católico de Torrent",
+        "Banda Sinfónica del Círculo Católico de Torrent y Escuela de Música del Círculo Católico de Torrent",
+        "Banda Sinfónica del Círculo Católico de Torrent"
+      ]
     }
   ]
 }

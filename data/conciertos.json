@@ -1,5 +1,5 @@
 {
-  "comprobado": "2026-12-09",
+  "comprobado": "2026-12-14",
   "conciertos": [
     {
       "id": "bsmm-2026-11-03",
@@ -10311,6 +10311,25 @@
       ]
     },
     {
+      "id": "bsma-adda-2026-12-22",
+      "agrupacion": "Banda Sinfónica Municipal de Alicante (BSMA)",
+      "titulo": "Concierto de Navidad en el ADDA (Nuestras bandas y orquestas)",
+      "fecha": "2026-12-22",
+      "hora": "20:00",
+      "lugar": "ADDA - Auditorio de la Diputación de Alicante",
+      "ciudad": "Alicante",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "banda",
+      "programa": "Pedro Lara Navarrete, director. I. Lecumberri: Bendita inocencia; B. Appermont: Jericho; J. B. Francés Parra: Adoración; R. A. Bass: Gloria; Ch. Gounod: ¡Oh, divino Señor!; W. Gómez: Ave María (Ascensión Perona, soprano); M. Galvany: Oh My Son (Eliseo Fabra, tenor); L. Anderson: A Christmas Festival; M. Leontovych: Shchedryk; villancicos tradicionales (Nunca suenan las campanas, Campana sobre campana)",
+      "entrada": "Entrada libre, mediante invitación (Eventbrite)",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del ADDA",
+          "url": "https://addaalicante.es/concierto/banda-sinfonica-municipal-de-alicante-bsma-34/"
+        }
+      ]
+    },
+    {
       "id": "jogv-adda-2027-01-03",
       "agrupacion": "Jove Orquestra de la Generalitat Valenciana (JOGV)",
       "titulo": "Concierto en el ADDA (ADDA Joven)",
@@ -11099,6 +11118,63 @@
         {
           "texto": "Ficha del concierto en la web de la Banda",
           "url": "http://www.bandademusicaciudaddeoviedo.com/agenda-banda-sala-principal-auditorio-principe-felipe-516/"
+        }
+      ]
+    },
+    {
+      "id": "escuela-cc-torrent-audicion-navidad-2026-12-19",
+      "titulo": "Audición de Navidad 2026",
+      "agrupacion": "Escuela de Música del Círculo Católico de Torrent",
+      "fecha": "2026-12-19",
+      "lugar": "L'Auditori de Torrent (Calle Vicent Pallardó, 25)",
+      "ciudad": "Torrent",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "escuela",
+      "fuentes": [
+        {
+          "texto": "Ficha del Concierto de Navidad 2026 en la web de la escuela",
+          "url": "https://escuelamusicacctorrent.com/concierto/concierto-navidad-2026-auditori-torrent/"
+        }
+      ],
+      "hora": "11:30",
+      "programa": "Banda Sénior (dir. Raúl del Campo Carpio): Mateu (A. Tormo), Happy Christmas (Lennon y Ono, arr. J. J. Jiménez), Secret Agent Sugar Plum (Chaikovski, arr. S. Watson), Radetzky March (J. Strauss, arr. V. López). Banda Infantil (dir. Víctor Manuel Araque Sánchez): Les coves del Drac (V. Sanchis), Mechanical monsters (R. D. Standridge), A Christmas sleigh ride (S. Feldstein y J. O'Reilly). Alumnado de Música y Movimiento, Iniciación y Preparatorio. Coro (dir. Marcos Miquel Silla), con Torrent Brass Ensemble: villancicos populares.",
+      "nota": "La ficha no indica precio de la entrada."
+    },
+    {
+      "id": "escuela-cc-torrent-concierto-navidad-2026-12-19",
+      "titulo": "Concierto de Navidad 2026",
+      "agrupacion": "Banda Sinfónica del Círculo Católico de Torrent y Escuela de Música del Círculo Católico de Torrent",
+      "fecha": "2026-12-19",
+      "lugar": "L'Auditori de Torrent (Calle Vicent Pallardó, 25)",
+      "ciudad": "Torrent",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "escuela",
+      "fuentes": [
+        {
+          "texto": "Ficha del Concierto de Navidad 2026 en la web de la escuela",
+          "url": "https://escuelamusicacctorrent.com/concierto/concierto-navidad-2026-auditori-torrent/"
+        }
+      ],
+      "hora": "18:00",
+      "programa": "Orquesta (dir. José Baixauli Sánchez): Carpe Diem! (R. Meyer), Daybreak (D. Keeler), Finale de la Sinfonía n.º 104 (Haydn, arr. J. Palmer), Jingle with the Classics. Banda Juvenil (dir. Ángel Chuliá Galdón): Feria de julio (F. Bonete), Don Quixote (J.-P. Haeck), Palindromía Flamenca (A. Ruda). Banda Sinfónica (dir. Ángel Chuliá Galdón): Overture to a Winter Festival (J. Curnow), A Celtic Christmas (J. L. Hosay), Rhapsody for Hanukkah (S. Bulla), Christmas Fantasia (S. Yagisawa).",
+      "nota": "La ficha no indica precio de la entrada."
+    },
+    {
+      "id": "artistica-manisense-cor-nadalenques-2026-12-22",
+      "agrupacion": "Cor Polifònic de la Societat Musical L'Artística Manisense",
+      "titulo": "Nadalenques pel Cor Polifònic",
+      "fecha": "2026-12-22",
+      "hora": "19:45",
+      "lugar": "Església de Sant Joan Baptista (Plaça de l'Església)",
+      "ciudad": "Manises",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "programa": "Selección de villancicos (nadalenques) a las puertas de la Navidad.",
+      "nota": "La ficha da dos horas: 20:00 en la cabecera y 19:45 en el texto (al acabar la misa).",
+      "fuentes": [
+        {
+          "texto": "Ficha en la programación de L'Artística Manisense",
+          "url": "https://artisticamanisense.org/event/nadalenques-pel-cor-polifonic/"
         }
       ]
     }

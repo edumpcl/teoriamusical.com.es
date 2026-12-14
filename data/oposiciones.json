@@ -1,5 +1,5 @@
 {
-  "comprobado": "2026-12-09",
+  "comprobado": "2026-12-14",
   "convocatorias": [
     {
       "id": "real-filharmonia-2026",
@@ -1327,6 +1327,203 @@
         {
           "texto": "Sede electrónica de la Mancomunidad",
           "url": "https://islantilla.sedelectronica.es/"
+        }
+      ]
+    },
+    {
+      "id": "granollers-guitarra-sustitucion-2026",
+      "entidad": "Ayuntamiento de Granollers (Escola Municipal de Música i Conservatori J.M.R.)",
+      "titulo": "Profesor/a de guitarra (sustitución, A1, 75 % de jornada)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "guitarra"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "1 nombramiento temporal por sustitución",
+      "acceso": "Procedimiento prioritario de la Borsa Oberta de Treball: sorteo de hasta 5 personas y entrevista",
+      "inicio": "2026-12-11",
+      "fin": "2026-12-15",
+      "requisitos": "Título superior de música en la especialidad de guitarra y catalán C1.",
+      "tasa": "Gratuita",
+      "nota_plazo": "3 días hábiles desde el día siguiente a la publicación en el BOP de Barcelona (jueves 10/12/2026): del 11 al martes 15 de diciembre. Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de Barcelona 10/12/2026 (exp. 23/2026/13)",
+          "url": "https://bop.diba.cat/anunci/descarrega-pdf/4026496"
+        }
+      ]
+    },
+    {
+      "id": "redondela-direccion-conservatorio-2026",
+      "entidad": "Concello de Redondela (Pontevedra)",
+      "titulo": "Director/a del Conservatorio y Escuela de Música (concurso de méritos)",
+      "tipo": "docencia",
+      "instrumentos": [],
+      "comunidad": "Galicia",
+      "plazas": "Selección y nombramiento del director/a",
+      "acceso": "Concurso de méritos",
+      "inicio": "2026-12-02",
+      "fin": "2026-12-16",
+      "requisitos": "Los criterios completos están en la sede electrónica y en la web del Concello.",
+      "tasa": "No figura en el extracto",
+      "nota_plazo": "10 días hábiles desde el día siguiente a la publicación del extracto en el BOP de Pontevedra (martes 01/12/2026): del 2 al miércoles 16 de diciembre (el 8 es festivo). Si el lunes 7 fuera festivo en Galicia, terminaría el 17. Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de Pontevedra n.º 232, 01/12/2026",
+          "url": "https://boppo.depo.gal/web/boppo/detalle/-/boppo/2026/12/01/2026081764/an.bop.PONTEVEDRA.20261201.2026081764.pdf"
+        },
+        {
+          "texto": "Concello de Redondela, empleo público",
+          "url": "https://redondela.gal/categoria/empleo-publico/persoal-laboral-fixo/"
+        }
+      ]
+    },
+    {
+      "id": "castello-tuba-bolsa-2026",
+      "entidad": "Ayuntamiento de Castelló de la Plana (Banda Municipal)",
+      "titulo": "Bolsa de trabajo temporal de músico/a, especialidad tuba (A2)",
+      "tipo": "banda",
+      "instrumentos": [
+        "tuba"
+      ],
+      "comunidad": "Comunitat Valenciana",
+      "plazas": "Bolsa de trabajo temporal (proceso selectivo n.º 36/2026)",
+      "acceso": "Oposición libre",
+      "inicio": "2026-12-11",
+      "fin": "2026-12-24",
+      "requisitos": "Los de las bases aprobadas por decreto del 2/12/2026 (web municipal, Recursos Humanos, Bolsas de trabajo).",
+      "tasa": "15 €",
+      "nota_plazo": "10 días hábiles desde el día siguiente a la publicación en el BOP de Castelló (jueves 10/12/2026): del 11 al jueves 24 de diciembre. Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de Castelló n.º 149, 10/12/2026",
+          "url": "https://bop.dipcas.es/PortalBOP/api/descargarBoletin/es/D1cwcemmFb"
+        },
+        {
+          "texto": "Ayuntamiento de Castelló, pruebas selectivas",
+          "url": "https://www.castello.es/es/pruebas-selectivas"
+        }
+      ]
+    },
+    {
+      "id": "musikene-oboe-2026",
+      "entidad": "Musikene, Centro Superior de Música del País Vasco",
+      "titulo": "Profesor/a de oboe (instrumento principal)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "oboe"
+      ],
+      "comunidad": "País Vasco",
+      "plazas": "1 puesto definitivo (contrato laboral indefinido), con bolsa de tres años",
+      "acceso": "Concurso con tres pruebas eliminatorias (previstas del 17 al 19 de febrero de 2027)",
+      "inicio": "2026-11-26",
+      "fin": "2027-01-30",
+      "requisitos": "Título superior de Música o equivalente (la base 2.c admite profesionales cualificados sin título).",
+      "tasa": "42 €",
+      "nota_plazo": "Las bases (resolución 34/2026) fijan la inscripción online hasta el 30 de enero de 2027, inclusive. Contrastado con las bases.",
+      "fuentes": [
+        {
+          "texto": "BOPV n.º 227, 26/11/2026 (anuncio 5076)",
+          "url": "https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605076a.pdf"
+        },
+        {
+          "texto": "Bases de la convocatoria (Musikene)",
+          "url": "https://musikene.eus/wp-content/uploads/2026/11/34-2026-ih-in-oboe.pdf"
+        }
+      ]
+    },
+    {
+      "id": "musikene-txistu-2026",
+      "entidad": "Musikene, Centro Superior de Música del País Vasco",
+      "titulo": "Profesor/a de txistu (instrumento principal)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "txistu"
+      ],
+      "comunidad": "País Vasco",
+      "plazas": "1 puesto definitivo (contrato laboral indefinido), con bolsa de tres años",
+      "acceso": "Concurso con tres pruebas eliminatorias",
+      "inicio": "2026-11-26",
+      "fin": "2027-01-08",
+      "requisitos": "Título superior de Música o equivalente (la base 2.c admite profesionales cualificados sin título).",
+      "tasa": "42 €",
+      "nota_plazo": "Las bases (resolución 35/2026) fijan la inscripción online hasta el 8 de enero de 2027, inclusive. Contrastado con las bases.",
+      "fuentes": [
+        {
+          "texto": "BOPV n.º 227, 26/11/2026 (anuncio 5076)",
+          "url": "https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605076a.pdf"
+        },
+        {
+          "texto": "Bases de la convocatoria (Musikene)",
+          "url": "https://musikene.eus/wp-content/uploads/2026/11/35-2026-ih-in-txistua.pdf"
+        }
+      ]
+    },
+    {
+      "id": "musikene-luteria-guitarra-2026",
+      "entidad": "Musikene, Centro Superior de Música del País Vasco",
+      "titulo": "Profesor/a de fundamentos de lutería (guitarra)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "guitarra"
+      ],
+      "comunidad": "País Vasco",
+      "plazas": "1 puesto definitivo (contrato laboral indefinido), con bolsa de tres años",
+      "acceso": "Concurso con tres pruebas eliminatorias (previstas del 21 al 23 de enero de 2027)",
+      "inicio": "2026-11-26",
+      "fin": "2027-01-08",
+      "requisitos": "Título superior de Música, grado, arquitectura, ingeniería o titulación superior equivalente (la base 2.c admite profesionales cualificados sin título).",
+      "tasa": "42 €",
+      "nota_plazo": "Las bases (resolución 36/2026) fijan la inscripción online hasta el 8 de enero de 2027, inclusive. Contrastado con las bases.",
+      "fuentes": [
+        {
+          "texto": "BOPV n.º 227, 26/11/2026 (anuncio 5076)",
+          "url": "https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605076a.pdf"
+        },
+        {
+          "texto": "Bases de la convocatoria (Musikene)",
+          "url": "https://musikene.eus/wp-content/uploads/2026/11/36-2026-ih-fundamentos-luter-a-guitarra.pdf"
+        }
+      ]
+    },
+    {
+      "id": "abrera-bolsa-2026",
+      "entidad": "Ajuntament d'Abrera (Barcelona)",
+      "titulo": "Bolsa de profesorado de la Escuela Municipal de Música (13 especialidades)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "acordeón",
+        "bajo eléctrico",
+        "piano",
+        "lenguaje musical",
+        "saxofón",
+        "canto",
+        "trompeta",
+        "trombón",
+        "violín",
+        "viola",
+        "violonchelo",
+        "batería",
+        "flauta",
+        "guitarra",
+        "guitarra eléctrica"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "Bolsa de trabajo de personal laboral (dos años): acordeón diatónico, bajo eléctrico, piano y lenguaje musical, piano y sensibilización, saxofón y canto coral, trompeta y trombón, violín y viola, violonchelo, batería, canto y canto coral, flauta travesera, guitarra y guitarra eléctrica",
+      "acceso": "Concurso-oposición (bolsa)",
+      "inicio": "2026-12-10",
+      "fin": "2027-01-11",
+      "requisitos": "Los de las bases (convocatoria 6400/2026).",
+      "tasa": "Ver bases",
+      "nota_plazo": "20 días hábiles desde el día siguiente a la última publicación en el BOP de Barcelona (miércoles 09/12/2026): del 10 de diciembre al lunes 11 de enero (no cuentan el 25 de diciembre, el 1 ni el 6 de enero). Si se publicara después en otro boletín, la fecha se movería. Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de Barcelona 09/12/2026 (bases y convocatoria)",
+          "url": "https://bop.diba.cat/anunci/descarrega-pdf/4024469"
+        },
+        {
+          "texto": "Ajuntament d'Abrera, oferta de empleo público",
+          "url": "http://www.ajuntamentabrera.cat/ajuntament/oferta-d-ocupacio-publica.htm"
         }
       ]
     }
