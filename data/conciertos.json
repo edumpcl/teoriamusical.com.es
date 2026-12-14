@@ -11351,6 +11351,25 @@
           "url": "https://www.formaantiqva.com/agenda/agever.php?conID=2679"
         }
       ]
+    },
+    {
+      "id": "spanish-brass-teatre-arniches-2026-12-22",
+      "agrupacion": "Spanish Brass",
+      "titulo": "Essentials",
+      "fecha": "2026-12-22",
+      "hora": "19:30",
+      "lugar": "Teatre Arniches",
+      "ciudad": "Alicante",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "camara",
+      "programa": "Espectáculo «Essentials», del quinteto de metales.",
+      "nota": "La agenda del grupo no indica el precio.",
+      "fuentes": [
+        {
+          "texto": "Agenda de Spanish Brass",
+          "url": "https://spanishbrass.com/calendario/"
+        }
+      ]
     }
   ]
 }
