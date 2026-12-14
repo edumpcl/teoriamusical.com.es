@@ -240,6 +240,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/terminos-de-expresion/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/terminos-de-expresion/"/>
   </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/figured-bass/</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/figured-bass/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/bajo-cifrado/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/bajo-cifrado/"/>
+  </url>
   <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/harmonic-functions/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/harmonic-functions/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/funciones-tonales/"/>
@@ -250,7 +255,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/serie-armonica/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/serie-armonica/"/>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/</loc><lastmod>2026-11-05</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/"/>
@@ -985,6 +990,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/dodecafonismo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/dodecafonismo/"/>
   </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/voice-leading/</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/voice-leading/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/enlace-de-acordes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/enlace-de-acordes/"/>
+  </url>
   <url><loc>https://www.teoriamusical.com.es/en/exercises/articulation/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/articulation/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/articulacion/"/>
@@ -1234,6 +1244,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/ear-training/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/auditivos/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/auditivos/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/figured-bass/</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/figured-bass/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/bajo-cifrado/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/bajo-cifrado/"/>
   </url>
   <url><loc>https://www.teoriamusical.com.es/en/exercises/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/"/>
@@ -1731,6 +1746,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/twelve-tone/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/dodecafonismo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/dodecafonismo/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/voice-leading/</loc><lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/voice-leading/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/enlace-de-acordes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/enlace-de-acordes/"/>
   </url>
   <url><loc>https://www.teoriamusical.com.es/en/games/singing/100-metres-dash/</loc><lastmod>2026-11-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/games/singing/100-metres-dash/"/>

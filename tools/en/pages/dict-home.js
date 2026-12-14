@@ -147,6 +147,16 @@ module.exports = dictionaryPage({
     <div class="tm-card-dic-titulo">Scale Degrees</div>
     <div class="tm-card-dic-desc">Names and functions of the seven degrees: tonic, dominant, leading tone and more.</div>
   </a>
+  <a href="/diccionario-musical/enlace-de-acordes/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">SATB</div>
+    <div class="tm-card-dic-titulo">Voice Leading</div>
+    <div class="tm-card-dic-desc">Four-part harmony: voice ranges, spacing, doubling, common tones, parallel and hidden fifths and octaves, with examples to listen to.</div>
+  </a>
+  <a href="/diccionario-musical/bajo-cifrado/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">6/4</div>
+    <div class="tm-card-dic-titulo">Figured Bass</div>
+    <div class="tm-card-dic-desc">What 6, 6/4, 7, 6/5, 4/3 and 4/2 mean, and how to realize a figured bass.</div>
+  </a>
   <a href="/diccionario-musical/cadencias/" class="tm-card-dic">
     <div class="tm-card-dic-icono">𝄒</div>
     <div class="tm-card-dic-titulo">Cadences</div>

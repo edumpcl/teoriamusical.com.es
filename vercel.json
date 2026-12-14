@@ -88,6 +88,36 @@
   ],
   "redirects": [
     {
+      "source": "/blog/armonia/luis-blanes/primera-parte/practica-no-4-a/",
+      "destination": "/blog/practica-no-4-a/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/armonia/luis-blanes/primera-parte/practica-no-4-b/",
+      "destination": "/blog/practica-no-4-b/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/armonia/luis-blanes/primera-parte/practica-no-4-c/",
+      "destination": "/blog/practica-no-4-c/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/armonia/luis-blanes/primera-parte/practica-no-5-a/",
+      "destination": "/blog/practica-no-5-a/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/armonia/luis-blanes/primera-parte/practica-no-5-b/",
+      "destination": "/blog/practica-no-5-b/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/armonia/luis-blanes/:path*",
+      "destination": "/blog/armonia/",
+      "permanent": true
+    },
+    {
       "source": "/ejercicios/ascendentes-y-descendentes/",
       "destination": "/ejercicios/ejercicios-de-intervalos-musicales/ascendentes-y-descendentes/",
       "permanent": true

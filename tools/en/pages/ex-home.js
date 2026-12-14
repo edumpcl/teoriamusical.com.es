@@ -188,6 +188,20 @@ module.exports = dictionaryPage({
     </div>
 
     <div class="ej-card">
+      <div class="ej-card-icon" style="background:#2a5a4a;color:#fff;font:700 .95rem Georgia,serif" aria-hidden="true">SATB</div>
+      <h2>Voice Leading</h2>
+      <p>Write the soprano, alto and tenor over a bass with Roman numerals. A checker marks parallel fifths and octaves, hidden fifths and octaves, voice crossing, the leading tone and the seventh. Four levels.</p>
+      <a href="/ejercicios/enlace-de-acordes/" class="ej-btn" style="background: #2a5a4a;">Go to Voice Leading</a>
+    </div>
+
+    <div class="ej-card">
+      <div class="ej-card-icon" style="background:#2a5a4a;color:#fff;font:700 1rem Georgia,serif" aria-hidden="true">6/4</div>
+      <h2>Figured Bass</h2>
+      <p>Work out which chord each figure stands for (6, 6/4, 7, 6/5…) and realize figured basses in four parts with the harmony checker.</p>
+      <a href="/ejercicios/bajo-cifrado/" class="ej-btn" style="background: #2a5a4a;">Go to Figured Bass</a>
+    </div>
+
+    <div class="ej-card">
       <div class="ej-card-icon" aria-hidden="true" style="background:#2a5a4a">
         <svg fill="white" width="30" height="30" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.2"/><rect x="6.5" y="5" width="1.4" height="12"/><circle cx="12" cy="14" r="2.2" fill="#f5c542"/><rect x="13.5" y="3" width="1.4" height="11"/><circle cx="19" cy="17" r="2.2"/><rect x="20.5" y="5" width="1.4" height="12"/></svg>
       </div>

@@ -54,7 +54,7 @@ ${fig('octavaDirecta', '<strong>Direct (hidden) octave:</strong> an octave reach
   <li><strong>Fourth species:</strong> syncopated notes, with suspensions.</li>
   <li><strong>Fifth species</strong>, or florid counterpoint: everything combined.</li>
 </ol>
-<p>Each species, with its rules and an example to listen to, is explained in <a href="/diccionario-musical/contrapunto/especies/">species counterpoint</a>. For practice, see the <a href="/ejercicios/contrapunto/">counterpoint exercises</a>: motion between voices and the rule of fifths and octaves, a <a href="/ejercicios/contrapunto/especies/">species checker</a> from first to fourth species, and imitation exercises.</p>
+<p>Each species, with its rules and an example to listen to, is explained in <a href="/diccionario-musical/contrapunto/especies/">species counterpoint</a>. For practice, see the <a href="/ejercicios/contrapunto/">counterpoint exercises</a>: motion between voices and the rule of fifths and octaves, a <a href="/ejercicios/contrapunto/especies/">species checker</a> from first to fourth species, and imitation exercises. The same rule of fifths and octaves, applied to chords, is practiced in <a href="/diccionario-musical/enlace-de-acordes/">four-part voice leading</a>.</p>
 ${fig('primera', '<strong>First species</strong> over Fux’s cantus firmus in D Dorian (lower staff). The numbers are the intervals: it begins and ends on an octave, most intervals are thirds and sixths (10 is a tenth, a compound third), and the cadence moves from a major sixth (E–C♯) to the octave.')}
 
 <h2>Imitation, canon and fugue</h2>
