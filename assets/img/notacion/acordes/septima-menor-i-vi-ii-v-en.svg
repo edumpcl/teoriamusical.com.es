@@ -1,0 +1,235 @@
+<svg id="g1k5j0gz" viewBox="0 0 575 93" width="878" height="142" role="img" xmlns="http://www.w3.org/2000/svg"><title>I–vi–ii–V progression in C major with seventh chords: Cmaj7 (C, E, G, B), Am7 (A, C, E, G), Dm7 (D, F, A, C) and G7 (G, B, D, F). The minor seventh chords are on vi and ii.</title>
+   <defs>
+      <g id="E050-g1k5j0gz">
+         <path transform="scale(1,-1)" d="M420 -206l-58 329c-59 -14 -104 -63 -104 -124c0 -49 22 -75 61 -99c12 -8 22 -13 22 -22s-9 -13 -17 -13c-80 0 -135 96 -135 166c0 94 62 190 153 217c-7 41 -14 88 -23 142c-15 -15 -31 -29 -48 -44c-88 -76 -174 -185 -174 -307c0 -151 122 -251 265 -251 c19 0 38 2 58 6zM332 822c-8 -31 -11 -65 -11 -102c0 -42 5 -81 11 -121c69 68 146 146 146 250c0 69 -24 118 -39 118c-52 0 -98 -105 -107 -145zM562 -21c0 89 -65 150 -155 150c7 -44 34 -203 55 -323c71 29 100 102 100 173zM122 -513c0 66 45 123 115 123 c75 0 116 -57 116 -111c0 -64 -47 -104 -94 -111c-3 -1 -5 -2 -5 -4c0 -1 2 -2 3 -3c2 0 23 -5 47 -5c101 0 154 55 154 159c0 53 -11 123 -30 219c-23 -4 -50 -7 -79 -7c-186 0 -349 147 -349 334c0 200 126 321 217 406c21 17 73 70 74 71c-17 112 -22 161 -22 215 c0 84 18 212 82 288c33 39 64 51 71 51c18 0 47 -35 71 -86c16 -36 44 -110 44 -201c0 -159 -73 -284 -179 -395c9 -56 19 -115 29 -175c146 0 253 -102 253 -253c0 -103 -73 -205 -171 -237c6 -39 12 -69 15 -89c10 -57 16 -102 16 -141c0 -63 -14 -129 -68 -167 c-36 -22 -77 -34 -124 -34c-135 0 -186 87 -186 153z" />
+      </g>
+      <g id="E0A2-g1k5j0gz">
+         <path transform="scale(1,-1)" d="M195 -102c41 0 75 8 75 57c0 25 -18 89 -32 116s-32 33 -60 33c-15 0 -31 -2 -43 -6c-24 -8 -34 -24 -32 -51c1 -27 19 -91 32 -116s32 -33 60 -33zM187 136c138 0 186 -70 186 -135s-48 -135 -186 -135s-187 70 -187 135s49 135 187 135z" />
+      </g>
+   </defs>
+   <style type="text/css">#g1k5j0gz g.ending, #g1k5j0gz g.fing, #g1k5j0gz g.reh, #g1k5j0gz g.tempo {font-weight:bold;}#g1k5j0gz g.dir, #g1k5j0gz g.dynam, #g1k5j0gz g.mNum {font-style:italic;}#g1k5j0gz g.label {font-weight:normal;}#g1k5j0gz ellipse, #g1k5j0gz path, #g1k5j0gz polygon, #g1k5j0gz polyline, #g1k5j0gz rect {stroke:currentColor}#g1k5j0gz g.cursor {fill:dodgerblue; color:dodgerblue;}#g1k5j0gz g.cursor.chord {fill:limegreen; color:limegreen;}</style>
+   <svg class="definition-scale" color="black" font-family="Times, serif" viewBox="0 0 14370 2310">
+      <g class="page-margin" transform="translate(100, 100)">
+         <g id="h1t0819v" class="mdiv pageMilestone" />
+         <g id="ifdz13x" class="score pageMilestone" />
+         <g id="e12rezr7" class="system">
+            <g id="x1kv8tgo" class="section systemMilestone" />
+            <g id="y9bsrmg" class="measure">
+               <g id="h12djxoo" class="staff">
+                  <path d="M0 540 L4023 540" stroke-width="13" />
+                  <path d="M0 720 L4023 720" stroke-width="13" />
+                  <path d="M0 900 L4023 900" stroke-width="13" />
+                  <path d="M0 1080 L4023 1080" stroke-width="13" />
+                  <path d="M0 1260 L4023 1260" stroke-width="13" />
+                  <g id="tmn403y" class="clef">
+                     <use href="#E050-g1k5j0gz" transform="translate(90, 1080) scale(0.72, 0.72)" />
+                  </g>
+                  <g id="ueth04r" class="keySig" />
+                  <g id="vm6xeb2" class="meterSig" visibility="hidden" />
+                  <g class="ledgerLines below">
+                     <path d="M772 1440 L1136 1440" stroke-width="22" />
+                  </g>
+                  <g id="idiyyyj" class="layer">
+                     <g id="c0" class="chord">
+                        <g id="kag6k43" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(820, 1440) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="lu3r6xi" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(820, 1260) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="m1cyh7rg" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(820, 1080) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="n17exfla" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(820, 900) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="f0" class="dir">
+                  <text x="820" y="412" font-size="0px">
+                     <tspan id="p1b6xyzi" class="text">
+                        <tspan font-size="405px">Cmaj7</tspan>
+                     </tspan>
+                  </text>
+               </g>
+               <g id="r0" class="dir">
+                  <text x="820" y="1846" font-size="0px">
+                     <tspan id="r13vhdqb" class="text">
+                        <tspan font-size="405px">I</tspan>
+                     </tspan>
+                  </text>
+               </g>
+               <g id="g16gy6lo" class="barLine">
+                  <path d="M4010 540 L4010 1260" stroke-width="27" />
+               </g>
+            </g>
+            <g id="s1endnqa" class="measure">
+               <g id="b1rpq0a6" class="staff">
+                  <path d="M4023 540 L7406 540" stroke-width="13" />
+                  <path d="M4023 720 L7406 720" stroke-width="13" />
+                  <path d="M4023 900 L7406 900" stroke-width="13" />
+                  <path d="M4023 1080 L7406 1080" stroke-width="13" />
+                  <path d="M4023 1260 L7406 1260" stroke-width="13" />
+                  <g class="ledgerLines below">
+                     <path d="M4155 1440 L4519 1440" stroke-width="22" />
+                     <path d="M4155 1620 L4519 1620" stroke-width="22" />
+                  </g>
+                  <g id="c1eke2vy" class="layer">
+                     <g id="c1" class="chord">
+                        <g id="ekedafb" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(4203, 1620) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="f104llnm" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(4203, 1440) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="g1dhwazo" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(4203, 1260) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="h12gnnvr" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(4203, 1080) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="f1" class="dir">
+                  <text x="4203" y="412" font-size="0px">
+                     <tspan id="j17nhxrv" class="text">
+                        <tspan font-size="405px">Am7</tspan>
+                     </tspan>
+                  </text>
+               </g>
+               <g id="r1" class="dir">
+                  <text x="4203" y="2028" font-size="0px">
+                     <tspan id="l2lyrsp" class="text">
+                        <tspan font-size="405px">vi</tspan>
+                     </tspan>
+                  </text>
+               </g>
+               <g id="a1rtd032" class="barLine">
+                  <path d="M7393 540 L7393 1260" stroke-width="27" />
+               </g>
+            </g>
+            <g id="mjcmgub" class="measure">
+               <g id="vox5kid" class="staff">
+                  <path d="M7406 540 L10789 540" stroke-width="13" />
+                  <path d="M7406 720 L10789 720" stroke-width="13" />
+                  <path d="M7406 900 L10789 900" stroke-width="13" />
+                  <path d="M7406 1080 L10789 1080" stroke-width="13" />
+                  <path d="M7406 1260 L10789 1260" stroke-width="13" />
+                  <g id="wxikjix" class="layer">
+                     <g id="c2" class="chord">
+                        <g id="yjrg2ac" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(7586, 1350) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="z1nuncqr" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(7586, 1170) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="a9qb4ar" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(7586, 990) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="bbe181b" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(7586, 810) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="f2" class="dir">
+                  <text x="7586" y="412" font-size="0px">
+                     <tspan id="d2og2uu" class="text">
+                        <tspan font-size="405px">Dm7</tspan>
+                     </tspan>
+                  </text>
+               </g>
+               <g id="r2" class="dir">
+                  <text x="7586" y="1758" font-size="0px">
+                     <tspan id="fo4q08r" class="text">
+                        <tspan font-size="405px">ii</tspan>
+                     </tspan>
+                  </text>
+               </g>
+               <g id="u151o6dm" class="barLine">
+                  <path d="M10776 540 L10776 1260" stroke-width="27" />
+               </g>
+            </g>
+            <g id="glf075g" class="measure">
+               <g id="paznuww" class="staff">
+                  <path d="M10789 540 L14172 540" stroke-width="13" />
+                  <path d="M10789 720 L14172 720" stroke-width="13" />
+                  <path d="M10789 900 L14172 900" stroke-width="13" />
+                  <path d="M10789 1080 L14172 1080" stroke-width="13" />
+                  <path d="M10789 1260 L14172 1260" stroke-width="13" />
+                  <g id="q1dtt3xy" class="layer">
+                     <g id="c3" class="chord">
+                        <g id="s1jllc48" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(10969, 1080) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="tir7tue" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(10969, 900) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="u1fy7o3c" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(10969, 720) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                        <g id="vetxop0" class="note">
+                           <g class="notehead">
+                              <use href="#E0A2-g1k5j0gz" transform="translate(10969, 540) scale(0.72, 0.72)" />
+                           </g>
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="f3" class="dir">
+                  <text x="10969" y="314" font-size="0px">
+                     <tspan id="x1dv4lom" class="text">
+                        <tspan font-size="405px">G7</tspan>
+                     </tspan>
+                  </text>
+               </g>
+               <g id="r3" class="dir">
+                  <text x="10969" y="1570" font-size="0px">
+                     <tspan id="z10a0ctt" class="text">
+                        <tspan font-size="405px">V</tspan>
+                     </tspan>
+                  </text>
+               </g>
+               <g id="o1fw39x2" class="barLine">
+                  <path d="M14159 540 L14159 1260" stroke-width="27" />
+               </g>
+            </g>
+            <g id="h12apkbd" class="systemMilestoneEnd x1kv8tgo" />
+         </g>
+         <g id="i1af2zj8" class="pageMilestoneEnd ifdz13x" />
+         <g id="jxt5513" class="pageMilestoneEnd h1t0819v" />
+      </g>
+   </svg>
+</svg>
