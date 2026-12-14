@@ -513,7 +513,7 @@
     '.tm-ea-score{position:relative;display:inline-block;max-width:100%;padding-bottom:3.6em}.tm-ea-score svg{display:block;max-width:100%;height:auto}',
     '.tm-ea-score .tm-ea-cifs{bottom:0;height:3.4em}',
     '.tm-ea-ver{text-align:center;overflow-x:auto}',
-    '.tm-ea-ej>.tm-ea-ver{min-height:clamp(150px,36vw,280px)}.tm-ea-bv{min-height:150px}',
+    '.tm-ea-ej>.tm-ea-ver{min-height:clamp(150px,36vw,280px)}',
     '.tm-ea-lupa{position:fixed;display:none;pointer-events:none;z-index:9999;background:#fdfcf9;border:2px solid #333;border-radius:12px;padding:4px 8px;box-shadow:0 8px 28px rgba(0,0,0,.35);transform:translate(-50%,calc(-100% - 18px))}',
     '.tm-ea-lupa::after{content:"";position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);border:11px solid transparent;border-top-color:#333;border-bottom:none}',
     '.tm-ea-lupa svg{display:block}',
@@ -522,7 +522,7 @@
     '.tm-ea-res ul,.tm-ea-ejcorr ul{margin:6px 0 0 1.2em;padding:0}.tm-ea-res li,.tm-ea-ejcorr li{margin:3px 0}',
     '.tm-ea-ley{font-size:.9rem;color:#444;margin:6px 0 0}',
     '.tm-ea-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0 0}',
-    '.tm-ea-bajo{display:flex;flex-direction:column;align-items:center;gap:2px}.tm-ea-bc{font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;min-height:2.6em}.tm-ea-bc .tm-cr-fig{margin-left:0;font-size:1.25rem}',
+    '.tm-ea-bajo{display:flex;justify-content:center;min-height:8rem}.tm-ea-bw{position:relative;display:inline-block;padding-bottom:1.6rem;max-width:100%}.tm-ea-bc{position:absolute;transform:translateX(-50%);white-space:nowrap;font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;line-height:1.1;display:inline-flex;align-items:flex-start}.tm-ea-bc .tm-cr-fig{margin-left:0;font-size:1.25rem}',
     'figure.tm-ea-ej{margin:22px 0;text-align:center}figure.tm-ea-ej figcaption{font-size:.95rem;color:#444;margin-top:6px}',
     '.tm-ea-ejcorr{text-align:left;font-size:.95rem;margin:6px auto 0;max-width:640px}',
     '.tm-ea-play{font:inherit;font-weight:700;border:0;background:#1a1a1a;color:#fff;border-radius:6px;min-height:44px;padding:6px 14px;cursor:pointer;margin-top:6px}',
@@ -803,7 +803,7 @@
   function montarLeer(el) {
     var uid = 'tmeal' + (++cuenta), est = { it: null, hecho: false, aciertos: 0, hechas: 0 };
     el.tmEstado = est;
-    el.innerHTML = '<p class="tm-ea-preg"></p><div class="tm-ea-bajo"><div class="tm-ea-ver tm-ea-bv"></div><div class="tm-ea-bc"></div></div>' +
+    el.innerHTML = '<p class="tm-ea-preg"></p><div class="tm-ea-bajo"><div class="tm-ea-bw"><div class="tm-ea-ver tm-ea-bv"></div><div class="tm-ea-bc"></div></div></div>' +
       '<div class="tm-ea-opts"></div><div class="tm-ea-res" aria-live="polite"></div>' +
       '<div class="tm-ea-fila"><button type="button" class="tm-ea-btn tm-ea-neg" data-a="oir" hidden>▶ ' + esc(T('Escuchar el acorde', 'Listen to the chord')) + '</button><button type="button" class="tm-ea-btn tm-ea-prim" data-a="otra" hidden>' + esc(T('Siguiente', 'Next')) + '</button></div><p class="tm-ea-cuenta" aria-live="polite"></p>';
     var q = function (s) { return el.querySelector(s); };
@@ -817,7 +817,12 @@
       var it = generarLeer(); if (!it) return;
       est.it = it; est.hecho = false; res.innerHTML = ''; sig.hidden = true; bOir.hidden = true;
       preg.textContent = T('¿Qué acorde indica este bajo cifrado? Tonalidad: ', 'Which chord does this figured bass stand for? Key: ') + nombreTon(it.t) + '.';
-      window.tmNotacion.dibujar(bv, { clave: 'fa', armadura: it.t.n, compases: [[{ key: clave(it.bajo), d: 'w' }]], barraFinal: null, sinBarraFinal: true }, { escala: 1.15, separacion: 0.4, id: uid, alt: T('Bajo: ', 'Bass: ') + nombreNota(it.bajo) + ', ' + cifVoz(it.cif) });
+      window.tmNotacion.dibujar(bv, { clave: 'fa', armadura: it.t.n, compases: [[{ key: clave(it.bajo), d: 'w' }]], barraFinal: null, sinBarraFinal: true }, { escala: 1.15, separacion: 0.4, id: uid, alt: T('Bajo: ', 'Bass: ') + nombreNota(it.bajo) + ', ' + cifVoz(it.cif) }).then(function (r) {
+        var g = r.geometria(), h = g.cabezas[0], sb = r.elemento.getBoundingClientRect(), bb = bv.getBoundingClientRect();
+        if (h) bc.style.left = (sb.left - bb.left + h.x + h.ancho / 2) + 'px';
+        var L = g.lineas, sp = L ? (L[4] - L[0]) / 4 : 8, abajo = L ? Math.max(L[4] + 1.6 * sp, h ? h.y + 1.6 * sp : 0) : sb.height; bc.style.top = (sb.top - bb.top + abajo) + 'px'; bc.style.visibility = '';
+      });
+      bc.style.visibility = 'hidden';
       bc.innerHTML = it.cif.f.length ? cifHtml(it.cif) : '<span style="font-size:.95rem;color:#444">' + esc(T('(sin cifras)', '(no figures)')) + '</span>';
       opts.innerHTML = it.opciones.map(function (o, i) { return '<button type="button" class="tm-ea-btn" data-o="' + i + '">' + esc(nombreAcorde(it.t, o)) + '</button>'; }).join('');
     }
