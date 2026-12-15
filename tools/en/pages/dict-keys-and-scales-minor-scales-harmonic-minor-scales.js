@@ -2,12 +2,35 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: "/en/music-dictionary/keys-and-scales/minor-scales/harmonic-minor-scales/",
   esPath: "/diccionario-musical/tonalidades/escalas-menores/escalas-menores-armonicas/",
-  title: "Harmonic Minor Scale: Notes in All 15 Keys and Uses",
-  description: "The harmonic minor scale raises the 7th degree to make a leading tone and an augmented 2nd. Notes, pattern and staff for all 15 minor keys.",
-  h1: "Harmonic Minor Scales",
+  title: "Harmonic Minor Scale in Every Key: Piano and Guitar",
+  dateModified: '2026-12-15',
+  description: "The harmonic minor scale is natural minor with a raised 7th: A, B, C, D, E, F, G♯. All 15 scales on the staff, piano and guitar, with audio.",
+  h1: "Harmonic Minor Scale",
   crumbs: [["Music Dictionary","/diccionario-musical/"],["Keys and Scales","/diccionario-musical/tonalidades/"],["Minor Scales","/diccionario-musical/tonalidades/escalas-menores/"]],
-  scripts: ['tm-piano-audio'],
-  body: `<p>The <strong>harmonic minor scale</strong> is built from the <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-naturales/">natural minor scale</a> by raising its seventh note by a half step (UK: semitone). That half step creates the <strong>leading tone</strong> (UK: leading note), a note with a strong pull toward the tonic, and it strengthens the cadence in the minor mode.</p>
+  scripts: ['tm-piano-audio', 'escala-instrumentos'],
+  body: `<p>The <strong>harmonic minor scale</strong> is the <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-naturales/">natural minor scale</a> with the <strong>seventh degree raised by a half step</strong> (UK: semitone). That half step creates the <strong>leading tone</strong> (UK: leading note), a note with a strong pull toward the tonic, and it strengthens the cadence in the minor mode.</p>
+
+<ul>
+  <li><strong>How to build it:</strong> write the natural minor scale and raise the 7th note by a half step (with a ♯; with a ♮ if the note had a ♭; with a double sharp if it already had a ♯).</li>
+  <li><strong>Formula:</strong> W – H – W – W – H – <strong>A2</strong> – H (in half steps: 2-1-2-2-1-3-1).</li>
+  <li><strong>A harmonic minor:</strong> A – B – C – D – E – F – <strong>G♯</strong> – A.</li>
+  <li><strong>Its signature:</strong> the augmented 2nd (a step and a half) between the 6th and 7th degrees, F–G♯ in A minor.</li>
+  <li><strong>Don't mix it up:</strong> <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-melodicas/">melodic minor</a> raises both the 6th and the 7th; <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-naturales/">natural minor</a> raises neither.</li>
+</ul>
+
+<h2 id="explore">Harmonic minor scale in every key: staff, piano and guitar</h2>
+
+<p>Pick a tonic to see the scale on the staff, on the keyboard and on the fretboard, and to hear it. The note that differs from natural minor (the 7th degree) is shown in red.</p>
+
+<div class="tm-ei" data-tipo="armonica"></div>
+
+<h3 id="guitar">How to play it on guitar</h3>
+
+<p>On guitar you learn it with <strong>reference positions</strong> that move along the fretboard, with small adjustments depending on the root; positions that use open strings, like A with the root on the 5th string, cannot be moved as they are. The two most common ones are the position with the <strong>root on the 6th string</strong>, which covers two octaves, and the position with the <strong>root on the 5th string</strong>. For A harmonic minor, the first starts at the 5th fret of the 6th string and the second starts on the open 5th string. The 6th and 7th degrees are <strong>three half steps</strong> apart (the augmented 2nd), the widest step in the scale: when both notes fall on the same string, as on the 1st string of the 5th-string position, they are three frets apart. For some roots, one of the two positions sits high on the fretboard, around the 11th fret: for D♯ and E♭ the 6th-string position, and for G♯ and A♭ the 5th-string position. In those cases the other one is usually more comfortable.</p>
+
+<h3 id="piano">How to play it on piano</h3>
+
+<p>It is usually played with the same fingering as the natural minor scale in that key. In A harmonic minor, going up, the right hand plays <strong>1-2-3-1-2-3-4-5</strong> and the left hand <strong>5-4-3-2-1-3-2-1</strong>. The G♯ is a black key, played with the right-hand 4th finger; stretch fingers 3 and 4 for the augmented 2nd F–G♯.</p>
 
 <h2 id="why-harmonic-minor">Why does the harmonic minor scale exist?</h2>
 
@@ -19,7 +42,32 @@ module.exports = dictionaryPage({
 
 <p>The raised seventh also changes the chord on the third degree (the mediant). In natural minor it is a major chord (C–E–G in A minor); with G♯ it becomes an <a href="/diccionario-musical/acordes/acorde-aumentado/">augmented chord</a> (C–E–G♯), one of the few places where an augmented triad appears naturally, using only notes of the scale.</p>
 
-<p>The price of this change is the interval of an <strong>augmented 2nd</strong> between the sixth degree (F) and the raised seventh (G♯): three half steps instead of the usual two. This unusual leap is the sound signature of the harmonic minor scale, and it reminds many listeners of scales from the eastern Mediterranean and the Middle East.</p>
+<p>The price of this change is the interval of an <strong>augmented 2nd</strong> between the sixth degree (F) and the raised seventh (G♯): three half steps instead of the usual two. This unusual leap is the sound signature of the harmonic minor scale, and it recalls scales from the eastern Mediterranean and the Middle East.</p>
+
+<h2 id="chords">Chords of the harmonic minor scale</h2>
+
+<p>If you build a triad on each degree using the notes of the scale, the raised 7th changes three chords compared with natural minor: III becomes augmented (III+), V becomes major and vii becomes diminished (vii°). That is why harmonic minor is the scale of <strong>harmony</strong> in minor keys: it provides the major dominant and the leading tone.</p>
+
+<div class="tm-table-wrap">
+<table class="tm-table">
+  <thead><tr><th>Degree</th><th>Chord quality</th><th>In A minor</th></tr></thead>
+  <tbody>
+    <tr><td>i</td><td>Minor</td><td>A – C – E</td></tr>
+    <tr><td>ii°</td><td>Diminished</td><td>B – D – F</td></tr>
+    <tr><td>III+</td><td><strong>Augmented</strong></td><td>C – E – G♯</td></tr>
+    <tr><td>iv</td><td>Minor</td><td>D – F – A</td></tr>
+    <tr><td>V</td><td><strong>Major</strong></td><td>E – G♯ – B</td></tr>
+    <tr><td>VI</td><td>Major</td><td>F – A – C</td></tr>
+    <tr><td>vii°</td><td><strong>Diminished</strong></td><td>G♯ – B – D</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>With sevenths, V gives the <a href="/diccionario-musical/acordes/acorde-de-septima-de-dominante/">dominant seventh chord</a> (E – G♯ – B – D) and vii° the <a href="/diccionario-musical/acordes/acorde-de-septima-disminuida/">diminished seventh chord</a> (G♯ – B – D – F).</p>
+
+<h2 id="types">How many types of minor scale are there?</h2>
+
+<p>Spanish conservatories teach four: <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-naturales/">natural minor</a> (unaltered), <strong>harmonic minor</strong> (raised 7th), <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-melodicas/">melodic minor</a> (raised 6th and 7th going up, natural minor coming down) and the <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-doricas/">Dorian minor scale</a> (only the 6th raised). The first three are the ones used in tonal harmony; Dorian is also the Dorian mode. See all four side by side in <a href="/diccionario-musical/tonalidades/escalas-menores/comparar-los-tipos-de-escalas-menores/">Comparing the types of minor scales</a>.</p>
 
 <h2 id="interval-pattern">Interval pattern</h2>
 
@@ -58,21 +106,21 @@ module.exports = dictionaryPage({
     <tr><th>Scale</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7↑</th><th>Accidentals (key signature + raised 7th)</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>A harmonic minor</strong></td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G♯</td><td>None + G♯</td></tr>
-    <tr><td><strong>E harmonic minor</strong></td><td>E</td><td>F♯</td><td>G</td><td>A</td><td>B</td><td>C</td><td>D♯</td><td>1♯: F♯ + D♯</td></tr>
-    <tr><td><strong>B harmonic minor</strong></td><td>B</td><td>C♯</td><td>D</td><td>E</td><td>F♯</td><td>G</td><td>A♯</td><td>2♯: F♯ C♯ + A♯</td></tr>
-    <tr><td><strong>F♯ harmonic minor</strong></td><td>F♯</td><td>G♯</td><td>A</td><td>B</td><td>C♯</td><td>D</td><td>E♯</td><td>3♯: F♯ C♯ G♯ + E♯</td></tr>
-    <tr><td><strong>C♯ harmonic minor</strong></td><td>C♯</td><td>D♯</td><td>E</td><td>F♯</td><td>G♯</td><td>A</td><td>B♯</td><td>4♯: F♯ C♯ G♯ D♯ + B♯</td></tr>
-    <tr><td><strong>G♯ harmonic minor</strong></td><td>G♯</td><td>A♯</td><td>B</td><td>C♯</td><td>D♯</td><td>E</td><td>F double sharp</td><td>5♯: F♯ C♯ G♯ D♯ A♯ + F double sharp</td></tr>
-    <tr><td><strong>D♯ harmonic minor</strong></td><td>D♯</td><td>E♯</td><td>F♯</td><td>G♯</td><td>A♯</td><td>B</td><td>C double sharp</td><td>6♯: F♯ C♯ G♯ D♯ A♯ E♯ + C double sharp</td></tr>
-    <tr><td><strong>A♯ harmonic minor</strong></td><td>A♯</td><td>B♯</td><td>C♯</td><td>D♯</td><td>E♯</td><td>F♯</td><td>G double sharp</td><td>7♯: F♯ C♯ G♯ D♯ A♯ E♯ B♯ + G double sharp</td></tr>
-    <tr><td><strong>D harmonic minor</strong></td><td>D</td><td>E</td><td>F</td><td>G</td><td>A</td><td>B♭</td><td>C♯</td><td>1♭: B♭ + C♯</td></tr>
-    <tr><td><strong>G harmonic minor</strong></td><td>G</td><td>A</td><td>B♭</td><td>C</td><td>D</td><td>E♭</td><td>F♯</td><td>2♭: B♭ E♭ + F♯</td></tr>
-    <tr><td><strong>C harmonic minor</strong></td><td>C</td><td>D</td><td>E♭</td><td>F</td><td>G</td><td>A♭</td><td>B♮</td><td>3♭: B♭ E♭ A♭ + B♮</td></tr>
-    <tr><td><strong>F harmonic minor</strong></td><td>F</td><td>G</td><td>A♭</td><td>B♭</td><td>C</td><td>D♭</td><td>E♮</td><td>4♭: B♭ E♭ A♭ D♭ + E♮</td></tr>
-    <tr><td><strong>B♭ harmonic minor</strong></td><td>B♭</td><td>C</td><td>D♭</td><td>E♭</td><td>F</td><td>G♭</td><td>A♮</td><td>5♭: B♭ E♭ A♭ D♭ G♭ + A♮</td></tr>
-    <tr><td><strong>E♭ harmonic minor</strong></td><td>E♭</td><td>F</td><td>G♭</td><td>A♭</td><td>B♭</td><td>C♭</td><td>D♮</td><td>6♭: B♭ E♭ A♭ D♭ G♭ C♭ + D♮</td></tr>
-    <tr><td><strong>A♭ harmonic minor</strong></td><td>A♭</td><td>B♭</td><td>C♭</td><td>D♭</td><td>E♭</td><td>F♭</td><td>G♮</td><td>7♭: B♭ E♭ A♭ D♭ G♭ C♭ F♭ + G♮</td></tr>
+    <tr id="a-harmonic-minor"><td><strong>A harmonic minor</strong></td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G♯</td><td>None + G♯</td></tr>
+    <tr id="e-harmonic-minor"><td><strong>E harmonic minor</strong></td><td>E</td><td>F♯</td><td>G</td><td>A</td><td>B</td><td>C</td><td>D♯</td><td>1♯: F♯ + D♯</td></tr>
+    <tr id="b-harmonic-minor"><td><strong>B harmonic minor</strong></td><td>B</td><td>C♯</td><td>D</td><td>E</td><td>F♯</td><td>G</td><td>A♯</td><td>2♯: F♯ C♯ + A♯</td></tr>
+    <tr id="f-sharp-harmonic-minor"><td><strong>F♯ harmonic minor</strong></td><td>F♯</td><td>G♯</td><td>A</td><td>B</td><td>C♯</td><td>D</td><td>E♯</td><td>3♯: F♯ C♯ G♯ + E♯</td></tr>
+    <tr id="c-sharp-harmonic-minor"><td><strong>C♯ harmonic minor</strong></td><td>C♯</td><td>D♯</td><td>E</td><td>F♯</td><td>G♯</td><td>A</td><td>B♯</td><td>4♯: F♯ C♯ G♯ D♯ + B♯</td></tr>
+    <tr id="g-sharp-harmonic-minor"><td><strong>G♯ harmonic minor</strong></td><td>G♯</td><td>A♯</td><td>B</td><td>C♯</td><td>D♯</td><td>E</td><td>F double sharp</td><td>5♯: F♯ C♯ G♯ D♯ A♯ + F double sharp</td></tr>
+    <tr id="d-sharp-harmonic-minor"><td><strong>D♯ harmonic minor</strong></td><td>D♯</td><td>E♯</td><td>F♯</td><td>G♯</td><td>A♯</td><td>B</td><td>C double sharp</td><td>6♯: F♯ C♯ G♯ D♯ A♯ E♯ + C double sharp</td></tr>
+    <tr id="a-sharp-harmonic-minor"><td><strong>A♯ harmonic minor</strong></td><td>A♯</td><td>B♯</td><td>C♯</td><td>D♯</td><td>E♯</td><td>F♯</td><td>G double sharp</td><td>7♯: F♯ C♯ G♯ D♯ A♯ E♯ B♯ + G double sharp</td></tr>
+    <tr id="d-harmonic-minor"><td><strong>D harmonic minor</strong></td><td>D</td><td>E</td><td>F</td><td>G</td><td>A</td><td>B♭</td><td>C♯</td><td>1♭: B♭ + C♯</td></tr>
+    <tr id="g-harmonic-minor"><td><strong>G harmonic minor</strong></td><td>G</td><td>A</td><td>B♭</td><td>C</td><td>D</td><td>E♭</td><td>F♯</td><td>2♭: B♭ E♭ + F♯</td></tr>
+    <tr id="c-harmonic-minor"><td><strong>C harmonic minor</strong></td><td>C</td><td>D</td><td>E♭</td><td>F</td><td>G</td><td>A♭</td><td>B♮</td><td>3♭: B♭ E♭ A♭ + B♮</td></tr>
+    <tr id="f-harmonic-minor"><td><strong>F harmonic minor</strong></td><td>F</td><td>G</td><td>A♭</td><td>B♭</td><td>C</td><td>D♭</td><td>E♮</td><td>4♭: B♭ E♭ A♭ D♭ + E♮</td></tr>
+    <tr id="b-flat-harmonic-minor"><td><strong>B♭ harmonic minor</strong></td><td>B♭</td><td>C</td><td>D♭</td><td>E♭</td><td>F</td><td>G♭</td><td>A♮</td><td>5♭: B♭ E♭ A♭ D♭ G♭ + A♮</td></tr>
+    <tr id="e-flat-harmonic-minor"><td><strong>E♭ harmonic minor</strong></td><td>E♭</td><td>F</td><td>G♭</td><td>A♭</td><td>B♭</td><td>C♭</td><td>D♮</td><td>6♭: B♭ E♭ A♭ D♭ G♭ C♭ + D♮</td></tr>
+    <tr id="a-flat-harmonic-minor"><td><strong>A♭ harmonic minor</strong></td><td>A♭</td><td>B♭</td><td>C♭</td><td>D♭</td><td>E♭</td><td>F♭</td><td>G♮</td><td>7♭: B♭ E♭ A♭ D♭ G♭ C♭ F♭ + G♮</td></tr>
   </tbody>
 </table>
 </div>
@@ -222,14 +270,33 @@ module.exports = dictionaryPage({
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">What are the notes of A harmonic minor?</div>
-      <div class="tm-faq-a">A B C D E F G♯. Its seventh degree (G♯) is a half step higher than in A natural minor (G), which creates the augmented 2nd between F and G♯.</div>
+      <div class="tm-faq-a">A–B–C–D–E–F–G♯. Its seventh degree (G♯) is a half step higher than in A natural minor (G), which creates the augmented 2nd between F and G♯.</div>
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">Why does the harmonic minor scale sound exotic?</div>
       <div class="tm-faq-a">The augmented 2nd (three half steps) between the sixth and seventh degrees gives it its particular color. That leap is unusual in standard Western scales and recalls some traditional scales of the eastern Mediterranean and the Middle East.</div>
     </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">How do you play the harmonic minor scale on guitar?</div>
+      <div class="tm-faq-a">With two reference positions: the most common one puts the root on the 6th string and covers two octaves; the other puts it on the 5th string. In A harmonic minor, the first starts at the 5th fret of the 6th string. The 6th and 7th degrees are three half steps apart (the augmented 2nd): three frets when they fall on the same string.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">How many types of minor scale are there?</div>
+      <div class="tm-faq-a">Four, as taught in Spanish conservatories: natural, harmonic (raised 7th), melodic (raised 6th and 7th going up) and Dorian (only the 6th raised). The first three are the ones used in tonal harmony; Dorian is also the Dorian mode.</div>
+    </div>
   </div>
 </div>
 </div>
-</section>`,
+</section>
+
+<aside class="tm-related">
+  <h2>Related exercises</h2>
+  <ul>
+    <li><a href="/ejercicios/escalas/escalas-menores-armonica/">Identify harmonic minor scales</a></li>
+    <li><a href="/ejercicios/escalas/construir-escala-menor-armonica/">Build the harmonic minor scale</a></li>
+    <li><a href="/ejercicios/escalas/construir-escala-menor-armonica-con-armadura/">Build the harmonic minor scale with a key signature</a></li>
+    <li><a href="/ejercicios/escalas/">All scale exercises</a></li>
+  </ul>
+</aside>
+`,
 });

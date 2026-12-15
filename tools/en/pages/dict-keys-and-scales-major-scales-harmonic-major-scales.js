@@ -70,7 +70,7 @@ const diffText = (tonic, lowered) => lowered.map(i => `${plain(spell(tonic, [])[
 function scaleRows(lowered, scaleName) {
   return KEYS.map(([t]) => {
     const l = labels(t, lowered);
-    return `    <tr><td><strong>${t} ${scaleName}</strong></td>${l.map((n, i) => `<td>${lowered.includes(i) ? '<strong>' + n + '</strong>' : n}</td>`).join('')}<td>${diffText(t, lowered)}</td></tr>`;
+    return `    <tr id="${t.replace('♯', '-sharp').replace('♭', '-flat').toLowerCase()}-${scaleName.toLowerCase().replace(/ /g, '-')}"><td><strong>${t} ${scaleName}</strong></td>${l.map((n, i) => `<td>${lowered.includes(i) ? '<strong>' + n + '</strong>' : n}</td>`).join('')}<td>${diffText(t, lowered)}</td></tr>`;
   }).join('\n');
 }
 function figureSections(lowered, name, stem, noun) {
@@ -101,15 +101,40 @@ const LOW = [5]; // 6th degree lowered
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/keys-and-scales/major-scales/harmonic-major-scales/',
   esPath: '/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixtas-principales/',
-  title: 'Harmonic Major Scale: Notes, Formula and All 15 Keys',
-  description: 'The harmonic major scale is a major scale with a lowered 6th. Formula, notes in all 15 keys, staff images and how it differs from harmonic minor.',
-  h1: 'Harmonic Major Scales',
+  dateModified: "2026-12-15",
+  title: "Harmonic Major Scale in Every Key: Piano and Guitar",
+  description: "The harmonic major scale is a major scale with a lowered 6th: C, D, E, F, G, A♭, B. All 15 on the staff, piano and guitar, with audio.",
+  h1: "Harmonic Major Scale",
   crumbs: CRUMBS,
-  scripts: ['tm-piano-audio'],
+  scripts: ['tm-piano-audio', 'escala-instrumentos'],
   body: `
 <p>The <strong>harmonic major scale</strong> is a variant of the <a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-naturales/">natural major scale</a> with a single change: the <a href="/diccionario-musical/nombres-de-los-grados-de-la-escala/">sixth degree</a> is lowered a half step (UK: semitone). That alteration gives the scale a distinctive dark color without leaving the major sound: the tonic triad is still major.</p>
 
 <p>Other names for the same scale are <strong>Ionian ♭6</strong> (the major scale, or Ionian mode, with a lowered 6th) and, in Spanish conservatory teaching, <em>escala mayor mixta principal</em> ("main mixed major scale"). "Mixed" refers to the mix of major and minor features: a major scale that uses the sixth degree of the parallel minor. In English the usual name is harmonic major, by analogy with harmonic minor: both have an augmented second between degrees 6 and 7.</p>
+
+<ul>
+  <li><strong>How to build it:</strong> write the natural major scale and lower the 6th note by a half step (with a ♭; with a ♮ if the note had a ♯; with a double flat if it already had a ♭).</li>
+  <li><strong>Formula:</strong> W – W – H – W – <strong>H – A2</strong> – H (W = whole step, H = half step, A2 = augmented 2nd; in half steps: 2-2-1-2-1-3-1).</li>
+  <li><strong>C harmonic major:</strong> C – D – E – F – G – <strong>A♭</strong> – B – C.</li>
+  <li><strong>What sets it apart:</strong> the augmented 2nd between the 6th and 7th degrees (A♭–B in C), the same one as in <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-armonicas/">harmonic minor</a>.</li>
+  <li><strong>Don't mix it up:</strong> <a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixtas-secundarias/">melodic major</a> lowers the 6th and also the 7th; <a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixolidias/">Mixolydian</a> lowers only the 7th.</li>
+</ul>
+
+<h2 id="explore">Harmonic major scale in every key: staff, piano and guitar</h2>
+
+<p>Pick a tonic to see the scale written with its key signature, on the keyboard and on the fretboard, and to hear it going up and down. The note that differs from the natural major scale (the 6th degree) is shown in red.</p>
+
+<div class="tm-ei" data-tipo="mixta-principal"></div>
+
+<h3 id="guitar">How to play it on guitar</h3>
+
+<p>On guitar you learn it with <strong>reference positions</strong> that move along the fretboard, with small adjustments depending on the root; positions that use open strings cannot be moved as they are. The two most common ones are the position with the <strong>root on the 6th string</strong>, which covers two octaves, and the position with the <strong>root on the 5th string</strong>. For C harmonic major, the first starts at the 8th fret of the 6th string and the second starts at the 3rd fret of the 5th string. The 6th and 7th degrees are <strong>three half steps</strong> apart (the augmented 2nd): when both notes fall on the same string, they are three frets apart. For some roots, one of the two positions sits high on the fretboard; in those cases the other one is usually more comfortable.</p>
+
+<h3 id="piano">How to play it on piano</h3>
+
+<p>It is usually played with the same fingering as the major scale in that key. In C harmonic major, going up, the right hand plays <strong>1-2-3-1-2-3-4-5</strong> and the left hand <strong>5-4-3-2-1-3-2-1</strong>, with the same fingers in reverse order coming down; A♭ is a black key played with the right-hand 3rd finger, and you stretch fingers 3 and 4 for the augmented 2nd A♭–B.</p>
+
+<h2 id="how-to-build">How to build it, step by step</h2>
 
 <p>Start from the natural major scale:</p>
 
@@ -122,6 +147,31 @@ ${fig('C', LOW, 'harmonic major', 'mixta-principal', 'dentro')}
 <p>In the examples, the lowered note is shown in red to make it easy to spot. You do not need to mark it in exercises.</p>
 
 <p>The scales are shown in two ways: with the accidentals written inside the scale, and with a key signature. Both are equivalent.</p>
+
+<h2 id="chords">Chords of the harmonic major scale</h2>
+
+<p>If you build a triad on each degree using the notes of the scale, you get these chords. The lowered 6th changes three of them compared with the major scale: ii becomes ii° (diminished), IV becomes iv (minor) and vi becomes ♭VI+ (augmented).</p>
+
+<div class="tm-table-wrap">
+<table class="tm-table">
+  <thead><tr><th>Degree</th><th>Chord quality</th><th>In C harmonic major</th></tr></thead>
+  <tbody>
+    <tr><td>I</td><td>Major</td><td>C – E – G</td></tr>
+    <tr><td>ii°</td><td><strong>Diminished</strong></td><td>D – F – A♭</td></tr>
+    <tr><td>iii</td><td>Minor</td><td>E – G – B</td></tr>
+    <tr><td>iv</td><td><strong>Minor</strong></td><td>F – A♭ – C</td></tr>
+    <tr><td>V</td><td>Major</td><td>G – B – D</td></tr>
+    <tr><td>♭VI+</td><td><strong>Augmented</strong></td><td>A♭ – C – E</td></tr>
+    <tr><td>vii°</td><td>Diminished</td><td>B – D – F</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The minor iv is the characteristic chord: the <strong>plagal cadence with a minor subdominant</strong> (iv – I: F minor – C) sounds very expressive in a major key. With a seventh, vii° gives the <a href="/diccionario-musical/acordes/acorde-de-septima-disminuida/">diminished seventh chord</a> (B – D – F – A♭), just as in harmonic minor.</p>
+
+<h2 id="types">How many types of major scale are there?</h2>
+
+<p>Spanish solfège textbooks teach four: the <a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-naturales/">natural major</a>, the <a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixolidias/">Mixolydian</a> (lowered 7th), the <strong>harmonic major</strong> (lowered 6th; Spanish <em>mixta principal</em>) and the <a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixtas-secundarias/">melodic major</a> (lowered 6th and 7th; Spanish <em>mixta secundaria</em>). See all four side by side in <a href="/diccionario-musical/tonalidades/escalas-mayores/comparar-los-tipos-de-escalas-mayores/">Comparing the types of major scales</a>.</p>
 
 <h2 id="interval-pattern">Interval pattern</h2>
 
@@ -165,7 +215,7 @@ ${figureSections(LOW, 'harmonic major', 'mixta-principal', 'Harmonic major scale
 <div class="tm-faq-list">
     <div class="tm-faq-item">
       <div class="tm-faq-q">What is the harmonic major scale?</div>
-      <div class="tm-faq-a">The harmonic major scale is a variant of the major scale in which the sixth degree is lowered a half step. This gives it a special color that clearly sets it apart from the natural major scale, and an augmented second between the sixth and seventh degrees.</div>
+      <div class="tm-faq-a">The harmonic major scale is a variant of the natural major scale in which the sixth degree is lowered a half step. This lowered sixth gives it a special color that clearly sets it apart from the natural major scale.</div>
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">How does the harmonic major scale differ from the natural major scale?</div>
@@ -184,12 +234,35 @@ ${figureSections(LOW, 'harmonic major', 'mixta-principal', 'Harmonic major scale
       <div class="tm-faq-a">No. They share the lowered sixth, the leading tone and the augmented second, but harmonic major has a major third (C D E ...) and harmonic minor has a minor third (C D E♭ ...), so one sounds major and the other minor.</div>
     </div>
     <div class="tm-faq-item">
-      <div class="tm-faq-q">Why is it called "mixed main" in Spanish conservatories?</div>
-      <div class="tm-faq-a">Spanish conservatory teaching calls it "mixta principal" to tell it apart from the Mixolydian scale (lowered 7th) and from the "mixta secundaria", or melodic major scale (lowered 6th and 7th). The name shows that only one degree, the sixth, is altered, whereas the secondary one alters two.</div>
+      <div class="tm-faq-q">Why is it called <em>mixta principal</em> in Spanish conservatories?</div>
+      <div class="tm-faq-a">Spanish conservatory teaching calls it <em>mixta principal</em> to tell it apart from the Mixolydian scale (lowered 7th) and from the <em>mixta secundaria</em>, or melodic major scale (lowered 6th and 7th). Solfège exams number them as major scales of the 2nd type (<em>mixta principal</em>) and the 3rd type (<em>mixta secundaria</em>).</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">How do you play the harmonic major scale on guitar?</div>
+      <div class="tm-faq-a">With two reference positions: the most common one puts the root on the 6th string and covers two octaves; the other puts it on the 5th string. In C, the first starts at the 8th fret of the 6th string and the second at the 3rd fret of the 5th string. The augmented 2nd between the 6th and 7th degrees is three frets when both notes fall on the same string.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">What chords does the harmonic major scale have?</div>
+      <div class="tm-faq-a">I (major), ii° (diminished), iii (minor), iv (minor), V (major), ♭VI+ (augmented) and vii° (diminished). In C: C, D°, Em, Fm, G, A♭+ and B°. The minor iv is its characteristic chord.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">What are the 4 types of major scale?</div>
+      <div class="tm-faq-a">Natural major, Mixolydian (lowered 7th), harmonic major (lowered 6th; Spanish "mixta principal") and melodic major (lowered 6th and 7th; Spanish "mixta secundaria"). This is how Spanish solfège textbooks classify them.</div>
     </div>
   </div>
 </div>
 </div>
 </section>
+
+<aside class="tm-related">
+  <h2>Related exercises</h2>
+  <ul>
+    <li><a href="/ejercicios/escalas/escalas-mayores-mixta-principal/">Identify harmonic major scales</a></li>
+    <li><a href="/ejercicios/escalas/construir-escala-mayor-mixta-principal/">Build the harmonic major scale</a></li>
+    <li><a href="/ejercicios/escalas/construir-escala-mayor-mixta-principal-con-armadura/">Build the harmonic major scale with a key signature</a></li>
+    <li><a href="/ejercicios/escalas/">All scale exercises</a></li>
+  </ul>
+</aside>
+
 `,
 });

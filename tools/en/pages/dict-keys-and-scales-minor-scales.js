@@ -2,6 +2,7 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: "/en/music-dictionary/keys-and-scales/minor-scales/",
   esPath: "/diccionario-musical/tonalidades/escalas-menores/",
+  dateModified: '2026-12-15',
   title: "Minor Scales: Natural, Harmonic, Melodic and Dorian",
   description: "What a minor scale is, its whole-step and half-step pattern, relative minor keys and all 15 minor scales with key signatures, plus the 4 types studied.",
   h1: "Minor Scales",
@@ -67,22 +68,22 @@ module.exports = dictionaryPage({
 <div class="tm-grid-diccionario">
   <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-naturales/" class="tm-card-dic">
     <div class="tm-card-dic-icono">♩</div>
-    <div class="tm-card-dic-titulo">Natural Minor Scales</div>
+    <div class="tm-card-dic-titulo">Natural Minor Scale</div>
     <div class="tm-card-dic-desc">The Aeolian scale: the purest minor mode, with no added accidentals.</div>
   </a>
   <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-armonicas/" class="tm-card-dic">
     <div class="tm-card-dic-icono">♯</div>
-    <div class="tm-card-dic-titulo">Harmonic Minor Scales</div>
+    <div class="tm-card-dic-titulo">Harmonic Minor Scale</div>
     <div class="tm-card-dic-desc">The minor scale with a raised 7th to strengthen the cadence to the tonic.</div>
   </a>
   <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-melodicas/" class="tm-card-dic">
     <div class="tm-card-dic-icono">↕</div>
-    <div class="tm-card-dic-titulo">Melodic Minor Scales</div>
+    <div class="tm-card-dic-titulo">Melodic Minor Scale</div>
     <div class="tm-card-dic-desc">The scale that changes between its ascending and descending versions.</div>
   </a>
   <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-doricas/" class="tm-card-dic">
     <div class="tm-card-dic-icono">𝄐</div>
-    <div class="tm-card-dic-titulo">Dorian Minor Scales</div>
+    <div class="tm-card-dic-titulo">Dorian Minor Scale</div>
     <div class="tm-card-dic-desc">The Dorian mode: minor with a characteristic major 6th.</div>
   </a>
   <a href="/diccionario-musical/tonalidades/escalas-menores/comparar-los-tipos-de-escalas-menores/" class="tm-card-dic">

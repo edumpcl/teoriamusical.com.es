@@ -2,6 +2,7 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: "/en/music-dictionary/keys-and-scales/major-scales/",
   esPath: "/diccionario-musical/tonalidades/escalas-mayores/",
+  dateModified: '2026-12-15',
   title: "Major Scales: Formula, All 15 Keys and Key Signatures",
   description: "What a major scale is and how to build it. All 15 major scales with their key signatures, plus the 4 types of major scale studied in conservatories.",
   h1: "Major Scales",
@@ -67,28 +68,28 @@ module.exports = dictionaryPage({
 
 <h2>The 4 types of major scale in conservatories</h2>
 
-<p>Besides the natural major scale described above, Spanish conservatories study four types of major scale: the <strong>natural</strong> major, the <strong>Mixolydian</strong>, the <strong>"principal mixed"</strong> (called the <strong>harmonic major</strong> in most English-language sources) and the <strong>"secondary mixed"</strong> (the melodic major scale, also known as Mixolydian ♭6, Aeolian dominant or Hindu scale). Each variant starts from the natural major scale and lowers one or two degrees to get a different sound color. To see them side by side with their interval patterns, go to the <a href="/diccionario-musical/tonalidades/escalas-mayores/comparar-los-tipos-de-escalas-mayores/">comparison table of the 4 types of major scale</a>. To study each one separately, choose here:</p>
+<p>Besides the natural major scale described above, Spanish conservatories study four types of major scale: the <strong>natural</strong> major, the <strong>Mixolydian</strong>, the <em>mixta principal</em> (called the <strong>harmonic major</strong> in English) and the <em>mixta secundaria</em> (the <strong>melodic major</strong> scale, also known as Mixolydian ♭6, Aeolian dominant or Hindu scale). Each variant starts from the natural major scale and lowers one or two degrees to get a different sound color. To see them side by side with their interval patterns, go to the <a href="/diccionario-musical/tonalidades/escalas-mayores/comparar-los-tipos-de-escalas-mayores/">comparison table of the 4 types of major scale</a>. To study each one separately, choose here:</p>
 
 <h2>Types of major scales</h2>
 <div class="tm-grid-diccionario">
   <a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-naturales/" class="tm-card-dic">
     <div class="tm-card-dic-icono">♩</div>
-    <div class="tm-card-dic-titulo">Natural Major Scales</div>
+    <div class="tm-card-dic-titulo">Natural Major Scale</div>
     <div class="tm-card-dic-desc">The natural major scale: the W-W-H-W-W-W-H pattern across its 7 notes.</div>
   </a>
   <a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixolidias/" class="tm-card-dic">
     <div class="tm-card-dic-icono">♭</div>
-    <div class="tm-card-dic-titulo">Mixolydian Scales</div>
+    <div class="tm-card-dic-titulo">Mixolydian Scale</div>
     <div class="tm-card-dic-desc">Like the natural major but with a minor 7th. A characteristic modal sound.</div>
   </a>
   <a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixtas-principales/" class="tm-card-dic">
     <div class="tm-card-dic-icono">𝄰</div>
-    <div class="tm-card-dic-titulo">Harmonic Major Scales (principal mixed)</div>
+    <div class="tm-card-dic-titulo">Harmonic Major Scale (Spanish: mixta principal)</div>
     <div class="tm-card-dic-desc">The major scale with a lowered 6th degree.</div>
   </a>
   <a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixtas-secundarias/" class="tm-card-dic">
     <div class="tm-card-dic-icono">𝄱</div>
-    <div class="tm-card-dic-titulo">Melodic Major Scales (secondary mixed)</div>
+    <div class="tm-card-dic-titulo">Melodic Major Scale (Spanish: mixta secundaria)</div>
     <div class="tm-card-dic-desc">The major scale with a lowered 6th and 7th degree.</div>
   </a>
   <a href="/diccionario-musical/tonalidades/escalas-mayores/comparar-los-tipos-de-escalas-mayores/" class="tm-card-dic">
@@ -107,7 +108,7 @@ module.exports = dictionaryPage({
 <div class="tm-faq-list">
     <div class="tm-faq-item">
       <div class="tm-faq-q">How many types of major scales are there?</div>
-      <div class="tm-faq-a">Conservatory study covers four types: the natural major (W-W-H-W-W-W-H), the Mixolydian (lowered 7th), the principal mixed or harmonic major (lowered 6th) and the secondary mixed or Mixolydian ♭6 (lowered 6th and 7th). Each has a different sound character.</div>
+      <div class="tm-faq-a">Conservatory study covers four types: the natural major (W-W-H-W-W-W-H), the Mixolydian (lowered 7th), the <em>mixta principal</em> (harmonic major, lowered 6th) and the <em>mixta secundaria</em> (melodic major, lowered 6th and 7th). Each has a different sound character.</div>
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">What is the difference between the natural major and the Mixolydian scale?</div>
@@ -115,7 +116,7 @@ module.exports = dictionaryPage({
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">What is a mixed major scale?</div>
-      <div class="tm-faq-a">The mixed major scales are variants of the natural major that change one or more degrees. The principal mixed (harmonic major) lowers the 6th degree, which creates an augmented 2nd between the 6th and 7th degrees. The secondary mixed lowers both the 6th and the 7th degrees.</div>
+      <div class="tm-faq-a">The mixed major scales are variants of the natural major that change one or more degrees. The <em>mixta principal</em> (harmonic major) lowers the 6th degree, which creates an augmented 2nd between the 6th and 7th degrees. The <em>mixta secundaria</em> (melodic major) lowers both the 6th and the 7th degrees.</div>
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">How many notes does a major scale have?</div>
