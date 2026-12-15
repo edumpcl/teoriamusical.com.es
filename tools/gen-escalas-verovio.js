@@ -57,6 +57,10 @@ const semitonosAbs = (n) => (n.octava + 1) * 12 + PC_NATURAL[n.letra] + n.alt;
 const MAYOR = [0, 2, 4, 5, 7, 9, 11];
 const MENOR = [0, 2, 3, 5, 7, 8, 10];
 const PASOS7 = [0, 1, 2, 3, 4, 5, 6, 7];
+const FRIGIO = [0, 1, 3, 5, 7, 8, 10];
+/* escala de referencia de cada familia: de ella salen la armadura y las notas en rojo */
+const PADRE = { mayor: MAYOR, menor: MENOR, frigio: FRIGIO };
+const PADRE_TXT = { mayor: 'la escala mayor natural', menor: 'la escala menor natural', frigio: 'el modo frigio' };
 const TIPOS = {
   'mayor':           { fam: 'mayor', nombre: 'Mayor Natural',          grados: MAYOR, notas: 8 },
   'mixta-principal': { fam: 'mayor', nombre: 'Mayor Mixta Principal',  grados: [0, 2, 4, 5, 7, 8, 11], notas: 8 },
@@ -74,6 +78,15 @@ const TIPOS = {
   'oriental':        { fam: 'otra', nombre: 'oriental (húngara)',    grados: [0, 2, 3, 6, 7, 8, 11], notas: 8 },
   'oriental-doble':  { fam: 'otra', nombre: 'oriental mayor (doble armónica)', grados: [0, 1, 4, 5, 7, 8, 11], notas: 8 },
   'oriental-persichetti': { fam: 'otra', nombre: 'oriental según Persichetti', grados: [0, 1, 4, 5, 6, 9, 10], notas: 8 },
+  // ---- las mismas, con armadura, para el explorador (assets/js/escala-instrumentos.js) ----
+  // hispano-árabe: la armadura del frigio de su tónica (= la de la menor de la que es 5.º grado); en rojo, el 3.º
+  'hispano-arabe-arm': { fam: 'frigio', archivo: 'hispano-arabe', nombre: 'hispano-árabe', grados: [0, 1, 4, 5, 7, 8, 10], notas: 8 },
+  // oriental: la armadura de la menor natural de su tónica; en rojo, el 4.º y el 7.º subidos
+  'oriental-arm':    { fam: 'menor', archivo: 'oriental', nombre: 'oriental (húngara)', grados: [0, 2, 3, 6, 7, 8, 11], notas: 8 },
+  // pentatónicas y blues con la armadura de su tonalidad; en el blues, la blue note (♭5) en rojo
+  'pentatonica-mayor-arm': { fam: 'mayor', archivo: 'pentatonica-mayor', nombre: 'pentatónica mayor', pasos: [0, 1, 2, 4, 5, 7], offs: [0, 2, 4, 7, 9, 12], notas: 6 },
+  'pentatonica-menor-arm': { fam: 'menor', archivo: 'pentatonica-menor', nombre: 'pentatónica menor', pasos: [0, 2, 3, 4, 6, 7], offs: [0, 3, 5, 7, 10, 12], notas: 6 },
+  'blues-menor-arm': { fam: 'menor', archivo: 'blues-menor', nombre: 'de blues menor', pasos: [0, 2, 3, 4, 4, 6, 7], offs: [0, 3, 5, 6, 7, 10, 12], notas: 7 },
   'cromatica':       { fam: 'otra', nombre: 'cromática',             tabla: true, offs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], notas: 13 },
   // La tabla de la pagina solo trae las 2 escalas distintas (desde Do y desde Do♯); el resto se escribe con
   // la regla de «las menos alteraciones posibles» (ver ortografiaMinima), que reproduce esas dos filas.
@@ -94,7 +107,7 @@ const DISTANCIAS = {
   'menor-melodica': [2, 1, 2, 2, 2, 2, 1], 'menor-dorica': [2, 1, 2, 2, 2, 1, 2],
   'pentatonica-mayor': [2, 2, 3, 2, 3], 'pentatonica-menor': [3, 2, 2, 3, 2], 'blues-menor': [3, 2, 1, 1, 3, 2],
   'hispano-arabe': [1, 3, 1, 2, 1, 2, 2], 'oriental': [2, 1, 3, 1, 1, 3, 1], 'oriental-doble': [1, 3, 1, 2, 1, 3, 1],
-  'oriental-persichetti': [1, 3, 1, 1, 3, 1, 2], 'cromatica': Array(12).fill(1), 'tonos-enteros': Array(6).fill(2),
+  'oriental-persichetti': [1, 3, 1, 1, 3, 1, 2], 'hispano-arabe-arm': [1, 3, 1, 2, 1, 2, 2], 'pentatonica-mayor-arm': [2, 2, 3, 2, 3], 'pentatonica-menor-arm': [3, 2, 2, 3, 2], 'blues-menor-arm': [3, 2, 1, 1, 3, 2], 'oriental-arm': [2, 1, 3, 1, 1, 3, 1], 'cromatica': Array(12).fill(1), 'tonos-enteros': Array(6).fill(2),
 };
 
 /** Lista de notas (paso diatonico desde la tonica + semitonos) de una escala. */
@@ -163,6 +176,10 @@ function quintasMayor(letra, alt) {
 function armaduraDe(tonica, alt, tipo) {
   if (TIPOS[tipo].fam === 'otra') return null;
   if (TIPOS[tipo].fam === 'mayor') return quintasMayor(tonica, alt);
+  if (TIPOS[tipo].fam === 'frigio') {                                         // la mayor de la que es 3.er grado: 8 semitonos arriba
+    const fl = LETRAS[(LETRAS.indexOf(tonica) + 5) % 7];
+    return quintasMayor(fl, alteracion(fl, (pcDe(tonica, alt) + 8) % 12));
+  }
   const rl = LETRAS[(LETRAS.indexOf(tonica) + 2) % 7];                      // la relativa mayor: 3 semitonos arriba
   return quintasMayor(rl, alteracion(rl, (pcDe(tonica, alt) + 3) % 12));
 }
@@ -178,7 +195,7 @@ function alteracionesArmadura(q) {
 function conRojo(notas, tipo) {
   const t = TIPOS[tipo];
   if (tipo === 'mayor' || tipo === 'menor-natural' || t.fam === 'otra') return notas.map((n) => ({ ...n, rojo: false }));
-  const padre = t.fam === 'mayor' ? MAYOR : MENOR;
+  const padre = PADRE[t.fam];
   return notas.map((n) => {
     const natural = n.paso === 7 ? 12 : padre[n.paso];
     let rojo = n.off !== natural;
@@ -289,7 +306,7 @@ function verificarEscala(notas, tonica, alt, tipo, mei, tabla) {
   if (q === null) err.push('tonica sin armadura posible');
   else if (t.fam !== 'otra') {
     const arm = alteracionesArmadura(q);
-    const padre = t.fam === 'mayor' ? MAYOR : MENOR;
+    const padre = PADRE[t.fam];
     notas.forEach((n, k) => {
       const natural = n.paso === 7 ? 12 : padre[n.paso];
       if (n.off === natural && n.alt !== (arm[n.letra] || 0)) err.push(`nota ${k + 1} (${nombreNota(n)}) no encaja con la armadura de ${q}`);
@@ -451,7 +468,7 @@ function describir(notas, tonica, alt, tipo, modo) {
   const nom = (n) => nombreNota(n) + (n.alt === 0 && n.muestra && n.rojo ? '♮' : '');
   const tn = `${NOMBRE[tonica]}${ALT_TXT[alt]}`;
   // mayores y menores: «Sol Mayor Natural…» (el audio de la pagina identifica la escala por el principio)
-  const nombre = t.fam === 'otra' ? `Escala ${t.nombre} de ${tn}` : `${tn} ${t.nombre}`;
+  const nombre = t.fam === 'otra' || t.archivo ? `Escala ${t.nombre} de ${tn}` : `${tn} ${t.nombre}`;
   const arm = modo === 'armadura'
     ? (q ? ` con armadura de ${Math.abs(q)} ${q > 0 ? (q === 1 ? 'sostenido' : 'sostenidos') : (q === -1 ? 'bemol' : 'bemoles')}` : ' sin alteraciones en la armadura')
     : (notas.some((n) => n.alt !== 0) ? ', con las alteraciones escritas junto a cada nota' : ', sin alteraciones');
@@ -459,8 +476,7 @@ function describir(notas, tonica, alt, tipo, modo) {
     ? `ascendente: ${notas.filter((n) => n.dir === 'sube').map(nom).join(', ')}; descendente: ${notas.filter((n) => n.dir === 'baja').map(nom).join(', ')}`
     : notas.map(nom).join(', ');
   const rojas = [...new Set(notas.filter((n) => n.rojo).map(nom))];
-  const padre = t.fam === 'mayor' ? 'mayor natural' : 'menor natural';
-  const rojoTxt = rojas.length ? ` En rojo, ${rojas.length === 1 ? 'la nota que cambia' : 'las notas que cambian'} respecto a la escala ${padre}: ${rojas.join(', ')}.` : '';
+  const rojoTxt = rojas.length ? ` En rojo, ${rojas.length === 1 ? 'la nota que cambia' : 'las notas que cambian'} respecto a ${PADRE_TXT[t.fam]}: ${rojas.join(', ')}.` : '';
   const tonos = (tipo === 'mayor' || tipo === 'menor-natural')
     ? ` Entre una nota y la siguiente: ${t.offs.slice(1).map((g, k) => (g - t.offs[k] === 2 ? 'tono' : 'semitono')).join(', ')}.` : '';
   const blue = tipo === 'blues-menor' ? ` La blue note (♭5) es ${nom(notas[3])}.` : '';
@@ -485,6 +501,13 @@ const CONJUNTOS = {
   'cromatica':           { pagina: base + 'escala-cromatica', tablaTipo: 'cromatica' },
   'tonos-enteros':       { pagina: base + 'escala-de-tonos-enteros', tablaTipo: 'tonos-enteros' },
   'hispano-arabe':       { pagina: base + 'escala-hispano-arabe', tablaTipo: 'hispano-arabe' },
+  // imágenes con armadura para el explorador: no salen de ninguna página, se listan aquí (12 tónicas, una por sonido)
+  'explorador-exoticas': { sinteticas: [
+    ...[['e', 0], ['b', 0], ['f', 1], ['c', 1], ['g', 1], ['a', 0], ['d', 0], ['g', 0], ['c', 0], ['f', 0], ['b', -1], ['e', -1]].map(([tonica, alt]) => ({ tonica, alt, tipo: 'hispano-arabe-arm' })),
+    ...[['a', 0], ['e', 0], ['b', 0], ['f', 1], ['c', 1], ['d', 0], ['g', 0], ['c', 0], ['f', 0], ['b', -1], ['e', -1], ['a', -1]].map(([tonica, alt]) => ({ tonica, alt, tipo: 'oriental-arm' })),
+    ...[['g', 0], ['d', 0], ['a', 0], ['e', 0], ['b', 0], ['f', 1], ['c', 1], ['f', 0], ['b', -1], ['e', -1], ['a', -1], ['d', -1], ['g', -1], ['c', -1]].map(([tonica, alt]) => ({ tonica, alt, tipo: 'pentatonica-mayor-arm' })),
+    ...[['a', 0], ['e', 0], ['b', 0], ['f', 1], ['c', 1], ['g', 1], ['d', 1], ['a', 1], ['d', 0], ['g', 0], ['c', 0], ['f', 0], ['b', -1], ['e', -1], ['a', -1]].flatMap(([tonica, alt]) => [{ tonica, alt, tipo: 'pentatonica-menor-arm' }, { tonica, alt, tipo: 'blues-menor-arm' }]),
+  ] },
   'oriental':            { pagina: base + 'escala-oriental', tablaTipo: 'oriental' },
   'modos-griegos':       { pagina: base + 'modos-griegos' },
   'modos-gregorianos':   { pagina: base + 'modos-gregorianos' },
@@ -581,10 +604,10 @@ async function main() {
     process.exit(nombre === '--lista' ? 0 : 1);
   }
   const cfg = CONJUNTOS[nombre];
-  const htmlPath = path.join(RAIZ, cfg.pagina, 'index.html');
-  let html = fs.readFileSync(htmlPath, 'utf8');
-  const tablaPagina = leerTabla(html, cfg.tabla ? 'tm-scales' : null);
-  if (!tablaPagina) console.log('(aviso: la pagina no tiene tabla de notas legible: se salta esa comprobacion)');
+  const htmlPath = cfg.pagina ? path.join(RAIZ, cfg.pagina, 'index.html') : null;
+  let html = htmlPath ? fs.readFileSync(htmlPath, 'utf8') : '';
+  const tablaPagina = htmlPath ? leerTabla(html, cfg.tabla ? 'tm-scales' : null) : null;
+  if (!tablaPagina) console.log('(aviso: sin tabla de notas legible: se salta esa comprobacion)');
 
   // cada <img> de escala (PNG antiguo o SVG ya puesto), con su <a>/<picture> alrededor
   const reImg = /(?:<a [^>]*>)?(?:<picture>(?:<source[^>]*>)*)?<img\b[^>]*>(?:<\/picture>)?(?:<\/a>)?/g;
@@ -600,6 +623,7 @@ async function main() {
     if (!ton || !tipo) continue;
     figuras.push({ trozo: m[0], src, tipo, altPrevio: alt, modo: /con armadura/i.test(alt) ? 'armadura' : 'dentro', ...ton });
   }
+  if (cfg.sinteticas) cfg.sinteticas.forEach((f) => figuras.push({ trozo: null, src: '', modo: 'armadura', ...f }));
   if (!figuras.length) throw new Error('no he encontrado ninguna imagen de escala en la pagina');
 
   const createVerovioModule = (await import('verovio/wasm')).default;
@@ -610,7 +634,7 @@ async function main() {
   const hechos = new Map();
   let fallos = 0;
   for (const f of figuras) {
-    const clave = (f.especial ? Modos.clave(f.especial) : `${NOMBRE[f.tonica].toLowerCase()}${ALT_ARCHIVO[f.alt]}-${f.tipo}-${f.modo}`) + (cfg.rotulos ? '-' + cfg.rotulos : '');
+    const clave = (f.especial ? Modos.clave(f.especial) : `${NOMBRE[f.tonica].toLowerCase()}${ALT_ARCHIVO[f.alt]}-${TIPOS[f.tipo].archivo || f.tipo}-${f.modo}`) + (cfg.rotulos ? '-' + cfg.rotulos : '');
     f.clave = clave;
     if (hechos.has(clave)) { f.hecho = hechos.get(clave); continue; }
     try {
@@ -668,6 +692,7 @@ async function main() {
   }
   if (fallos) { console.log(`\n${fallos} escala(s) no pasan la verificacion: no se toca la pagina`); process.exit(1); }
 
+  if (cfg.sinteticas) { console.log(`\n${figuras.length} imagenes escritas (conjunto sin pagina)`); return; }
   if (poner && EN) { console.log('--poner no se usa con --lang=en: las paginas inglesas las monta tools/en/build.js'); process.exit(1); }
   if (poner) {
     for (const f of figuras) {

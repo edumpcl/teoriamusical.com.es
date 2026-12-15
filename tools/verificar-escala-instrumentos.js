@@ -21,7 +21,14 @@ const PAGINAS = {
   mayor: 'diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-naturales/index.html',
   mixolidia: 'diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixolidias/index.html',
   'mixta-principal': 'diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixtas-principales/index.html',
-  'mixta-secundaria': 'diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixtas-secundarias/index.html'
+  'mixta-secundaria': 'diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixtas-secundarias/index.html',
+  'hispano-arabe': 'diccionario-musical/tonalidades/escala-hispano-arabe/index.html',
+  oriental: 'diccionario-musical/tonalidades/escala-oriental/index.html',
+  'pentatonica-mayor': 'diccionario-musical/tonalidades/escala-pentatonica/index.html',
+  'pentatonica-menor': 'diccionario-musical/tonalidades/escala-pentatonica/index.html',
+  blues: 'diccionario-musical/tonalidades/escala-de-blues/index.html',
+  'tonos-enteros': 'diccionario-musical/tonalidades/escala-de-tonos-enteros/index.html',
+  cromatica: 'diccionario-musical/tonalidades/escala-cromatica/index.html'
 };
 /* lo que se espera de cada tipo, escrito aquí aparte del componente: intervalos (subida y, si la hay, bajada),
    grados que cambian, tónicas (de la tabla de su página) y nombre de su imagen */
@@ -33,7 +40,21 @@ const ESP = {
   mayor: { iv: [[0, 2, 4, 5, 7, 9, 11]], alt: [], img: 'mayor', mayor: true },
   mixolidia: { iv: [[0, 2, 4, 5, 7, 9, 10]], alt: [6], img: 'mixolidia', mayor: true },
   'mixta-principal': { iv: [[0, 2, 4, 5, 7, 8, 11]], alt: [5], img: 'mixta-principal', mayor: true },
-  'mixta-secundaria': { iv: [[0, 2, 4, 5, 7, 8, 10]], alt: [5, 6], img: 'mixta-secundaria', mayor: true }
+  'mixta-secundaria': { iv: [[0, 2, 4, 5, 7, 8, 10]], alt: [5, 6], img: 'mixta-secundaria', mayor: true },
+  // 12 tónicas (una por sonido, con armadura real); su tabla trae 15 tónicas escritas sin armadura: se comparan las comunes
+  'hispano-arabe': { iv: [[0, 1, 4, 5, 7, 8, 10]], alt: [2], img: 'hispano-arabe',
+    ton: 'Mi Si Fa♯ Do♯ Sol♯ La Re Sol Do Fa Si♭ Mi♭' },
+  oriental: { iv: [[0, 2, 3, 6, 7, 8, 11]], alt: [3, 6], img: 'oriental',
+    ton: 'La Mi Si Fa♯ Do♯ Re Sol Do Fa Si♭ Mi♭ La♭' },
+  // escalas de 5, 6 y 12 notas: pasos = letra de cada grado; nTabla = filas de su tabla; tabla = cuál de las tablas
+  // de 15/12 filas de la página (la pentatónica tiene dos: mayor y menor)
+  'pentatonica-mayor': { iv: [[0, 2, 4, 7, 9]], alt: [], img: 'pentatonica-mayor', mayor: true, pasos: [0, 1, 2, 4, 5], tabla: 0 },
+  'pentatonica-menor': { iv: [[0, 3, 5, 7, 10]], alt: [], img: 'pentatonica-menor', pasos: [0, 2, 3, 4, 6], tabla: 1 },
+  blues: { iv: [[0, 3, 5, 6, 7, 10]], alt: [3], img: 'blues-menor', pasos: [0, 2, 3, 4, 4, 6] },
+  'tonos-enteros': { iv: [[0, 2, 4, 6, 8, 10]], alt: [], img: 'tonos-enteros', otra: true, pasos: [0, 1, 2, 3, 4, 5], nTabla: 12,
+    ton: 'Do Do♯ Re Mi♭ Mi Fa Fa♯ Sol La♭ La Si♭ Si' },
+  cromatica: { iv: [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]], alt: [], img: 'cromatica', otra: true, crom: true, nTabla: 12,
+    ton: 'Do Do♯ Re Mi♭ Mi Fa Fa♯ Sol La♭ La Si♭ Si' }
 };
 const SLUG = { C: 'do', D: 're', E: 'mi', F: 'fa', G: 'sol', A: 'la', B: 'si' };
 const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -52,15 +73,18 @@ function tablaPagina(tipo) {
   const f = path.join(RAIZ, PAGINAS[tipo]);
   if (!fs.existsSync(f)) return null;
   const html = fs.readFileSync(f, 'utf8');
-  // la primera tabla de la página con filas «X mayor» / «X menor» y al menos 7 notas
+  // la primera tabla de la página (o la n.º E.tabla) con filas «X mayor» / «X menor» (o solo «X») y todas las notas
+  const E = ESP[tipo], n = E.iv[0].length, sinModo = E.ton || E.pasos;
+  let vistas = 0;
   for (const m of html.match(/<table[\s\S]*?<\/table>/g) || []) {
     const out = {};
     for (const fila of m.match(/<tr[^>]*>[\s\S]*?<\/tr>/g) || []) {
-      const celdas = [...fila.matchAll(/<td>([\s\S]*?)<\/td>/g)].map((x) => norm(x[1]));
-      if (celdas.length < 8 || !/ (mayor|menor)/.test(celdas[0])) continue;
-      out[celdas[0].replace(/ (mayor|menor).*$/, '')] = celdas.slice(1, 8);
+      let celdas = [...fila.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((x) => norm(x[1]));
+      if (celdas.length === 2) celdas = [celdas[0]].concat(celdas[1].split(/[\s·]+/).filter(Boolean));   // «Do Do♯ Re …» en una celda
+      if (celdas.length < n + 1 || !(/ (mayor|menor)/.test(celdas[0]) || sinModo && /^(Do|Re|Mi|Fa|Sol|La|Si)[♯♭]?$/.test(celdas[0]))) continue;
+      out[celdas[0].replace(/ (mayor|menor).*$/, '')] = celdas.slice(1, n + 1);
     }
-    if (Object.keys(out).length >= 15) return out;
+    if (Object.keys(out).length >= (E.nTabla || 15)) { if (vistas++ === (E.tabla || 0)) return out; }
   }
   return null;
 }
@@ -71,18 +95,21 @@ function verifica(A) {
   let nPos = 0, nEsc = 0;
   for (const tipo of Object.keys(A.TIPOS)) {
     const TT = A.TIPOS[tipo];
-    const tabla = tablaPagina(tipo);
-    if (!tabla || Object.keys(tabla).length !== 15) err(`${tipo}: no se pudo leer la tabla de 15 escalas de la página`);
     const E = ESP[tipo];
     if (!E) { err(`${tipo}: tipo desconocido`); continue; }
+    const tabla = tablaPagina(tipo);
+    if (!tabla || Object.keys(tabla).length !== (E.nTabla || 15)) err(`${tipo}: no se pudo leer la tabla de ${E.nTabla || 15} escalas de la página`);
     const ESPERADO = E.iv;
     if (JSON.stringify(TT.asc) !== JSON.stringify(ESPERADO[0])) err(`${tipo}: intervalos subiendo incorrectos`);
     if (JSON.stringify(TT.desc || null) !== JSON.stringify(ESPERADO[1] || null)) err(`${tipo}: forma descendente incorrecta`);
     if (JSON.stringify(TT.alt) !== JSON.stringify(E.alt)) err(`${tipo}: grados en rojo incorrectos`);
     const lasTon = A.tonicas(tipo);
-    if (tabla) {
+    const nuestros = lasTon.map((t) => norm(A.nombre({ L: t[0], alt: t[1] }))).join(' ');
+    if (E.ton) {
+      if (nuestros !== E.ton) err(`${tipo}: tónicas ${nuestros} ≠ previstas ${E.ton}`);
+      if (tabla && lasTon.filter((t) => tabla[A.nombre({ L: t[0], alt: t[1] })]).length < (E.nTabla ? 12 : 11)) err(`${tipo}: faltan tónicas comparables con la tabla`);
+    } else if (tabla) {
       const nombresTabla = Object.keys(tabla).slice(0, 15).join(' ');
-      const nuestros = lasTon.map((t) => norm(A.nombre({ L: t[0], alt: t[1] }))).join(' ');
       if (nombresTabla !== nuestros) err(`${tipo}: las tónicas no son las de la tabla (${nuestros} ≠ ${nombresTabla})`);
     }
     for (const ton of lasTon) {
@@ -91,23 +118,25 @@ function verifica(A) {
       const id = `${nomTon} ${TT.es}`;
       const tp = pc(SEMI[ton[0]] + ton[1]);
       // ortografía
-      const notas = A.deletrea(ton, TT.asc);
+      const notas = A.deletrea(ton, TT.asc, TT);
       const L = 'CDEFGAB';
+      if (notas.length !== TT.asc.length) err(`${id}: número de notas`);
       notas.forEach((n, k) => {
-        if (n.L !== L[(L.indexOf(ton[0]) + k) % 7]) err(`${id}: el grado ${k + 1} no lleva la letra siguiente (${n.L})`);
+        if (!E.crom && n.L !== L[(L.indexOf(ton[0]) + (E.pasos ? E.pasos[k] : k)) % 7]) err(`${id}: el grado ${k + 1} no lleva la letra que le toca (${n.L})`);
+        if (E.crom && k && n.alt < 0) err(`${id}: la cromática subiendo se escribe con sostenidos`);
         if (n.pc !== pc(tp + TT.asc[k])) err(`${id}: el grado ${k + 1} no está a ${TT.asc[k]} semitonos`);
         if (pc(SEMI[n.L] + n.alt) !== n.pc) err(`${id}: alteración mal calculada en ${n.L}`);
       });
       if (tabla) {
         const ref = tabla[nomTon];
-        if (!ref) err(`${id}: no está en la tabla de la página`);
+        if (!ref) { if (!E.ton) err(`${id}: no está en la tabla de la página`); }
         else {
           const nuestras = notas.map((n) => norm(A.nombre(n)));
           if (nuestras.join(' ') !== ref.join(' ')) err(`${id}: ${nuestras.join(' ')} ≠ tabla de la página ${ref.join(' ')}`);
         }
       }
       // pentagrama
-      const sinArm = E.mayor && ton[0] === 'C' && ton[1] === 0;
+      const sinArm = E.otra || E.mayor && ton[0] === 'C' && ton[1] === 0;
       const nomImg = `${SLUG[ton[0]]}${ton[1] === 1 ? '-sostenido' : ton[1] === -1 ? '-bemol' : ''}-${E.img}-${sinArm ? 'dentro' : 'armadura'}.svg`;
       if (A.imagen(ton, tipo) !== '/assets/img/escalas/' + nomImg) err(`${id}: imagen equivocada (${A.imagen(ton, tipo)})`);
       if (!fs.existsSync(path.join(RAIZ, 'assets', 'img', 'escalas', nomImg))) err(`${id}: falta la imagen ${nomImg}`);
@@ -115,12 +144,12 @@ function verifica(A) {
       for (const baja of TT.desc ? [false, true] : [false]) {
         const iv = baja ? TT.desc : TT.asc;
         const p = A.piano(ton, tipo, baja);
-        const m = p.midis;
-        if (m.length !== 8) err(`${id}: el piano no tiene 8 teclas`);
-        if (m[0] < 60 || m[7] > 83) err(`${id}: el piano se sale de Do4–Si5`);
-        if (pc(m[0]) !== tp || m[7] !== m[0] + 12) err(`${id}: el piano no va de tónica a tónica`);
-        for (let k = 0; k < 7; k++) if (m[k] - m[0] !== iv[k]) err(`${id}${baja ? ' (bajando)' : ''}: tecla ${k + 1} mal`);
-        if (p.notas.length !== 8) err(`${id}: faltan nombres en el piano`);
+        const m = p.midis, N = iv.length;
+        if (m.length !== N + 1) err(`${id}: el piano no tiene ${N + 1} teclas`);
+        if (m[0] < 60 || m[N] > 83) err(`${id}: el piano se sale de Do4–Si5`);
+        if (pc(m[0]) !== tp || m[N] !== m[0] + 12) err(`${id}: el piano no va de tónica a tónica`);
+        for (let k = 0; k < N; k++) if (m[k] - m[0] !== iv[k]) err(`${id}${baja ? ' (bajando)' : ''}: tecla ${k + 1} mal`);
+        if (p.notas.length !== N + 1) err(`${id}: faltan nombres en el piano`);
       }
       // guitarra (en la melódica, también la forma de bajada, que es la natural)
       for (const baja of TT.desc ? [false, true] : [false]) {
@@ -145,7 +174,7 @@ function verifica(A) {
           if (pcs.indexOf(pc(n.m)) < 0) err(`${tag}: nota ajena a la escala (midi ${n.m})`);
           if (pcs.indexOf(pc(n.m)) !== n.g) err(`${tag}: grado mal etiquetado`);
           if (n.m < 40 || n.m > 80) err(`${tag}: fuera del registro`);
-          porCuerda[n.c] = (porCuerda[n.c] || 0) + 1;
+          if (!n.ext) porCuerda[n.c] = (porCuerda[n.c] || 0) + 1;   // la extensión de un traste no cuenta
           if (k) {
             const prev = ns[k - 1];
             if (n.m <= prev.m) err(`${tag}: no sube`);
@@ -154,7 +183,7 @@ function verifica(A) {
             for (let x = prev.m + 1; x < n.m; x++) if (pcs.indexOf(pc(x)) >= 0) err(`${tag}: se salta una nota de la escala`);
           }
         });
-        if (Object.values(porCuerda).some((v) => v > 4)) err(`${tag}: más de 4 notas en una cuerda`);
+        if (Object.values(porCuerda).some((v) => v > (E.crom ? A.ANCHO : 4))) err(`${tag}: demasiadas notas en una cuerda`);
         if (ns[ns.length - 1].m - ns[0].m < 12) err(`${tag}: no llega a la octava`);
       }
       }
@@ -184,13 +213,13 @@ function informe(A, titulo) {
     r.errores.slice(0, 40).forEach((e) => console.log('  ' + e));
     process.exit(1);
   }
-  console.log(`✓ ${r.nEsc} escalas (${Object.keys(ESP).length} tipos × 15 tónicas): ortografía igual que las tablas, imágenes, piano y ${r.nPos} posiciones de guitarra`);
+  console.log(`✓ ${r.nEsc} escalas (${Object.keys(ESP).length} tipos; 15 tónicas, o 12 en la hispano-árabe, la oriental, tonos enteros y cromática): ortografía igual que las tablas, imágenes, piano y ${r.nPos} posiciones de guitarra`);
 }
 
 if (process.argv.includes('--sabotaje')) {
   const sab = [
     ['intervalo de la armónica', "armonica: { modo: 'menor', asc: [0, 2, 3, 5, 7, 8, 11]", "armonica: { modo: 'menor', asc: [0, 2, 3, 5, 7, 8, 10]"],
-    ['letras saltadas', 'LETRAS[(li + k) % 7]', 'LETRAS[(li + 2 * k) % 7]'],
+    ['letras saltadas', 'LETRAS[(li + (TT && TT.pasos ? TT.pasos[k] : k)) % 7]', 'LETRAS[(li + 2 * k) % 7]'],
     ['tramo de guitarra demasiado corto', 'var ANCHO = 5;', 'var ANCHO = 2;'],
     ['piano en otra octava', 'var t = 60 + pc(', 'var t = 48 + pc('],
     ['melódica sin forma descendente natural', 'desc: NAT', 'desc: [0, 2, 3, 5, 7, 9, 11]'],
@@ -198,6 +227,12 @@ if (process.argv.includes('--sabotaje')) {
     ['la guitarra baja como la subida en la melódica', 'function posiciones(ton, tipo, bajando) {', 'function posiciones(ton, tipo, bajando) { bajando = false;'],
     ['tónicas mayores cambiadas', "['F', 0], ['B', -1], ['E', -1], ['A', -1], ['D', -1], ['G', -1], ['C', -1]]", "['F', 0], ['B', -1], ['E', -1], ['A', -1], ['D', -1], ['G', -1], ['B', 0]]"],
     ['mixolidia con el 6.º bajado', "mixolidia: { modo: 'mayor', asc: [0, 2, 4, 5, 7, 9, 10]", "mixolidia: { modo: 'mayor', asc: [0, 2, 4, 5, 7, 8, 10]"],
+    ['hispano-árabe con la 3.ª menor', "'hispano-arabe': { modo: 'frigio', asc: [0, 1, 4,", "'hispano-arabe': { modo: 'frigio', asc: [0, 1, 3,"],
+    ['oriental sin el 4.º subido', "oriental: { modo: 'menor', asc: [0, 2, 3, 6,", "oriental: { modo: 'menor', asc: [0, 2, 3, 5,"],
+    ['tónicas de la oriental cambiadas', "['B', -1], ['E', -1], ['A', -1]];", "['B', -1], ['E', -1], ['D', -1]];"],
+    ['pentatónica menor con el 4.º grado en otra letra', "pasos: [0, 2, 3, 4, 6], lab:", "pasos: [0, 2, 4, 4, 6], lab:"],
+    ['blues sin la blue note en rojo', "img: 'blues-menor', desde: true,", "img: 'blues-menor', desde: true, alt: [],"],
+    ['cromática escrita con bemoles', "var q = k ? SOST[pc(base + s)] : ton;", "var q = k ? [SOST[pc(base + s + 1)][0], -1] : ton;"],
     ['nota repetida en la guitarra', 'for (var m = raiz; m <= raiz + 24; m++) {', 'for (var m = raiz; m <= raiz + 24; m++) { if (notas.length === 3) { notas.push(notas[2]); }']
   ];
   let ok = 0;

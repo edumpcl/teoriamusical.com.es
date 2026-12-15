@@ -2,13 +2,21 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: "/en/music-dictionary/keys-and-scales/pentatonic-scale/",
   esPath: "/diccionario-musical/tonalidades/escala-pentatonica/",
-  title: "Pentatonic Scale: Major and Minor, Notes and Uses",
+  title: "Pentatonic Scale: Major and Minor, Notes, Piano and Guitar",
+  dateModified: '2026-12-15',
   description: "The five-note pentatonic scale: major and minor pentatonic, how to build them from the major scale, examples in C and A, and why they sound good.",
   h1: "Pentatonic Scale",
   crumbs: [["Music Dictionary","/diccionario-musical/"],["Keys and Scales","/diccionario-musical/tonalidades/"]],
   articleClass: "tm-article tm-article--wide",
-  scripts: ["tm-piano-audio"],
+  scripts: ['tm-piano-audio', 'escala-instrumentos'],
   body: `<p>The <strong>pentatonic scale</strong> has <strong>five notes</strong> per octave. It is one of the most universal scales in music: it appears in the folk music of almost every culture and is the basis of melody in blues, rock, pop and jazz. It has two main forms: the <strong>major pentatonic</strong> and the <strong>minor pentatonic</strong>.</p>
+
+<ul>
+  <li><strong>Major pentatonic:</strong> degrees 1, 2, 3, 5 and 6 of the major scale. Formula: W – W – m3 – W – m3 (W = whole step, m3 = minor third). On C: C – D – E – G – A.</li>
+  <li><strong>Minor pentatonic:</strong> degrees 1, 3, 4, 5 and 7 of natural minor (1, ♭3, 4, 5 and ♭7 compared with the parallel major). Formula: m3 – W – W – m3 – W. On A: A – C – D – E – G.</li>
+  <li><strong>What sets it apart:</strong> it has no half steps; minor-third leaps (m3) take the place of the missing degrees.</li>
+  <li><strong>How the two are related:</strong> the minor pentatonic has the same notes as the major pentatonic a minor third above (A minor pentatonic = C major pentatonic).</li>
+</ul>
 
 <h2>What is a pentatonic scale?</h2>
 
@@ -61,6 +69,22 @@ module.exports = dictionaryPage({
 <p>"Should auld acquaintance be forgot, and never brought to mind" moves only through <strong>F, G, A, C and D</strong>: the F major pentatonic. It is in 4/4, with a pickup, and the last measure is also incomplete.</p>
 
 <figure class="tm-staff" data-tm-melody="c/4:q f/4:q. f/4:8 f/4:q a/4:q g/4:q. f/4:8 g/4:q a/4:q f/4:q. f/4:8 a/4:q c/5:q d/5:h." data-tm-bpm="100"><img src="/assets/img/notacion/pentatonica/auld-lang-syne-fa-mayor.svg" width="793" height="122" alt="Auld Lang Syne, excerpt in F major and 4/4: pickup C, then four measures: dotted quarter F, F, F, A; dotted quarter G, F, G, A; dotted quarter F, F, A, C; dotted half note D." loading="lazy" decoding="async"><figcaption>Auld Lang Syne in F major, using only the notes of the pentatonic scale. Press ▶ to listen.</figcaption></figure>
+
+<h2 id="explore">The pentatonic scale on the staff, piano and guitar</h2>
+
+<p>Pick a tonic to see the scale written with the key signature of its key, on the keyboard and on the fretboard, and to hear it going up and down. Since all its notes belong to the key, it needs no accidentals: D major pentatonic is written with the two sharps of D major. On the guitar, the numbers are the degrees of the scale it comes from (1, 2, 3, 5 and 6 in major; 1, 3, 4, 5 and 7 in minor).</p>
+
+<h3 id="explore-major">Major pentatonic</h3>
+
+<div class="tm-ei" data-tipo="pentatonica-mayor"></div>
+
+<h3 id="explore-minor">Minor pentatonic</h3>
+
+<div class="tm-ei" data-tipo="pentatonica-menor"></div>
+
+<h3 id="guitar">How to play it on guitar</h3>
+
+<p>The minor pentatonic position with the root on the 6th string is the best-known shape on the guitar: two notes per string, starting at the 5th fret in A minor. It is the first of the five positions ("boxes") that cover the whole neck. The major pentatonic uses the same boxes shifted: C major pentatonic has the same notes as A minor pentatonic.</p>
 
 <h2>The major pentatonic scale in all keys</h2>
 <p>The major pentatonic scale written from each of the 15 keys, with its correct spelling and its staff:</p>
@@ -154,7 +178,7 @@ module.exports = dictionaryPage({
 </div>
 <div class="tm-faq-item">
 <div class="tm-faq-q">What is the difference between the major and minor pentatonic?</div>
-<div class="tm-faq-a">The major uses degrees 1-2-3-5-6 of the major scale and sounds happy. The minor uses degrees 1-♭3-4-5-♭7 and sounds darker. They share notes: the minor pentatonic is the relative of the major pentatonic a minor 3rd above.</div>
+<div class="tm-faq-a">The major uses degrees 1-2-3-5-6 of the major scale and sounds happy. The minor uses degrees 1-♭3-4-5-♭7 and sounds darker. They share notes: the minor pentatonic is the relative of the major pentatonic (a minor 3rd below it).</div>
 </div>
 <div class="tm-faq-item">
 <div class="tm-faq-q">Why does the pentatonic scale sound good in any style?</div>
@@ -164,6 +188,14 @@ module.exports = dictionaryPage({
 <div class="tm-faq-q">How is it related to the blues scale?</div>
 <div class="tm-faq-a">The blues scale is a minor pentatonic with one extra note, the "blue note" (the diminished 5th), which gives it its expressive color.</div>
 </div>
+ <div class="tm-faq-item">
+ <div class="tm-faq-q">How do you play the pentatonic scale on guitar?</div>
+ <div class="tm-faq-a">With two notes per string. The best-known position is the minor pentatonic with the root on the 6th string: in A minor it starts at the 5th fret. It is the first of the five positions that cover the neck; the major pentatonic uses the same ones, because C major pentatonic has the notes of A minor pentatonic.</div>
+ </div>
+ <div class="tm-faq-item">
+ <div class="tm-faq-q">What key signature is the pentatonic scale written with?</div>
+ <div class="tm-faq-a">With that of its key: the major pentatonic with the key signature of the major scale on its tonic, and the minor pentatonic with that of natural minor. Since all its notes belong to that key, it needs no accidentals.</div>
+ </div>
 </div>
 </div>
 </div>

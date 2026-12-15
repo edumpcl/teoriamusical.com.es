@@ -1,5 +1,6 @@
 /* Una escala (menor o mayor) en el pentagrama, el piano y la guitarra, con selector de tónica y audio.
-   Uso: <div class="tm-ei" data-tipo="natural|armonica|melodica|dorica|mayor|mixolidia|mixta-principal|mixta-secundaria"></div>
+   Uso: <div class="tm-ei" data-tipo="natural|armonica|melodica|dorica|mayor|mixolidia|mixta-principal|mixta-secundaria|hispano-arabe|oriental|
+     pentatonica-mayor|pentatonica-menor|blues|tonos-enteros|cromatica"></div>
    - Pentagrama: la imagen Verovio que ya existe para cada tónica (/assets/img/escalas/<tónica>-<img>-armadura.svg, con la armadura de la tonalidad).
    - Piano: dos octavas (Do4–Si5), la escala de tónica a tónica con su nombre bien escrito; suena subiendo y bajando
      con tm-piano-audio.js (window.tmPiano.playEvents). En la melódica, la forma descendente es la natural.
@@ -25,6 +26,16 @@
     ['D', 0], ['G', 0], ['C', 0], ['F', 0], ['B', -1], ['E', -1], ['A', -1]];
   var TON_MAYOR = [['C', 0], ['G', 0], ['D', 0], ['A', 0], ['E', 0], ['B', 0], ['F', 1], ['C', 1],
     ['F', 0], ['B', -1], ['E', -1], ['A', -1], ['D', -1], ['G', -1], ['C', -1]];
+  /* Hispano-árabe y oriental: 12 tónicas, una por sonido, las que tienen armadura real (decisión del revisor musical,
+     15-12-2026). La hispano-árabe lleva la armadura de su frigio (= la de la menor de la que es 5.º grado: Mi, sin
+     armadura); la oriental, la de la menor natural de su tónica. */
+  var TON_HISP = [['E', 0], ['B', 0], ['F', 1], ['C', 1], ['G', 1], ['A', 0], ['D', 0], ['G', 0], ['C', 0], ['F', 0], ['B', -1], ['E', -1]];
+  var TON_ORI = [['A', 0], ['E', 0], ['B', 0], ['F', 1], ['C', 1], ['D', 0], ['G', 0], ['C', 0], ['F', 0], ['B', -1], ['E', -1], ['A', -1]];
+  /* Tonos enteros y cromática: las 12 tónicas de la tabla de su página */
+  var TON_12 = [['C', 0], ['C', 1], ['D', 0], ['E', -1], ['E', 0], ['F', 0], ['F', 1], ['G', 0], ['A', -1], ['A', 0], ['B', -1], ['B', 0]];
+  /* Escalas de menos (o más) de 7 notas: pasos = letra de cada grado contada desde la tónica; lab = número de grado
+     que se ve en la guitarra; crom = cromática (cada sonido con su nombre con sostenido, salvo la tónica);
+     desde = el nombre va delante («Tonos enteros desde Do»); rojo = qué significa el rojo si no es «nota que cambia» */
   /* asc = intervalos subiendo; desc (si la hay) = bajando; alt = grados (0-6) que cambian respecto a la escala de
      referencia del modo (menor natural o mayor natural); img = nombre de la imagen del pentagrama */
   var TIPOS = {
@@ -35,23 +46,40 @@
     mayor: { modo: 'mayor', asc: MAY, alt: [], es: 'mayor', en: 'major', img: 'mayor' },
     mixolidia: { modo: 'mayor', asc: [0, 2, 4, 5, 7, 9, 10], alt: [6], es: 'mayor mixolidia', en: 'Mixolydian', img: 'mixolidia' },
     'mixta-principal': { modo: 'mayor', asc: [0, 2, 4, 5, 7, 8, 11], alt: [5], es: 'mayor mixta principal', en: 'harmonic major', img: 'mixta-principal' },
-    'mixta-secundaria': { modo: 'mayor', asc: [0, 2, 4, 5, 7, 8, 10], alt: [5, 6], es: 'mayor mixta secundaria', en: 'melodic major', img: 'mixta-secundaria' }
+    'mixta-secundaria': { modo: 'mayor', asc: [0, 2, 4, 5, 7, 8, 10], alt: [5, 6], es: 'mayor mixta secundaria', en: 'melodic major', img: 'mixta-secundaria' },
+    'hispano-arabe': { modo: 'frigio', asc: [0, 1, 4, 5, 7, 8, 10], alt: [2], es: 'hispano-árabe', en: 'Phrygian dominant', img: 'hispano-arabe', ton: TON_HISP },
+    oriental: { modo: 'menor', asc: [0, 2, 3, 6, 7, 8, 11], alt: [3, 6], es: 'oriental', en: 'Hungarian minor', img: 'oriental', ton: TON_ORI },
+    'pentatonica-mayor': { modo: 'mayor', asc: [0, 2, 4, 7, 9], pasos: [0, 1, 2, 4, 5], lab: ['1', '2', '3', '5', '6'], alt: [], es: 'pentatónica mayor', en: 'major pentatonic', img: 'pentatonica-mayor' },
+    'pentatonica-menor': { modo: 'menor', asc: [0, 3, 5, 7, 10], pasos: [0, 2, 3, 4, 6], lab: ['1', '3', '4', '5', '7'], alt: [], es: 'pentatónica menor', en: 'minor pentatonic', img: 'pentatonica-menor' },
+    blues: { modo: 'menor', asc: [0, 3, 5, 6, 7, 10], pasos: [0, 2, 3, 4, 4, 6], lab: ['1', '3', '4', '5', '5', '7'], alt: [3], es: 'blues', en: 'blues', img: 'blues-menor', desde: true,
+      rojo: ['la blue note (♭5)', 'the blue note (♭5)'] },
+    'tonos-enteros': { modo: 'otra', asc: [0, 2, 4, 6, 8, 10], pasos: [0, 1, 2, 3, 4, 5], alt: [], es: 'tonos enteros', en: 'whole-tone', img: 'tonos-enteros', ton: TON_12, desde: true },
+    cromatica: { modo: 'otra', asc: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], crom: true, alt: [], es: 'cromática', en: 'chromatic', img: 'cromatica', ton: TON_12, desde: true }
   };
-  function tonicas(tipo) { return TIPOS[tipo].modo === 'mayor' ? TON_MAYOR : TON_MENOR; }
-  /* pentagrama con la armadura de la tonalidad; Do mayor no tiene armadura y su imagen es la «dentro» */
+  /* nombre de la escala con su tónica: «La menor armónica», «Tonos enteros desde Do» */
+  function titulo(ton, tipo) {
+    var TT = TIPOS[tipo], n = T(TT.es, TT.en);
+    if (TT.desde) return T(n.charAt(0).toUpperCase() + n.slice(1) + ' desde ' + tonicaNombre(ton), tonicaNombre(ton) + ' ' + n + ' scale');
+    return tonicaNombre(ton) + ' ' + n;
+  }
+  function tonicas(tipo) { return TIPOS[tipo].ton || (TIPOS[tipo].modo === 'mayor' ? TON_MAYOR : TON_MENOR); }
+  /* pentagrama con la armadura de la tonalidad; Do mayor no tiene armadura y su imagen es la «dentro»; las escalas sin
+     tonalidad (tonos enteros, cromática) van sin armadura */
   function imagen(ton, tipo) {
-    var sin = TIPOS[tipo].modo === 'mayor' && ton[0] === 'C' && ton[1] === 0;
+    var sin = TIPOS[tipo].modo === 'otra' || TIPOS[tipo].modo === 'mayor' && ton[0] === 'C' && ton[1] === 0;
     return '/assets/img/escalas/' + slug(ton) + '-' + TIPOS[tipo].img + (sin ? '-dentro' : '-armadura') + '.svg';
   }
   var AIRE = [40, 45, 50, 55, 59, 64]; // Mi2 La2 Re3 Sol3 Si3 Mi4 (sonido real), de la 6.ª a la 1.ª
   var ANCHO = 5; // trastes del tramo de cada posición
 
   function pc(x) { return ((x % 12) + 12) % 12; }
-  /* Notas de la escala bien escritas: una letra por grado */
-  function deletrea(ton, iv) {
+  /* Notas de la escala bien escritas: una letra por grado (o la de «pasos»); la cromática, con sostenidos */
+  var SOST = [['C', 0], ['C', 1], ['D', 0], ['D', 1], ['E', 0], ['F', 0], ['F', 1], ['G', 0], ['G', 1], ['A', 0], ['A', 1], ['B', 0]];
+  function deletrea(ton, iv, TT) {
     var li = LETRAS.indexOf(ton[0]), base = SEMI[ton[0]] + ton[1];
     return iv.map(function (s, k) {
-      var L = LETRAS[(li + k) % 7];
+      if (TT && TT.crom) { var q = k ? SOST[pc(base + s)] : ton; return { L: q[0], alt: q[1], pc: pc(base + s), g: k }; }
+      var L = LETRAS[(li + (TT && TT.pasos ? TT.pasos[k] : k)) % 7];
       var alt = pc(base + s - SEMI[L]); if (alt > 6) alt -= 12;
       return { L: L, alt: alt, pc: pc(base + s), g: k };
     });
@@ -59,11 +87,13 @@
   function nombre(n) { return (EN ? n.L : NOM_ES[n.L]) + ACC[n.alt]; }
   function tonicaNombre(ton) { return (EN ? ton[0] : NOM_ES[ton[0]]) + ACC[ton[1]]; }
   function slug(ton) { return SLUG_ES[ton[0]] + (ton[1] === 1 ? '-sostenido' : ton[1] === -1 ? '-bemol' : ''); }
-  function formula(iv) {
-    var out = [];
-    for (var k = 0; k < 7; k++) {
-      var d = (k < 6 ? iv[k + 1] : 12) - iv[k];
-      out.push(d === 1 ? T('St', 'H') : d === 2 ? T('T', 'W') : d === 3 ? T('2A', 'A2') : '?');
+  /* distancia entre grados seguidos; 3 semitones = 2.ª aumentada entre letras seguidas, 3.ª menor si se salta una */
+  function formula(iv, TT) {
+    var out = [], n = iv.length;
+    for (var k = 0; k < n; k++) {
+      var d = (k < n - 1 ? iv[k + 1] : 12) - iv[k];
+      var salto = TT && TT.pasos ? (k < n - 1 ? TT.pasos[k + 1] : 7) - TT.pasos[k] : 1;
+      out.push(d === 1 ? T('St', 'H') : d === 2 ? T('T', 'W') : d === 3 ? (salto === 1 ? T('2A', 'A2') : T('3m', 'm3')) : '?');
     }
     return out;
   }
@@ -76,7 +106,7 @@
   }
   function piano(ton, tipo, bajando) {
     var iv = bajando && TIPOS[tipo].desc ? TIPOS[tipo].desc : TIPOS[tipo].asc;
-    var notas = deletrea(ton, iv), midis = midisEscala(ton, iv);
+    var notas = deletrea(ton, iv, TIPOS[tipo]), midis = midisEscala(ton, iv);
     notas = notas.concat([notas[0]]);
     var alt = bajando && TIPOS[tipo].desc ? [] : TIPOS[tipo].alt;
     var W = 22, H = 104, BW = 13, BH = 64, x0 = 1, LOW = 60;
@@ -85,7 +115,7 @@
     var blancas = [0, 2, 4, 5, 7, 9, 11], negras = [1, 3, 6, 8, 10], xDe = {};
     function color(mm, negra) {
       var k = midis.indexOf(mm); if (k < 0) return negra ? '#222' : '#fff';
-      if (alt.indexOf(k % 7) >= 0 && k < 7) return '#c0392b';
+      if (k < midis.length - 1 && alt.indexOf(k) >= 0) return '#c0392b';
       return negra ? '#c8901a' : '#f6d27a';
     }
     for (var o = 0; o < 2; o++) blancas.forEach(function (p, i) { xDe[LOW + 12 * o + p] = x0 + (o * 7 + i) * W; });
@@ -173,7 +203,7 @@
       var esTon = n.g === 0, esAlt = alt.indexOf(n.g) >= 0;
       var fill = esTon ? '#1a1a1a' : esAlt ? '#c0392b' : '#fff', tc = esTon || esAlt ? '#fff' : '#1a1a1a';
       s += '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="' + fill + '" stroke="#1a1a1a" stroke-width="1.5"/>' +
-        '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + tc + '">' + (n.g + 1) + '</text>';
+        '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + tc + '">' + (TIPOS[tipo].lab ? TIPOS[tipo].lab[n.g] : n.g + 1) + '</text>';
     });
     return s + '</svg>';
   }
@@ -224,13 +254,13 @@
     var tipo = el.getAttribute('data-tipo'); if (!TIPOS[tipo]) return;
     var TT = TIPOS[tipo], conDesc = !!TT.desc;
     var kAlt = TT.alt.map(function (g) { return '<b class="tm-ei-k2">' + (g + 1) + '</b>'; }).join(' ');
-    var leyES = TT.alt.length ? '<span class="tm-ei-lalt">' + kAlt + (TT.alt.length > 1 ? ' notas que cambian' : ' nota que cambia') + (TT.modo === 'mayor' ? ' respecto a la mayor natural' : ' respecto a la menor natural') + (conDesc ? ' (al subir)' : '') + ' · </span>' : '';
-    var leyEN = TT.alt.length ? '<span class="tm-ei-lalt">' + kAlt + (TT.alt.length > 1 ? ' notes that differ' : ' note that differs') + (TT.modo === 'mayor' ? ' from the natural major scale' : ' from natural minor') + (conDesc ? ' (ascending)' : '') + ' · </span>' : '';
+    var leyES = TT.rojo ? '<span class="tm-ei-lalt">' + kAlt + ' ' + TT.rojo[0] + ' · </span>' : TT.alt.length ? '<span class="tm-ei-lalt">' + kAlt + (TT.alt.length > 1 ? ' notas que cambian' : ' nota que cambia') + (TT.modo === 'mayor' ? ' respecto a la mayor natural' : TT.modo === 'frigio' ? ' respecto al modo frigio' : ' respecto a la menor natural') + (conDesc ? ' (al subir)' : '') + ' · </span>' : '';
+    var leyEN = TT.rojo ? '<span class="tm-ei-lalt">' + kAlt + ' ' + TT.rojo[1] + ' · </span>' : TT.alt.length ? '<span class="tm-ei-lalt">' + kAlt + (TT.alt.length > 1 ? ' notes that differ' : ' note that differs') + (TT.modo === 'mayor' ? ' from the natural major scale' : TT.modo === 'frigio' ? ' from the Phrygian mode' : ' from natural minor') + (conDesc ? ' (ascending)' : '') + ' · </span>' : '';
     var nAlt = TT.alt.length > 1;
     var leyP = T('Teclas doradas = notas de la escala · <i class="tm-ei-pt"></i> tónica', 'Gold keys = scale notes · <i class="tm-ei-pt"></i> tonic') +
-      (TT.alt.length ? '<span class="tm-ei-lalt"> · ' + T('en rojo, ' + (nAlt ? 'las notas que cambian' : 'la nota que cambia'), 'red = ' + (nAlt ? 'notes that differ' : 'note that differs')) + (conDesc ? T(' (al subir)', ' (ascending)') : '') + '</span>' : '');
+      (TT.alt.length ? '<span class="tm-ei-lalt"> · ' + (TT.rojo ? T('en rojo, ' + TT.rojo[0], 'red = ' + TT.rojo[1]) : T('en rojo, ' + (nAlt ? 'las notas que cambian' : 'la nota que cambia'), 'red = ' + (nAlt ? 'notes that differ' : 'note that differs'))) + (conDesc ? T(' (al subir)', ' (ascending)') : '') + '</span>' : '');
     var TONICAS = tonicas(tipo);
-    var opts = TONICAS.map(function (t, i) { return '<option value="' + i + '"' + (i === 0 ? ' selected' : '') + '>' + tonicaNombre(t) + ' ' + T(TT.es, TT.en) + '</option>'; }).join('');
+    var opts = TONICAS.map(function (t, i) { return '<option value="' + i + '"' + (i === 0 ? ' selected' : '') + '>' + titulo(t, tipo) + '</option>'; }).join('');
     el.innerHTML = '<div class="tm-ei-sel"><label>' + T('Escala', 'Scale') + ' <select>' + opts + '</select></label></div>' +
       '<p class="tm-ei-notas" aria-live="polite"></p>' +
       '<figure class="tm-ei-pent"><img alt="" width="840" height="122" decoding="async"></figure>' +
@@ -249,15 +279,15 @@
       cur = { asc: pAsc.midis, desc: pDesc.midis };
       var p = bajando ? pDesc : pAsc;
       el.querySelector('.tm-ei-p').innerHTML = p.svg;
-      var ivA = TT.asc, form = formula(ivA);
-      var txt = '<strong>' + tonicaNombre(ton) + ' ' + T(TT.es, TT.en) + '</strong>: ' + pAsc.notas.map(nombre).join(' – ') +
-        '. <span class="tm-ei-f">' + T('Fórmula', 'Formula') + ': ' + form.join(' – ') + '</span>';
+      var ivA = TT.asc, form = formula(ivA, TT);
+      var txt = '<strong>' + titulo(ton, tipo) + '</strong>: ' + pAsc.notas.map(nombre).join(' – ') +
+        '. <span class="tm-ei-f">' + T('Fórmula', 'Formula') + ': ' + (form.every(function (x) { return x === form[0]; }) ? form.length + ' × ' + form[0] : form.join(' – ')) + '</span>';
       if (conDesc) txt += T('. Bajando (como la natural): ', '. Descending (same as natural minor): ') + pDesc.notas.slice().reverse().map(nombre).join(' – ');
       el.querySelector('.tm-ei-notas').innerHTML = txt;
       var img = el.querySelector('.tm-ei-pent img');
       img.src = imagen(ton, tipo);
-      img.alt = tonicaNombre(ton) + ' ' + T(TT.es, TT.en) + T(' en el pentagrama: ', ' on the staff: ') + pAsc.notas.map(nombre).join(', ');
-      var notas = deletrea(ton, TT.asc);
+      img.alt = titulo(ton, tipo) + T(' en el pentagrama: ', ' on the staff: ') + pAsc.notas.map(nombre).join(', ');
+      var notas = deletrea(ton, TT.asc, TT);
       Array.prototype.forEach.call(el.querySelectorAll('.tm-ei-lalt'), function (la) { la.style.display = bajando ? 'none' : ''; });
       el._pos = posiciones(ton, tipo, bajando);
       el._sube = posiciones(ton, tipo, false);
@@ -323,5 +353,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   // para el verificador
-  window.tmEscalaInstrumentos = { deletrea: deletrea, posiciones: posiciones, idaYVuelta: idaYVuelta, piano: piano, midisEscala: midisEscala, formula: formula, slug: slug, AIRE: AIRE, ANCHO: ANCHO, tonicas: tonicas, imagen: imagen, TIPOS: TIPOS, nombre: nombre };
+  window.tmEscalaInstrumentos = { deletrea: deletrea, posiciones: posiciones, idaYVuelta: idaYVuelta, piano: piano, midisEscala: midisEscala, formula: formula, slug: slug, AIRE: AIRE, ANCHO: ANCHO, tonicas: tonicas, imagen: imagen, TIPOS: TIPOS, nombre: nombre, titulo: titulo };
 })();

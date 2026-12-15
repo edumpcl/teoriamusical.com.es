@@ -2,14 +2,23 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: "/en/music-dictionary/keys-and-scales/hungarian-minor-scale/",
   esPath: "/diccionario-musical/tonalidades/escala-oriental/",
-  title: "Hungarian Minor Scale: Notes, Intervals, All Keys",
+  title: "Hungarian Minor Scale: Notes, Piano and Guitar",
+  dateModified: '2026-12-15',
   description: "The Hungarian minor scale (Gypsy or double harmonic minor): C D E♭ F♯ G A♭ B. Two augmented 2nds, all 15 keys and how it differs from similar scales.",
   h1: "Hungarian Minor Scale",
   crumbs: [["Music Dictionary","/diccionario-musical/"],["Keys and Scales","/diccionario-musical/tonalidades/"]],
   crumbLabel: "Hungarian Minor Scale (Oriental)",
   articleClass: "tm-article tm-article--wide",
-  scripts: ["tm-piano-audio"],
+  scripts: ['tm-piano-audio', 'escala-instrumentos'],
   body: `<p>The <strong>Hungarian minor scale</strong> is also called the <strong>Gypsy minor scale</strong> or the <strong>double harmonic minor scale</strong>. Spanish-language conservatory courses call it the <em>escala oriental</em> ("oriental scale"). It sounds like the music of the Middle East and the Balkans. Its most striking feature is the <strong>two augmented 2nds</strong> it contains.</p>
+
+<ul>
+  <li><strong>How it is built:</strong> write the <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-armonicas/">harmonic minor scale</a> on the tonic and raise the 4th degree a half step; or, which is the same, natural minor with the 4th and 7th raised.</li>
+  <li><strong>Formula:</strong> W – H – <strong>A2</strong> – H – H – <strong>A2</strong> – H (W = whole step, H = half step, A2 = augmented 2nd; in half steps: 2-1-3-1-1-3-1).</li>
+  <li><strong>On A:</strong> A – B – C – <strong>D♯</strong> – E – F – <strong>G♯</strong> – A.</li>
+  <li><strong>What sets it apart:</strong> two augmented 2nds, between the 3rd and 4th degrees and between the 6th and 7th.</li>
+  <li><strong>Don't confuse it with:</strong> the <a href="/diccionario-musical/tonalidades/escala-hispano-arabe/">Phrygian dominant scale</a> (major 3rd and a single augmented 2nd) or the other "oriental" scales explained at the end.</li>
+</ul>
 
 <h2>What is the Hungarian minor scale?</h2>
 
@@ -30,6 +39,16 @@ module.exports = dictionaryPage({
 <h2>Difference from the Phrygian dominant scale</h2>
 
 <p>Both scales have an Eastern color and augmented 2nds, but they are not the same. The <a href="/diccionario-musical/tonalidades/escala-hispano-arabe/">Phrygian dominant scale</a> has a <strong>major 3rd</strong> and a single augmented 2nd (between the 2nd and 3rd degrees). The Hungarian minor scale has a <strong>minor 3rd</strong> and <strong>two</strong> augmented 2nds (3rd–4th and 6th–7th). Both are related to the <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-armonicas/">harmonic minor scale</a>: the Phrygian dominant is its fifth mode, while the Hungarian minor is the harmonic minor with a raised 4th degree.</p>
+
+<h2 id="explore">The Hungarian minor scale on the staff, piano and guitar</h2>
+
+<p>Pick a tonic to see the scale written with its key signature, on the keyboard and on the fretboard, and to hear it going up and down. It is written with the key signature of the natural minor scale on its tonic, and the two notes that differ from it (the raised 4th and 7th degrees) are shown in red. The menu offers the 12 tonics that have a real key signature, one for each pitch; in C♯ Hungarian minor the 4th degree is F double sharp (F𝄪).</p>
+
+<div class="tm-ei" data-tipo="oriental"></div>
+
+<h3 id="guitar">How to play it on guitar</h3>
+
+<p>It is learned with two <strong>reference positions</strong> that move along the neck: one with the <strong>root on the 6th string</strong>, which covers two octaves, and one with the <strong>root on the 5th string</strong>. For A Hungarian minor, the first starts at the 5th fret of the 6th string and the second on the open 5th string. The two augmented 2nds are three-fret stretches when both notes fall on the same string.</p>
 
 <h2>The Hungarian minor scale in all keys</h2>
 <p>The scale written from each of the 15 keys, with its correct spelling and its staff:</p>
@@ -127,6 +146,18 @@ module.exports = dictionaryPage({
 <div class="tm-faq-item">
 <div class="tm-faq-q">How does it differ from the Phrygian dominant scale?</div>
 <div class="tm-faq-a">The Phrygian dominant scale has a major 3rd and one augmented 2nd (degrees 2–3). The Hungarian minor scale has a minor 3rd and two augmented 2nds (3–4 and 6–7).</div>
+</div>
+<div class="tm-faq-item">
+<div class="tm-faq-q">What key signature is the Hungarian minor scale written with?</div>
+<div class="tm-faq-a">With that of the natural minor scale on its tonic, plus the raised 4th and 7th degrees as accidentals: A Hungarian minor has no key signature and uses D♯ and G♯ as accidentals; C Hungarian minor has three flats (those of C minor) and uses F♯ and B natural as accidentals.</div>
+</div>
+<div class="tm-faq-item">
+<div class="tm-faq-q">Which minor scale is it closest to?</div>
+<div class="tm-faq-a">To the harmonic minor scale on the same tonic: the only difference is the 4th degree, which is raised in the Hungarian minor. That is why it has two augmented 2nds instead of one.</div>
+</div>
+<div class="tm-faq-item">
+<div class="tm-faq-q">How do you play the Hungarian minor scale on guitar?</div>
+<div class="tm-faq-a">With two reference positions: with the root on the 6th string, covering two octaves, and with the root on the 5th string. For A Hungarian minor, the first starts at the 5th fret of the 6th string and the second on the open 5th string.</div>
 </div>
 </div>
 </div>

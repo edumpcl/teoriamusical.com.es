@@ -30,13 +30,21 @@ const figs = T.map(t => `<figure class="tm-staff"><img src="/assets/img/escalas/
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/keys-and-scales/whole-tone-scale/',
   esPath: '/diccionario-musical/tonalidades/escala-de-tonos-enteros/',
-  title: 'Whole-Tone Scale: Notes, Sound and Examples',
+  title: "Whole-Tone Scale: Notes, Sound, Piano and Guitar",
+  dateModified: '2026-12-15',
   description: 'The whole-tone scale: 6 notes a whole step apart. Why only two exist, its ambiguous floating sound and its use by Debussy and the Impressionists.',
   h1: 'Whole-Tone Scale',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Keys and Scales', '/diccionario-musical/tonalidades/']],
-  scripts: ['tm-piano-audio'],
+  scripts: ['tm-piano-audio', 'escala-instrumentos'],
   body: `
 <p>The <strong>whole-tone scale</strong> is made of <strong>six notes, each a whole step (UK: tone) from the next</strong>, dividing the octave into six equal steps. It is sometimes called the <strong>hexatonic</strong> scale, although that word can name any six-note scale. Its suspended, dreamlike sound made it famous in Impressionist music.</p>
+
+<ul>
+  <li><strong>How it is built:</strong> six notes, all a whole step apart. Formula: W – W – W – W – W – W (W = whole step).</li>
+  <li><strong>From C:</strong> C – D – E – F♯ – G♯ – A♯ – C.</li>
+  <li><strong>What sets it apart:</strong> it is symmetrical; with no half steps and no leading tone, it has no clear tonal center.</li>
+  <li><strong>There are only two:</strong> the one that contains C and the one that contains C♯; any other is one of them started on another note.</li>
+</ul>
 
 <h2>What is the whole-tone scale?</h2>
 <p>It is a symmetrical scale: since all its intervals are equal <a href="/diccionario-musical/intervalos/tono-y-semitono/">whole steps</a>, it contains no half steps and therefore no leading tone (UK: leading note). With no note that "pulls" toward the tonic, the scale sounds floating and ambiguous, without a clear tonal center.</p>
@@ -58,6 +66,16 @@ module.exports = dictionaryPage({
 
 <h2>Sound and use</h2>
 <p><a href="/diccionario-musical/acordes/acordes-triadas/">Augmented triads</a> arise naturally from the whole-tone scale, and they share its suspended quality. <strong>Claude Debussy</strong> and the Impressionist composers used it to evoke dreamy atmospheres, water or mist; today it is common in film scores to suggest unreality or a dream.</p>
+
+<h2 id="explore">The whole-tone scale on the staff, piano and guitar</h2>
+
+<p>Pick a tonic to see the scale written on the staff, on the keyboard and on the fretboard, and to hear it going up and down. It has no key signature, because it belongs to no key, and each note gets a different letter, as in the table below: that is why some tonics need double sharps (C♯: C♯ – D♯ – E♯ – F𝄪 – G𝄪 – A𝄪). The keyboard shows that each one is one of the two possible scales.</p>
+
+<div class="tm-ei" data-tipo="tonos-enteros"></div>
+
+<h3 id="guitar">How to play it on guitar</h3>
+
+<p>Since every step is two frets, each string holds two or three notes and the shape repeats as you go up: learn one position: moved two frets it is the same scale, and moved one fret it is the other whole-tone scale.</p>
 
 <h2>The whole-tone scale in all keys</h2>
 <p>The whole-tone scale written from each of the 12 starting notes, with its correct spelling and its staff. The solfège names used in Spanish-, French- and Italian-speaking countries (Do, Re, Mi, Fa, Sol, La, Si) correspond to C, D, E, F, G, A, B.</p>
@@ -101,6 +119,10 @@ ${figs}
 <div class="tm-faq-q">Who used the whole-tone scale?</div>
 <div class="tm-faq-a">It is characteristic of musical Impressionism, above all of Claude Debussy. It also appears in jazz and in film scores to create dreamy or unreal atmospheres.</div>
 </div>
+ <div class="tm-faq-item">
+ <div class="tm-faq-q">How do you play the whole-tone scale on guitar?</div>
+ <div class="tm-faq-a">With two or three notes per string, always two frets apart. The shape repeats every two frets (it is the same scale), and moving it one fret gives the other whole-tone scale.</div>
+ </div>
 </div>
 </div>
 </div>

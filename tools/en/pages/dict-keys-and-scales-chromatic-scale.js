@@ -21,13 +21,21 @@ const figs = ROOTS.map(([f, r, w, , n]) => `<figure class="tm-staff"><img src="/
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/keys-and-scales/chromatic-scale/',
   esPath: '/diccionario-musical/tonalidades/escala-cromatica/',
-  title: 'Chromatic Scale: What It Is, Notes and Uses',
+  title: "Chromatic Scale: What It Is, Notes, Piano and Guitar",
+  dateModified: '2026-12-15',
   description: 'The chromatic scale: the 12 notes a half step apart. How to write it going up and down, an example on C, the scale in every key and what it is used for.',
   h1: 'Chromatic Scale',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Keys and Scales', '/diccionario-musical/tonalidades/']],
-  scripts: ['tm-piano-audio'],
+  scripts: ['tm-piano-audio', 'escala-instrumentos'],
   body: `
 <p>The <strong>chromatic scale</strong> runs through all twelve notes of Western music, each separated from the next by a <a href="/diccionario-musical/intervalos/tono-y-semitono/">half step (UK: semitone)</a>, dividing the octave into twelve equal steps. Unlike the <a href="/diccionario-musical/tonalidades/escalas-mayores/">major</a> and <a href="/diccionario-musical/tonalidades/escalas-menores/">minor</a> scales, it has no tonic and no tonal hierarchy: all its notes are equally spaced.</p>
+
+<ul>
+  <li><strong>How it is built:</strong> the twelve pitches of the octave, each a half step from the previous one. Formula: twelve half steps (H = half step).</li>
+  <li><strong>From C, ascending:</strong> C – C♯ – D – D♯ – E – F – F♯ – G – G♯ – A – A♯ – B – C.</li>
+  <li><strong>How it is written:</strong> with sharps going up and flats coming down.</li>
+  <li><strong>What sets it apart:</strong> it contains every note, so it does not define a key.</li>
+</ul>
 
 <h2>What is the chromatic scale?</h2>
 <p>It is the series of the twelve different pitches that fit in an octave, each a half step from the previous one (thirteen notes if you count the arrival octave). It is therefore not a seven-note <em>diatonic</em> scale, but the complete sound material from which all other scales are drawn. Its character is neutral and tense at the same time, with no point of rest.</p>
@@ -47,6 +55,16 @@ module.exports = dictionaryPage({
   <li><strong>Technique:</strong> it is the warm-up exercise par excellence on any instrument.</li>
   <li><strong><a href="/diccionario-musical/dodecafonismo/">Twelve-tone technique</a>:</strong> in the twentieth century, Schoenberg ordered the twelve notes of the chromatic scale into a row, with no tonic, and built whole pieces from it.</li>
 </ul>
+
+<h2 id="explore">The chromatic scale on the staff, piano and guitar</h2>
+
+<p>Pick a tonic to see the ascending scale written with sharps on the staff, on the keyboard and on the fretboard, and to hear it going up and down. On the keyboard it covers every key, white and black, between the two tonics.</p>
+
+<div class="tm-ei" data-tipo="cromatica"></div>
+
+<h3 id="guitar">How to play it on guitar</h3>
+
+<p>Each fret is a half step, so on each string you play the consecutive frets of the position: one finger per fret, stretching the 1st or 4th finger to reach the fifth fret. Between the 3rd and 2nd strings (G and B) the interval is a major third, so the 2nd string gets one note fewer.</p>
 
 <h2>The chromatic scale in every key</h2>
 <p>The chromatic scale written from each of the 12 starting notes, with its correct spelling and its <a href="/diccionario-musical/pentagramas/">staff</a>:</p>
@@ -89,6 +107,10 @@ ${figs}
 <div class="tm-faq-q">How is it different from the major scale?</div>
 <div class="tm-faq-a">The major scale uses 7 notes with the pattern whole-whole-half-whole-whole-whole-half; the chromatic scale uses all 12 notes in a row by half steps. The major scale defines a key; the chromatic scale is the complete sound material.</div>
 </div>
+ <div class="tm-faq-item">
+ <div class="tm-faq-q">How do you play the chromatic scale on guitar?</div>
+ <div class="tm-faq-a">By playing every fret in a row on each string: one finger per fret, with a small stretch to reach the fifth. The 2nd string gets one note fewer, because there is a major third between the 3rd and 2nd strings instead of a fourth.</div>
+ </div>
 </div>
 </div>
 </div>
