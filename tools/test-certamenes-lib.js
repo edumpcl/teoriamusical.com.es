@@ -315,4 +315,16 @@ for (const [n, h] of [['participantes', hp], ['resultados', hr]]) {
   assert.ok(po.includes('por secciones, según el número de músicos o el nivel de las obras') && !po.includes('normalmente'));
   assert.ok(po.includes('Bandas con primer premio en 2025') && !po.includes('Ganadores en'));
 }
+// JSON-LD: organizadores como nombres limpios
+{
+  const cl = clon(ejemplo).certamenes[0];
+  delete cl.organizadores; assert.ok(!('organizer' in lib.jsonLdEdicion(cl, cl.ediciones[0])), 'sin organizadores, sin organizer');
+  cl.organizadores = ['Ayuntamiento de Ficticia', 'Otra Entidad'];
+  const og = lib.jsonLdEdicion(cl, cl.ediciones[0]).organizer;
+  assert.deepStrictEqual(og.map((o) => o['@type']), ['Organization', 'Organization']);
+  for (const certamen of real.certamenes) {
+    assert.ok(certamen.organizadores && certamen.organizadores.length, certamen.slug + ': faltan organizadores');
+    for (const o of lib.jsonLdEdicion(certamen, certamen.ediciones[0]).organizer) assert.ok(!o.name.includes('(') && !o.name.includes(' con '), certamen.slug + ': organizer con prosa: ' + o.name);
+  }
+}
 console.log('OK');

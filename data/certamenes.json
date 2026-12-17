@@ -483,6 +483,10 @@
             }
           ]
         }
+      ],
+      "organizadores": [
+        "Ayuntamiento de València",
+        "Palau de la Música, Congresos y Orquesta de València"
       ]
     },
     {
@@ -532,10 +536,6 @@
             [
               "Diputació de València, nota de prensa del 4-5-2026 (resultados de Segunda y Tercera, cuadro de honor), copia en Toda la Música (fuente no oficial)",
               "https://www.todalamusica.es/docs/4-5-26%20Certamen%20Bandas%20Diputaci%C3%B3n_.pdf"
-            ],
-            [
-              "Diputació de València, nota de prensa del 23-4-2026 (presentación), copia en Toda la Música (fuente no oficial)",
-              "https://www.todalamusica.es/docs/23-4-26%20Diputaci%C3%B3n-Certamen%20Bandas_.pdf"
             ]
           ],
           "secciones": [
@@ -703,6 +703,9 @@
           ],
           "notas": "Los resultados salen de la copia de las notas de prensa de la Diputació de València alojada en todalamusica.es (fuente no oficial), porque las versiones originales no se pueden abrir (error 404)."
         }
+      ],
+      "organizadores": [
+        "Diputació de València"
       ]
     },
     {
@@ -844,6 +847,9 @@
           ],
           "notas": "Los ganadores de cada sección (primer premio y mención de honor) salen de la nota de prensa de la Diputación de Alicante. Las bandas, los puntos y los segundos premios salen únicamente de Radiobanda, que es una fuente no oficial; no hemos encontrado el acta del certamen. Solo está confirmada la fecha del 19 de abril de 2026."
         }
+      ],
+      "organizadores": [
+        "Diputación de Alicante"
       ]
     },
     {
@@ -1041,6 +1047,9 @@
           ],
           "notas": "La lista de bandas, su orden de actuación y las obras salen de prensa (El Periódic y El Debate, fuentes no oficiales), no de una nota de la Diputación de Castellón. Falta contrastarlo con la fuente oficial."
         }
+      ],
+      "organizadores": [
+        "Diputación de Castellón"
       ]
     },
     {
@@ -1159,6 +1168,9 @@
             ]
           ]
         }
+      ],
+      "organizadores": [
+        "Ajuntament de Cullera"
       ]
     },
     {
@@ -1319,6 +1331,10 @@
             ]
           ]
         }
+      ],
+      "organizadores": [
+        "Societat Filharmònica Alteanense",
+        "Ajuntament d'Altea"
       ]
     }
   ]

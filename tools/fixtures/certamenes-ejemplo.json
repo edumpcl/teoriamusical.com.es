@@ -5,6 +5,7 @@
     "nombre": "Certamen de Prueba «Ciudad Ficticia»",
     "corto": "Prueba",
     "organiza": "Ayuntamiento de Ficticia",
+    "organizadores": ["Ayuntamiento de Ficticia"],
     "web": "https://example.org/certamen",
     "youtube": "https://www.youtube.com/@certamen-prueba",
     "descripcion": "Certamen inventado para las pruebas del generador. No es un dato real.",

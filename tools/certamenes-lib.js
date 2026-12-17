@@ -71,6 +71,7 @@ function validar(datos) {
     if (slugs.has(c.slug)) err.push(sl + ': slug repetido');
     slugs.add(c.slug);
     for (const campo of ['web', 'youtube']) if (c[campo] && !esUrl(c[campo])) err.push(sl + ': ' + campo + ' no es una URL http(s)');
+    if (c.organizadores !== undefined && (!Array.isArray(c.organizadores) || !c.organizadores.every((n) => typeof n === 'string' && n))) err.push(sl + ': organizadores no es una lista de nombres');
     for (const campo of ['nombre', 'corto']) if (!c[campo]) err.push(sl + ': falta ' + campo);
     if (!Array.isArray(c.fuentes) || !c.fuentes.length || !c.fuentes.every(esFuente)) err.push(sl + ': faltan fuentes del certamen');
 
@@ -455,9 +456,9 @@ function jsonLdEdicion(c, e) {
     '@type': 'MusicEvent',
     name: c.nombre + ' ' + e.anyo,
     url: 'https://www.teoriamusical.com.es' + urlEdicion(c, e),
-    organizer: { '@type': 'Organization', name: c.organiza || c.nombre },
     performer
   };
+  if ((c.organizadores || []).length) ld.organizer = c.organizadores.map((n) => ({ '@type': 'Organization', name: n }));
   if ((e.fechas || [])[0]) ld.startDate = e.fechas[0];
   if (e.sede) ld.location = { '@type': 'Place', name: e.sede };
   if ((e.fechas || []).length > 1) ld.endDate = e.fechas[e.fechas.length - 1];
