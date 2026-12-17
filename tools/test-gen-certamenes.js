@@ -88,6 +88,26 @@ try {
   r = correr();
   assert.strictEqual(r.status, 1);
   assert.deepStrictEqual(instantanea(), antes);
+  // actualizarSitemap sobre una copia del sitemap
+  {
+    const { actualizarSitemap } = require('./gen-certamenes.js');
+    const sm = path.join(tmp, 'sitemap.xml');
+    fs.copyFileSync(path.join(ROOT, 'sitemap.xml'), sm);
+    const W = 'https://www.teoriamusical.com.es';
+    const urls = ['/blog/certamenes/', '/blog/certamenes/prueba/', '/blog/certamenes/prueba/2025/'];
+    actualizarSitemap(urls, '2026-12-17', sm);
+    let t = fs.readFileSync(sm, 'utf8');
+    for (const u of urls) assert.strictEqual(t.split('<loc>' + W + u + '</loc>').length - 1, 1, 'una sola entrada ' + u);
+    assert.ok(t.indexOf('/blog/</loc>') < t.indexOf('/blog/certamenes/</loc>'), 'después de /blog/');
+    actualizarSitemap(urls, '2026-12-17', sm);
+    assert.strictEqual(fs.readFileSync(sm, 'utf8'), t, 'segunda llamada sin cambios');
+    actualizarSitemap(urls, '2027-01-02', sm);
+    t = fs.readFileSync(sm, 'utf8');
+    assert.ok(t.includes('<loc>' + W + '/blog/certamenes/prueba/</loc><lastmod>2027-01-02</lastmod>'), 'lastmod actualizado');
+    assert.strictEqual(t.split('/blog/certamenes/prueba/</loc>').length - 1, 1, 'sin duplicados');
+    assert.ok(!t.includes('2026-12-17</lastmod></url>\n  <url><loc>' + W + '/blog/certamenes/prueba/'), 'sin lastmod viejo');
+  }
+  
   console.log('OK: gen-certamenes (pasos 1-4 y validación)');
 } finally {
   // Paso 5: solo se borra lo que ha creado la prueba

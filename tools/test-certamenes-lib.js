@@ -208,4 +208,10 @@ assert.ok(lib.validar(dv).some((m) => m.includes('faltan fuentes')));
 dv = clon(ejemplo); dv.certamenes[0].ediciones[0].secciones[0].bandas[0].puntos = '95';
 assert.ok(lib.validar(dv).some((m) => m.includes('puntos no es un número')));
 
+// JSON-LD: URLs absolutas siempre con www
+{
+  const txt = JSON.stringify(lib.jsonLdEdicion(clon(ejemplo).certamenes[0], clon(ejemplo).certamenes[0].ediciones[0]));
+  assert.ok(!txt.includes('https://teoriamusical.com.es'), 'URL sin www en el JSON-LD');
+  assert.ok(txt.includes('https://www.teoriamusical.com.es/blog/certamenes/'));
+}
 console.log('OK');

@@ -380,7 +380,7 @@ function jsonLdEdicion(c, e) {
     '@context': 'https://schema.org',
     '@type': 'MusicEvent',
     name: c.nombre + ' ' + e.anyo,
-    url: 'https://teoriamusical.com.es' + urlEdicion(c, e),
+    url: 'https://www.teoriamusical.com.es' + urlEdicion(c, e),
     organizer: { '@type': 'Organization', name: c.organiza || c.nombre },
     performer
   };

@@ -163,8 +163,7 @@ function urlsEnDisco() {
   return res;
 }
 
-function actualizarSitemap(urls, comprobado) {
-  const SM = path.join(ROOT, 'sitemap.xml');
+function actualizarSitemap(urls, comprobado, SM = path.join(ROOT, 'sitemap.xml')) {
   let sm = fs.readFileSync(SM, 'utf8');
   const loc = (u) => SITE + u;
   for (const u of urls) {
@@ -212,12 +211,16 @@ function main(argv) {
   } else {
     actualizarSitemap(pags.map((p) => p.url), datos.comprobado);
     if (creadas) {
-      spawnSync('python', [path.join(__dirname, 'gen_og_pages.py')], { encoding: 'utf8' });
-      spawnSync('node', [path.join(__dirname, 'version_assets.cjs')], { encoding: 'utf8' });
+      const ver = (cmd, script) => {
+        const r = spawnSync(cmd, [path.join(__dirname, script)], { encoding: 'utf8' });
+        if (r.error || r.status !== 0) console.error(script + ' falló:', r.error ? r.error.message : (r.stderr || r.stdout));
+      };
+      ver('python', 'gen_og_pages.py');
+      ver('node', 'version_assets.cjs');
     }
     for (const p of pags) {
       const r = spawnSync('python', [path.join(__dirname, 'insert_ads.py'), '--apply', fileDe(p.url)], { encoding: 'utf8' });
-      if (r.status !== 0) console.error('insert_ads falló en', p.url, r.stderr || r.stdout);
+      if (r.error || r.status !== 0) console.error('insert_ads falló en', p.url, r.error ? r.error.message : (r.stderr || r.stdout));
     }
     const r = spawnSync('node', [path.join(__dirname, 'build-search-index.js')], { encoding: 'utf8' });
     if (r.status !== 0) console.error('build-search-index falló:', r.stderr || r.stdout);
