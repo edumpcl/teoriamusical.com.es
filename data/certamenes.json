@@ -123,7 +123,8 @@
                     "youtube": "nwopb7Wd4mA",
                     "canal": "CIBMValencia",
                     "inicio": 3938,
-                    "inicioFuente": "un comentario del vídeo"
+                    "inicioFuente": "un comentario del vídeo",
+                    "sesion": true
                   }
                 }
               ]
@@ -360,7 +361,8 @@
                     "youtube": "ltSOexDq-KU",
                     "canal": "CIBMValencia",
                     "inicio": 7350,
-                    "inicioFuente": "un comentario del vídeo"
+                    "inicioFuente": "un comentario del vídeo",
+                    "sesion": true
                   }
                 }
               ]
