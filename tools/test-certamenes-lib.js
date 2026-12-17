@@ -68,4 +68,109 @@ assert.strictEqual(lib.urlEdicion(c, e2025), '/blog/certamenes/prueba/2025/');
 assert.strictEqual(lib.urlCertamen(c), '/blog/certamenes/prueba/');
 assert.strictEqual(lib.RANGO_PREMIO.length, 6);
 
+/* ───────────── HTML de los bloques (tarea 2) ───────────── */
+const cuenta = (txt, sub) => txt.split(sub).length - 1;
+const ini = '<!-- CE:START (generado por tools/gen-certamenes.js; no editar a mano) -->';
+const ctx = {
+  mapaAlias: { [lib.norm("Unió Musical d'Altea")]: { nombre: "Unió Musical d'Altea", agrupaciones: ["Unió Musical d'Altea"] } },
+  slugsConFicha: new Set(['unio-musical-d-altea'])
+};
+
+// norm / slugify: mismo comportamiento que gen-conciertos.js
+assert.strictEqual(lib.norm("Unió Musical d'Altea (Alicante)"), 'unio musical d altea');
+assert.strictEqual(lib.slugify("Unió Musical d'Altea"), 'unio-musical-d-altea');
+
+// enlaceBanda
+assert.ok(lib.enlaceBanda("Unió Musical d'Altea", ctx.mapaAlias, ctx.slugsConFicha)
+  .includes('href="/agenda-conciertos-bandas-orquestas/agrupaciones/unio-musical-d-altea/"'));
+assert.strictEqual(lib.enlaceBanda('Banda <X>', {}, new Set()), 'Banda &lt;X&gt;');
+assert.ok(!lib.enlaceBanda("Unió Musical d'Altea", ctx.mapaAlias, new Set()).includes('<a '));
+
+// escapar y JSON-LD seguro
+assert.strictEqual(lib.escapar(`<a href="x">&'`), '&lt;a href=&quot;x&quot;&gt;&amp;&#39;');
+const ls = lib.jsonLdScript({ a: '</script>' });
+assert.ok(ls.startsWith('<script type="application/ld+json">') && ls.endsWith('</script>'));
+assert.ok(!ls.slice(35, -9).includes('<'), 'el contenido no puede cerrar la etiqueta');
+assert.deepStrictEqual(JSON.parse(ls.slice(35, -9)), { a: '</script>' });
+
+// Participantes
+const hp = lib.htmlParticipantes(c, e2025, ctx);
+assert.ok(hp.startsWith(ini) && hp.trimEnd().endsWith('<!-- CE:END -->'));
+assert.ok(hp.indexOf('Unió Musical d&#39;Altea') < hp.indexOf('Banda Ficticia de Prueba'));
+assert.ok(hp.indexOf('Banda Ficticia de Prueba') < hp.indexOf('Sociedad Musical Inventada'));
+assert.ok(hp.indexOf('Banda Sin Puntos B') < hp.indexOf('Banda Sin Puntos A'), 'orden de actuación');
+assert.strictEqual(cuenta(hp, 'Obra obligada de prueba'), 1, 'obligada una sola vez');
+assert.ok(!hp.includes("d'Altea\""), 'sin comilla simple sin escapar');
+assert.ok(hp.includes('class="ce-tabla"'));
+assert.ok(hp.includes('https://example.org/acta-2025.pdf') || hp.includes('https://example.org/bases-2025') || hp.includes('Acta 2025'));
+assert.ok(hp.includes('data-yt="dQw4w9WgXcQ"'));
+assert.ok(hp.includes('no publicado en la fuente'));
+
+// Resultados
+const hr = lib.htmlResultados(c, e2025, ctx);
+assert.ok(hr.startsWith(ini) && hr.trimEnd().endsWith('<!-- CE:END -->'));
+assert.ok(hr.indexOf('97') < hr.indexOf('>95<'), '97 antes que 95');
+assert.strictEqual(cuenta(hr, '<th>Puntos</th>'), 1, 'Puntos solo en la sección con puntos');
+assert.ok(hr.includes('href="https://example.org/acta-2025.pdf"'));
+assert.ok(hr.includes('Premio al mejor director'));
+assert.ok(hr.includes('data-yt="dQw4w9WgXcQ"'));
+
+// Edición
+const he25 = lib.htmlEdicion(c, e2025, ctx);
+assert.ok(he25.includes('/blog/certamenes/prueba/2025/resultados/'));
+assert.ok(he25.includes('/blog/certamenes/prueba/2025/bandas-participantes/'));
+assert.ok(he25.includes('/blog/certamenes/prueba/2026/'), 'enlace a la siguiente');
+assert.ok(!he25.includes('Resultados pendientes'));
+assert.ok(he25.includes('Jurado Uno'));
+const he26 = lib.htmlEdicion(c, e2026, ctx);
+assert.ok(he26.includes('Resultados pendientes'));
+assert.ok(!he26.includes('/resultados/'));
+assert.ok(he26.includes('/blog/certamenes/prueba/2025/'), 'enlace a la anterior');
+assert.ok(he26.includes('/blog/certamenes/prueba/2026/bandas-participantes/'));
+const sinPart = clon(e2026); sinPart.secciones = [];
+assert.ok(!lib.htmlEdicion(c, sinPart, ctx).includes('/bandas-participantes/'));
+
+// Certamen
+const hc = lib.htmlCertamen(c, ctx);
+assert.ok(hc.startsWith(ini) && hc.trimEnd().endsWith('<!-- CE:END -->'));
+assert.ok(hc.includes('id="obras"'));
+assert.ok(hc.includes('Banda Ficticia de Prueba'), 'ganador 2025 primera');
+assert.ok(hc.includes('https://example.org/certamen'));
+assert.ok(hc.includes('https://www.youtube.com/@certamen-prueba'));
+assert.strictEqual(cuenta(hc, '<th scope="row"><em>Obra obligada de prueba</em>'), 1, 'cada obra una vez');
+assert.strictEqual(cuenta(hc, 'Obra libre dos'), 1);
+assert.ok(hc.includes('/blog/certamenes/prueba/2025/'));
+assert.ok(!hc.includes('/blog/certamenes/prueba/2026/resultados/'));
+const sinYt = clon(c); delete sinYt.youtube;
+assert.ok(!lib.htmlCertamen(sinYt, ctx).includes('youtube.com/@'));
+
+// Portada
+const hpo = lib.htmlPortada(ejemplo, ctx);
+assert.ok(hpo.startsWith(ini) && hpo.trimEnd().endsWith('<!-- CE:END -->'));
+assert.ok(hpo.includes('/blog/certamenes/prueba/'));
+assert.ok(hpo.includes('/agenda-conciertos-bandas-orquestas/'));
+assert.ok(hpo.includes('Banda Ficticia de Prueba'));
+assert.ok(!hpo.includes('/blog/certamenes/obras/'));
+
+// Vídeo: fachada sin iframe
+assert.ok(!hp.includes('<iframe') && !hr.includes('<iframe'));
+assert.ok(!hc.includes('ce-video'));
+const v = lib.htmlVideo({ youtube: 'dQw4w9WgXcQ', canal: 'Canal de prueba' });
+assert.ok(v.includes('<button class="ce-video" data-yt="dQw4w9WgXcQ"'));
+assert.ok(v.includes('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg') && v.includes('width="480" height="360" loading="lazy"'));
+assert.ok(v.includes('canal: Canal de prueba'));
+assert.strictEqual(lib.htmlVideo(undefined), '');
+const sinVideo = clon(e2025); sinVideo.secciones.forEach((s) => s.bandas.forEach((b) => delete b.video));
+assert.ok(!lib.htmlParticipantes(c, sinVideo, ctx).includes('ce-video'));
+
+// JSON-LD
+const ld = lib.jsonLdEdicion(c, e2025);
+const ld2 = JSON.parse(JSON.stringify(ld));
+assert.strictEqual(ld2['@type'], 'MusicEvent');
+assert.strictEqual(ld2.performer.length, 5);
+assert.ok(ld2.performer.every((p) => p['@type'] === 'MusicGroup'));
+assert.strictEqual(ld2.startDate, '2025-07-12');
+assert.ok(ld2.location && ld2.organizer && ld2.name);
+
+
 console.log('OK');

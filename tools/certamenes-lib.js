@@ -103,8 +103,282 @@ function validar(datos) {
   return err;
 }
 
+/* ───────────── norm / slugify (copia exacta de gen-conciertos.js) ───────────── */
+
+const sinAcentos = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '');
+const norm = (a) => sinAcentos(a.replace(/\s*\(.*?\)/g, '').trim()).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const slugify = (s) => norm(s).replace(/ /g, '-');
+
+/* ───────────── HTML: utilidades ───────────── */
+
+const CE_INI = '<!-- CE:START (generado por tools/gen-certamenes.js; no editar a mano) -->';
+const CE_FIN = '<!-- CE:END -->';
+const URL_AGENDA = '/agenda-conciertos-bandas-orquestas/';
+const URL_AGRUPACIONES = URL_AGENDA + 'agrupaciones/';
+const NO_PUB = 'no publicado en la fuente';
+const CTX_VACIO = { mapaAlias: {}, slugsConFicha: new Set() };
+
+function escapar(t) {
+  return String(t == null ? '' : t)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+const envolver = (html) => CE_INI + '\n' + html.trim() + '\n' + CE_FIN + '\n';
+const ctxDe = (ctx) => ({ ...CTX_VACIO, ...(ctx || {}) });
+const fmtFecha = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return escapar(iso);
+  const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  return Number(m[3]) + ' de ' + meses[Number(m[2]) - 1] + ' de ' + m[1];
+};
+const fmtFechas = (fs) => (fs && fs.length ? fs.map(fmtFecha).join(' y ').replace(/ y (?=[^y]* y )/g, ', ') : NO_PUB);
+
+// Serializa JSON-LD para <script type="application/ld+json"> sin poder cerrar la etiqueta.
+function jsonLdScript(obj) {
+  return '<script type="application/ld+json">' +
+    JSON.stringify(obj).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') +
+    '</script>';
+}
+
+// Nombre de banda → enlace a su ficha de la agenda si existe; si no, texto escapado.
+function enlaceBanda(nombre, mapaAlias, slugsConFicha) {
+  const ent = (mapaAlias || {})[norm(nombre)];
+  const slug = ent ? (ent.slug || slugify(ent.nombre)) : slugify(nombre);
+  if (slugsConFicha && slugsConFicha.has(slug)) {
+    return '<a href="' + URL_AGRUPACIONES + slug + '/">' + escapar(nombre) + '</a>';
+  }
+  return escapar(nombre);
+}
+
+function listaFuentes(fuentes) {
+  if (!fuentes || !fuentes.length) return '';
+  return '<h2>Fuentes</h2>\n<ul class="ce-fuentes">\n' +
+    fuentes.map((f) => '<li><a href="' + escapar(f[1]) + '" rel="noopener">' + escapar(f[0]) + '</a></li>').join('\n') +
+    '\n</ul>';
+}
+
+// Fachada de vídeo: miniatura + botón; el iframe lo carga el script al pulsar.
+function htmlVideo(v) {
+  if (!v || !v.youtube) return '';
+  const id = escapar(v.youtube);
+  return '<button class="ce-video" data-yt="' + id + '" type="button" aria-label="Reproducir el vídeo de la actuación">' +
+    '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" width="480" height="360" loading="lazy" alt="Vídeo de la actuación (canal: ' + escapar(v.canal) + ')">' +
+    '<span class="ce-video__play" aria-hidden="true">▶</span></button>';
+}
+
+const obraTxt = (o) => '<em>' + escapar(o.titulo) + '</em>' + (o.compositor ? ' (' + escapar(o.compositor) + ')' : '');
+const esObligada = (o) => o.tipo === 'obligada';
+const premioGanador = (b) => b.premio === 'Primer premio' || b.premio === 'Primer premio con mención de honor';
+
+// Ganadores de una sección (con acta): las bandas de primer premio, por puntos.
+function ganadores(sec) {
+  return ordenResultados(sec.bandas || []).filter(premioGanador);
+}
+
+const anyosOrdenados = (c) => (c.ediciones || []).slice().sort((a, b) => a.anyo - b.anyo);
+
+/* ───────────── HTML: bloques ───────────── */
+
+function htmlParticipantes(c, e, ctx) {
+  const { mapaAlias, slugsConFicha } = ctxDe(ctx);
+  let h = '<h2>Bandas participantes en el ' + escapar(c.nombre) + ' ' + e.anyo + '</h2>\n';
+  for (const s of e.secciones || []) {
+    const bandas = (s.bandas || []).slice().sort((a, b) => (a.orden || 0) - (b.orden || 0));
+    if (!bandas.length) continue;
+    const conVideo = bandas.some((b) => b.video && b.video.youtube);
+    h += '<h3>' + escapar(s.nombre) + '</h3>\n';
+    if (s.obligada) h += '<p>Obra obligada: ' + obraTxt(s.obligada) + '.</p>\n';
+    h += '<div class="ce-tabla"><table>\n<caption>' + escapar(s.nombre) + ': bandas en orden de actuación</caption>\n' +
+      '<thead><tr><th>Orden</th><th>Banda</th><th>Localidad</th><th>Director</th><th>Obra libre</th>' + (conVideo ? '<th>Vídeo</th>' : '') + '</tr></thead>\n<tbody>\n';
+    for (const b of bandas) {
+      const libres = (b.obras || []).filter((o) => !esObligada(o));
+      h += '<tr><td>' + (b.orden != null ? escapar(b.orden) : '') + '</td>' +
+        '<th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) + '</th>' +
+        '<td>' + (b.localidad ? escapar(b.localidad) : NO_PUB) + '</td>' +
+        '<td>' + (b.director ? escapar(b.director) : NO_PUB) + '</td>' +
+        '<td>' + (libres.length ? libres.map(obraTxt).join('; ') : NO_PUB) + '</td>' +
+        (conVideo ? '<td>' + htmlVideo(b.video) + '</td>' : '') + '</tr>\n';
+    }
+    h += '</tbody>\n</table></div>\n';
+  }
+  h += '<p><a href="' + urlEdicion(c, e) + '">Volver a la edición ' + e.anyo + '</a></p>\n';
+  h += listaFuentes(e.fuentes);
+  return envolver(h);
+}
+
+function htmlResultados(c, e, ctx) {
+  const { mapaAlias, slugsConFicha } = ctxDe(ctx);
+  let h = '<h2>Resultados del ' + escapar(c.nombre) + ' ' + e.anyo + '</h2>\n';
+  if (e.acta) h += '<p>Según el <a href="' + escapar(e.acta) + '" rel="noopener">acta oficial del certamen</a>.</p>\n';
+  for (const s of e.secciones || []) {
+    const bandas = ordenResultados(s.bandas || []);
+    if (!bandas.length) continue;
+    const conPuntos = bandas.some((b) => typeof b.puntos === 'number');
+    const conVideo = bandas.some((b) => b.video && b.video.youtube);
+    h += '<h3>' + escapar(s.nombre) + '</h3>\n';
+    h += '<div class="ce-tabla"><table>\n<caption>' + escapar(s.nombre) + ': clasificación</caption>\n' +
+      '<thead><tr><th>Banda</th><th>Premio</th>' + (conPuntos ? '<th>Puntos</th>' : '') + '<th>Director</th>' + (conVideo ? '<th>Vídeo</th>' : '') + '</tr></thead>\n<tbody>\n';
+    for (const b of bandas) {
+      h += '<tr><th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) +
+        (b.localidad ? ' <span class="ce-loc">(' + escapar(b.localidad) + ')</span>' : '') + '</th>' +
+        '<td>' + escapar(b.premio || 'Sin premio') +
+        (b.extras && b.extras.length ? '<br><small>' + b.extras.map(escapar).join('; ') + '</small>' : '') + '</td>' +
+        (conPuntos ? '<td>' + (typeof b.puntos === 'number' ? escapar(b.puntos) : '') + '</td>' : '') +
+        '<td>' + (b.director ? escapar(b.director) : NO_PUB) + '</td>' +
+        (conVideo ? '<td>' + htmlVideo(b.video) + '</td>' : '') + '</tr>\n';
+    }
+    h += '</tbody>\n</table></div>\n';
+  }
+  h += '<p><a href="' + urlEdicion(c, e) + '">Volver a la edición ' + e.anyo + '</a></p>\n';
+  h += listaFuentes(e.fuentes);
+  return envolver(h);
+}
+
+function htmlEdicion(c, e, ctx) {
+  const eds = anyosOrdenados(c);
+  const i = eds.findIndex((x) => x.anyo === e.anyo);
+  const ant = i > 0 ? eds[i - 1] : null;
+  const sig = i >= 0 && i < eds.length - 1 ? eds[i + 1] : null;
+  let h = '<h2>' + escapar(c.nombre) + ' ' + e.anyo + (e.numero ? ' (' + escapar(e.numero) + ' edición)' : '') + '</h2>\n<dl class="ce-ficha">\n';
+  h += '<dt>Fechas</dt><dd>' + fmtFechas(e.fechas) + '</dd>\n';
+  h += '<dt>Sede</dt><dd>' + (e.sede ? escapar(e.sede) : NO_PUB) + '</dd>\n';
+  h += '<dt>Organiza</dt><dd>' + (c.organiza ? escapar(c.organiza) : NO_PUB) + '</dd>\n';
+  if (e.jurado && e.jurado.length) h += '<dt>Jurado</dt><dd>' + e.jurado.map(escapar).join(', ') + '</dd>\n';
+  if (e.bases) h += '<dt>Bases</dt><dd><a href="' + escapar(e.bases) + '" rel="noopener">Bases del certamen</a></dd>\n';
+  h += '</dl>\n<h3>Estado</h3>\n<ul class="ce-estado">\n';
+  if (tieneParticipantes(e)) h += '<li><a href="' + urlParticipantes(c, e) + '">Bandas participantes</a></li>\n';
+  else h += '<li>Bandas participantes: pendientes de publicar</li>\n';
+  if (tieneResultados(e)) h += '<li><a href="' + urlResultados(c, e) + '">Resultados del certamen</a></li>\n';
+  else h += '<li>Resultados pendientes: se publicarán cuando exista el acta oficial.</li>\n';
+  h += '</ul>\n';
+  if (ant || sig) {
+    h += '<nav class="ce-ediciones" aria-label="Otras ediciones">\n';
+    if (ant) h += '<a rel="prev" href="' + urlEdicion(c, ant) + '">Edición ' + ant.anyo + '</a>\n';
+    if (sig) h += '<a rel="next" href="' + urlEdicion(c, sig) + '">Edición ' + sig.anyo + '</a>\n';
+    h += '</nav>\n';
+  }
+  h += '<p><a href="' + urlCertamen(c) + '">Todas las ediciones del ' + escapar(c.nombre) + '</a></p>\n';
+  h += listaFuentes(e.fuentes);
+  return envolver(h);
+}
+
+// Obras tocadas en el certamen: cada obra una vez, con sus apariciones.
+function obrasDelCertamen(c) {
+  const mapa = new Map();
+  for (const e of anyosOrdenados(c)) {
+    for (const s of e.secciones || []) {
+      for (const b of s.bandas || []) {
+        for (const o of b.obras || []) {
+          const k = norm(o.titulo) + '|' + norm(o.compositor || '');
+          if (!mapa.has(k)) mapa.set(k, { titulo: o.titulo, compositor: o.compositor, apariciones: [] });
+          mapa.get(k).apariciones.push({ anyo: e.anyo, banda: b.nombre, tipo: o.tipo });
+        }
+      }
+    }
+  }
+  return [...mapa.values()].sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'));
+}
+
+function htmlCertamen(c, ctx) {
+  const { mapaAlias, slugsConFicha } = ctxDe(ctx);
+  const eds = anyosOrdenados(c).reverse();
+  const secNombres = [];
+  for (const e of eds) for (const s of e.secciones || []) if (!secNombres.includes(s.nombre)) secNombres.push(s.nombre);
+  let h = '<h2>' + escapar(c.nombre) + '</h2>\n';
+  if (c.descripcion) h += '<p>' + escapar(c.descripcion) + '</p>\n';
+  if (c.organiza) h += '<p>Organiza: ' + escapar(c.organiza) + '.</p>\n';
+  if (c.web) h += '<p><a href="' + escapar(c.web) + '" rel="noopener">Web oficial del certamen</a></p>\n';
+  if (c.youtube) h += '<p><a href="' + escapar(c.youtube) + '" rel="noopener">Canal oficial de YouTube</a></p>\n';
+
+  h += '<h2 id="ediciones">Ediciones</h2>\n<div class="ce-tabla"><table>\n<caption>Ediciones del ' + escapar(c.nombre) + ' y ganador de cada sección</caption>\n';
+  h += '<thead><tr><th>Año</th><th>Número</th><th>Ganador de cada sección</th></tr></thead>\n<tbody>\n';
+  for (const e of eds) {
+    let g;
+    if (!e.acta) g = 'Resultados pendientes';
+    else {
+      g = (e.secciones || []).map((s) => {
+        const gs = ganadores(s);
+        return escapar(s.nombre) + ': ' + (gs.length ? gs.map((b) => enlaceBanda(b.nombre, mapaAlias, slugsConFicha)).join(', ') : NO_PUB);
+      }).join('<br>');
+    }
+    h += '<tr><th scope="row"><a href="' + urlEdicion(c, e) + '">' + e.anyo + '</a></th><td>' + (e.numero ? escapar(e.numero) : NO_PUB) + '</td><td>' + g + '</td></tr>\n';
+  }
+  h += '</tbody>\n</table></div>\n';
+
+  const obras = obrasDelCertamen(c);
+  h += '<h2 id="obras">Obras tocadas en el certamen</h2>\n';
+  if (obras.length) {
+    h += '<div class="ce-tabla"><table>\n<caption>Obras y bandas que las tocaron</caption>\n<thead><tr><th>Obra</th><th>Apariciones (año, banda, tipo)</th></tr></thead>\n<tbody>\n';
+    for (const o of obras) {
+      h += '<tr><th scope="row"><em>' + escapar(o.titulo) + '</em>' + (o.compositor ? ' (' + escapar(o.compositor) + ')' : '') + '</th><td>' +
+        o.apariciones.map((a) => a.anyo + ', ' + enlaceBanda(a.banda, mapaAlias, slugsConFicha) + (a.tipo ? ', ' + (a.tipo === 'obligada' ? 'obra obligada' : a.tipo === 'libre' ? 'obra libre' : escapar(a.tipo)) : '')).join('<br>') +
+        '</td></tr>\n';
+    }
+    h += '</tbody>\n</table></div>\n';
+  } else {
+    h += '<p>Todavía no hay obras cargadas de este certamen.</p>\n';
+  }
+  h += listaFuentes(c.fuentes);
+  return envolver(h);
+}
+
+function htmlPortada(datos, ctx) {
+  const { mapaAlias, slugsConFicha } = ctxDe(ctx);
+  let h = '<h2>Certámenes de bandas de música</h2>\n' +
+    '<p>Un certamen de bandas es un concurso en el que varias bandas de música tocan ante un jurado, normalmente por secciones según su nivel. Cada banda interpreta una obra obligada, la misma para todas las de su sección, y una obra libre de su elección.</p>\n' +
+    '<p>Aquí recogemos los certámenes con sus bandas participantes por orden de actuación y, cuando existe el acta oficial, sus resultados. Solo publicamos lo que podemos comprobar en la fuente y enlazamos siempre a ella.</p>\n';
+  h += '<div class="ce-tarjetas">\n';
+  for (const c of datos.certamenes || []) {
+    const eds = anyosOrdenados(c);
+    const ultima = eds[eds.length - 1];
+    const conActa = eds.filter((e) => e.acta);
+    const ultimaActa = conActa[conActa.length - 1];
+    h += '<article class="ce-tarjeta">\n<h3><a href="' + urlCertamen(c) + '">' + escapar(c.nombre) + '</a></h3>\n';
+    if (ultima) h += '<p>Última edición cargada: <a href="' + urlEdicion(c, ultima) + '">' + ultima.anyo + '</a>' + (ultima.acta ? '' : ' (resultados pendientes)') + '.</p>\n';
+    if (ultimaActa) {
+      h += '<p>Ganadores en ' + ultimaActa.anyo + ':</p>\n<ul>\n';
+      for (const s of ultimaActa.secciones || []) {
+        const gs = ganadores(s);
+        if (gs.length) h += '<li>' + escapar(s.nombre) + ': ' + gs.map((b) => enlaceBanda(b.nombre, mapaAlias, slugsConFicha)).join(', ') + '</li>\n';
+      }
+      h += '</ul>\n';
+    }
+    h += '</article>\n';
+  }
+  h += '</div>\n<p>¿Buscas conciertos? Mira la <a href="' + URL_AGENDA + '">agenda de conciertos de bandas y orquestas</a>.</p>\n';
+  return envolver(h);
+}
+
+/* ───────────── Datos estructurados ───────────── */
+
+function jsonLdEdicion(c, e) {
+  const vistos = new Set();
+  const performer = [];
+  for (const s of e.secciones || []) {
+    for (const b of s.bandas || []) {
+      if (vistos.has(b.nombre)) continue;
+      vistos.add(b.nombre);
+      performer.push({ '@type': 'MusicGroup', name: b.nombre });
+    }
+  }
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'MusicEvent',
+    name: c.nombre + ' ' + e.anyo,
+    url: 'https://teoriamusical.com.es' + urlEdicion(c, e),
+    startDate: (e.fechas || [])[0],
+    location: { '@type': 'Place', name: e.sede || NO_PUB },
+    organizer: { '@type': 'Organization', name: c.organiza || c.nombre },
+    performer
+  };
+  if ((e.fechas || []).length > 1) ld.endDate = e.fechas[e.fechas.length - 1];
+  return ld;
+}
+
 module.exports = {
   RANGO_PREMIO, validar, ordenResultados,
   urlCertamen, urlEdicion, urlParticipantes, urlResultados,
-  tieneParticipantes, tieneResultados
+  tieneParticipantes, tieneResultados,
+  norm, slugify, escapar, jsonLdScript, enlaceBanda,
+  htmlVideo, htmlPortada, htmlCertamen, htmlEdicion, htmlParticipantes, htmlResultados, jsonLdEdicion
 };
