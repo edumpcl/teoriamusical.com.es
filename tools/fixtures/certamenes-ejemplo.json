@@ -1,0 +1,69 @@
+{
+  "comprobado": "2026-12-17",
+  "certamenes": [{
+    "slug": "prueba",
+    "nombre": "Certamen de Prueba «Ciudad Ficticia»",
+    "corto": "Prueba",
+    "organiza": "Ayuntamiento de Ficticia",
+    "web": "https://example.org/certamen",
+    "youtube": "https://www.youtube.com/@certamen-prueba",
+    "descripcion": "Certamen inventado para las pruebas del generador. No es un dato real.",
+    "fuentes": [["Web del certamen (ficticia)", "https://example.org/certamen"]],
+    "ediciones": [
+      {
+        "anyo": 2025, "numero": "XX",
+        "fechas": ["2025-07-12", "2025-07-13"], "sede": "Auditorio de Ficticia",
+        "bases": "https://example.org/bases-2025", "acta": "https://example.org/acta-2025.pdf",
+        "jurado": ["Jurado Uno", "Jurado Dos", "Jurado Tres"],
+        "fuentes": [["Acta 2025 (ficticia)", "https://example.org/acta-2025.pdf"]],
+        "secciones": [
+          {
+            "nombre": "Sección primera",
+            "obligada": { "titulo": "Obra obligada de prueba", "compositor": "Compositor Ficticio" },
+            "bandas": [
+              {
+                "nombre": "Unió Musical d'Altea", "localidad": "Altea", "director": "Director Uno", "orden": 1,
+                "obras": [
+                  { "titulo": "Obra obligada de prueba", "compositor": "Compositor Ficticio", "tipo": "obligada" },
+                  { "titulo": "Obra libre uno", "compositor": "Compositora Libre", "tipo": "libre" }
+                ],
+                "puntos": 95, "premio": "Primer premio",
+                "extras": ["Premio al mejor director"],
+                "video": { "youtube": "dQw4w9WgXcQ", "canal": "Canal de prueba" }
+              },
+              {
+                "nombre": "Banda Ficticia de Prueba", "localidad": "Ficticia", "director": "Director Dos", "orden": 2,
+                "obras": [{ "titulo": "Obra libre dos", "compositor": "Compositor Dos", "tipo": "libre" }],
+                "puntos": 97, "premio": "Primer premio"
+              },
+              {
+                "nombre": "Sociedad Musical Inventada", "localidad": "Inventada", "orden": 3,
+                "puntos": 90, "premio": "Segundo premio"
+              }
+            ]
+          },
+          {
+            "nombre": "Sección segunda",
+            "bandas": [
+              { "nombre": "Banda Sin Puntos A", "localidad": "Lugar A", "orden": 2, "premio": "Tercer premio" },
+              { "nombre": "Banda Sin Puntos B", "localidad": "Lugar B", "orden": 1, "premio": "Segundo premio" }
+            ]
+          }
+        ]
+      },
+      {
+        "anyo": 2026, "numero": "XXI",
+        "fechas": ["2026-07-11"], "sede": "Auditorio de Ficticia",
+        "bases": "https://example.org/bases-2026", "acta": null,
+        "fuentes": [["Programa 2026 (ficticio)", "https://example.org/programa-2026"]],
+        "secciones": [{
+          "nombre": "Sección primera",
+          "bandas": [
+            { "nombre": "Unió Musical d'Altea", "localidad": "Altea", "orden": 1 },
+            { "nombre": "Banda Ficticia de Prueba", "localidad": "Ficticia", "orden": 2 }
+          ]
+        }]
+      }
+    ]
+  }]
+}
