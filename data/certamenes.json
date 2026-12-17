@@ -108,12 +108,23 @@
                 {
                   "nombre": "Lithuanian Symphonic Wind Orchestra",
                   "puntos": 219,
-                  "premio": "Primer premio con mención de honor"
+                  "premio": "Primer premio con mención de honor",
+                  "video": {
+                    "youtube": "nwopb7Wd4mA",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 },
                 {
                   "nombre": "Pentamusa Wind Orchestra",
                   "puntos": 192,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "nwopb7Wd4mA",
+                    "canal": "CIBMValencia",
+                    "inicio": 3938,
+                    "inicioFuente": "un comentario del vídeo"
+                  }
                 }
               ]
             },
@@ -127,32 +138,62 @@
                 {
                   "nombre": "Orchestra Fiati Maria SS di Custonaci",
                   "puntos": 220.5,
-                  "premio": "Primer premio con mención de honor"
+                  "premio": "Primer premio con mención de honor",
+                  "video": {
+                    "youtube": "B6ALxcMmhLw",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 },
                 {
                   "nombre": "Banda de Bullas",
                   "puntos": 213,
-                  "premio": "Primer premio"
+                  "premio": "Primer premio",
+                  "video": {
+                    "youtube": "B6ALxcMmhLw",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 },
                 {
                   "nombre": "Unió Musical La Nucia",
                   "puntos": 186,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "B6ALxcMmhLw",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 },
                 {
                   "nombre": "Centre Estudi Musical d'Almàssera",
                   "puntos": 177.5,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "B6ALxcMmhLw",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 },
                 {
                   "nombre": "Banda Musicale «Isola di Procida»",
                   "puntos": 174.5,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "B6ALxcMmhLw",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 },
                 {
                   "nombre": "Agrupación Artístico Musical de Tavernes Blanques",
                   "puntos": 163,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "B6ALxcMmhLw",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 }
               ]
             },
@@ -166,32 +207,62 @@
                 {
                   "nombre": "Sociedad Musical Santa Cecilia de Chelva",
                   "puntos": 215.5,
-                  "premio": "Primer premio con mención de honor"
+                  "premio": "Primer premio con mención de honor",
+                  "video": {
+                    "youtube": "XpquBFe5HyQ",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 },
                 {
                   "nombre": "Banda de Música La Lira de Cheste",
                   "puntos": 210,
-                  "premio": "Primer premio"
+                  "premio": "Primer premio",
+                  "video": {
+                    "youtube": "XpquBFe5HyQ",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 },
                 {
                   "nombre": "Studenten Harmonie Orkest Twente",
                   "puntos": 207,
-                  "premio": "Primer premio"
+                  "premio": "Primer premio",
+                  "video": {
+                    "youtube": "XpquBFe5HyQ",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 },
                 {
                   "nombre": "Associació Banda Simfònica de Reus",
                   "puntos": 201,
-                  "premio": "Primer premio"
+                  "premio": "Primer premio",
+                  "video": {
+                    "youtube": "XpquBFe5HyQ",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 },
                 {
                   "nombre": "Unió Musical de Paiporta",
                   "puntos": 183,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "XpquBFe5HyQ",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 },
                 {
                   "nombre": "Sociedad Musical de Cehegín",
                   "puntos": 177.5,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "XpquBFe5HyQ",
+                    "canal": "CIBMValencia",
+                    "sesion": true
+                  }
                 }
               ]
             },
@@ -205,7 +276,13 @@
                 {
                   "nombre": "Banda Sinfónica Associação Recreativa e Musical Amigos da Branca",
                   "puntos": 373,
-                  "premio": "Primer premio con mención de honor"
+                  "premio": "Primer premio con mención de honor",
+                  "video": {
+                    "youtube": "5Q1SQbcnmTc",
+                    "canal": "CIBMValencia",
+                    "sesion": true,
+                    "nota": "Sesión de la tarde del 18 de julio"
+                  }
                 },
                 {
                   "nombre": "Societat Musical «La Primitiva» de Rafelbunyol",
@@ -220,12 +297,24 @@
                 {
                   "nombre": "Unió Artística Musical de Montroi",
                   "puntos": 222.5,
-                  "premio": "Tercer premio"
+                  "premio": "Tercer premio",
+                  "video": {
+                    "youtube": "hISpuxGA52w",
+                    "canal": "Jerónimo Castelló (director de la banda)",
+                    "oficial": false,
+                    "nota": "fragmento: Homenaje a Joaquín Sorolla, de Bernardo Adam (una obra del programa)"
+                  }
                 },
                 {
                   "nombre": "Agrupación Musical San Indalecio",
                   "puntos": 183,
-                  "premio": "Sin premio"
+                  "premio": "Sin premio",
+                  "video": {
+                    "youtube": "LrQ-ZNmYM74",
+                    "canal": "CIBMValencia",
+                    "sesion": true,
+                    "nota": "Sesión de la mañana del 18 de julio; es la primera banda de la sesión"
+                  }
                 }
               ]
             },
@@ -239,7 +328,14 @@
                 {
                   "nombre": "Societat Musical Instructiva Santa Cecília de Cullera",
                   "puntos": 352,
-                  "premio": "Primer premio con mención de honor"
+                  "premio": "Primer premio con mención de honor",
+                  "video": {
+                    "youtube": "ltSOexDq-KU",
+                    "canal": "CIBMValencia",
+                    "sesion": true,
+                    "inicio": 1030,
+                    "inicioFuente": "un comentario del vídeo"
+                  }
                 },
                 {
                   "nombre": "Unió Musical de Torrent",
@@ -259,7 +355,13 @@
                 {
                   "nombre": "Societat Musical d'Alzira",
                   "puntos": 278.5,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "ltSOexDq-KU",
+                    "canal": "CIBMValencia",
+                    "inicio": 7350,
+                    "inicioFuente": "un comentario del vídeo"
+                  }
                 }
               ]
             }
@@ -551,14 +653,26 @@
                   "localidad": "Bocairent",
                   "orden": 1,
                   "puntos": 321,
-                  "premio": "Primer premio"
+                  "premio": "Primer premio",
+                  "video": {
+                    "youtube": "LmzG6w_Boyo",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "2 de mayo, tarde"
+                  }
                 },
                 {
                   "nombre": "Lira i Casino Carcaixentí Societat Musical i Recreativa",
                   "localidad": "Carcaixent",
                   "orden": 2,
                   "puntos": 350.5,
-                  "premio": "Primer premio"
+                  "premio": "Primer premio",
+                  "video": {
+                    "youtube": "LmzG6w_Boyo",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "2 de mayo, tarde"
+                  }
                 },
                 {
                   "nombre": "Unió Musical de Benaguasil",
@@ -576,7 +690,13 @@
                   "premio": "Primer premio con mención de honor",
                   "extras": [
                     "Premio Musical Campos a la mejor interpretación de la obra obligada («Reminiscencias»)"
-                  ]
+                  ],
+                  "video": {
+                    "youtube": "LmzG6w_Boyo",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "2 de mayo, tarde"
+                  }
                 }
               ]
             },
@@ -592,7 +712,13 @@
                   "localidad": "Quartell",
                   "orden": 1,
                   "puntos": 289,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "ujnMDOYOReE",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "3 de mayo, tarde"
+                  }
                 },
                 {
                   "nombre": "Sociedad Instructiva del Obrero Agrícola Musical de Benimàmet",
@@ -607,14 +733,26 @@
                     }
                   ],
                   "puntos": 332.5,
-                  "premio": "Primer premio con mención de honor"
+                  "premio": "Primer premio con mención de honor",
+                  "video": {
+                    "youtube": "ujnMDOYOReE",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "3 de mayo, tarde"
+                  }
                 },
                 {
                   "nombre": "Associació Cultural «Tot per la Música» d'Ontinyent",
                   "localidad": "Ontinyent",
                   "orden": 3,
                   "puntos": 229.5,
-                  "premio": "Tercer premio"
+                  "premio": "Tercer premio",
+                  "video": {
+                    "youtube": "ujnMDOYOReE",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "3 de mayo, tarde"
+                  }
                 }
               ]
             },
@@ -630,7 +768,13 @@
                   "localidad": "Ador",
                   "orden": 1,
                   "puntos": 261.5,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "QVtDtHTI5OI",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "3 de mayo, mañana"
+                  }
                 },
                 {
                   "nombre": "Unió Musical de Moncada",
@@ -648,14 +792,26 @@
                   "premio": "Primer premio con mención de honor",
                   "extras": [
                     "Premio a la mejor interpretación solista: Vicent Benedicto (oboe)"
-                  ]
+                  ],
+                  "video": {
+                    "youtube": "QVtDtHTI5OI",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "3 de mayo, mañana"
+                  }
                 },
                 {
                   "nombre": "Unió Artística Musical de Vilamarxant",
                   "localidad": "Vilamarxant",
                   "orden": 3,
                   "puntos": 286.5,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "QVtDtHTI5OI",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "3 de mayo, mañana"
+                  }
                 }
               ]
             },
@@ -671,7 +827,13 @@
                   "localidad": "Villargordo del Cabriel",
                   "orden": 1,
                   "puntos": 261.5,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "myHYONIut9M",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "2 de mayo, mañana"
+                  }
                 },
                 {
                   "nombre": "Agrupació Musical Sant Isidre de Valencia",
@@ -689,14 +851,26 @@
                   "premio": "Primer premio con mención de honor",
                   "extras": [
                     "Premio Musical Campos a la mejor interpretación de la obra obligada («Xerebulta»)"
-                  ]
+                  ],
+                  "video": {
+                    "youtube": "myHYONIut9M",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "2 de mayo, mañana"
+                  }
                 },
                 {
                   "nombre": "Associació «Música Jove» de Benimaclet",
                   "localidad": "Benimaclet (València)",
                   "orden": 3,
                   "puntos": 273.5,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "myHYONIut9M",
+                    "canal": "Diputació de València",
+                    "sesion": true,
+                    "nota": "2 de mayo, mañana"
+                  }
                 }
               ]
             }
@@ -773,7 +947,12 @@
                   "nombre": "Ateneo Musical de Cocentaina",
                   "localidad": "Cocentaina",
                   "puntos": 415.5,
-                  "premio": "Primer premio con mención de honor"
+                  "premio": "Primer premio con mención de honor",
+                  "video": {
+                    "youtube": "zRGqywl931I",
+                    "canal": "Ateneu Musical de Cocentaina",
+                    "nota": "fragmento: Contestania Ibérica (obra de libre elección)"
+                  }
                 },
                 {
                   "nombre": "Unión Musical Ciudad de Asís",
@@ -845,7 +1024,7 @@
               "https://www.radiobanda.com/muro-firma-una-actuacion-historica-y-lidera-un-certamen-provincial-de-alicante-2026-de-nivel-extraordinario/"
             ]
           ],
-          "notas": "Los ganadores de cada sección (primer premio y mención de honor) salen de la nota de prensa de la Diputación de Alicante. Las bandas, los puntos y los segundos premios salen únicamente de Radiobanda, que es una fuente no oficial; no hemos encontrado el acta del certamen. Solo está confirmada la fecha del 19 de abril de 2026."
+          "notas": "Los ganadores de cada sección (primer premio y mención de honor) salen de la nota de prensa de la Diputación de Alicante. Las bandas, los puntos y los segundos premios salen únicamente de Radiobanda, que es una fuente no oficial; no hemos encontrado el acta del certamen. Solo está confirmada la fecha del 19 de abril de 2026. El vídeo de la Unió Musical Contestana sitúa la 2.ª sección el sábado 18 de abril; la fecha de arriba es la de la fuente oficial."
         }
       ],
       "organizadores": [
@@ -1125,7 +1304,14 @@
                     "Premio Especial del Jurado",
                     "Premio al mejor pasodoble de concierto (2.000 €)",
                     "Premio «Ediciones Todo por el Aire» de 1.000 € para material musical"
-                  ]
+                  ],
+                  "video": {
+                    "youtube": "bjccxt_1np8",
+                    "canal": "Auditori Municipal Cullera",
+                    "sesion": true,
+                    "nota": "sesión de la mañana, 3 h 03 min"
+                  },
+                  "orden": 2
                 },
                 {
                   "nombre": "Asociación Musical «Banda Municipal de Música» de Daimiel",
@@ -1145,7 +1331,14 @@
                   ],
                   "puntos": 384.9,
                   "premio": "Segundo premio",
-                  "extras": []
+                  "extras": [],
+                  "video": {
+                    "youtube": "bjccxt_1np8",
+                    "canal": "Auditori Municipal Cullera",
+                    "sesion": true,
+                    "nota": "sesión de la mañana, 3 h 03 min"
+                  },
+                  "orden": 1
                 }
               ]
             }
@@ -1254,7 +1447,13 @@
                     }
                   ],
                   "puntos": 216.5,
-                  "premio": "Segundo premio"
+                  "premio": "Segundo premio",
+                  "video": {
+                    "youtube": "grrL84BVwuY",
+                    "canal": "Ajuntament d'Altea",
+                    "sesion": true,
+                    "nota": "duración 6 h 26 min"
+                  }
                 },
                 {
                   "nombre": "Asociación Jumillana Amigos de la Música",
@@ -1282,7 +1481,13 @@
                   "premio": "Primer premio",
                   "extras": [
                     "Mención especial al director de la banda, Ángel Hernández Azorín"
-                  ]
+                  ],
+                  "video": {
+                    "youtube": "grrL84BVwuY",
+                    "canal": "Ajuntament d'Altea",
+                    "sesion": true,
+                    "nota": "duración 6 h 26 min"
+                  }
                 },
                 {
                   "nombre": "Societat Musical l'Artesana de Catarroja",
@@ -1310,7 +1515,13 @@
                   "premio": "Primer premio con mención de honor",
                   "extras": [
                     "Mención honorífica al mejor intérprete solista: Raúl Junquera Acier"
-                  ]
+                  ],
+                  "video": {
+                    "youtube": "grrL84BVwuY",
+                    "canal": "Ajuntament d'Altea",
+                    "sesion": true,
+                    "nota": "duración 6 h 26 min"
+                  }
                 }
               ]
             }
