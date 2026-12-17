@@ -250,7 +250,7 @@ function pieVideo(v, b) {
   const empieza = inicioValido(v.inicio) ? '; empieza en ' + mmss(v.inicio) + (v.inicioFuente ? ' · minuto según ' + escapar(v.inicioFuente) : '') : '';
   let t;
   if (v.sesion) {
-    t = 'Sesión completa (canal ' + canal + ')' + noOf + empieza;
+    t = 'Sesión completa (canal ' + canal + (v.oficial === false ? ', no oficial)' : ')') + empieza;
     if (!empieza && b && b.orden != null) t += '; la banda actúa en ' + escapar(b.orden) + '.º lugar';
   } else {
     t = 'Vídeo: canal ' + canal + noOf + empieza;

@@ -182,8 +182,8 @@ const sinVideo = clon(e2025); sinVideo.secciones.forEach((s) => s.bandas.forEach
 assert.ok(!lib.htmlParticipantes(c, sinVideo, ctx).includes('ce-video'));
 
 // Sesión de canal no oficial, inicio sin sesión y escape de inicioFuente
-assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true, oficial: false }), 'Sesión completa (canal C) (canal no oficial)');
-assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true, oficial: false, inicio: 60 }), 'Sesión completa (canal C) (canal no oficial); empieza en 1:00');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true, oficial: false }), 'Sesión completa (canal C, no oficial)');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true, oficial: false, inicio: 60 }), 'Sesión completa (canal C, no oficial); empieza en 1:00');
 assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', inicio: 90 }), 'Vídeo: canal C; empieza en 1:30');
 assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true, inicio: 60, inicioFuente: '<b>x</b> & "y"' }), 'Sesión completa (canal C); empieza en 1:00 · minuto según &lt;b&gt;x&lt;/b&gt; &amp; &quot;y&quot;');
 assert.ok(!lib.htmlVideo({ youtube: 'abcdefg', canal: 'C', inicio: 86401 }).includes('data-inicio'));
