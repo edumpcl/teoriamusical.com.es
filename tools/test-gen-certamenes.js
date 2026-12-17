@@ -2,7 +2,8 @@
 /**
  * Prueba de tools/gen-certamenes.js en modo prueba (--datos distinto del real).
  * Trabaja con una COPIA del ejemplo en el directorio temporal y verifica los pasos 1-4 del encargo.
- * Al terminar borra blog/certamenes/prueba/ y la portada, pero solo si las creó ella.
+ * Antes de empezar guarda una instantánea de blog/certamenes/** y sitemap.xml; al terminar borra solo blog/certamenes/prueba/**
+ * y restaura desde la instantánea cualquier fichero previo que el modo prueba haya reescrito (la portada). Nunca toca páginas reales ni el sitemap.
  */
 const assert = require('assert');
 const fs = require('fs');
@@ -15,6 +16,16 @@ const GEN = path.join(__dirname, 'gen-certamenes.js');
 const EJEMPLO = path.join(__dirname, 'fixtures', 'certamenes-ejemplo.json');
 const DIR_CE = path.join(ROOT, 'blog', 'certamenes');
 const existiaDir = fs.existsSync(DIR_CE);
+const SM = path.join(ROOT, 'sitemap.xml');
+const smOriginal = fs.readFileSync(SM);
+const original = {};
+(function rec(d) {
+  if (!fs.existsSync(d)) return;
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) rec(p); else original[p] = fs.readFileSync(p);
+  }
+})(DIR_CE);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gen-ce-'));
 const datosFile = path.join(tmp, 'datos.json');
 const datos = JSON.parse(fs.readFileSync(EJEMPLO, 'utf8'));
@@ -51,8 +62,7 @@ try {
   assert.ok(ed.includes('<script src="/assets/js/certamenes.js" defer></script>'));
   assert.ok(/Blog/.test(ed) && /Certámenes/.test(ed));
   assert.ok(r.stdout.includes('sitemap: /blog/certamenes/prueba/2025/resultados/'));
-  const smAntes = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-  assert.ok(!smAntes.includes('/blog/certamenes/'), 'modo prueba no toca el sitemap');
+  assert.ok(fs.readFileSync(SM).equals(smOriginal), 'modo prueba no toca el sitemap');
 
   // Paso 2: idempotente
   const g1 = git(), s1 = instantanea();
@@ -105,14 +115,20 @@ try {
     t = fs.readFileSync(sm, 'utf8');
     assert.ok(t.includes('<loc>' + W + '/blog/certamenes/prueba/</loc><lastmod>2027-01-02</lastmod>'), 'lastmod actualizado');
     assert.strictEqual(t.split('/blog/certamenes/prueba/</loc>').length - 1, 1, 'sin duplicados');
-    assert.ok(!t.includes('2026-12-17</lastmod></url>\n  <url><loc>' + W + '/blog/certamenes/prueba/'), 'sin lastmod viejo');
+    assert.ok(!t.includes('/blog/certamenes/prueba/</loc><lastmod>2026-12-17'), 'sin lastmod viejo');
   }
   
   console.log('OK: gen-certamenes (pasos 1-4 y validación)');
 } finally {
-  // Paso 5: solo se borra lo que ha creado la prueba
+  // Paso 5: solo se borra lo que ha creado la prueba y se restaura lo que reescribió
   fs.rmSync(path.join(DIR_CE, 'prueba'), { recursive: true, force: true });
   if (!existiaDir) fs.rmSync(DIR_CE, { recursive: true, force: true });
-  else fs.rmSync(pag(), { force: true });
+  else {
+    if (!(pag() in original)) fs.rmSync(pag(), { force: true });
+    for (const [f, buf] of Object.entries(original)) {
+      if (!fs.existsSync(f) || !fs.readFileSync(f).equals(buf)) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, buf); }
+    }
+  }
+  if (!fs.readFileSync(SM).equals(smOriginal)) fs.writeFileSync(SM, smOriginal);
   fs.rmSync(tmp, { recursive: true, force: true });
 }

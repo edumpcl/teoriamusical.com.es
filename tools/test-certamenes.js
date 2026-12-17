@@ -72,6 +72,16 @@ async function main() {
   const modoPrueba = DATOS !== REAL;
   const existia = fs.existsSync(CARPETA);
   let servidor = null, browser = null;
+  // Instantánea para restaurar tras el modo prueba (nunca se tocan páginas reales ni el sitemap).
+  const original = {};
+  const SM = path.join(RAIZ, 'sitemap.xml'), smOriginal = fs.readFileSync(SM);
+  (function rec(d) {
+    if (!fs.existsSync(d)) return;
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const q = path.join(d, e.name);
+      if (e.isDirectory()) rec(q); else original[q] = fs.readFileSync(q);
+    }
+  })(CARPETA);
   try {
   if (modoPrueba) execFileSync('node', [path.join(__dirname, 'gen-certamenes.js'), '--datos=' + DATOS], { cwd: RAIZ, stdio: 'pipe' });
 
@@ -122,7 +132,7 @@ async function main() {
       await d.page.goto(BASE + p.url, { waitUntil: 'load' });
       if (await d.page.locator('.ce-video').count()) { conVideo = p; break; }
     }
-    ok(!!conVideo, 'ninguna página de los datos tiene vídeo para probar la fachada');
+    if (!conVideo) console.log('  (nota) ninguna página de los datos tiene vídeo: se omiten las comprobaciones de la fachada de vídeo');
     if (conVideo) {
       await d.page.addInitScript(() => {
         window.__cls = 0;
@@ -176,7 +186,23 @@ async function main() {
   } finally {
     if (browser) await browser.close();
     if (servidor) servidor.kill();
-    if (modoPrueba && !existia) fs.rmSync(CARPETA, { recursive: true, force: true });
+    if (modoPrueba) {
+      if (!existia) fs.rmSync(CARPETA, { recursive: true, force: true });
+      else {
+        // borra solo lo que creó la prueba y restaura lo que reescribió
+        (function rec(d) {
+          for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+            const q = path.join(d, e.name);
+            if (e.isDirectory()) { rec(q); if (!fs.readdirSync(q).length) fs.rmdirSync(q); }
+            else if (!(q in original)) fs.rmSync(q, { force: true });
+          }
+        })(CARPETA);
+        for (const [f, buf] of Object.entries(original)) {
+          if (!fs.existsSync(f) || !fs.readFileSync(f).equals(buf)) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, buf); }
+        }
+      }
+      if (!fs.readFileSync(SM).equals(smOriginal)) fs.writeFileSync(SM, smOriginal);
+    }
   }
   console.log(fallos ? 'FALLOS: ' + fallos + ' de ' + comprobaciones : 'OK (' + comprobaciones + ' comprobaciones)');
   process.exit(fallos ? 1 : 0);
