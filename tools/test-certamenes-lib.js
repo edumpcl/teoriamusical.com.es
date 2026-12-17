@@ -161,6 +161,7 @@ assert.ok(v.includes('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg') && v.in
 assert.ok(v.includes('<small class="ce-video-pie">Vídeo: canal Canal de prueba</small>'));
 assert.ok(!v.includes('data-inicio'));
 assert.ok(lib.htmlVideo({ youtube: 'dQw4w9WgXcQ', canal: 'X' }, { nombre: 'Banda <b>' }).includes('alt="Vídeo de la actuación de Banda &lt;b&gt;"'));
+assert.ok(lib.htmlVideo({ youtube: 'dQw4w9WgXcQ', canal: 'X' }, { nombre: 'Banda <b>' }).includes('aria-label="Reproducir el vídeo de la actuación de Banda &lt;b&gt;"'));
 const pie = (vv, b) => lib.htmlVideo(vv, b).match(/<small class="ce-video-pie">(.*?)<\/small>/)[1];
 assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', oficial: false }), 'Vídeo: canal C (canal no oficial)');
 assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', oficial: true }), 'Vídeo: canal C');
