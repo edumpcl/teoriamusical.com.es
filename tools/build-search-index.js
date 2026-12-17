@@ -27,6 +27,7 @@ const OMITIR_RUTA = [
   /^en\/(legal-notice|privacy-policy|cookie-policy|search)\//,
   /\/juego\//, /\/play\//,
   /^agenda-conciertos-bandas-orquestas\/(?!agrupaciones\/$)[a-z0-9-]+\//,   // fichas por agrupación y por comunidad: solo entran la página principal de la agenda y el índice de agrupaciones
+  /^blog\/certamenes\/[a-z0-9-]+\/\d{4}\//,   // ediciones, participantes y resultados de cada certamen: solo entran la portada y la página de cada certamen
 ];
 
 function archivos(dir, acc) {
