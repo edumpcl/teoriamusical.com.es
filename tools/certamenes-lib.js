@@ -131,7 +131,7 @@ function validar(datos) {
           }
           if (b.video) {
             const vd = b.video;
-            if (vd.inicio !== undefined && !(Number.isInteger(vd.inicio) && vd.inicio >= 0)) err.push(q + 'video: inicio debe ser un entero de segundos ≥ 0');
+            if (vd.inicio !== undefined && !inicioValido(vd.inicio)) err.push(q + 'video: inicio debe ser un entero de segundos entre 0 y 86400');
             for (const k of ['oficial', 'sesion']) if (vd[k] !== undefined && typeof vd[k] !== 'boolean') err.push(q + 'video: ' + k + ' debe ser true o false');
             for (const k of ['inicioFuente', 'nota']) if (vd[k] !== undefined && typeof vd[k] !== 'string') err.push(q + 'video: ' + k + ' debe ser texto');
           }
@@ -243,16 +243,17 @@ const mmss = (t) => {
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
 };
+const inicioValido = (n) => Number.isInteger(n) && n >= 0 && n <= 86400;
 function pieVideo(v, b) {
   const canal = escapar(v.canal);
+  const noOf = v.oficial === false ? ' (canal no oficial)' : '';
+  const empieza = inicioValido(v.inicio) ? '; empieza en ' + mmss(v.inicio) + (v.inicioFuente ? ' · minuto según ' + escapar(v.inicioFuente) : '') : '';
   let t;
   if (v.sesion) {
-    t = 'Sesión completa (canal ' + canal + ')';
-    if (Number.isInteger(v.inicio)) {
-      t += '; empieza en ' + mmss(v.inicio) + (v.inicioFuente ? ' · minuto según ' + escapar(v.inicioFuente) : '');
-    } else if (b && b.orden != null) t += '; la banda actúa en ' + escapar(b.orden) + '.º lugar';
+    t = 'Sesión completa (canal ' + canal + ')' + noOf + empieza;
+    if (!empieza && b && b.orden != null) t += '; la banda actúa en ' + escapar(b.orden) + '.º lugar';
   } else {
-    t = 'Vídeo: canal ' + canal + (v.oficial === false ? ' (canal no oficial)' : '');
+    t = 'Vídeo: canal ' + canal + noOf + empieza;
   }
   if (v.nota) t += ' · ' + escapar(v.nota);
   return '<small class="ce-video-pie">' + t + '</small>';
@@ -260,7 +261,7 @@ function pieVideo(v, b) {
 function htmlVideo(v, b) {
   if (!hayVideo(v)) return '';
   const id = escapar(v.youtube);
-  const ini = Number.isInteger(v.inicio) && v.inicio >= 0 ? ' data-inicio="' + v.inicio + '"' : '';
+  const ini = inicioValido(v.inicio) ? ' data-inicio="' + v.inicio + '"' : '';
   return '<button class="ce-video" data-yt="' + id + '"' + ini + ' type="button" aria-label="Reproducir el vídeo de la actuación">' +
     '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" width="480" height="360" loading="lazy" alt="Vídeo de la actuación' + (b && b.nombre ? ' de ' + escapar(b.nombre) : '') + '">' +
     '<span class="ce-video__play" aria-hidden="true">▶</span></button>' + pieVideo(v, b);

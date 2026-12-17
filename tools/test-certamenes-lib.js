@@ -181,8 +181,15 @@ assert.strictEqual(lib.htmlVideo(undefined), '');
 const sinVideo = clon(e2025); sinVideo.secciones.forEach((s) => s.bandas.forEach((b) => delete b.video));
 assert.ok(!lib.htmlParticipantes(c, sinVideo, ctx).includes('ce-video'));
 
+// Sesión de canal no oficial, inicio sin sesión y escape de inicioFuente
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true, oficial: false }), 'Sesión completa (canal C) (canal no oficial)');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true, oficial: false, inicio: 60 }), 'Sesión completa (canal C) (canal no oficial); empieza en 1:00');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', inicio: 90 }), 'Vídeo: canal C; empieza en 1:30');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true, inicio: 60, inicioFuente: '<b>x</b> & "y"' }), 'Sesión completa (canal C); empieza en 1:00 · minuto según &lt;b&gt;x&lt;/b&gt; &amp; &quot;y&quot;');
+assert.ok(!lib.htmlVideo({ youtube: 'abcdefg', canal: 'C', inicio: 86401 }).includes('data-inicio'));
+assert.ok(lib.htmlVideo({ youtube: 'abcdefg', canal: 'C', inicio: 86400 }).includes('data-inicio="86400"'));
 // Validación de los campos nuevos de vídeo
-for (const [campo, malo] of [['inicio', -1], ['inicio', 1.5], ['inicio', '90'], ['oficial', 'si'], ['sesion', 1], ['inicioFuente', 5], ['nota', 5]]) {
+for (const [campo, malo] of [['inicio', -1], ['inicio', 86401], ['inicio', 1.5], ['inicio', '90'], ['oficial', 'si'], ['sesion', 1], ['inicioFuente', 5], ['nota', 5]]) {
   const dv = clon(ejemplo); dv.certamenes[0].ediciones[0].secciones[0].bandas[0].video[campo] = malo;
   assert.ok(lib.validar(dv).some((m) => m.includes('video') && m.includes(campo)), 'validar debe rechazar ' + campo + '=' + malo);
 }
