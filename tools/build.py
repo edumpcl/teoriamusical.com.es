@@ -316,9 +316,11 @@ def clean_uagb_blocks(content):
     return content
 
 CF7_FORM_HTML = '''
-<form class="tm-contact-form" action="https://formsubmit.co/edumpcl@gmail.com" method="POST">
-  <input type="hidden" name="_subject" value="Contacto desde teoriamusical.com.es">
-  <input type="hidden" name="_captcha" value="false">
+<form class="tm-contact-form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="9501b46b-9e51-4dc8-ba7e-228510facc6c">
+  <input type="hidden" name="subject" value="Contacto desde teoriamusical.com.es">
+  <input type="hidden" name="from_name" value="Web teoriamusical.com.es">
+  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
   <label>Tu nombre (requerido)
     <input type="text" name="name" required>
   </label>
@@ -326,7 +328,7 @@ CF7_FORM_HTML = '''
     <input type="email" name="email" required>
   </label>
   <label>Asunto
-    <input type="text" name="subject">
+    <input type="text" name="asunto">
   </label>
   <label>Tu mensaje
     <textarea name="message" rows="6"></textarea>
