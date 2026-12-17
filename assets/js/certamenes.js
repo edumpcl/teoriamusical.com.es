@@ -12,7 +12,8 @@
     var marco = document.createElement('div');
     marco.className = 'ce-video-marco';
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+    var ini = boton.getAttribute('data-inicio') || '';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1' + (/^[0-9]{1,6}$/.test(ini) ? '&start=' + parseInt(ini, 10) : '');
     f.title = (img && img.getAttribute('alt')) || 'Vídeo de la actuación';
     f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
     f.setAttribute('allowfullscreen', '');

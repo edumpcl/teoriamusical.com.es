@@ -129,6 +129,12 @@ function validar(datos) {
           if (b.video && (!b.video.youtube || !b.video.canal)) {
             err.push(q + (b.video.canal ? 'video sin id de youtube' : 'video sin canal'));
           }
+          if (b.video) {
+            const vd = b.video;
+            if (vd.inicio !== undefined && !(Number.isInteger(vd.inicio) && vd.inicio >= 0)) err.push(q + 'video: inicio debe ser un entero de segundos ≥ 0');
+            for (const k of ['oficial', 'sesion']) if (vd[k] !== undefined && typeof vd[k] !== 'boolean') err.push(q + 'video: ' + k + ' debe ser true o false');
+            for (const k of ['inicioFuente', 'nota']) if (vd[k] !== undefined && typeof vd[k] !== 'string') err.push(q + 'video: ' + k + ' debe ser texto');
+          }
           for (const o of b.obras || []) {
             if (!o.titulo) err.push(q + 'obra sin título');
             if (o.tipo && !TIPOS_OBRA.includes(o.tipo)) err.push(q + 'tipo de obra desconocido «' + o.tipo + '»');
@@ -231,13 +237,33 @@ function listaFuentes(fuentes) {
     '\n</ul>';
 }
 
-// Fachada de vídeo: miniatura + botón; el iframe lo carga el script al pulsar.
-function htmlVideo(v) {
-  if (!v || !v.youtube || !v.canal) return '';
+// Fachada de vídeo: miniatura + botón + pie; el iframe lo carga el script al pulsar.
+const hayVideo = (v) => !!(v && v.youtube && v.canal);
+const mmss = (t) => {
+  const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+  return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
+};
+function pieVideo(v, b) {
+  const canal = escapar(v.canal);
+  let t;
+  if (v.sesion) {
+    t = 'Sesión completa (canal ' + canal + ')';
+    if (Number.isInteger(v.inicio)) {
+      t += '; empieza en ' + mmss(v.inicio) + (v.inicioFuente ? ' · minuto según ' + escapar(v.inicioFuente) : '');
+    } else if (b && b.orden != null) t += '; la banda actúa en ' + escapar(b.orden) + '.º lugar';
+  } else {
+    t = 'Vídeo: canal ' + canal + (v.oficial === false ? ' (canal no oficial)' : '');
+  }
+  if (v.nota) t += ' · ' + escapar(v.nota);
+  return '<small class="ce-video-pie">' + t + '</small>';
+}
+function htmlVideo(v, b) {
+  if (!hayVideo(v)) return '';
   const id = escapar(v.youtube);
-  return '<button class="ce-video" data-yt="' + id + '" type="button" aria-label="Reproducir el vídeo de la actuación">' +
-    '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" width="480" height="360" loading="lazy" alt="Vídeo de la actuación (canal: ' + escapar(v.canal) + ')">' +
-    '<span class="ce-video__play" aria-hidden="true">▶</span></button>';
+  const ini = Number.isInteger(v.inicio) && v.inicio >= 0 ? ' data-inicio="' + v.inicio + '"' : '';
+  return '<button class="ce-video" data-yt="' + id + '"' + ini + ' type="button" aria-label="Reproducir el vídeo de la actuación">' +
+    '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" width="480" height="360" loading="lazy" alt="Vídeo de la actuación' + (b && b.nombre ? ' de ' + escapar(b.nombre) : '') + '">' +
+    '<span class="ce-video__play" aria-hidden="true">▶</span></button>' + pieVideo(v, b);
 }
 
 // Director bajo el nombre de la banda (una columna menos: la tabla cabe en el móvil).
@@ -289,7 +315,7 @@ function htmlParticipantes(c, e, ctx) {
   for (const s of e.secciones || []) {
     const bandas = (s.bandas || []).slice().sort((a, b) => (a.orden || 0) - (b.orden || 0));
     if (!bandas.length) continue;
-    const conVideo = bandas.some((b) => b.video && b.video.youtube);
+    const conVideo = bandas.some((b) => hayVideo(b.video));
     const conOrden = bandas.some((b) => b.orden != null);
     const conDir = bandas.some((b) => b.director);
     const conLoc = bandas.some((b) => b.localidad);
@@ -309,7 +335,7 @@ function htmlParticipantes(c, e, ctx) {
       '<thead><tr>' + (conOrden ? '<th>Orden</th>' : '') + '<th>Banda</th>' + (conLoc ? '<th>Localidad</th>' : '') + (conLibre ? '<th>Obra libre</th>' : '') + (conOtras ? '<th>Otras obras</th>' : '') + '</tr></thead>\n<tbody>\n';
     for (const b of bandas) {
       h += '<tr>' + (conOrden ? '<td>' + (b.orden != null ? escapar(b.orden) : '') + '</td>' : '') +
-        '<th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) + (conDir ? htmlDirector(b) : '') + (conVideo ? htmlVideo(b.video) : '') + '</th>' +
+        '<th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) + (conDir ? htmlDirector(b) : '') + (conVideo ? htmlVideo(b.video, b) : '') + '</th>' +
         (conLoc ? '<td>' + (b.localidad ? escapar(b.localidad) : NO_PUB) + '</td>' : '') +
         (conLibre ? '<td>' + (libres(b).length ? libres(b).map(obraTxt).join('; ') : NO_PUB) + '</td>' : '') +
         (conOtras ? '<td>' + (otras(b).length ? otras(b).map((o) => obraTxt(o) + ' (' + TIPO_TXT[o.tipo] + ')').join('; ') : '') + '</td>' : '') + '</tr>\n';
@@ -328,7 +354,7 @@ function htmlResultados(c, e, ctx) {
     const bandas = ordenResultados(s.bandas || []);
     if (!bandas.length) continue;
     const conPuntos = bandas.some((b) => typeof b.puntos === 'number');
-    const conVideo = bandas.some((b) => b.video && b.video.youtube);
+    const conVideo = bandas.some((b) => hayVideo(b.video));
     const conDir = bandas.some((b) => b.director);
     const falta = [];
     if (!conDir) falta.push('el director');
@@ -339,7 +365,7 @@ function htmlResultados(c, e, ctx) {
       '<thead><tr><th>Banda</th><th>Premio</th>' + (conPuntos ? '<th>Puntos</th>' : '') + '</tr></thead>\n<tbody>\n';
     for (const b of bandas) {
       h += '<tr><th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) +
-        (b.localidad ? ' <span class="ce-loc">(' + escapar(b.localidad) + ')</span>' : '') + (conDir ? htmlDirector(b) : '') + (conVideo ? htmlVideo(b.video) : '') + '</th>' +
+        (b.localidad ? ' <span class="ce-loc">(' + escapar(b.localidad) + ')</span>' : '') + (conDir ? htmlDirector(b) : '') + (conVideo ? htmlVideo(b.video, b) : '') + '</th>' +
         '<td>' + (b.premio ? escapar(b.premio) : NO_PUB) +
         (b.extras && b.extras.length ? '<br><small>' + b.extras.map(escapar).join('; ') + '</small>' : '') + '</td>' +
         (conPuntos ? '<td>' + (typeof b.puntos === 'number' ? escapar(b.puntos) : '') + '</td>' : '') + '</tr>\n';

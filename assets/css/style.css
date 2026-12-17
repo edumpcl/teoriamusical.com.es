@@ -1385,6 +1385,7 @@ figcaption, .wp-element-caption {
 .ce-video img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ce-video__play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 3rem; height: 3rem; line-height: 3rem; border-radius: 50%; background: rgba(20, 17, 13, .85); color: #fff; font-size: 1.1rem; text-align: center; padding-left: .15rem; box-sizing: border-box; }
 .ce-video:hover .ce-video__play { background: var(--brand-dark); }
+.ce-video-pie { display: block; margin-top: .25rem; font-size: .85rem; line-height: 1.35; color: var(--text-muted, #4a4a4a); max-width: 480px; }
 .ce-video:focus-visible { outline: 3px solid var(--brand-dark); outline-offset: 2px; }
 .ce-tabla .ce-video { width: min(100%, 12rem); }
 .ce-video-marco { aspect-ratio: 16 / 9; width: min(100%, 480px); background: var(--bg-dark); border-radius: var(--radius-sm); overflow: hidden; }

@@ -34,18 +34,21 @@
               {
                 "nombre": "Banda Ficticia de Prueba", "localidad": "Ficticia", "director": "Director Dos", "orden": 2,
                 "obras": [{ "titulo": "Obra libre dos", "compositor": "Compositor Dos", "tipo": "libre" }],
-                "puntos": 97, "premio": "Primer premio"
+                "puntos": 97, "premio": "Primer premio",
+                "video": { "youtube": "SesionAB1_x", "canal": "Canal de sesiones", "sesion": true, "inicio": 1030, "inicioFuente": "la descripción del vídeo" }
               },
               {
                 "nombre": "Sociedad Musical Inventada", "localidad": "Inventada", "orden": 3,
-                "puntos": 90, "premio": "Segundo premio"
+                "puntos": 90, "premio": "Segundo premio",
+                "video": { "youtube": "SesionAB1_x", "canal": "Canal de sesiones", "sesion": true, "nota": "sin minutaje confirmado" }
               }
             ]
           },
           {
             "nombre": "Sección segunda",
             "bandas": [
-              { "nombre": "Banda Sin Puntos A", "localidad": "Lugar A", "orden": 2, "premio": "Tercer premio" },
+              { "nombre": "Banda Sin Puntos A", "localidad": "Lugar A", "orden": 2, "premio": "Tercer premio",
+                "video": { "youtube": "NoOficial_01", "canal": "Canal aficionado", "oficial": false } },
               { "nombre": "Banda Sin Puntos B", "localidad": "Lugar B", "orden": 1, "premio": "Segundo premio" }
             ]
           }

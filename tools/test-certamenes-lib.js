@@ -158,10 +158,35 @@ assert.ok(!hc.includes('ce-video'));
 const v = lib.htmlVideo({ youtube: 'dQw4w9WgXcQ', canal: 'Canal de prueba' });
 assert.ok(v.includes('<button class="ce-video" data-yt="dQw4w9WgXcQ"'));
 assert.ok(v.includes('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg') && v.includes('width="480" height="360" loading="lazy"'));
-assert.ok(v.includes('canal: Canal de prueba'));
+assert.ok(v.includes('<small class="ce-video-pie">Vídeo: canal Canal de prueba</small>'));
+assert.ok(!v.includes('data-inicio'));
+assert.ok(lib.htmlVideo({ youtube: 'dQw4w9WgXcQ', canal: 'X' }, { nombre: 'Banda <b>' }).includes('alt="Vídeo de la actuación de Banda &lt;b&gt;"'));
+const pie = (vv, b) => lib.htmlVideo(vv, b).match(/<small class="ce-video-pie">(.*?)<\/small>/)[1];
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', oficial: false }), 'Vídeo: canal C (canal no oficial)');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', oficial: true }), 'Vídeo: canal C');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true, inicio: 1030 }), 'Sesión completa (canal C); empieza en 17:10');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true, inicio: 3725, inicioFuente: 'el acta' }), 'Sesión completa (canal C); empieza en 1:02:05 · minuto según el acta');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true, inicio: 0 }), 'Sesión completa (canal C); empieza en 0:00');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true }, { orden: 3 }), 'Sesión completa (canal C); la banda actúa en 3.º lugar');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', sesion: true }, {}), 'Sesión completa (canal C)');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', nota: 'A & B <i>' }), 'Vídeo: canal C · A &amp; B &lt;i&gt;');
+assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C<' }), 'Vídeo: canal C&lt;');
+assert.ok(lib.htmlVideo({ youtube: 'abcdefg', canal: 'C', inicio: 90 }).includes('data-inicio="90"'));
+// la página pinta los cuatro tipos del ejemplo
+assert.ok(hr.includes('Sesión completa (canal Canal de sesiones); empieza en 17:10 · minuto según la descripción del vídeo'));
+assert.ok(hr.includes('la banda actúa en 3.º lugar') || hp.includes('la banda actúa en 3.º lugar'));
+assert.ok(hr.includes('(canal no oficial)') || hp.includes('(canal no oficial)'));
+assert.ok(hp.includes('data-inicio="1030"'));
 assert.strictEqual(lib.htmlVideo(undefined), '');
 const sinVideo = clon(e2025); sinVideo.secciones.forEach((s) => s.bandas.forEach((b) => delete b.video));
 assert.ok(!lib.htmlParticipantes(c, sinVideo, ctx).includes('ce-video'));
+
+// Validación de los campos nuevos de vídeo
+for (const [campo, malo] of [['inicio', -1], ['inicio', 1.5], ['inicio', '90'], ['oficial', 'si'], ['sesion', 1], ['inicioFuente', 5], ['nota', 5]]) {
+  const dv = clon(ejemplo); dv.certamenes[0].ediciones[0].secciones[0].bandas[0].video[campo] = malo;
+  assert.ok(lib.validar(dv).some((m) => m.includes('video') && m.includes(campo)), 'validar debe rechazar ' + campo + '=' + malo);
+}
+{ const dv = clon(ejemplo); Object.assign(dv.certamenes[0].ediciones[0].secciones[0].bandas[0].video, { inicio: 0, oficial: false, sesion: true, inicioFuente: 'x', nota: 'y' }); assert.deepStrictEqual(lib.validar(dv), []); }
 
 // JSON-LD
 const ld = lib.jsonLdEdicion(c, e2025);

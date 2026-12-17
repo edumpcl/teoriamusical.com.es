@@ -160,6 +160,19 @@ async function main() {
       await d.page.evaluate(() => { const b = document.createElement('button'); b.className = 'ce-video'; b.id = 'malo'; b.setAttribute('data-yt', '"><x'); document.body.appendChild(b); });
       await d.page.click('#malo');
       ok((await d.page.locator('iframe').count()) === 1, 'un ID no válido no debe crear iframe');
+      // Pies de vídeo visibles y sesión con inicio: el iframe lleva start=
+      const pies = await d.page.locator('.ce-video-pie').allInnerTexts();
+      ok(pies.length >= 1 && pies.every((t) => t.trim().length > 0), 'los pies de vídeo deben ser visibles y no vacíos');
+      const conIni = d.page.locator('.ce-video[data-inicio]');
+      if (await conIni.count()) {
+        const seg = await conIni.first().getAttribute('data-inicio');
+        ok(pies.some((t) => /Sesión completa .*empieza en/.test(t)), 'falta el pie de sesión con inicio: ' + pies.join(' | '));
+        await conIni.first().scrollIntoViewIfNeeded();
+        await conIni.first().click();
+        await d.page.waitForFunction(() => document.querySelectorAll('iframe').length === 2);
+        const src2 = await d.page.locator('iframe').nth(1).getAttribute('src');
+        ok(new RegExp('[?&]start=' + seg + '(&|$)').test(src2), 'src con start=' + seg + ': ' + src2);
+      } else console.log('  (nota) ningún vídeo con inicio en la página: se omite la comprobación de start=');
     }
 
     // 4. Filtro de obras en la página del certamen.
