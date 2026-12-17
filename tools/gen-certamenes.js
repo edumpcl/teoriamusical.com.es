@@ -6,7 +6,7 @@
  *  - Certamen:       /blog/certamenes/<slug>/
  *  - Edición:        /blog/certamenes/<slug>/<año>/
  *  - Participantes:  /blog/certamenes/<slug>/<año>/bandas-participantes/   (si hay bandas)
- *  - Resultados:     /blog/certamenes/<slug>/<año>/resultados/             (solo si la edición tiene acta)
+ *  - Resultados:     /blog/certamenes/<slug>/<año>/resultados/             (solo si la edición tiene resultados: acta o fuentes de resultados)
  *
  * Crea las páginas que faltan con el scaffold de nueva-pagina.js, reescribe lo que hay entre
  * <!-- CE:START --> y <!-- CE:END --> y actualiza dateModified desde «comprobado».
@@ -51,7 +51,7 @@ function paginas(datos, ctx) {
     out.push({
       url: BASE,
       title: 'Certámenes de bandas de música: participantes, resultados y obras',
-      desc: 'Certámenes de bandas de música: bandas participantes por orden de actuación, resultados con premios y puntuaciones cuando hay acta oficial, y obras tocadas, con la fuente de cada dato.',
+      desc: 'Certámenes de bandas de música: bandas participantes por orden de actuación, resultados con premios cuando están publicados y obras tocadas, con la fuente de cada dato; las no oficiales se indican.',
       h1: 'Certámenes de bandas de música: participantes, resultados y obras',
       breadcrumb: [blog],
       related: [{ text: 'Agenda de conciertos de bandas y orquestas en España', url: '/agenda-conciertos-bandas-orquestas/' }],
@@ -64,7 +64,7 @@ function paginas(datos, ctx) {
     out.push({
       url: lib.urlCertamen(c),
       title: `${c.nombre}: ediciones, ganadores y obras`,
-      desc: `${c.nombre}: ediciones, bandas participantes, resultados cuando hay acta oficial y obras tocadas, con la fuente de cada dato.`,
+      desc: `${c.nombre}: ediciones, bandas participantes, resultados cuando están publicados y obras tocadas, con la fuente de cada dato.`,
       h1: `${c.nombre}: ediciones, ganadores y obras`,
       breadcrumb: bcC,
       related: [{ text: 'Certámenes de bandas de música', url: BASE }, AGENDA],
@@ -79,7 +79,7 @@ function paginas(datos, ctx) {
       out.push({
         url: lib.urlEdicion(c, e),
         title: `${c.nombre} ${e.anyo}`,
-        desc: `${c.nombre} ${e.anyo}: fechas, sede, jurado, bandas participantes y resultados cuando hay acta oficial, con las fuentes.`,
+        desc: `${c.nombre} ${e.anyo}: fechas, sede, jurado, bandas participantes y resultados cuando están publicados, con las fuentes de cada dato.`,
         h1: `${c.nombre} ${e.anyo}`,
         breadcrumb: bcCert,
         related: rel,
@@ -89,7 +89,7 @@ function paginas(datos, ctx) {
         out.push({
           url: lib.urlParticipantes(c, e),
           title: `Bandas participantes en el ${c.nombre} ${e.anyo}`,
-          desc: `Bandas participantes en el ${c.nombre} ${e.anyo} por secciones y en orden de actuación, con localidad y obras, según las fuentes oficiales.`,
+          desc: `Bandas participantes en el ${c.nombre} ${e.anyo} por secciones y en orden de actuación, con localidad y obras, ${lib.participantesNoOficiales(e) ? 'con sus fuentes enlazadas (alguna no oficial)' : 'según las fuentes oficiales'}.`,
           h1: `Bandas participantes en el ${c.nombre} ${e.anyo}`,
           breadcrumb: bcEd,
           related: rel,
@@ -97,11 +97,12 @@ function paginas(datos, ctx) {
         });
       }
       if (lib.tieneResultados(e)) {
+        const tit = lib.hayPuntos(e) ? 'premios y puntuaciones' : 'premios';
         out.push({
           url: lib.urlResultados(c, e),
-          title: `Resultados del ${c.nombre} ${e.anyo}: premios y puntuaciones`,
-          desc: `Resultados del ${c.nombre} ${e.anyo}: premios y puntuaciones de cada banda por sección, según el acta oficial.`,
-          h1: `Resultados del ${c.nombre} ${e.anyo}: premios y puntuaciones`,
+          title: `Resultados del ${c.nombre} ${e.anyo}: ${tit}`,
+          desc: `Resultados del ${c.nombre} ${e.anyo}: ${tit} de cada banda por sección, ${lib.resultadosNoOficiales(e) ? 'con sus fuentes enlazadas (alguna no oficial)' : 'según las fuentes oficiales'}.`,
+          h1: `Resultados del ${c.nombre} ${e.anyo}: ${tit}`,
           breadcrumb: bcEd,
           related: rel,
           bloque: lib.htmlResultados(c, e, ctx),
@@ -140,6 +141,45 @@ function scaffold(p, comprobado) {
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+}
+
+// Reescribe la cabecera (title, descripciones, H1, migas, JSON-LD de Article y BreadcrumbList y «Páginas
+// relacionadas») de una página que ya existe, desde la misma configuración que usa scaffold.
+// Todas las sustituciones están acotadas a su etiqueta; lo que no se encuentra se deja como está.
+function escribirCabecera(file, p) {
+  let page = fs.readFileSync(file, 'utf8');
+  const canonical = SITE + p.url;
+  const items = [{ name: 'Inicio', url: '/' }, ...p.breadcrumb.map((b) => ({ name: esc(b.name), url: b.url })), { name: esc(p.h1) }];
+  const SEP = '<span class="tm-crumb-sep">›</span>';
+  const migas = items.map((it, i) => (i === items.length - 1 ? `<span aria-current="page">${it.name}</span>` : `<a href="${it.url}">${it.name}</a>`)).join(SEP);
+  const t = esc(p.title), d = esc(p.desc), h1 = esc(p.h1);
+  const unico = (re, fn) => { page = page.replace(re, fn); };
+  unico(/<title>[^<]*<\/title>/, () => `<title>${t}</title>`);
+  unico(/(<meta name="description" content=")[^"]*(")/, (_, a, b) => a + d + b);
+  unico(/(<meta property="og:title" content=")[^"]*(")/, (_, a, b) => a + t + b);
+  unico(/(<meta property="og:description" content=")[^"]*(")/, (_, a, b) => a + d + b);
+  unico(/(<meta name="twitter:title" content=")[^"]*(")/, (_, a, b) => a + t + b);
+  unico(/(<meta name="twitter:description" content=")[^"]*(")/, (_, a, b) => a + d + b);
+  unico(/(<header class="tm-page-header"><div class="tm-container"><h1>)[^<]*(<\/h1>)/, (_, a, b) => a + h1 + b);
+  unico(/(<nav class="tm-breadcrumb"[^>]*>\s*<div class="tm-container">\s*)[\s\S]*?(\s*<\/div>\s*<\/nav>)/, (_, a, b) => a + migas + b);
+  // JSON-LD: Article (headline, description) y BreadcrumbList
+  unico(/(<script type="application\/ld\+json">\s*)(\{"@context":"https:\/\/schema\.org","@type":"Article"[\s\S]*?\})(\s*<\/script>)/, (_, a, js, b) => {
+    const o = JSON.parse(js);
+    o.headline = p.h1; o.description = p.desc;
+    return a + JSON.stringify(o) + b;
+  });
+  unico(/(<script type="application\/ld\+json">\s*)(\{"@context":"https:\/\/schema\.org","@type":"BreadcrumbList"[\s\S]*?\]\})(\s*<\/script>)/, (_, a, js, b) => {
+    const o = JSON.parse(js);
+    o.itemListElement = [{ name: 'Inicio', url: SITE + '/' }, ...p.breadcrumb.map((x) => ({ name: x.name, url: SITE + x.url })), { name: p.h1, url: canonical }]
+      .map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url }));
+    return a + JSON.stringify(o) + b;
+  });
+  // Páginas relacionadas
+  const lis = p.related.map((r) => `    <li><a href="${r.url}">${esc(r.text)}</a></li>`).join('\n');
+  const aside = `<aside class="tm-related">\n  <h2>Páginas relacionadas</h2>\n  <ul>\n${lis}\n  </ul>\n</aside>`;
+  if (/<aside class="tm-related">[\s\S]*?<\/aside>/.test(page)) page = page.replace(/<aside class="tm-related">[\s\S]*?<\/aside>/, () => aside);
+  else page = page.replace(/(<\/article>\s*)/, (m) => m + aside + '\n');
+  fs.writeFileSync(file, page);
 }
 
 function escribirBloque(file, bloque, comprobado) {
@@ -201,6 +241,7 @@ function main(argv) {
   let creadas = 0;
   for (const p of pags) {
     if (!fs.existsSync(fileDe(p.url))) { scaffold(p, datos.comprobado); creadas++; }
+    escribirCabecera(fileDe(p.url), p);
     escribirBloque(fileDe(p.url), p.bloque, datos.comprobado);
   }
 
@@ -224,7 +265,8 @@ function main(argv) {
       if (r.error || r.status !== 0) console.error('insert_ads falló en', p.url, r.error ? r.error.message : (r.stderr || r.stdout));
     }
     const r = spawnSync('node', [path.join(__dirname, 'build-search-index.js')], { encoding: 'utf8' });
-    if (r.status !== 0) console.error('build-search-index falló:', r.stderr || r.stdout);
+    if (r.error || r.status !== 0) console.error('build-search-index falló:', r.error ? r.error.message : (r.stderr || r.stdout));
+    console.log('Recuerda: ejecuta node tools/gen-conciertos.js para actualizar las fichas de las bandas');
   }
   console.log(`OK${prueba ? ' (modo prueba)' : ''}: ${pags.length} páginas; nuevas: ${creadas}`);
 }

@@ -71,6 +71,64 @@ try {
   assert.strictEqual(git(), g1);
   assert.deepStrictEqual(instantanea(), s1, 'una segunda ejecución no cambia nada');
 
+  // Paso 2b: cambiar nombre/corto → las cabeceras de las páginas existentes se reescriben; segunda ejecución sin cambios
+  {
+    const viejo = datos.certamenes[0].nombre, viejoCorto = datos.certamenes[0].corto;
+    datos.certamenes[0].nombre = 'Certamen Renombrado «Villa Nueva»';
+    datos.certamenes[0].corto = 'Renombrado';
+    guardar();
+    r = correr();
+    assert.strictEqual(r.status, 0, r.stderr + r.stdout);
+    for (const p of siete.slice(1)) {
+      const t = fs.readFileSync(pag(...p), 'utf8');
+      assert.ok(!t.includes(viejo) && !t.includes('>' + viejoCorto + '<') && !t.includes('"' + viejoCorto + '"'), 'sin nombre viejo en ' + p.join('/'));
+      assert.ok(/<title>[^<]*Certamen Renombrado «Villa Nueva»/.test(t), 'title nuevo en ' + p.join('/'));
+      assert.ok(/<h1>[^<]*Certamen Renombrado «Villa Nueva»/.test(t), 'h1 nuevo');
+      assert.ok(t.includes('meta property="og:title" content="') && /og:title" content="[^"]*Certamen Renombrado/.test(t), 'og:title nuevo');
+      assert.ok(/twitter:description" content="[^"]*Certamen Renombrado/.test(t), 'twitter nuevo');
+    }
+    const t25 = fs.readFileSync(pag('prueba', '2025'), 'utf8');
+    assert.ok(t25.includes('>Renombrado</a>') && t25.includes('"name":"Renombrado"'), 'migas HTML y JSON-LD con el nombre corto nuevo');
+    assert.ok(/"headline":"Certamen Renombrado/.test(t25) && /"@type":"Article"[^]*"description":"Certamen Renombrado/.test(t25), 'Article actualizado');
+    assert.ok(t25.includes('Certamen Renombrado «Villa Nueva»: todas las ediciones</a>'), 'relacionadas actualizadas');
+    assert.ok(t25.includes('/agenda-conciertos-bandas-orquestas/'), 'relacionadas con la agenda');
+    assert.ok(t25.includes('"@type":"MusicEvent"') && t25.includes('<!-- CE:END -->'), 'bloque CE intacto');
+    const s2 = instantanea();
+    r = correr();
+    assert.strictEqual(r.status, 0, r.stderr + r.stdout);
+    assert.deepStrictEqual(instantanea(), s2, 'segunda ejecución tras el cambio: sin cambios');
+    datos.certamenes[0].nombre = viejo; datos.certamenes[0].corto = viejoCorto;
+    guardar();
+    r = correr();
+    assert.strictEqual(r.status, 0, r.stderr + r.stdout);
+    assert.deepStrictEqual(instantanea(), s1, 'al volver al nombre original, páginas idénticas a las primeras');
+  }
+
+  // Paso 2c: fuentes no oficiales en las descripciones; título sin «puntuaciones» si no hay puntos
+  {
+    const ed0 = datos.certamenes[0].ediciones[0];
+    const guarda = JSON.stringify(ed0);
+    let t = fs.readFileSync(pag('prueba', '2025', 'resultados'), 'utf8');
+    assert.ok(/<meta name="description" content="[^"]*según las fuentes oficiales/.test(t), 'resultados oficiales: «según las fuentes oficiales»');
+    assert.ok(/<title>[^<]*premios y puntuaciones/.test(t), 'con puntos: premios y puntuaciones');
+    ed0.fuentesResultados = [['Radiobanda (fuente no oficial)', 'https://example.org/r']];
+    ed0.fuentes.push(['Prensa (fuente no oficial)', 'https://example.org/p']);
+    guardar();
+    r = correr();
+    assert.strictEqual(r.status, 0, r.stderr + r.stdout);
+    t = fs.readFileSync(pag('prueba', '2025', 'resultados'), 'utf8');
+    assert.ok(/<meta name="description" content="[^"]*con sus fuentes enlazadas \(alguna no oficial\)/.test(t) && !/content="[^"]*según el acta oficial/.test(t), 'resultados no oficiales');
+    assert.ok(/og:description" content="[^"]*alguna no oficial/.test(t) && /"description":"[^"]*alguna no oficial/.test(t), 'og y Article también');
+    const tp = fs.readFileSync(pag('prueba', '2025', 'bandas-participantes'), 'utf8');
+    assert.ok(/<meta name="description" content="[^"]*alguna no oficial/.test(tp) && !tp.includes('según las fuentes oficiales'), 'participantes no oficiales');
+    for (const q of [pag(), pag('prueba'), pag('prueba', '2025')]) assert.ok(!fs.readFileSync(q, 'utf8').includes('acta oficial'), 'sin «acta oficial» en ' + q);
+    datos.certamenes[0].ediciones[0] = JSON.parse(guarda);
+    guardar();
+    r = correr();
+    assert.strictEqual(r.status, 0, r.stderr + r.stdout);
+    assert.deepStrictEqual(instantanea(), s1, 'vuelta a lo oficial: páginas idénticas');
+  }
+
   // Paso 3: quitar 2026 → la página sigue y se avisa
   const ed2026 = datos.certamenes[0].ediciones.pop();
   guardar();
@@ -81,6 +139,7 @@ try {
 
   // Paso 4: 2026 con acta → aparece resultados, enlazada y en el sitemap
   ed2026.acta = 'https://example.org/acta-2026.pdf';
+  ed2026.fuentes.push(['Acta 2026 (ficticia)', ed2026.acta]);
   datos.certamenes[0].ediciones.push(ed2026);
   guardar();
   r = correr();
@@ -89,6 +148,7 @@ try {
   assert.ok(fs.readFileSync(pag('prueba', '2026'), 'utf8').includes('/blog/certamenes/prueba/2026/resultados/'));
   assert.ok(fs.readFileSync(pag('prueba'), 'utf8').includes('/blog/certamenes/prueba/2026/'));
   assert.ok(r.stdout.includes('sitemap: /blog/certamenes/prueba/2026/resultados/'));
+  assert.ok(/<title>Resultados del [^<]*2026: premios<\/title>/.test(fs.readFileSync(pag('prueba', '2026', 'resultados'), 'utf8')), 'sin puntos: «premios» a secas');
 
   // Validación: errores → exit 1 y nada escrito
   const roto = JSON.parse(JSON.stringify(datos));

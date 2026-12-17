@@ -31,7 +31,28 @@ function urlResultados(c, e) { return urlEdicion(c, e) + 'resultados/'; }
 function tieneParticipantes(e) {
   return (e.secciones || []).some((s) => (s.bandas || []).length > 0);
 }
-function tieneResultados(e) { return !!e.acta; }
+// Hay resultados si existe el acta o alguna fuente de resultados.
+function tieneResultados(e) { return !!e.acta || (e.fuentesResultados || []).length > 0; }
+function hayPuntos(e) {
+  return (e.secciones || []).some((s) => (s.bandas || []).some((b) => typeof b.puntos === 'number'));
+}
+
+/* ───────────── Fuentes no oficiales ───────────── */
+
+const ETIQUETA_NO_OFICIAL = '(fuente no oficial)';
+const noOficial = (f) => Array.isArray(f) && typeof f[0] === 'string' && f[0].includes(ETIQUETA_NO_OFICIAL);
+// Medios y webs que no son del organizador: su texto debe llevar «(fuente no oficial)».
+const RE_NO_OFICIAL = /radiobanda|todalamusica|elperiodic|eldebate|levante-emv|lasprovincias|informacion\.es|elmundo|elespanol/i;
+
+// Fuentes de los resultados: fuentesResultados, o la entrada de «fuentes» con la URL del acta.
+function fuentesResultadosDe(e) {
+  if ((e.fuentesResultados || []).length) return e.fuentesResultados;
+  const f = e.acta ? (e.fuentes || []).find((x) => x[1] === e.acta) : null;
+  return f ? [f] : [];
+}
+function resultadosNoOficiales(e) { return fuentesResultadosDe(e).some(noOficial); }
+// La fuente de los participantes son las fuentes de la edición.
+function participantesNoOficiales(e) { return (e.fuentes || []).some(noOficial); }
 
 /* ───────────── Orden ───────────── */
 
@@ -72,6 +93,7 @@ function validar(datos) {
     slugs.add(c.slug);
     for (const campo of ['web', 'youtube']) if (c[campo] && !esUrl(c[campo])) err.push(sl + ': ' + campo + ' no es una URL http(s)');
     if (c.organizadores !== undefined && (!Array.isArray(c.organizadores) || !c.organizadores.every((n) => typeof n === 'string' && n))) err.push(sl + ': organizadores no es una lista de nombres');
+    for (const f of c.fuentes || []) if (esFuente(f) && (RE_NO_OFICIAL.test(f[0]) || RE_NO_OFICIAL.test(f[1])) && !noOficial(f)) err.push(sl + ': la fuente «' + f[0] + '» es no oficial: el texto debe llevar «' + ETIQUETA_NO_OFICIAL + '»');
     for (const campo of ['nombre', 'corto']) if (!c[campo]) err.push(sl + ': falta ' + campo);
     if (!Array.isArray(c.fuentes) || !c.fuentes.length || !c.fuentes.every(esFuente)) err.push(sl + ': faltan fuentes del certamen');
 
@@ -85,17 +107,25 @@ function validar(datos) {
 
       if (e.fuentesResultados !== undefined && (!Array.isArray(e.fuentesResultados) || !e.fuentesResultados.every(esFuente))) err.push(p + 'fuentesResultados no es una lista de [texto, URL http(s)]');
       if (e.notas !== undefined && typeof e.notas !== 'string') err.push(p + 'notas no es un texto');
+      const listaTextos = (v) => Array.isArray(v) && v.every((t) => typeof t === 'string' && t);
+      if (e.jurado !== undefined && !listaTextos(e.jurado)) err.push(p + 'jurado no es una lista de textos');
+      if (e.fechas !== undefined && (!listaTextos(e.fechas) || !e.fechas.every((f) => /^\d{4}-\d{2}-\d{2}$/.test(f)))) err.push(p + 'fechas no es una lista de fechas AAAA-MM-DD');
+      if (e.acta && Array.isArray(e.fuentes) && e.fuentes.length && !(e.fuentesResultados || []).length && !e.fuentes.some((f) => f[1] === e.acta)) err.push(p + 'acta sin su entrada en fuentes (o fuentesResultados)');
+      for (const f of [...(e.fuentes || []), ...(e.fuentesResultados || [])]) {
+        if (esFuente(f) && (RE_NO_OFICIAL.test(f[0]) || RE_NO_OFICIAL.test(f[1])) && !noOficial(f)) err.push(p + 'la fuente «' + f[0] + '» es no oficial: el texto debe llevar «' + ETIQUETA_NO_OFICIAL + '»');
+      }
       for (const campo of ['acta', 'bases']) if (e[campo] && !esUrl(e[campo])) err.push(p + campo + ' no es una URL http(s)');
       for (const s of e.secciones || []) {
         for (const b of s.bandas || []) {
           const q = p + (s.nombre || 'sección') + ' / ' + (b.nombre || 'banda sin nombre') + ': ';
           if (!b.nombre) err.push(q + 'banda sin nombre');
           if (b.premio !== undefined) {
-            if (!e.acta) err.push(q + 'premio sin acta');
+            if (!tieneResultados(e)) err.push(q + 'premio sin acta');
             if (!RANGO_PREMIO.includes(b.premio)) err.push(q + 'premio desconocido «' + b.premio + '»');
           }
           if (b.puntos !== undefined && (typeof b.puntos !== 'number' || !Number.isFinite(b.puntos))) err.push(q + 'puntos no es un número');
-          if (b.puntos !== undefined && !e.acta) err.push(q + 'puntos sin acta');
+          if (b.puntos !== undefined && !tieneResultados(e)) err.push(q + 'puntos sin acta');
+          if (b.extras !== undefined && !listaTextos(b.extras)) err.push(q + 'extras no es una lista de textos');
           if (b.video && (!b.video.youtube || !b.video.canal)) {
             err.push(q + (b.video.canal ? 'video sin id de youtube' : 'video sin canal'));
           }
@@ -175,6 +205,7 @@ function participacionesDe(slugEntidad, datos, mapaAlias) {
           res.push({
             anyo: e.anyo, certamen: c.corto || c.nombre, seccion: s.nombre,
             premio: tieneResultados(e) ? (b.premio || null) : null,
+            noOficial: tieneResultados(e) && resultadosNoOficiales(e),
             url: tieneResultados(e) ? urlResultados(c, e) : urlParticipantes(c, e)
           });
         }
@@ -189,7 +220,7 @@ function htmlEnCertamenes(participaciones) {
   if (!participaciones || !participaciones.length) return '';
   const items = participaciones.map((p) =>
     '<li><a href="' + escapar(p.url) + '">' + escapar(p.certamen) + ' ' + escapar(p.anyo) + '</a> · ' + escapar(p.seccion) +
-    (p.premio ? ' · ' + escapar(p.premio) : '') + '</li>').join('\n');
+    (p.premio ? ' · ' + escapar(p.premio) + (p.noOficial ? ' (fuente no oficial)' : '') : '') + '</li>').join('\n');
   return '<h2 id="certamenes">En certámenes</h2>\n<ul>\n' + items + '\n</ul>\n\n';
 }
 
@@ -229,20 +260,16 @@ const esOtra = (o) => o.tipo === 'pasodoble' || o.tipo === 'otra';
 
 // Fuente(s) de los resultados: fuentesResultados, o el texto de la entrada de fuentes con la URL del acta.
 function htmlFuenteResultados(e) {
-  let l = e.fuentesResultados;
-  if (!l || !l.length) {
-    if (!e.acta) return '';
-    const f = (e.fuentes || []).find((x) => x[1] === e.acta);
-    l = [[f ? f[0] : 'documento del organizador', e.acta]];
-  }
+  const l = fuentesResultadosDe(e);
+  if (!l.length) return '';
   return '<p>' + (l.length > 1 ? 'Fuentes' : 'Fuente') + ' de los resultados: ' +
     l.map((f) => '<a href="' + escapar(f[1]) + '" rel="noopener">' + escapar(f[0]) + '</a>').join('; ') + '.</p>\n';
 }
 
 // Texto de la celda de «bandas con primer premio» de una sección.
-function textoGanadores(s, mapaAlias, slugsConFicha) {
+function textoGanadores(s, mapaAlias, slugsConFicha, noOf) {
   const gs = ganadores(s);
-  if (gs.length) return gs.map((b) => enlaceBanda(b.nombre, mapaAlias, slugsConFicha)).join(', ');
+  if (gs.length) return gs.map((b) => enlaceBanda(b.nombre, mapaAlias, slugsConFicha)).join(', ') + (noOf ? ' · fuente no oficial' : '');
   const todasConPremio = (s.bandas || []).length > 0 && (s.bandas || []).every((b) => b.premio);
   return todasConPremio ? 'Sin primer premio' : NO_PUB;
 }
@@ -340,7 +367,7 @@ function htmlEdicion(c, e, ctx) {
   if (tieneParticipantes(e)) h += '<li><a href="' + urlParticipantes(c, e) + '">Bandas participantes</a></li>\n';
   else h += '<li>Bandas participantes: pendientes de publicar</li>\n';
   if (tieneResultados(e)) h += '<li><a href="' + urlResultados(c, e) + '">Resultados del certamen</a></li>\n';
-  else h += '<li>Resultados pendientes: se publicarán cuando exista el acta oficial.</li>\n';
+  else h += '<li>Resultados pendientes: se publicarán cuando haya una fuente que los publique.</li>\n';
   h += '</ul>\n';
   if (ant || sig) {
     h += '<nav class="ce-ediciones" aria-label="Otras ediciones">\n';
@@ -380,8 +407,6 @@ function obrasDelCertamen(c) {
 function htmlCertamen(c, ctx) {
   const { mapaAlias, slugsConFicha } = ctxDe(ctx);
   const eds = anyosOrdenados(c).reverse();
-  const secNombres = [];
-  for (const e of eds) for (const s of e.secciones || []) if (!secNombres.includes(s.nombre)) secNombres.push(s.nombre);
   let h = '';
   if (c.descripcion) h += '<p>' + escapar(c.descripcion) + '</p>\n';
   if (c.organiza) h += '<p>Organiza: ' + escapar(c.organiza) + '.</p>\n';
@@ -392,9 +417,10 @@ function htmlCertamen(c, ctx) {
   h += '<thead><tr><th>Año</th><th>Número</th><th>Bandas con primer premio</th></tr></thead>\n<tbody>\n';
   for (const e of eds) {
     let g;
-    if (!e.acta) g = 'Resultados pendientes';
+    if (!tieneResultados(e)) g = 'Resultados pendientes';
     else {
-      g = (e.secciones || []).map((s) => escapar(s.nombre) + ': ' + textoGanadores(s, mapaAlias, slugsConFicha)).join('<br>');
+      const noOf = resultadosNoOficiales(e);
+      g = (e.secciones || []).map((s) => escapar(s.nombre) + ': ' + textoGanadores(s, mapaAlias, slugsConFicha, noOf)).join('<br>');
     }
     h += '<tr><th scope="row"><a href="' + urlEdicion(c, e) + '">' + e.anyo + '</a></th><td>' + (e.numero ? escapar(e.numero) : NO_PUB) + '</td><td>' + g + '</td></tr>\n';
   }
@@ -420,17 +446,17 @@ function htmlCertamen(c, ctx) {
 function htmlPortada(datos, ctx) {
   const { mapaAlias, slugsConFicha } = ctxDe(ctx);
   let h = '<p>Un certamen de bandas es un concurso en el que varias bandas de música tocan ante un jurado, por secciones, según el número de músicos o el nivel de las obras. Lo habitual es que cada banda interprete una obra obligada, común a su sección, y una obra libre; según el certamen hay secciones sin obra obligada o pasodobles adicionales.</p>\n' +
-    '<p>Aquí recogemos los certámenes con sus bandas participantes por orden de actuación y, cuando existe el acta oficial, sus resultados. Solo publicamos lo que podemos comprobar en la fuente y enlazamos siempre a ella.</p>\n';
+    '<p>Aquí recogemos los certámenes con sus bandas participantes por orden de actuación y sus resultados cuando están publicados, con la fuente de cada dato enlazada; las no oficiales se indican. Solo publicamos lo que podemos comprobar en la fuente.</p>\n';
   h += '<div class="ce-tarjetas">\n';
   for (const c of datos.certamenes || []) {
     const eds = anyosOrdenados(c);
-    const conActa = eds.filter((e) => e.acta);
+    const conActa = eds.filter(tieneResultados);
     const ultimaActa = conActa[conActa.length - 1];
     h += '<article class="ce-tarjeta">\n<h2><a href="' + urlCertamen(c) + '">' + escapar(c.nombre) + '</a></h2>\n';
-    if (eds.length) h += '<p>Ediciones: ' + eds.slice().reverse().map((e) => '<a href="' + urlEdicion(c, e) + '">' + e.anyo + '</a>' + (e.acta ? '' : ' (resultados pendientes)')).join(', ') + '.</p>\n';
+    if (eds.length) h += '<p>Ediciones: ' + eds.slice().reverse().map((e) => '<a href="' + urlEdicion(c, e) + '">' + e.anyo + '</a>' + (tieneResultados(e) ? '' : ' (resultados pendientes)')).join(', ') + '.</p>\n';
     if (ultimaActa) {
       h += '<p>Bandas con primer premio en ' + ultimaActa.anyo + ':</p>\n<ul>\n';
-      for (const s of ultimaActa.secciones || []) h += '<li>' + escapar(s.nombre) + ': ' + textoGanadores(s, mapaAlias, slugsConFicha) + '</li>\n';
+      for (const s of ultimaActa.secciones || []) h += '<li>' + escapar(s.nombre) + ': ' + textoGanadores(s, mapaAlias, slugsConFicha, resultadosNoOficiales(ultimaActa)) + '</li>\n';
       h += '</ul>\n';
     }
     h += '</article>\n';
@@ -468,7 +494,7 @@ function jsonLdEdicion(c, e) {
 module.exports = {
   RANGO_PREMIO, validar, ordenResultados,
   urlCertamen, urlEdicion, urlParticipantes, urlResultados,
-  tieneParticipantes, tieneResultados,
+  tieneParticipantes, tieneResultados, hayPuntos, noOficial, resultadosNoOficiales, participantesNoOficiales,
   norm, slugify, escapar, jsonLdScript, enlaceBanda, participacionesDe, htmlEnCertamenes,
   htmlVideo, htmlPortada, htmlCertamen, htmlEdicion, htmlParticipantes, htmlResultados, jsonLdEdicion
 };

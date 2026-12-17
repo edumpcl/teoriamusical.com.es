@@ -52,7 +52,7 @@ Los nombres oficiales exactos y la numeración en romanos se toman de las bases 
 
 | Enfoque | Ventajas | Inconvenientes |
 |---|---|---|
-| **1 · JSON y generador** (elegido) | Un único archivo de datos; con cada cambio se actualizan solas las páginas de edición, de certamen, el índice de obras y las fichas. Es el mismo método que la agenda (`gen-conciertos.js`). Los datos también sirven para los reels. | Hay que escribir el generador. |
+| **1 · JSON y generador** (elegido) | Un único archivo de datos; con cada cambio se regeneran las páginas de edición, de certamen y el índice de obras; las fichas de las bandas se actualizan al ejecutar después `node tools/gen-conciertos.js`. Es el mismo método que la agenda (`gen-conciertos.js`). Los datos también sirven para los reels. | Hay que escribir el generador. |
 | 2 · Páginas a mano con `/nueva-pagina` | Sencillo al principio. | Cada resultado obliga a editar 2 o 3 páginas; el índice de obras no se puede mantener. |
 | 3 · Una sola página que monta las tablas en el navegador | Rápido de hacer. | Google ve poco contenido y no hay una URL por edición, así que se pierden las búsquedas «resultados certamen X 2026». |
 

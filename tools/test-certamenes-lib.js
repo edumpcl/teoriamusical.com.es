@@ -260,7 +260,8 @@ for (const [n, h] of [['participantes', hp], ['resultados', hr]]) {
   assert.ok(!h.includes('acta oficial del certamen'), 'ya no se dice «acta oficial»');
   assert.ok(h.includes('Fuente de los resultados: <a href="https://example.org/acta-2025.pdf" rel="noopener">Acta 2025 (ficticia)</a>'), 'texto de la entrada de fuentes con la misma URL');
   let e2 = clon(ed); e2.fuentes = [['Otra', 'https://example.org/otra']];
-  assert.ok(lib.htmlResultados(cl, e2, ctx).includes('>documento del organizador</a>'), 'sin entrada con esa URL');
+  assert.ok(!lib.htmlResultados(cl, e2, ctx).includes('documento del organizador'), 'ya no hay plan B «documento del organizador»');
+  assert.ok(lib.validar({ comprobado: '2026-01-01', certamenes: [{ ...cl, ediciones: [e2] }] }).some((m) => m.includes('acta sin su entrada en fuentes')), 'acta sin entrada en fuentes ni fuentesResultados: error');
   e2 = clon(ed); e2.fuentesResultados = [['Nota de la Diputación', 'https://example.org/n'], ['Radiobanda (fuente no oficial)', 'https://example.org/r']];
   h = lib.htmlResultados(cl, e2, ctx);
   assert.ok(h.includes('Fuentes de los resultados: <a href="https://example.org/n" rel="noopener">Nota de la Diputación</a>') && h.includes('Radiobanda (fuente no oficial)</a>'));
@@ -327,4 +328,62 @@ for (const [n, h] of [['participantes', hp], ['resultados', hr]]) {
     for (const o of lib.jsonLdEdicion(certamen, certamen.ediciones[0]).organizer) assert.ok(!o.name.includes('(') && !o.name.includes(' con '), certamen.slug + ': organizer con prosa: ' + o.name);
   }
 }
+
+/* ───────────── Ronda final: fuentes no oficiales ───────────── */
+{
+  const cl = clon(ejemplo).certamenes[0];
+  const ed = cl.ediciones.find((x) => x.anyo === 2025);
+  const ctxF = { mapaAlias: {}, slugsConFicha: new Set() };
+  // resultadosNoOficiales / participantesNoOficiales
+  assert.strictEqual(lib.resultadosNoOficiales(ed), false);
+  assert.strictEqual(lib.participantesNoOficiales(ed), false);
+  let e2 = clon(ed); e2.fuentesResultados = [['Radiobanda (fuente no oficial)', 'https://example.org/r']];
+  assert.strictEqual(lib.resultadosNoOficiales(e2), true);
+  e2 = clon(ed); e2.fuentes = [['Acta 2025 (ficticia)', ed.acta], ['Prensa (fuente no oficial)', 'https://example.org/p']];
+  assert.strictEqual(lib.participantesNoOficiales(e2), true);
+  assert.strictEqual(lib.resultadosNoOficiales(e2), false, 'el acta es oficial');
+  // fuentesResultados sin acta cuenta como resultados
+  e2 = clon(ed); e2.acta = null; e2.fuentesResultados = [['Radiobanda (fuente no oficial)', 'https://example.org/r']];
+  assert.strictEqual(lib.tieneResultados(e2), true);
+  assert.deepStrictEqual(lib.validar({ comprobado: '2026-01-01', certamenes: [{ ...cl, ediciones: [e2] }] }), [], 'premio y puntos aceptados con fuentesResultados');
+  e2.fuentesResultados = [];
+  assert.strictEqual(lib.tieneResultados(e2), false);
+  assert.ok(lib.validar({ comprobado: '2026-01-01', certamenes: [{ ...cl, ediciones: [e2] }] }).some((m) => m.includes('premio sin acta')));
+  // validar: dominio no oficial sin etiqueta
+  for (const url of ['https://www.radiobanda.com/x', 'https://www.todalamusica.es/x', 'https://www.elperiodic.com/x', 'https://www.eldebate.com/x', 'https://www.levante-emv.com/x', 'https://www.lasprovincias.es/x', 'https://www.informacion.es/x', 'https://www.elmundo.es/x', 'https://www.elespanol.com/x']) {
+    e2 = clon(ed); e2.fuentes = [['Acta 2025 (ficticia)', ed.acta], ['Nota', url]];
+    assert.ok(lib.validar({ comprobado: '2026-01-01', certamenes: [{ ...cl, ediciones: [e2] }] }).some((m) => m.includes('fuente no oficial')), 'sin etiqueta: ' + url);
+    e2.fuentes[1][0] = 'Nota (fuente no oficial)';
+    assert.deepStrictEqual(lib.validar({ comprobado: '2026-01-01', certamenes: [{ ...cl, ediciones: [e2] }] }), [], 'con etiqueta: ' + url);
+  }
+  e2 = clon(ed); e2.fuentes = [['Radiobanda: acta', ed.acta]];
+  assert.ok(lib.validar({ comprobado: '2026-01-01', certamenes: [{ ...cl, ediciones: [e2] }] }).some((m) => m.includes('fuente no oficial')), 'el texto con radiobanda también');
+  // tabla de ediciones y portada: marca visible
+  e2 = clon(ed); e2.fuentesResultados = [['Radiobanda (fuente no oficial)', 'https://example.org/r']];
+  assert.ok(lib.htmlCertamen({ ...cl, ediciones: [e2] }, ctxF).includes('fuente no oficial</td>') || lib.htmlCertamen({ ...cl, ediciones: [e2] }, ctxF).includes(' · fuente no oficial'), 'tabla de ediciones marca no oficial');
+  assert.ok(lib.htmlPortada({ certamenes: [{ ...cl, ediciones: [e2] }] }, ctxF).includes(' · fuente no oficial'), 'portada marca no oficial');
+  assert.ok(!lib.htmlPortada(ejemplo, ctxF).includes('fuente no oficial'), 'sin no oficiales, sin marca');
+  assert.ok(!lib.htmlPortada(ejemplo, ctxF).includes('el acta como fuente') && lib.htmlPortada(ejemplo, ctxF).includes('las no oficiales se indican'), 'texto neutro en la portada');
+  // fichas de la agenda
+  const dNo = { certamenes: [{ ...cl, ediciones: [e2] }] };
+  const paNo = lib.participacionesDe('unio-musical-d-altea', dNo, {});
+  assert.ok(lib.htmlEnCertamenes(paNo).includes('Primer premio (fuente no oficial)'), 'ficha: premio no oficial');
+  assert.ok(!lib.htmlEnCertamenes(lib.participacionesDe('unio-musical-d-altea', ejemplo, {})).includes('no oficial'));
+}
+
+/* ───────────── Ronda final: tipos de jurado, extras y fechas; título de resultados ───────────── */
+{
+  const cl = clon(ejemplo).certamenes[0];
+  const val = (f) => { const x = clon(cl); f(x.ediciones[0]); return lib.validar({ comprobado: '2026-01-01', certamenes: [x] }); };
+  assert.ok(val((e) => { e.jurado = 'Uno'; }).some((m) => m.includes('jurado')));
+  assert.ok(val((e) => { e.jurado = [1]; }).some((m) => m.includes('jurado')));
+  assert.ok(val((e) => { e.secciones[0].bandas[0].extras = 'x'; }).some((m) => m.includes('extras')));
+  assert.ok(val((e) => { e.secciones[0].bandas[0].extras = [3]; }).some((m) => m.includes('extras')));
+  assert.ok(val((e) => { e.fechas = '2025-07-12'; }).some((m) => m.includes('fechas')));
+  assert.ok(val((e) => { e.fechas = ['12/07/2025']; }).some((m) => m.includes('fechas')));
+  assert.deepStrictEqual(val(() => {}), []);
+  assert.strictEqual(lib.hayPuntos(cl.ediciones[0]), true);
+  assert.strictEqual(lib.hayPuntos(cl.ediciones[1]), false);
+}
+
 console.log('OK');
