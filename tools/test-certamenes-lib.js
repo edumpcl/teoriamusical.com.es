@@ -102,7 +102,7 @@ assert.ok(hp.indexOf('Banda Sin Puntos B') < hp.indexOf('Banda Sin Puntos A'), '
 assert.strictEqual(cuenta(hp, 'Obra obligada de prueba'), 1, 'obligada una sola vez');
 assert.ok(!hp.includes("d'Altea\""), 'sin comilla simple sin escapar');
 assert.ok(hp.includes('class="ce-tabla"'));
-assert.ok(hp.includes('https://example.org/acta-2025.pdf') || hp.includes('https://example.org/bases-2025') || hp.includes('Acta 2025'));
+assert.ok(hp.includes('<a href="https://example.org/acta-2025.pdf" rel="noopener">Acta 2025 (ficticia)</a>'), 'fuente de la edición enlazada');
 assert.ok(hp.includes('data-yt="dQw4w9WgXcQ"'));
 assert.ok(hp.includes('no publicado en la fuente'));
 
@@ -172,5 +172,40 @@ assert.ok(ld2.performer.every((p) => p['@type'] === 'MusicGroup'));
 assert.strictEqual(ld2.startDate, '2025-07-12');
 assert.ok(ld2.location && ld2.organizer && ld2.name);
 
+
+// Correcciones de la revisión
+// fechas con «mayo» y listas largas
+assert.ok(lib.htmlEdicion(c, { ...e2025, fechas: ['2025-05-01', '2025-05-02', '2025-05-03'] }, ctx).includes('1 de mayo de 2025, 2 de mayo de 2025 y 3 de mayo de 2025'));
+assert.ok(he25.includes('12 de julio de 2025 y 13 de julio de 2025'));
+// sin premio en los datos no se imprime «Sin premio»
+const sp = clon(e2025); delete sp.secciones[0].bandas[2].premio;
+const hsp = lib.htmlResultados(c, sp, ctx);
+assert.ok(!hsp.includes('Sin premio') && hsp.includes('no publicado en la fuente'));
+const sp2 = clon(e2025); sp2.secciones[0].bandas[2].premio = 'Sin premio';
+assert.ok(lib.htmlResultados(c, sp2, ctx).includes('Sin premio'));
+// la obligada de sección aparece en #obras con todas las bandas de la sección, una sola vez
+const filaObl = hc.slice(hc.indexOf('<th scope="row"><em>Obra obligada de prueba</em>'));
+const celdaObl = filaObl.slice(0, filaObl.indexOf('</tr>'));
+for (const n of ["Unió Musical d&#39;Altea", 'Banda Ficticia de Prueba', 'Sociedad Musical Inventada']) assert.ok(celdaObl.includes(n), n);
+assert.ok(celdaObl.includes('obra obligada'));
+// si la banda ya la lista, no se duplica
+const dup = clon(c); dup.ediciones[0].secciones[0].bandas[0].obras.unshift({ titulo: 'Obra obligada de prueba', compositor: 'Compositor Ficticio', tipo: 'obligada' });
+assert.strictEqual(cuenta(lib.htmlCertamen(dup, ctx).split('id="obras"')[1], 'Altea'), cuenta(hc.split('id="obras"')[1], 'Altea'));
+// vídeo sin canal no se pinta
+assert.strictEqual(lib.htmlVideo({ youtube: 'abc' }), '');
+// JSON-LD sin undefined ni marcadores
+const ldv = lib.jsonLdEdicion(c, { anyo: 2030, secciones: [] });
+assert.ok(!('location' in ldv) && !('startDate' in ldv) && !('endDate' in ldv));
+assert.ok(!JSON.stringify(ldv).includes('no publicado'));
+assert.strictEqual(ld2.endDate, '2025-07-13');
+// validar: URLs y puntos
+let dv = clon(ejemplo); dv.certamenes[0].ediciones[0].acta = 'javascript:alert(1)';
+assert.ok(lib.validar(dv).some((m) => m.includes('acta no es una URL')));
+dv = clon(ejemplo); dv.certamenes[0].ediciones[0].bases = 'ftp://x';
+assert.ok(lib.validar(dv).some((m) => m.includes('bases no es una URL')));
+dv = clon(ejemplo); dv.certamenes[0].ediciones[0].fuentes = [['x', 'javascript:alert(1)']];
+assert.ok(lib.validar(dv).some((m) => m.includes('faltan fuentes')));
+dv = clon(ejemplo); dv.certamenes[0].ediciones[0].secciones[0].bandas[0].puntos = '95';
+assert.ok(lib.validar(dv).some((m) => m.includes('puntos no es un número')));
 
 console.log('OK');

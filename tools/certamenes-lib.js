@@ -53,6 +53,7 @@ function ordenResultados(bandas) {
 
 /* ───────────── Validación ───────────── */
 
+const esUrl = (u) => typeof u === 'string' && /^https?:\/\//.test(u);
 function esFuente(f) {
   return Array.isArray(f) && f.length === 2 && typeof f[0] === 'string' && f[0] && typeof f[1] === 'string' && /^https?:\/\//.test(f[1]);
 }
@@ -69,6 +70,7 @@ function validar(datos) {
     if (!c.slug || !/^[a-z0-9-]+$/.test(c.slug)) err.push(sl + ': slug no válido');
     if (slugs.has(c.slug)) err.push(sl + ': slug repetido');
     slugs.add(c.slug);
+    for (const campo of ['web', 'youtube']) if (c[campo] && !esUrl(c[campo])) err.push(sl + ': ' + campo + ' no es una URL http(s)');
     for (const campo of ['nombre', 'corto']) if (!c[campo]) err.push(sl + ': falta ' + campo);
     if (!Array.isArray(c.fuentes) || !c.fuentes.length || !c.fuentes.every(esFuente)) err.push(sl + ': faltan fuentes del certamen');
 
@@ -80,6 +82,7 @@ function validar(datos) {
       anyos.add(e.anyo);
       if (!Array.isArray(e.fuentes) || !e.fuentes.length || !e.fuentes.every(esFuente)) err.push(p + 'faltan fuentes');
 
+      for (const campo of ['acta', 'bases']) if (e[campo] && !esUrl(e[campo])) err.push(p + campo + ' no es una URL http(s)');
       for (const s of e.secciones || []) {
         for (const b of s.bandas || []) {
           const q = p + (s.nombre || 'sección') + ' / ' + (b.nombre || 'banda sin nombre') + ': ';
@@ -88,6 +91,7 @@ function validar(datos) {
             if (!e.acta) err.push(q + 'premio sin acta');
             if (!RANGO_PREMIO.includes(b.premio)) err.push(q + 'premio desconocido «' + b.premio + '»');
           }
+          if (b.puntos !== undefined && (typeof b.puntos !== 'number' || !Number.isFinite(b.puntos))) err.push(q + 'puntos no es un número');
           if (b.puntos !== undefined && !e.acta) err.push(q + 'puntos sin acta');
           if (b.video && (!b.video.youtube || !b.video.canal)) {
             err.push(q + (b.video.canal ? 'video sin id de youtube' : 'video sin canal'));
@@ -131,7 +135,11 @@ const fmtFecha = (iso) => {
   const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   return Number(m[3]) + ' de ' + meses[Number(m[2]) - 1] + ' de ' + m[1];
 };
-const fmtFechas = (fs) => (fs && fs.length ? fs.map(fmtFecha).join(' y ').replace(/ y (?=[^y]* y )/g, ', ') : NO_PUB);
+const fmtFechas = (fs) => {
+  if (!fs || !fs.length) return NO_PUB;
+  const l = fs.map(fmtFecha);
+  return l.length === 1 ? l[0] : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1];
+};
 
 // Serializa JSON-LD para <script type="application/ld+json"> sin poder cerrar la etiqueta.
 function jsonLdScript(obj) {
@@ -159,7 +167,7 @@ function listaFuentes(fuentes) {
 
 // Fachada de vídeo: miniatura + botón; el iframe lo carga el script al pulsar.
 function htmlVideo(v) {
-  if (!v || !v.youtube) return '';
+  if (!v || !v.youtube || !v.canal) return '';
   const id = escapar(v.youtube);
   return '<button class="ce-video" data-yt="' + id + '" type="button" aria-label="Reproducir el vídeo de la actuación">' +
     '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" width="480" height="360" loading="lazy" alt="Vídeo de la actuación (canal: ' + escapar(v.canal) + ')">' +
@@ -221,7 +229,7 @@ function htmlResultados(c, e, ctx) {
     for (const b of bandas) {
       h += '<tr><th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) +
         (b.localidad ? ' <span class="ce-loc">(' + escapar(b.localidad) + ')</span>' : '') + '</th>' +
-        '<td>' + escapar(b.premio || 'Sin premio') +
+        '<td>' + (b.premio ? escapar(b.premio) : NO_PUB) +
         (b.extras && b.extras.length ? '<br><small>' + b.extras.map(escapar).join('; ') + '</small>' : '') + '</td>' +
         (conPuntos ? '<td>' + (typeof b.puntos === 'number' ? escapar(b.puntos) : '') + '</td>' : '') +
         '<td>' + (b.director ? escapar(b.director) : NO_PUB) + '</td>' +
@@ -263,13 +271,20 @@ function htmlEdicion(c, e, ctx) {
 }
 
 // Obras tocadas en el certamen: cada obra una vez, con sus apariciones.
+const clave = (o) => norm(o.titulo) + '|' + norm(o.compositor || '');
 function obrasDelCertamen(c) {
   const mapa = new Map();
   for (const e of anyosOrdenados(c)) {
     for (const s of e.secciones || []) {
       for (const b of s.bandas || []) {
-        for (const o of b.obras || []) {
-          const k = norm(o.titulo) + '|' + norm(o.compositor || '');
+        const lista = (b.obras || []).slice();
+        // La obligada de la sección cuenta para todas sus bandas, sin duplicar si la banda ya la lista.
+        if (s.obligada && s.obligada.titulo) {
+          const ko = clave(s.obligada);
+          if (!lista.some((o) => clave(o) === ko)) lista.push({ ...s.obligada, tipo: 'obligada' });
+        }
+        for (const o of lista) {
+          const k = clave(o);
           if (!mapa.has(k)) mapa.set(k, { titulo: o.titulo, compositor: o.compositor, apariciones: [] });
           mapa.get(k).apariciones.push({ anyo: e.anyo, banda: b.nombre, tipo: o.tipo });
         }
@@ -366,11 +381,11 @@ function jsonLdEdicion(c, e) {
     '@type': 'MusicEvent',
     name: c.nombre + ' ' + e.anyo,
     url: 'https://teoriamusical.com.es' + urlEdicion(c, e),
-    startDate: (e.fechas || [])[0],
-    location: { '@type': 'Place', name: e.sede || NO_PUB },
     organizer: { '@type': 'Organization', name: c.organiza || c.nombre },
     performer
   };
+  if ((e.fechas || [])[0]) ld.startDate = e.fechas[0];
+  if (e.sede) ld.location = { '@type': 'Place', name: e.sede };
   if ((e.fechas || []).length > 1) ld.endDate = e.fechas[e.fechas.length - 1];
   return ld;
 }

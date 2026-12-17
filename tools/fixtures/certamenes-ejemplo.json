@@ -24,7 +24,6 @@
               {
                 "nombre": "Unió Musical d'Altea", "localidad": "Altea", "director": "Director Uno", "orden": 1,
                 "obras": [
-                  { "titulo": "Obra obligada de prueba", "compositor": "Compositor Ficticio", "tipo": "obligada" },
                   { "titulo": "Obra libre uno", "compositor": "Compositora Libre", "tipo": "libre" }
                 ],
                 "puntos": 95, "premio": "Primer premio",
