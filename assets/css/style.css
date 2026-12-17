@@ -1356,6 +1356,7 @@ figcaption, .wp-element-caption {
 .ce-tabla thead th { background: var(--surface-alt); color: var(--heading); border-bottom: 2px solid var(--border-strong); white-space: nowrap; }
 .ce-tabla tbody th { font-weight: 600; color: var(--text); }
 .ce-tabla tr[hidden] { display: none; }
+.ce-nota { margin: 0 0 1rem; padding: .6rem .8rem; border-left: 4px solid var(--border-strong); background: var(--surface-alt); color: var(--text); font-size: .95rem; }
 .ce-dir { display: block; font-weight: 400; font-size: .85rem; color: var(--text-muted); margin-top: .1rem; }
 .ce-tabla .ce-video { margin-top: .4rem; }
 .ce-loc { font-weight: 400; color: var(--text-muted); }

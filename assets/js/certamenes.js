@@ -52,6 +52,7 @@
     campo.type = 'search';
     campo.id = 'ce-filtro-obras';
     campo.autocomplete = 'off';
+    campo.placeholder = 'Ej.: Gotkovsky';
     etiqueta.appendChild(campo);
     var estado = document.createElement('p');
     estado.className = 'ce-filtro__estado';

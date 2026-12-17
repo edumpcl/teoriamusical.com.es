@@ -250,4 +250,69 @@ for (const [n, h] of [['participantes', hp], ['resultados', hr]]) {
   assert.ok(h.includes('Primer premio'));
   assert.ok(h.indexOf('2026') < h.indexOf('2025'));
 }
+
+/* ───────────── Ronda del equipo (tarea 6) ───────────── */
+{
+  const cl = clon(ejemplo).certamenes[0];
+  const ed = cl.ediciones.find((x) => x.anyo === 2025);
+  // 1. «Fuente de los resultados» en lugar de «acta oficial»
+  let h = lib.htmlResultados(cl, ed, ctx);
+  assert.ok(!h.includes('acta oficial del certamen'), 'ya no se dice «acta oficial»');
+  assert.ok(h.includes('Fuente de los resultados: <a href="https://example.org/acta-2025.pdf" rel="noopener">Acta 2025 (ficticia)</a>'), 'texto de la entrada de fuentes con la misma URL');
+  let e2 = clon(ed); e2.fuentes = [['Otra', 'https://example.org/otra']];
+  assert.ok(lib.htmlResultados(cl, e2, ctx).includes('>documento del organizador</a>'), 'sin entrada con esa URL');
+  e2 = clon(ed); e2.fuentesResultados = [['Nota de la Diputación', 'https://example.org/n'], ['Radiobanda (fuente no oficial)', 'https://example.org/r']];
+  h = lib.htmlResultados(cl, e2, ctx);
+  assert.ok(h.includes('Fuentes de los resultados: <a href="https://example.org/n" rel="noopener">Nota de la Diputación</a>') && h.includes('Radiobanda (fuente no oficial)</a>'));
+  assert.ok(!h.includes('Fuentes de los resultados: <a href="https://example.org/acta'), 'fuentesResultados sustituye a acta en el texto');
+  e2.fuentesResultados = [['x', 'javascript:alert(1)']];
+  assert.ok(lib.validar({ comprobado: '2026-01-01', certamenes: [{ ...cl, ediciones: [e2] }] }).some((m) => m.includes('fuentesResultados')));
+  // 3. notas visibles
+  e2 = clon(ed); e2.notas = 'Aviso <importante>';
+  for (const f of [lib.htmlResultados, lib.htmlParticipantes, lib.htmlEdicion]) {
+    const x = f(cl, e2, ctx);
+    assert.ok(x.includes('<p class="ce-nota">Aviso &lt;importante&gt;</p>'), f.name + ': nota');
+  }
+  assert.ok(!lib.htmlEdicion(cl, ed, ctx).includes('ce-nota'), 'sin notas, sin nota');
+  // 7. columnas vacías
+  e2 = clon(ed);
+  for (const sec of e2.secciones) for (const b of sec.bandas) { delete b.director; delete b.localidad; delete b.obras; delete b.orden; delete b.video; }
+  h = lib.htmlParticipantes(cl, e2, ctx);
+  assert.ok(!h.includes('<th>Localidad</th>') && !h.includes('<th>Obra libre</th>') && !h.includes('<th>Orden</th>'), 'columnas sin datos no se pintan');
+  assert.ok(!h.includes('Dir.:'), 'sin línea Dir.');
+  assert.ok(h.includes('<p class="ce-nota">La fuente no publica el orden de actuación, el director, la localidad ni la obra libre.</p>'), 'una nota con lo que falta');
+  assert.ok(!h.includes('en orden de actuación'), 'sin orden, el título no lo dice');
+  assert.ok(!h.includes('no publicado en la fuente</td>'), 'sin celdas «no publicado» en columnas ausentes');
+  h = lib.htmlParticipantes(cl, ed, ctx);
+  assert.ok(h.includes('bandas en orden de actuación') && h.includes('<th>Orden</th>'));
+  const rd = lib.htmlResultados(cl, e2, ctx);
+  assert.ok(!rd.includes('Dir.:') && rd.includes('<p class="ce-nota">La fuente no publica el director ni la localidad.</p>'), 'resultados: nota de lo que falta (sección 2 sin puntos aparte)');
+  // 8. tipos de obra
+  e2 = clon(ed);
+  e2.secciones[0].bandas[0].obras = [
+    { titulo: 'Libre A', tipo: 'libre' }, { titulo: 'Paso B', compositor: 'P. Doble', tipo: 'pasodoble' }, { titulo: 'Otra C', tipo: 'otra' }];
+  h = lib.htmlParticipantes(cl, e2, ctx);
+  assert.ok(h.includes('<th>Otras obras</th>'), 'columna Otras obras');
+  const fila = h.slice(h.indexOf('Unió Musical d&#39;Altea'), h.indexOf('</tr>', h.indexOf('Unió Musical d&#39;Altea')));
+  const celdas = fila.split('<td>');
+  assert.ok(celdas[celdas.length - 2].includes('Libre A') && !celdas[celdas.length - 2].includes('Paso B'), 'obra libre solo libres');
+  assert.ok(celdas[celdas.length - 1].includes('Paso B') && celdas[celdas.length - 1].includes('(pasodoble)') && celdas[celdas.length - 1].includes('(otra obra)'));
+  assert.ok(!lib.htmlParticipantes(cl, ed, ctx).includes('Otras obras'), 'sin otras obras no hay columna');
+  const tc = lib.htmlCertamen({ ...cl, ediciones: [e2] }, ctx);
+  assert.ok(tc.includes(', pasodoble') && tc.includes(', otra obra') && tc.includes(', obra libre'), 'tipos en la tabla de obras');
+  assert.ok(!/, (libre|otra)(<|$)/m.test(tc), 'sin tipos crudos');
+  // 9. «Bandas con primer premio»
+  const tcc = lib.htmlCertamen(cl, ctx);
+  assert.ok(tcc.includes('Bandas con primer premio') && !tcc.includes('Ganador de cada sección'));
+  e2 = clon(ed); e2.secciones[1].bandas.forEach((b) => { b.premio = 'Segundo premio'; });
+  assert.ok(lib.htmlCertamen({ ...cl, ediciones: [e2] }, ctx).includes('Sin primer premio'), 'todas con premio y ninguna primera');
+  e2 = clon(ed); e2.secciones[1].bandas.forEach((b) => { delete b.premio; });
+  assert.ok(lib.htmlCertamen({ ...cl, ediciones: [e2] }, ctx).includes('Sección segunda: no publicado en la fuente'));
+  // 10. portada
+  const po = lib.htmlPortada(ejemplo, ctx);
+  assert.ok(po.includes('Ediciones: <a href="/blog/certamenes/prueba/2026/">2026</a> (resultados pendientes), <a href="/blog/certamenes/prueba/2025/">2025</a>'), 'todas las ediciones enlazadas');
+  assert.ok(po.includes('Lo habitual es que cada banda interprete una obra obligada, común a su sección, y una obra libre; según el certamen hay secciones sin obra obligada o pasodobles adicionales.'));
+  assert.ok(po.includes('por secciones, según el número de músicos o el nivel de las obras') && !po.includes('normalmente'));
+  assert.ok(po.includes('Bandas con primer premio en 2025') && !po.includes('Ganadores en'));
+}
 console.log('OK');

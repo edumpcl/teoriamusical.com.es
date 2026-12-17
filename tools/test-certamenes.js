@@ -106,6 +106,7 @@ async function main() {
         script: !!document.querySelector('script[src*="/assets/js/certamenes.js"]'),
         hrefs: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => h.startsWith('/') && !h.startsWith('//'))
       }));
+      if (p.tipo !== 'portada' && p.tipo !== 'certamen') for (const h of ['/blog/certamenes/', '/agenda-conciertos-bandas-orquestas/']) ok(d.hrefs.includes(h), p.url + ': falta el enlace a ' + h);
       ok(d.sobra <= 0, p.url + ': desborda ' + d.sobra + ' px a 360 px');
       if (p.tipo === 'resultados' || p.tipo === 'participantes') ok(d.tablas.length > 0 && d.tablas.every((x) => x <= 0), p.url + ': tabla con scroll horizontal a 360 px ' + d.tablas);
       ok(d.iframes === 0, p.url + ': hay iframe al cargar');
@@ -169,6 +170,7 @@ async function main() {
       if (!n) continue;
       const campo = d.page.locator('#ce-filtro-obras');
       ok((await campo.count()) === 1, c.slug + ': falta el campo de filtro de obras');
+      if ((await campo.count()) === 1) ok((await campo.getAttribute('placeholder')) === 'Ej.: Gotkovsky', c.slug + ': falta el placeholder del filtro');
       if ((await campo.count()) !== 1) continue;
       ok((await d.page.locator('label', { hasText: 'Filtrar obras o compositores' }).count()) === 1, 'el filtro necesita su label');
       const primera = (await filas.first().locator('th').innerText()).replace(/\s*\(.*$/, '').trim();

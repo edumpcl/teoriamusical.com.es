@@ -82,6 +82,8 @@ function validar(datos) {
       anyos.add(e.anyo);
       if (!Array.isArray(e.fuentes) || !e.fuentes.length || !e.fuentes.every(esFuente)) err.push(p + 'faltan fuentes');
 
+      if (e.fuentesResultados !== undefined && (!Array.isArray(e.fuentesResultados) || !e.fuentesResultados.every(esFuente))) err.push(p + 'fuentesResultados no es una lista de [texto, URL http(s)]');
+      if (e.notas !== undefined && typeof e.notas !== 'string') err.push(p + 'notas no es un texto');
       for (const campo of ['acta', 'bases']) if (e[campo] && !esUrl(e[campo])) err.push(p + campo + ' no es una URL http(s)');
       for (const s of e.secciones || []) {
         for (const b of s.bandas || []) {
@@ -213,6 +215,37 @@ const obraTxt = (o) => '<em>' + escapar(o.titulo) + '</em>' + (o.compositor ? ' 
 const esObligada = (o) => o.tipo === 'obligada';
 const premioGanador = (b) => b.premio === 'Primer premio' || b.premio === 'Primer premio con mención de honor';
 
+const TIPO_TXT = { obligada: 'obra obligada', libre: 'obra libre', pasodoble: 'pasodoble', otra: 'otra obra' };
+const htmlNota = (e) => (e && e.notas ? '<p class="ce-nota">' + escapar(e.notas) + '</p>\n' : '');
+// «a, b y c» (lista de lo que falta) → «La fuente no publica a, b ni c.»
+function notaFalta(cosas) {
+  if (!cosas.length) return '';
+  const l = cosas.length === 1 ? cosas[0] : cosas.slice(0, -1).join(', ') + ' ni ' + cosas[cosas.length - 1];
+  return '<p class="ce-nota">La fuente no publica ' + l + '.</p>\n';
+}
+const esLibre = (o) => !o.tipo || o.tipo === 'libre';
+const esOtra = (o) => o.tipo === 'pasodoble' || o.tipo === 'otra';
+
+// Fuente(s) de los resultados: fuentesResultados, o el texto de la entrada de fuentes con la URL del acta.
+function htmlFuenteResultados(e) {
+  let l = e.fuentesResultados;
+  if (!l || !l.length) {
+    if (!e.acta) return '';
+    const f = (e.fuentes || []).find((x) => x[1] === e.acta);
+    l = [[f ? f[0] : 'documento del organizador', e.acta]];
+  }
+  return '<p>' + (l.length > 1 ? 'Fuentes' : 'Fuente') + ' de los resultados: ' +
+    l.map((f) => '<a href="' + escapar(f[1]) + '" rel="noopener">' + escapar(f[0]) + '</a>').join('; ') + '.</p>\n';
+}
+
+// Texto de la celda de «bandas con primer premio» de una sección.
+function textoGanadores(s, mapaAlias, slugsConFicha) {
+  const gs = ganadores(s);
+  if (gs.length) return gs.map((b) => enlaceBanda(b.nombre, mapaAlias, slugsConFicha)).join(', ');
+  const todasConPremio = (s.bandas || []).length > 0 && (s.bandas || []).every((b) => b.premio);
+  return todasConPremio ? 'Sin primer premio' : NO_PUB;
+}
+
 // Ganadores de una sección (con acta): las bandas de primer premio, por puntos.
 function ganadores(sec) {
   return ordenResultados(sec.bandas || []).filter(premioGanador);
@@ -224,21 +257,34 @@ const anyosOrdenados = (c) => (c.ediciones || []).slice().sort((a, b) => a.anyo 
 
 function htmlParticipantes(c, e, ctx) {
   const { mapaAlias, slugsConFicha } = ctxDe(ctx);
-  let h = '';
+  let h = htmlNota(e);
   for (const s of e.secciones || []) {
     const bandas = (s.bandas || []).slice().sort((a, b) => (a.orden || 0) - (b.orden || 0));
     if (!bandas.length) continue;
     const conVideo = bandas.some((b) => b.video && b.video.youtube);
+    const conOrden = bandas.some((b) => b.orden != null);
+    const conDir = bandas.some((b) => b.director);
+    const conLoc = bandas.some((b) => b.localidad);
+    const libres = (b) => (b.obras || []).filter((o) => !esObligada(o) && esLibre(o));
+    const otras = (b) => (b.obras || []).filter((o) => !esObligada(o) && esOtra(o));
+    const conLibre = bandas.some((b) => libres(b).length);
+    const conOtras = bandas.some((b) => otras(b).length);
+    const falta = [];
+    if (!conOrden) falta.push('el orden de actuación');
+    if (!conDir) falta.push('el director');
+    if (!conLoc) falta.push('la localidad');
+    if (!conLibre) falta.push('la obra libre');
     h += '<h2>' + escapar(s.nombre) + '</h2>\n';
     if (s.obligada) h += '<p>Obra obligada: ' + obraTxt(s.obligada) + '.</p>\n';
-    h += '<div class="ce-tabla"><table>\n<caption>' + escapar(s.nombre) + ': bandas en orden de actuación</caption>\n' +
-      '<thead><tr><th>Orden</th><th>Banda</th><th>Localidad</th><th>Obra libre</th></tr></thead>\n<tbody>\n';
+    h += notaFalta(falta);
+    h += '<div class="ce-tabla"><table>\n<caption>' + escapar(s.nombre) + (conOrden ? ': bandas en orden de actuación' : ': bandas participantes') + '</caption>\n' +
+      '<thead><tr>' + (conOrden ? '<th>Orden</th>' : '') + '<th>Banda</th>' + (conLoc ? '<th>Localidad</th>' : '') + (conLibre ? '<th>Obra libre</th>' : '') + (conOtras ? '<th>Otras obras</th>' : '') + '</tr></thead>\n<tbody>\n';
     for (const b of bandas) {
-      const libres = (b.obras || []).filter((o) => !esObligada(o));
-      h += '<tr><td>' + (b.orden != null ? escapar(b.orden) : '') + '</td>' +
-        '<th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) + htmlDirector(b) + (conVideo ? htmlVideo(b.video) : '') + '</th>' +
-        '<td>' + (b.localidad ? escapar(b.localidad) : NO_PUB) + '</td>' +
-        '<td>' + (libres.length ? libres.map(obraTxt).join('; ') : NO_PUB) + '</td></tr>\n';
+      h += '<tr>' + (conOrden ? '<td>' + (b.orden != null ? escapar(b.orden) : '') + '</td>' : '') +
+        '<th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) + (conDir ? htmlDirector(b) : '') + (conVideo ? htmlVideo(b.video) : '') + '</th>' +
+        (conLoc ? '<td>' + (b.localidad ? escapar(b.localidad) : NO_PUB) + '</td>' : '') +
+        (conLibre ? '<td>' + (libres(b).length ? libres(b).map(obraTxt).join('; ') : NO_PUB) + '</td>' : '') +
+        (conOtras ? '<td>' + (otras(b).length ? otras(b).map((o) => obraTxt(o) + ' (' + TIPO_TXT[o.tipo] + ')').join('; ') : '') + '</td>' : '') + '</tr>\n';
     }
     h += '</tbody>\n</table></div>\n';
   }
@@ -249,19 +295,23 @@ function htmlParticipantes(c, e, ctx) {
 
 function htmlResultados(c, e, ctx) {
   const { mapaAlias, slugsConFicha } = ctxDe(ctx);
-  let h = '';
-  if (e.acta) h += '<p>Según el <a href="' + escapar(e.acta) + '" rel="noopener">acta oficial del certamen</a>.</p>\n';
+  let h = htmlNota(e) + htmlFuenteResultados(e);
   for (const s of e.secciones || []) {
     const bandas = ordenResultados(s.bandas || []);
     if (!bandas.length) continue;
     const conPuntos = bandas.some((b) => typeof b.puntos === 'number');
     const conVideo = bandas.some((b) => b.video && b.video.youtube);
-    h += '<h2>' + escapar(s.nombre) + '</h2>\n';
+    const conDir = bandas.some((b) => b.director);
+    const falta = [];
+    if (!conDir) falta.push('el director');
+    if (!bandas.some((b) => b.localidad)) falta.push('la localidad');
+    if (!conPuntos) falta.push('los puntos');
+    h += '<h2>' + escapar(s.nombre) + '</h2>\n' + notaFalta(falta);
     h += '<div class="ce-tabla"><table>\n<caption>' + escapar(s.nombre) + ': clasificación</caption>\n' +
       '<thead><tr><th>Banda</th><th>Premio</th>' + (conPuntos ? '<th>Puntos</th>' : '') + '</tr></thead>\n<tbody>\n';
     for (const b of bandas) {
       h += '<tr><th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) +
-        (b.localidad ? ' <span class="ce-loc">(' + escapar(b.localidad) + ')</span>' : '') + htmlDirector(b) + (conVideo ? htmlVideo(b.video) : '') + '</th>' +
+        (b.localidad ? ' <span class="ce-loc">(' + escapar(b.localidad) + ')</span>' : '') + (conDir ? htmlDirector(b) : '') + (conVideo ? htmlVideo(b.video) : '') + '</th>' +
         '<td>' + (b.premio ? escapar(b.premio) : NO_PUB) +
         (b.extras && b.extras.length ? '<br><small>' + b.extras.map(escapar).join('; ') + '</small>' : '') + '</td>' +
         (conPuntos ? '<td>' + (typeof b.puntos === 'number' ? escapar(b.puntos) : '') + '</td>' : '') + '</tr>\n';
@@ -285,7 +335,7 @@ function htmlEdicion(c, e, ctx) {
   h += '<dt>Organiza</dt><dd>' + (c.organiza ? escapar(c.organiza) : NO_PUB) + '</dd>\n';
   if (e.jurado && e.jurado.length) h += '<dt>Jurado</dt><dd>' + e.jurado.map(escapar).join(', ') + '</dd>\n';
   if (e.bases) h += '<dt>Bases</dt><dd><a href="' + escapar(e.bases) + '" rel="noopener">Bases del certamen</a></dd>\n';
-  h += '</dl>\n<h2>Estado</h2>\n<ul class="ce-estado">\n';
+  h += '</dl>\n' + htmlNota(e) + '<h2>Estado</h2>\n<ul class="ce-estado">\n';
   if (tieneParticipantes(e)) h += '<li><a href="' + urlParticipantes(c, e) + '">Bandas participantes</a></li>\n';
   else h += '<li>Bandas participantes: pendientes de publicar</li>\n';
   if (tieneResultados(e)) h += '<li><a href="' + urlResultados(c, e) + '">Resultados del certamen</a></li>\n';
@@ -337,16 +387,13 @@ function htmlCertamen(c, ctx) {
   if (c.web) h += '<p><a href="' + escapar(c.web) + '" rel="noopener">Web oficial del certamen</a></p>\n';
   if (c.youtube) h += '<p><a href="' + escapar(c.youtube) + '" rel="noopener">Canal oficial de YouTube</a></p>\n';
 
-  h += '<h2 id="ediciones">Ediciones</h2>\n<div class="ce-tabla"><table>\n<caption>Ediciones del ' + escapar(c.nombre) + ' y ganador de cada sección</caption>\n';
-  h += '<thead><tr><th>Año</th><th>Número</th><th>Ganador de cada sección</th></tr></thead>\n<tbody>\n';
+  h += '<h2 id="ediciones">Ediciones</h2>\n<div class="ce-tabla"><table>\n<caption>Ediciones del ' + escapar(c.nombre) + ' y bandas con primer premio</caption>\n';
+  h += '<thead><tr><th>Año</th><th>Número</th><th>Bandas con primer premio</th></tr></thead>\n<tbody>\n';
   for (const e of eds) {
     let g;
     if (!e.acta) g = 'Resultados pendientes';
     else {
-      g = (e.secciones || []).map((s) => {
-        const gs = ganadores(s);
-        return escapar(s.nombre) + ': ' + (gs.length ? gs.map((b) => enlaceBanda(b.nombre, mapaAlias, slugsConFicha)).join(', ') : NO_PUB);
-      }).join('<br>');
+      g = (e.secciones || []).map((s) => escapar(s.nombre) + ': ' + textoGanadores(s, mapaAlias, slugsConFicha)).join('<br>');
     }
     h += '<tr><th scope="row"><a href="' + urlEdicion(c, e) + '">' + e.anyo + '</a></th><td>' + (e.numero ? escapar(e.numero) : NO_PUB) + '</td><td>' + g + '</td></tr>\n';
   }
@@ -358,7 +405,7 @@ function htmlCertamen(c, ctx) {
     h += '<div class="ce-tabla"><table>\n<caption>Obras y bandas que las tocaron</caption>\n<thead><tr><th>Obra</th><th>Apariciones (año, banda, tipo)</th></tr></thead>\n<tbody>\n';
     for (const o of obras) {
       h += '<tr><th scope="row"><em>' + escapar(o.titulo) + '</em>' + (o.compositor ? ' (' + escapar(o.compositor) + ')' : '') + '</th><td>' +
-        o.apariciones.map((a) => a.anyo + ', ' + enlaceBanda(a.banda, mapaAlias, slugsConFicha) + (a.tipo ? ', ' + (a.tipo === 'obligada' ? 'obra obligada' : a.tipo === 'libre' ? 'obra libre' : escapar(a.tipo)) : '')).join('<br>') +
+        o.apariciones.map((a) => a.anyo + ', ' + enlaceBanda(a.banda, mapaAlias, slugsConFicha) + (a.tipo ? ', ' + escapar(TIPO_TXT[a.tipo] || a.tipo) : '')).join('<br>') +
         '</td></tr>\n';
     }
     h += '</tbody>\n</table></div>\n';
@@ -371,22 +418,18 @@ function htmlCertamen(c, ctx) {
 
 function htmlPortada(datos, ctx) {
   const { mapaAlias, slugsConFicha } = ctxDe(ctx);
-  let h = '<p>Un certamen de bandas es un concurso en el que varias bandas de música tocan ante un jurado, normalmente por secciones según su nivel. Cada banda interpreta una obra obligada, la misma para todas las de su sección, y una obra libre de su elección.</p>\n' +
+  let h = '<p>Un certamen de bandas es un concurso en el que varias bandas de música tocan ante un jurado, por secciones, según el número de músicos o el nivel de las obras. Lo habitual es que cada banda interprete una obra obligada, común a su sección, y una obra libre; según el certamen hay secciones sin obra obligada o pasodobles adicionales.</p>\n' +
     '<p>Aquí recogemos los certámenes con sus bandas participantes por orden de actuación y, cuando existe el acta oficial, sus resultados. Solo publicamos lo que podemos comprobar en la fuente y enlazamos siempre a ella.</p>\n';
   h += '<div class="ce-tarjetas">\n';
   for (const c of datos.certamenes || []) {
     const eds = anyosOrdenados(c);
-    const ultima = eds[eds.length - 1];
     const conActa = eds.filter((e) => e.acta);
     const ultimaActa = conActa[conActa.length - 1];
     h += '<article class="ce-tarjeta">\n<h2><a href="' + urlCertamen(c) + '">' + escapar(c.nombre) + '</a></h2>\n';
-    if (ultima) h += '<p>Última edición cargada: <a href="' + urlEdicion(c, ultima) + '">' + ultima.anyo + '</a>' + (ultima.acta ? '' : ' (resultados pendientes)') + '.</p>\n';
+    if (eds.length) h += '<p>Ediciones: ' + eds.slice().reverse().map((e) => '<a href="' + urlEdicion(c, e) + '">' + e.anyo + '</a>' + (e.acta ? '' : ' (resultados pendientes)')).join(', ') + '.</p>\n';
     if (ultimaActa) {
-      h += '<p>Ganadores en ' + ultimaActa.anyo + ':</p>\n<ul>\n';
-      for (const s of ultimaActa.secciones || []) {
-        const gs = ganadores(s);
-        if (gs.length) h += '<li>' + escapar(s.nombre) + ': ' + gs.map((b) => enlaceBanda(b.nombre, mapaAlias, slugsConFicha)).join(', ') + '</li>\n';
-      }
+      h += '<p>Bandas con primer premio en ' + ultimaActa.anyo + ':</p>\n<ul>\n';
+      for (const s of ultimaActa.secciones || []) h += '<li>' + escapar(s.nombre) + ': ' + textoGanadores(s, mapaAlias, slugsConFicha) + '</li>\n';
       h += '</ul>\n';
     }
     h += '</article>\n';

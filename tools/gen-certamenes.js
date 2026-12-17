@@ -67,12 +67,12 @@ function paginas(datos, ctx) {
       desc: `${c.nombre}: ediciones, bandas participantes, resultados cuando hay acta oficial y obras tocadas, con la fuente de cada dato.`,
       h1: `${c.nombre}: ediciones, ganadores y obras`,
       breadcrumb: bcC,
-      related: [{ text: 'Certámenes de bandas de música', url: BASE }],
+      related: [{ text: 'Certámenes de bandas de música', url: BASE }, AGENDA],
       bloque: lib.htmlCertamen(c, ctx),
     });
     for (const e of c.ediciones || []) {
       const bcEd = [...bcCert, { name: String(e.anyo), url: lib.urlEdicion(c, e) }];
-      const rel = [{ text: `${c.nombre}: todas las ediciones`, url: lib.urlCertamen(c) }, { text: 'Certámenes de bandas de música', url: BASE }];
+      const rel = [{ text: `${c.nombre}: todas las ediciones`, url: lib.urlCertamen(c) }, { text: 'Certámenes de bandas de música', url: BASE }, AGENDA];
       let bloqueEd = lib.htmlEdicion(c, e, ctx);
       // El JSON-LD va dentro del bloque CE para que la regeneración lo mantenga al día.
       bloqueEd = bloqueEd.replace(/<!-- CE:END -->\s*$/, lib.jsonLdScript(lib.jsonLdEdicion(c, e)) + '\n<!-- CE:END -->\n');
@@ -112,6 +112,7 @@ function paginas(datos, ctx) {
   return out;
 }
 
+const AGENDA = { text: 'Agenda de conciertos de bandas y orquestas', url: '/agenda-conciertos-bandas-orquestas/' };
 const fileDe = (url) => path.join(ROOT, url.replace(/^\//, ''), 'index.html');
 
 function scaffold(p, comprobado) {

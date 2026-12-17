@@ -45,6 +45,10 @@
           ],
           "fuentes": [
             [
+              "Resultados oficiales (blog del CIBM)",
+              "https://blog.cibm-valencia.com/tag/cibm-2026/"
+            ],
+            [
               "Bases del CIBM 2026 (FSMCV)",
               "https://fsmcv.org/wp-content/uploads/2025/10/CIBM_2026_BASES_CAST-rev-1.pdf"
             ],
@@ -259,7 +263,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "notas": "En la Sección de Honor el acta agrupa varias bandas bajo cada cabecera de premio. El «Segundo premio» de L'Artística Manisense y de Alzira sale de esa agrupación."
         },
         {
           "anyo": 2027,
@@ -487,7 +492,7 @@
       "organiza": "Diputació de València (delegación de Bandas de Música)",
       "web": "https://www.dival.es",
       "youtube": "https://www.youtube.com/user/DiputacionValencia",
-      "descripcion": "Certamen que organiza la Diputació de València para las bandas de las sociedades musicales, con cuatro secciones según el número de músicos (Primera, hasta 90; Segunda, hasta 70; Tercera, hasta 50; Cuarta, hasta 40). Cada banda interpreta la obra obligada de su sección y una obra de libre elección. La edición de 2026 fue la 49.ª y se celebró en el Palau de la Música de València; la de 2027 será la del medio siglo.",
+      "descripcion": "Certamen que organiza la Diputació de València para las bandas de las sociedades musicales, con cuatro secciones según el número de músicos (Primera, hasta 90; Segunda, hasta 70; Tercera, hasta 50; Cuarta, hasta 40). Cada banda interpreta la obra obligada de su sección y una obra de libre elección. La edición de 2026 fue la 49.ª y se celebró en el Palau de la Música de València.",
       "fuentes": [
         [
           "Diputació de València, nota de prensa de presentación del 49º Certamen (23-4-2026)",
@@ -695,7 +700,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "notas": "Los resultados salen de la copia de las notas de prensa de la Diputació de València alojada en todalamusica.es (fuente no oficial), porque las versiones originales no se pueden abrir (error 404)."
         }
       ]
     },
@@ -825,7 +831,18 @@
                 }
               ]
             }
-          ]
+          ],
+          "fuentesResultados": [
+            [
+              "Diputación de Alicante: nota de prensa con las bandas ganadoras del 54.º Certamen (21-04-2026)",
+              "https://www.diputacionalicante.es/noticias/agrupaciones-de-muro-de-alcoy-cocentaina-polop-de-la-marina-y-la-vila-joiosa-ganan-el-54o-certamen-de-bandas/"
+            ],
+            [
+              "Radiobanda (crónica del fallo; bandas, puntos y segundos premios) (fuente no oficial)",
+              "https://www.radiobanda.com/muro-firma-una-actuacion-historica-y-lidera-un-certamen-provincial-de-alicante-2026-de-nivel-extraordinario/"
+            ]
+          ],
+          "notas": "Los ganadores de cada sección (primer premio y mención de honor) salen de la nota de prensa de la Diputación de Alicante. Las bandas, los puntos y los segundos premios salen únicamente de Radiobanda, que es una fuente no oficial; no hemos encontrado el acta del certamen. Solo está confirmada la fecha del 19 de abril de 2026."
         }
       ]
     },
@@ -876,8 +893,7 @@
                 {
                   "nombre": "Unión Musical de Vilafranca",
                   "localidad": "Vilafranca",
-                  "orden": 4,
-                  "premio": "Primer premio con mención de honor"
+                  "orden": 4
                 }
               ]
             },
@@ -919,7 +935,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "notas": "El balance de la Diputación de Castellón no da ningún resultado de Rossell (Tercera), por eso aparece sin premio. Tampoco indicamos el premio de la Unión Musical de Vilafranca: la nota dice «También obtuvieron primer premio y mención de honor» a continuación de Artana, sin nombrar la banda con claridad."
         },
         {
           "anyo": 2027,
@@ -1021,7 +1038,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "notas": "La lista de bandas, su orden de actuación y las obras salen de prensa (El Periódic y El Debate, fuentes no oficiales), no de una nota de la Diputación de Castellón. Falta contrastarlo con la fuente oficial."
         }
       ]
     },
@@ -1122,7 +1140,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "notas": "La crónica oficial de Visit Cullera atribuye el pasodoble «Valencia» de la banda de Daimiel a Santiago Lope; es el dato de la fuente, que no hemos contrastado con la partitura."
         },
         {
           "anyo": 2027,
@@ -1209,7 +1228,7 @@
                     {
                       "titulo": "Marina Civera",
                       "compositor": "M. Morales",
-                      "tipo": "otra"
+                      "tipo": "pasodoble"
                     },
                     {
                       "titulo": "Sexta Essentia",
@@ -1262,7 +1281,7 @@
                     {
                       "titulo": "Giraldillo",
                       "compositor": "P. Peris Chirivella",
-                      "tipo": "otra"
+                      "tipo": "pasodoble"
                     },
                     {
                       "titulo": "Sexta Essentia",
