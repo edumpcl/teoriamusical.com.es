@@ -1,0 +1,178 @@
+'use strict';
+/**
+ * Prueba en el navegador de las páginas de /blog/certamenes/.
+ *
+ *   node tools/test-certamenes.js [--datos=ruta] [--puerto=8910]
+ *
+ * Las páginas que se comprueban salen del JSON de datos (portada, certamen, edición, participantes, resultados).
+ * Con otro JSON que no sea data/certamenes.json (p. ej. tools/fixtures/certamenes-ejemplo.json) la prueba genera
+ * las páginas en modo prueba y, al terminar, borra blog/certamenes/ si no existía antes.
+ * Si nadie responde en el puerto, arranca tools/servidor-estatico.js y lo para al final.
+ *
+ * Comprueba: sin iframe al cargar; al pulsar un vídeo, 1 iframe de youtube-nocookie; CLS < 0,01;
+ * sin desbordamiento a 360 px; sin errores de consola propios; enlaces internos con 200; filtro de obras.
+ */
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+const { spawn, execFileSync } = require('child_process');
+const { chromium } = require(path.join(__dirname, '..', 'node_modules/playwright'));
+const lib = require('./certamenes-lib.js');
+
+const RAIZ = path.join(__dirname, '..');
+const args = process.argv.slice(2);
+const arg = (n, d) => ((args.find((a) => a.startsWith('--' + n + '=')) || '').split('=')[1]) || d;
+const PUERTO = Number(arg('puerto', '8910'));
+const DATOS = path.resolve(arg('datos', path.join(RAIZ, 'data', 'certamenes.json')));
+const REAL = path.join(RAIZ, 'data', 'certamenes.json');
+const BASE = 'http://127.0.0.1:' + PUERTO;
+const CARPETA = path.join(RAIZ, 'blog', 'certamenes');
+
+let fallos = 0, comprobaciones = 0;
+const ok = (c, m) => { comprobaciones++; if (!c) { fallos++; if (fallos <= 60) console.log('  ✗ ' + m); } };
+
+const responde = () => new Promise((res) => {
+  const r = http.get(BASE + '/', (x) => { x.resume(); res(true); });
+  r.on('error', () => res(false)); r.setTimeout(1500, () => { r.destroy(); res(false); });
+});
+
+// PNG de 1x1 para las miniaturas falsas de YouTube.
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+
+function paginasDe(datos) {
+  const l = [{ url: '/blog/certamenes/', tipo: 'portada' }];
+  for (const c of datos.certamenes || []) {
+    l.push({ url: lib.urlCertamen(c), tipo: 'certamen' });
+    for (const e of c.ediciones || []) {
+      l.push({ url: lib.urlEdicion(c, e), tipo: 'edicion' });
+      if (lib.tieneParticipantes(e)) l.push({ url: lib.urlParticipantes(c, e), tipo: 'participantes' });
+      if (lib.tieneResultados(e)) l.push({ url: lib.urlResultados(c, e), tipo: 'resultados' });
+    }
+  }
+  return l;
+}
+
+async function nuevaPagina(browser, ancho) {
+  const ctx = await browser.newContext({ viewport: { width: ancho, height: 900 } });
+  await ctx.route('https://i.ytimg.com/**', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
+  await ctx.route('**/*youtube-nocookie.com/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>v</title>' }));
+  // Consentimiento ya dado (solo lo necesario) para que el aviso de cookies no tape los clics.
+  await ctx.addCookies([{ name: 'tm_cookie_consent', value: encodeURIComponent(JSON.stringify({ necessary: true, analytics: false, advertising: false })), url: BASE }]);
+  await ctx.route(/googlesyndication|googletagmanager|google-analytics|doubleclick|googleadservices/, (r) => r.abort());
+  const page = await ctx.newPage();
+  const errores = [];
+  page.on('console', (m) => { if (m.type() === 'error' && (m.location().url || '').startsWith(BASE)) errores.push(m.text()); });
+  page.on('pageerror', (e) => errores.push('pageerror: ' + e.message));
+  page.on('response', (r) => { if (r.url().startsWith(BASE) && r.status() >= 400) errores.push(r.status() + ' ' + r.url()); });
+  return { ctx, page, errores };
+}
+
+async function main() {
+  const datos = JSON.parse(fs.readFileSync(DATOS, 'utf8'));
+  const modoPrueba = DATOS !== REAL;
+  const existia = fs.existsSync(CARPETA);
+  if (modoPrueba) execFileSync('node', [path.join(__dirname, 'gen-certamenes.js'), '--datos=' + DATOS], { cwd: RAIZ, stdio: 'pipe' });
+
+  let servidor = null;
+  if (!(await responde())) {
+    servidor = spawn('node', [path.join(__dirname, 'servidor-estatico.js'), String(PUERTO)], { stdio: 'ignore' });
+    for (let i = 0; i < 30 && !(await responde()); i++) await new Promise((r) => setTimeout(r, 200));
+  }
+  const browser = await chromium.launch();
+  try {
+    const paginas = paginasDe(datos);
+    const internos = new Set();
+
+    // 1. Móvil: sin desbordamiento, sin errores, enlaces internos.
+    const m = await nuevaPagina(browser, 360);
+    for (const p of paginas) {
+      m.errores.length = 0;
+      await m.page.goto(BASE + p.url, { waitUntil: 'load' });
+      const d = await m.page.evaluate(() => ({
+        sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        iframes: document.querySelectorAll('main iframe, article iframe, .ce-tabla iframe').length,
+        script: !!document.querySelector('script[src*="/assets/js/certamenes.js"]'),
+        hrefs: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => h.startsWith('/') && !h.startsWith('//'))
+      }));
+      ok(d.sobra <= 0, p.url + ': desborda ' + d.sobra + ' px a 360 px');
+      ok(d.iframes === 0, p.url + ': hay iframe al cargar');
+      ok(d.script, p.url + ': falta /assets/js/certamenes.js');
+      ok(m.errores.length === 0, p.url + ': errores de consola/red: ' + m.errores.join(' | '));
+      d.hrefs.forEach((h) => internos.add(h.split('#')[0]));
+    }
+    await m.ctx.close();
+
+    // 2. Enlaces internos con 200.
+    for (const h of internos) {
+      if (!h) continue;
+      const r = await fetch(BASE + h);
+      ok(r.status === 200, 'enlace interno ' + h + ' responde ' + r.status);
+    }
+
+    // 3. Vídeo con fachada + CLS en escritorio.
+    const d = await nuevaPagina(browser, 1280);
+    let conVideo = null;
+    for (const p of paginas) {
+      if (p.tipo !== 'participantes' && p.tipo !== 'resultados') continue;
+      await d.page.goto(BASE + p.url, { waitUntil: 'load' });
+      if (await d.page.locator('.ce-video').count()) { conVideo = p; break; }
+    }
+    ok(!!conVideo, 'ninguna página de los datos tiene vídeo para probar la fachada');
+    if (conVideo) {
+      await d.page.addInitScript(() => {
+        window.__cls = 0;
+        new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+      });
+      await d.page.goto(BASE + conVideo.url, { waitUntil: 'load' });
+      await d.page.waitForTimeout(500);
+      ok((await d.page.locator('iframe').count()) === 0, 'iframe antes de pulsar');
+      const id = await d.page.locator('.ce-video').first().getAttribute('data-yt');
+      const total = await d.page.locator('.ce-video').count();
+      await d.page.locator('.ce-video').first().scrollIntoViewIfNeeded();
+      await d.page.locator('.ce-video').first().click();
+      await d.page.waitForSelector('iframe');
+      ok((await d.page.locator('iframe').count()) === 1, 'tras pulsar debe haber 1 iframe');
+      const src = await d.page.locator('iframe').first().getAttribute('src');
+      ok(src && src.indexOf('https://www.youtube-nocookie.com/embed/' + id) === 0 && /autoplay=1/.test(src), 'src del iframe: ' + src);
+      ok(!!(await d.page.locator('iframe').first().getAttribute('title')), 'el iframe necesita title');
+      ok((await d.page.locator('.ce-video').count()) === total - 1, 'el vídeo pulsado debe sustituirse por el iframe');
+      ok(await d.page.evaluate(() => document.activeElement && document.activeElement.tagName === 'IFRAME'), 'el foco debe pasar al iframe');
+      await d.page.waitForTimeout(500);
+      const cls = await d.page.evaluate(() => window.__cls);
+      ok(cls < 0.01, 'CLS ' + cls.toFixed(4) + ' >= 0,01');
+      // ID no válido: no crea iframe.
+      await d.page.evaluate(() => { const b = document.createElement('button'); b.className = 'ce-video'; b.id = 'malo'; b.setAttribute('data-yt', '"><x'); document.body.appendChild(b); });
+      await d.page.click('#malo');
+      ok((await d.page.locator('iframe').count()) === 1, 'un ID no válido no debe crear iframe');
+    }
+
+    // 4. Filtro de obras en la página del certamen.
+    for (const c of datos.certamenes || []) {
+      await d.page.goto(BASE + lib.urlCertamen(c), { waitUntil: 'load' });
+      const filas = d.page.locator('#obras ~ .ce-tabla tbody tr');
+      const n = await filas.count();
+      if (!n) continue;
+      const campo = d.page.locator('input[type=search]');
+      ok((await campo.count()) === 1, c.slug + ': falta el campo de filtro de obras');
+      if ((await campo.count()) !== 1) continue;
+      ok((await d.page.locator('label', { hasText: 'Filtrar obras o compositores' }).count()) === 1, 'el filtro necesita su label');
+      const primera = (await filas.first().locator('th').innerText()).replace(/\s*\(.*$/, '').trim();
+      const palabra = primera.split(/\s+/)[0].toUpperCase();
+      await campo.fill(palabra);
+      const visibles = await filas.evaluateAll((f) => f.filter((x) => x.offsetParent !== null).length);
+      ok(visibles >= 1 && visibles <= n, c.slug + ': el filtro «' + palabra + '» deja ' + visibles + ' de ' + n);
+      await campo.fill('zzzqqq-no-existe');
+      ok((await filas.evaluateAll((f) => f.filter((x) => x.offsetParent !== null).length)) === 0, c.slug + ': el filtro sin coincidencias debe ocultar todo');
+      await campo.fill('');
+      ok((await filas.evaluateAll((f) => f.filter((x) => x.offsetParent !== null).length)) === n, c.slug + ': al vaciar el filtro vuelven todas las filas');
+    }
+    await d.ctx.close();
+  } finally {
+    await browser.close();
+    if (servidor) servidor.kill();
+    if (modoPrueba && !existia) fs.rmSync(CARPETA, { recursive: true, force: true });
+  }
+  console.log(fallos ? 'FALLOS: ' + fallos + ' de ' + comprobaciones : 'OK (' + comprobaciones + ' comprobaciones)');
+  process.exit(fallos ? 1 : 0);
+}
+main().catch((e) => { console.error(e); try { if (!fs.existsSync(CARPETA)) {} } catch (_) {} process.exit(1); });
