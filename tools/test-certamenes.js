@@ -71,15 +71,16 @@ async function main() {
   const datos = JSON.parse(fs.readFileSync(DATOS, 'utf8'));
   const modoPrueba = DATOS !== REAL;
   const existia = fs.existsSync(CARPETA);
+  let servidor = null, browser = null;
+  try {
   if (modoPrueba) execFileSync('node', [path.join(__dirname, 'gen-certamenes.js'), '--datos=' + DATOS], { cwd: RAIZ, stdio: 'pipe' });
 
-  let servidor = null;
   if (!(await responde())) {
     servidor = spawn('node', [path.join(__dirname, 'servidor-estatico.js'), String(PUERTO)], { stdio: 'ignore' });
     for (let i = 0; i < 30 && !(await responde()); i++) await new Promise((r) => setTimeout(r, 200));
   }
-  const browser = await chromium.launch();
-  try {
+  browser = await chromium.launch();
+  {
     const paginas = paginasDe(datos);
     const internos = new Set();
 
@@ -90,11 +91,13 @@ async function main() {
       await m.page.goto(BASE + p.url, { waitUntil: 'load' });
       const d = await m.page.evaluate(() => ({
         sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        tablas: [...document.querySelectorAll('.ce-tabla')].map((t) => t.scrollWidth - t.clientWidth),
         iframes: document.querySelectorAll('main iframe, article iframe, .ce-tabla iframe').length,
         script: !!document.querySelector('script[src*="/assets/js/certamenes.js"]'),
         hrefs: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => h.startsWith('/') && !h.startsWith('//'))
       }));
       ok(d.sobra <= 0, p.url + ': desborda ' + d.sobra + ' px a 360 px');
+      if (p.tipo === 'resultados' || p.tipo === 'participantes') ok(d.tablas.length > 0 && d.tablas.every((x) => x <= 0), p.url + ': tabla con scroll horizontal a 360 px ' + d.tablas);
       ok(d.iframes === 0, p.url + ': hay iframe al cargar');
       ok(d.script, p.url + ': falta /assets/js/certamenes.js');
       ok(m.errores.length === 0, p.url + ': errores de consola/red: ' + m.errores.join(' | '));
@@ -152,7 +155,7 @@ async function main() {
       const filas = d.page.locator('#obras ~ .ce-tabla tbody tr');
       const n = await filas.count();
       if (!n) continue;
-      const campo = d.page.locator('input[type=search]');
+      const campo = d.page.locator('#ce-filtro-obras');
       ok((await campo.count()) === 1, c.slug + ': falta el campo de filtro de obras');
       if ((await campo.count()) !== 1) continue;
       ok((await d.page.locator('label', { hasText: 'Filtrar obras o compositores' }).count()) === 1, 'el filtro necesita su label');
@@ -167,12 +170,13 @@ async function main() {
       ok((await filas.evaluateAll((f) => f.filter((x) => x.offsetParent !== null).length)) === n, c.slug + ': al vaciar el filtro vuelven todas las filas');
     }
     await d.ctx.close();
+  }
   } finally {
-    await browser.close();
+    if (browser) await browser.close();
     if (servidor) servidor.kill();
     if (modoPrueba && !existia) fs.rmSync(CARPETA, { recursive: true, force: true });
   }
   console.log(fallos ? 'FALLOS: ' + fallos + ' de ' + comprobaciones : 'OK (' + comprobaciones + ' comprobaciones)');
   process.exit(fallos ? 1 : 0);
 }
-main().catch((e) => { console.error(e); try { if (!fs.existsSync(CARPETA)) {} } catch (_) {} process.exit(1); });
+main().catch((e) => { console.error(e); process.exit(1); });

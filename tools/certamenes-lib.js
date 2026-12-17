@@ -174,6 +174,9 @@ function htmlVideo(v) {
     '<span class="ce-video__play" aria-hidden="true">▶</span></button>';
 }
 
+// Director bajo el nombre de la banda (una columna menos: la tabla cabe en el móvil).
+const htmlDirector = (b) => '<small class="ce-dir">Dir.: ' + (b.director ? escapar(b.director) : NO_PUB) + '</small>';
+
 const obraTxt = (o) => '<em>' + escapar(o.titulo) + '</em>' + (o.compositor ? ' (' + escapar(o.compositor) + ')' : '');
 const esObligada = (o) => o.tipo === 'obligada';
 const premioGanador = (b) => b.premio === 'Primer premio' || b.premio === 'Primer premio con mención de honor';
@@ -189,23 +192,21 @@ const anyosOrdenados = (c) => (c.ediciones || []).slice().sort((a, b) => a.anyo 
 
 function htmlParticipantes(c, e, ctx) {
   const { mapaAlias, slugsConFicha } = ctxDe(ctx);
-  let h = '<h2>Bandas participantes en el ' + escapar(c.nombre) + ' ' + e.anyo + '</h2>\n';
+  let h = '';
   for (const s of e.secciones || []) {
     const bandas = (s.bandas || []).slice().sort((a, b) => (a.orden || 0) - (b.orden || 0));
     if (!bandas.length) continue;
     const conVideo = bandas.some((b) => b.video && b.video.youtube);
-    h += '<h3>' + escapar(s.nombre) + '</h3>\n';
+    h += '<h2>' + escapar(s.nombre) + '</h2>\n';
     if (s.obligada) h += '<p>Obra obligada: ' + obraTxt(s.obligada) + '.</p>\n';
     h += '<div class="ce-tabla"><table>\n<caption>' + escapar(s.nombre) + ': bandas en orden de actuación</caption>\n' +
-      '<thead><tr><th>Orden</th><th>Banda</th><th>Localidad</th><th>Director</th><th>Obra libre</th>' + (conVideo ? '<th>Vídeo</th>' : '') + '</tr></thead>\n<tbody>\n';
+      '<thead><tr><th>Orden</th><th>Banda</th><th>Localidad</th><th>Obra libre</th></tr></thead>\n<tbody>\n';
     for (const b of bandas) {
       const libres = (b.obras || []).filter((o) => !esObligada(o));
       h += '<tr><td>' + (b.orden != null ? escapar(b.orden) : '') + '</td>' +
-        '<th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) + '</th>' +
+        '<th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) + htmlDirector(b) + (conVideo ? htmlVideo(b.video) : '') + '</th>' +
         '<td>' + (b.localidad ? escapar(b.localidad) : NO_PUB) + '</td>' +
-        '<td>' + (b.director ? escapar(b.director) : NO_PUB) + '</td>' +
-        '<td>' + (libres.length ? libres.map(obraTxt).join('; ') : NO_PUB) + '</td>' +
-        (conVideo ? '<td>' + htmlVideo(b.video) + '</td>' : '') + '</tr>\n';
+        '<td>' + (libres.length ? libres.map(obraTxt).join('; ') : NO_PUB) + '</td></tr>\n';
     }
     h += '</tbody>\n</table></div>\n';
   }
@@ -216,24 +217,22 @@ function htmlParticipantes(c, e, ctx) {
 
 function htmlResultados(c, e, ctx) {
   const { mapaAlias, slugsConFicha } = ctxDe(ctx);
-  let h = '<h2>Resultados del ' + escapar(c.nombre) + ' ' + e.anyo + '</h2>\n';
+  let h = '';
   if (e.acta) h += '<p>Según el <a href="' + escapar(e.acta) + '" rel="noopener">acta oficial del certamen</a>.</p>\n';
   for (const s of e.secciones || []) {
     const bandas = ordenResultados(s.bandas || []);
     if (!bandas.length) continue;
     const conPuntos = bandas.some((b) => typeof b.puntos === 'number');
     const conVideo = bandas.some((b) => b.video && b.video.youtube);
-    h += '<h3>' + escapar(s.nombre) + '</h3>\n';
+    h += '<h2>' + escapar(s.nombre) + '</h2>\n';
     h += '<div class="ce-tabla"><table>\n<caption>' + escapar(s.nombre) + ': clasificación</caption>\n' +
-      '<thead><tr><th>Banda</th><th>Premio</th>' + (conPuntos ? '<th>Puntos</th>' : '') + '<th>Director</th>' + (conVideo ? '<th>Vídeo</th>' : '') + '</tr></thead>\n<tbody>\n';
+      '<thead><tr><th>Banda</th><th>Premio</th>' + (conPuntos ? '<th>Puntos</th>' : '') + '</tr></thead>\n<tbody>\n';
     for (const b of bandas) {
       h += '<tr><th scope="row">' + enlaceBanda(b.nombre, mapaAlias, slugsConFicha) +
-        (b.localidad ? ' <span class="ce-loc">(' + escapar(b.localidad) + ')</span>' : '') + '</th>' +
+        (b.localidad ? ' <span class="ce-loc">(' + escapar(b.localidad) + ')</span>' : '') + htmlDirector(b) + (conVideo ? htmlVideo(b.video) : '') + '</th>' +
         '<td>' + (b.premio ? escapar(b.premio) : NO_PUB) +
         (b.extras && b.extras.length ? '<br><small>' + b.extras.map(escapar).join('; ') + '</small>' : '') + '</td>' +
-        (conPuntos ? '<td>' + (typeof b.puntos === 'number' ? escapar(b.puntos) : '') + '</td>' : '') +
-        '<td>' + (b.director ? escapar(b.director) : NO_PUB) + '</td>' +
-        (conVideo ? '<td>' + htmlVideo(b.video) + '</td>' : '') + '</tr>\n';
+        (conPuntos ? '<td>' + (typeof b.puntos === 'number' ? escapar(b.puntos) : '') + '</td>' : '') + '</tr>\n';
     }
     h += '</tbody>\n</table></div>\n';
   }
@@ -247,13 +246,14 @@ function htmlEdicion(c, e, ctx) {
   const i = eds.findIndex((x) => x.anyo === e.anyo);
   const ant = i > 0 ? eds[i - 1] : null;
   const sig = i >= 0 && i < eds.length - 1 ? eds[i + 1] : null;
-  let h = '<h2>' + escapar(c.nombre) + ' ' + e.anyo + (e.numero ? ' (' + escapar(e.numero) + ' edición)' : '') + '</h2>\n<dl class="ce-ficha">\n';
+  let h = '<dl class="ce-ficha">\n';
+  if (e.numero) h += '<dt>Edición</dt><dd>' + escapar(e.numero) + '</dd>\n';
   h += '<dt>Fechas</dt><dd>' + fmtFechas(e.fechas) + '</dd>\n';
   h += '<dt>Sede</dt><dd>' + (e.sede ? escapar(e.sede) : NO_PUB) + '</dd>\n';
   h += '<dt>Organiza</dt><dd>' + (c.organiza ? escapar(c.organiza) : NO_PUB) + '</dd>\n';
   if (e.jurado && e.jurado.length) h += '<dt>Jurado</dt><dd>' + e.jurado.map(escapar).join(', ') + '</dd>\n';
   if (e.bases) h += '<dt>Bases</dt><dd><a href="' + escapar(e.bases) + '" rel="noopener">Bases del certamen</a></dd>\n';
-  h += '</dl>\n<h3>Estado</h3>\n<ul class="ce-estado">\n';
+  h += '</dl>\n<h2>Estado</h2>\n<ul class="ce-estado">\n';
   if (tieneParticipantes(e)) h += '<li><a href="' + urlParticipantes(c, e) + '">Bandas participantes</a></li>\n';
   else h += '<li>Bandas participantes: pendientes de publicar</li>\n';
   if (tieneResultados(e)) h += '<li><a href="' + urlResultados(c, e) + '">Resultados del certamen</a></li>\n';
@@ -299,7 +299,7 @@ function htmlCertamen(c, ctx) {
   const eds = anyosOrdenados(c).reverse();
   const secNombres = [];
   for (const e of eds) for (const s of e.secciones || []) if (!secNombres.includes(s.nombre)) secNombres.push(s.nombre);
-  let h = '<h2>' + escapar(c.nombre) + '</h2>\n';
+  let h = '';
   if (c.descripcion) h += '<p>' + escapar(c.descripcion) + '</p>\n';
   if (c.organiza) h += '<p>Organiza: ' + escapar(c.organiza) + '.</p>\n';
   if (c.web) h += '<p><a href="' + escapar(c.web) + '" rel="noopener">Web oficial del certamen</a></p>\n';
@@ -339,8 +339,7 @@ function htmlCertamen(c, ctx) {
 
 function htmlPortada(datos, ctx) {
   const { mapaAlias, slugsConFicha } = ctxDe(ctx);
-  let h = '<h2>Certámenes de bandas de música</h2>\n' +
-    '<p>Un certamen de bandas es un concurso en el que varias bandas de música tocan ante un jurado, normalmente por secciones según su nivel. Cada banda interpreta una obra obligada, la misma para todas las de su sección, y una obra libre de su elección.</p>\n' +
+  let h = '<p>Un certamen de bandas es un concurso en el que varias bandas de música tocan ante un jurado, normalmente por secciones según su nivel. Cada banda interpreta una obra obligada, la misma para todas las de su sección, y una obra libre de su elección.</p>\n' +
     '<p>Aquí recogemos los certámenes con sus bandas participantes por orden de actuación y, cuando existe el acta oficial, sus resultados. Solo publicamos lo que podemos comprobar en la fuente y enlazamos siempre a ella.</p>\n';
   h += '<div class="ce-tarjetas">\n';
   for (const c of datos.certamenes || []) {
@@ -348,7 +347,7 @@ function htmlPortada(datos, ctx) {
     const ultima = eds[eds.length - 1];
     const conActa = eds.filter((e) => e.acta);
     const ultimaActa = conActa[conActa.length - 1];
-    h += '<article class="ce-tarjeta">\n<h3><a href="' + urlCertamen(c) + '">' + escapar(c.nombre) + '</a></h3>\n';
+    h += '<article class="ce-tarjeta">\n<h2><a href="' + urlCertamen(c) + '">' + escapar(c.nombre) + '</a></h2>\n';
     if (ultima) h += '<p>Última edición cargada: <a href="' + urlEdicion(c, ultima) + '">' + ultima.anyo + '</a>' + (ultima.acta ? '' : ' (resultados pendientes)') + '.</p>\n';
     if (ultimaActa) {
       h += '<p>Ganadores en ' + ultimaActa.anyo + ':</p>\n<ul>\n';

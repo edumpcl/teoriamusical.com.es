@@ -214,4 +214,15 @@ assert.ok(lib.validar(dv).some((m) => m.includes('puntos no es un número')));
   assert.ok(!txt.includes('https://teoriamusical.com.es'), 'URL sin www en el JSON-LD');
   assert.ok(txt.includes('https://www.teoriamusical.com.es/blog/certamenes/'));
 }
+// Sin H2 que repita el título del H1; el director va bajo la banda y no hay columna Director.
+for (const [n, h] of [['participantes', hp], ['resultados', hr], ['edición', he25], ['certamen', lib.htmlCertamen(c, ctx)], ['portada', lib.htmlPortada(ejemplo, ctx)]]) {
+  assert.ok(!/<h2>(Resultados del|Bandas participantes en el|Certamen de Prueba)/.test(h), n + ': H2 repite el título');
+  assert.ok(!h.includes('<h3'), n + ': jerarquía: los apartados son H2');
+}
+for (const [n, h] of [['participantes', hp], ['resultados', hr]]) {
+  assert.ok(!h.includes('<th>Director</th>'), n + ': sin columna Director');
+  assert.ok(h.includes('<small class="ce-dir">Dir.: '), n + ': director bajo la banda');
+  assert.ok(h.includes('<small class="ce-dir">Dir.: no publicado en la fuente</small>'), n + ': director ausente dicho');
+  assert.ok(!h.includes('<th>Vídeo</th>'), n + ': vídeo bajo la banda, sin columna');
+}
 console.log('OK');
