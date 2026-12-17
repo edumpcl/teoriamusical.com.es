@@ -225,4 +225,29 @@ for (const [n, h] of [['participantes', hp], ['resultados', hr]]) {
   assert.ok(h.includes('<small class="ce-dir">Dir.: no publicado en la fuente</small>'), n + ': director ausente dicho');
   assert.ok(!h.includes('<th>Vídeo</th>'), n + ': vídeo bajo la banda, sin columna');
 }
+
+// Integración con la agenda: participacionesDe y htmlEnCertamenes
+{
+  const pa = lib.participacionesDe('unio-musical-d-altea', ejemplo, {});
+  assert.strictEqual(pa.length, 2, 'Altea juega 2 ediciones');
+  assert.deepStrictEqual(pa.map((x) => x.anyo), [2026, 2025], 'de más reciente a más antigua');
+  assert.strictEqual(pa[0].premio, null, '2026 sin acta: sin premio');
+  assert.strictEqual(pa[1].premio, 'Primer premio');
+  assert.strictEqual(pa[0].url, lib.urlParticipantes(c, e2026));
+  assert.strictEqual(pa[1].url, lib.urlResultados(c, e2025));
+  assert.strictEqual(pa[1].certamen, 'Prueba');
+  assert.strictEqual(pa[1].seccion, 'Sección primera');
+  // alias: otro nombre de la misma entidad
+  const alias = { [lib.norm("Banda Altea Alias")]: { nombre: "Unió Musical d'Altea", slug: 'unio-musical-d-altea', agrupaciones: [] } };
+  const d2 = clon(ejemplo); d2.certamenes[0].ediciones[0].secciones[0].bandas[1].nombre = 'Banda Altea Alias';
+  assert.strictEqual(lib.participacionesDe('unio-musical-d-altea', d2, alias).length, 3);
+  assert.strictEqual(lib.participacionesDe('no-existe', ejemplo, {}).length, 0);
+  assert.strictEqual(lib.htmlEnCertamenes([]), '');
+  const h = lib.htmlEnCertamenes(pa);
+  assert.ok(h.includes('<h2 id="certamenes">En certámenes</h2>'));
+  assert.ok(h.includes('href="' + lib.urlResultados(c, e2025) + '"'));
+  assert.ok(h.includes('href="' + lib.urlParticipantes(c, e2026) + '"'));
+  assert.ok(h.includes('Primer premio'));
+  assert.ok(h.indexOf('2026') < h.indexOf('2025'));
+}
 console.log('OK');

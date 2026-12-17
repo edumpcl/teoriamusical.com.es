@@ -103,6 +103,8 @@ async function main() {
       ok(m.errores.length === 0, p.url + ': errores de consola/red: ' + m.errores.join(' | '));
       d.hrefs.forEach((h) => internos.add(h.split('#')[0]));
     }
+    await m.page.goto(BASE + '/blog/', { waitUntil: 'load' });
+    ok((await m.page.locator('main a[href="/blog/certamenes/"]').count()) >= 1, '/blog/ no enlaza a /blog/certamenes/');
     await m.ctx.close();
 
     // 2. Enlaces internos con 200.

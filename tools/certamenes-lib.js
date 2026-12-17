@@ -158,6 +158,38 @@ function enlaceBanda(nombre, mapaAlias, slugsConFicha) {
   return escapar(nombre);
 }
 
+// Participaciones de una entidad de la agenda (por su slug) en los certámenes, de más reciente a más antigua.
+// Una banda pertenece a la entidad si su alias (o su nombre) resuelve a ese slug.
+function participacionesDe(slugEntidad, datos, mapaAlias) {
+  const res = [];
+  for (const c of (datos && datos.certamenes) || []) {
+    for (const e of c.ediciones || []) {
+      for (const s of e.secciones || []) {
+        for (const b of s.bandas || []) {
+          const ent = (mapaAlias || {})[norm(b.nombre)];
+          const slug = ent ? (ent.slug || slugify(ent.nombre)) : slugify(b.nombre);
+          if (slug !== slugEntidad) continue;
+          res.push({
+            anyo: e.anyo, certamen: c.corto || c.nombre, seccion: s.nombre,
+            premio: tieneResultados(e) ? (b.premio || null) : null,
+            url: tieneResultados(e) ? urlResultados(c, e) : urlParticipantes(c, e)
+          });
+        }
+      }
+    }
+  }
+  return res.sort((a, b) => b.anyo - a.anyo);
+}
+
+// Apartado «En certámenes» de la ficha de una banda; vacío si no ha participado.
+function htmlEnCertamenes(participaciones) {
+  if (!participaciones || !participaciones.length) return '';
+  const items = participaciones.map((p) =>
+    '<li><a href="' + escapar(p.url) + '">' + escapar(p.certamen) + ' ' + escapar(p.anyo) + '</a> · ' + escapar(p.seccion) +
+    (p.premio ? ' · ' + escapar(p.premio) : '') + '</li>').join('\n');
+  return '<h2 id="certamenes">En certámenes</h2>\n<ul>\n' + items + '\n</ul>\n\n';
+}
+
 function listaFuentes(fuentes) {
   if (!fuentes || !fuentes.length) return '';
   return '<h2>Fuentes</h2>\n<ul class="ce-fuentes">\n' +
@@ -393,6 +425,6 @@ module.exports = {
   RANGO_PREMIO, validar, ordenResultados,
   urlCertamen, urlEdicion, urlParticipantes, urlResultados,
   tieneParticipantes, tieneResultados,
-  norm, slugify, escapar, jsonLdScript, enlaceBanda,
+  norm, slugify, escapar, jsonLdScript, enlaceBanda, participacionesDe, htmlEnCertamenes,
   htmlVideo, htmlPortada, htmlCertamen, htmlEdicion, htmlParticipantes, htmlResultados, jsonLdEdicion
 };

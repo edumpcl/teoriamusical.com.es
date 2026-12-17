@@ -91,6 +91,7 @@
       '<p class="tm-op-plazo"><strong>' + fechaLarga(c.f) + (c.h ? ' · ' + esc(c.h) + ' h' : '') + '</strong></p>' +
       '<dl class="tm-op-datos">' + fila('Dónde', c.l) + fila('Programa', c.p) + fila('Entrada', c.e) + '</dl>' +
       (c.n ? '<p class="tm-op-nota">' + esc(c.n) + '</p>' : '') +
+      (c.ce && c.ce.indexOf('/blog/certamenes/') === 0 ? '<p class="tm-op-nota"><a href="' + esc(c.ce) + '">Ver el certamen: bandas y resultados</a></p>' : '') +
       '<p class="tm-op-fuentes">Fuente: ' + fuentes + '. <span class="tm-op-nota">' + (sinEnlace ? 'Sin enlace público todavía: confirma fecha y hora con la agrupación.' : 'Confirma fecha y hora en la fuente enlazada.') + '</span></p>' +
       '</div>';
   }
