@@ -126,6 +126,7 @@ ${fig3('', [
 <h2>The four triads on the staff, note by note</h2>
 <p>Choose the chord type, the root and the position to see how it is written on the staff: each note has the color of its function (root, 3rd and 5th) and you can hear it as a block chord or as an arpeggio. Try the inversions too.</p>
 <div class="tm-xs" data-familia="triada" data-tipo="M"></div>
+<p class="tm-busc-link">Every triad and seventh chord, on any root and in any position, with piano and guitar: try the <a href="/herramientas/buscador-de-acordes/?t=M">chord finder</a>.</p>
 
 <h2 id="figured-bass">Figured bass for triads</h2>
 <p>Figured bass is the shorthand of numerals written under the bass note that tells you which chord to play above it. For triads only three cases matter:</p>

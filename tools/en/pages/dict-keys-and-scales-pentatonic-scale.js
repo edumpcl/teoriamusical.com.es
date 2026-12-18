@@ -81,6 +81,7 @@ module.exports = dictionaryPage({
 <h3 id="explore-minor">Minor pentatonic</h3>
 
 <div class="tm-ei" data-tipo="pentatonica-menor"></div>
+<p class="tm-busc-link">The <a href="/herramientas/buscador-de-escalas/?t=pentatonica-mayor">major</a> and <a href="/herramientas/buscador-de-escalas/?t=pentatonica-menor">minor</a> pentatonic, and thirteen other scales, on any tonic, in the scale finder: switch the type and keep the tonic to compare them.</p>
 
 <h3 id="guitar">How to play it on guitar</h3>
 

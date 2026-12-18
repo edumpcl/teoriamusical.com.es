@@ -72,6 +72,7 @@ module.exports = dictionaryPage({
 <p>Pick a tonic to see the scale written on the staff, on the keyboard and on the fretboard, and to hear it going up and down. It has no key signature, because it belongs to no key, and each note gets a different letter, as in the table below: that is why some tonics need double sharps (C♯: C♯ – D♯ – E♯ – F𝄪 – G𝄪 – A𝄪). The keyboard shows that each one is one of the two possible scales.</p>
 
 <div class="tm-ei" data-tipo="tonos-enteros"></div>
+<p class="tm-busc-link">This scale and fourteen others, on any tonic, in the <a href="/herramientas/buscador-de-escalas/?t=tonos-enteros">scale finder</a>: switch the type and keep the tonic to compare them.</p>
 
 <h3 id="guitar">How to play it on guitar</h3>
 

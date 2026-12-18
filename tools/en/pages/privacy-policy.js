@@ -75,10 +75,14 @@ module.exports = legalPage({
 <ul>
 <li>VERCEL, INC., which hosts the Website and serves its pages, at 440 N Barranca Ave #4133, Covina, CA 91723 (USA).</li>
 <li>SUPABASE, INC., which hosts the database of the games’ world leaderboard on servers in the European Union (Frankfurt).</li>
-<li>GOOGLE, LLC, which provides the analytics (Google Analytics), advertising (Google AdSense) and email services, at 1600 Amphitheatre Parkway, Mountain View, California 94043 (USA).</li>
+<li>GOOGLE, LLC, which provides the analytics (Google Analytics) and advertising (Google AdSense) services, at 1600 Amphitheatre Parkway, Mountain View, California 94043 (USA).</li>
+<li>WEBEMPRESA EUROPA, S.L., which hosts the Website’s email, at Calle Almagro 11, Madrid (Spain).</li>
+<li>WEB3CREATIVE (Web3Forms), which receives the messages sent through the contact and concert submission forms and forwards them to the Website’s email. It operates from India; transfers of data outside the European Economic Area are covered by the European Commission’s Standard Contractual Clauses, and it retains messages for no more than three years.</li>
 </ul>
 
 <p>When one of these providers processes data outside the European Economic Area, the transfer is covered by the EU–US Data Privacy Framework or by the standard contractual clauses approved by the European Commission.</p>
+
+<p><strong>YouTube videos.</strong> On the <a href="/blog/certamenes/" hreflang="es">band contest pages</a> (in Spanish), performance videos are hosted on YouTube, a service of GOOGLE IRELAND LIMITED, Gordon House, Barrow Street, Dublin 4, Ireland. Until you click a video, the page does not connect to YouTube or Google, not even to show the video thumbnail. When you click it, the player loads from youtube-nocookie.com, YouTube&rsquo;s privacy-enhanced mode; from then on Google receives your IP address and technical details about your browser, and may store cookies or other data on your device under its own <a href="https://policies.google.com/privacy?hl=en" rel="noopener">privacy policy</a>. The legal basis is your consent, which you give by clicking the video.</p>
 
 <h2>5. Rights</h2>
 

@@ -82,6 +82,8 @@ ${OWNER}
 
 <p>This Website uses <strong>Google Tag Manager</strong>. Google Tag Manager is a tag management system that makes it easy and fast to update the tags and code snippets of a website or its mobile applications, such as those used for traffic analysis and for optimizing marketing campaigns. It can add and update custom, third-party or AdWords, Google Analytics, Firebase Analytics and Floodlight tags from the Tag Manager user interface instead of changing the website code.</p>
 
+<p><strong>YouTube cookies</strong>: videos on the <a href="/blog/certamenes/" hreflang="es">band contest pages</a> (in Spanish) load only when you click the &ldquo;Ver la actuación&rdquo; (Watch the performance) button; until then the page does not connect to YouTube and no YouTube cookies are set. When you click it, the player loads from youtube-nocookie.com (YouTube&rsquo;s privacy-enhanced mode), and YouTube, which is owned by Google, may set cookies or use your browser&rsquo;s local storage to play the video and remember your preferences. See <a href="https://policies.google.com/technologies/cookies?hl=en" rel="noopener">how Google uses cookies</a>.</p>
+
 <h2>4. How to turn off or block cookies</h2>
 
 <p>When you visit the Website, cookies are installed only if you keep browsing. Reading our cookie policy does not install any cookies. If you click “Customize” in the cookie banner, you can turn off all the optional cookies by clicking “Necessary only”.</p>

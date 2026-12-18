@@ -17,13 +17,25 @@
   var ACC = { '-2': '𝄫', '-1': '♭', '0': '', '1': '♯', '2': '𝄪' };
   var TIPOS = {
     maj7: { iv: [0, 4, 7, 11], suf: 'maj7', es: 'séptima mayor', en: 'major seventh' },
-    m7: { iv: [0, 3, 7, 10], suf: 'm7', es: 'séptima menor', en: 'minor seventh' }
+    m7: { iv: [0, 3, 7, 10], suf: 'm7', es: 'séptima menor', en: 'minor seventh' },
+    /* Para el buscador de acordes (herramientas/buscador-de-acordes/) */
+    M: { iv: [0, 4, 7], suf: '', es: 'mayor', en: 'major' },
+    m: { iv: [0, 3, 7], suf: 'm', es: 'menor', en: 'minor' },
+    dim: { iv: [0, 3, 6], suf: 'dim', es: 'disminuido', en: 'diminished' },
+    aug: { iv: [0, 4, 8], suf: 'aug', es: 'aumentado', en: 'augmented' },
+    '7': { iv: [0, 4, 7, 10], suf: '7', es: 'séptima de dominante', en: 'dominant seventh' },
+    m7b5: { iv: [0, 3, 6, 10], suf: 'm7♭5', es: 'séptima de sensible', en: 'half-diminished seventh' },
+    dim7: { iv: [0, 3, 6, 9], suf: 'dim7', es: 'séptima disminuida', en: 'diminished seventh' }
   };
   /* Las 14 fundamentales de la tabla de cada página (en m7, D♯/E♭ y G♯/A♭ en vez de D♭ y G♭, que darían dobles bemoles) */
   var RAICES = {
     maj7: [['C', 0], ['C', 1], ['D', -1], ['D', 0], ['E', -1], ['E', 0], ['F', 0], ['F', 1], ['G', -1], ['G', 0], ['A', -1], ['A', 0], ['B', -1], ['B', 0]],
     m7: [['C', 0], ['C', 1], ['D', 0], ['D', 1], ['E', -1], ['E', 0], ['F', 0], ['F', 1], ['G', 0], ['G', 1], ['A', -1], ['A', 0], ['B', -1], ['B', 0]]
   };
+  /* La 7.ª disminuida puede llevar doble bemol (Do – Mi♭ – Sol♭ – Si𝄫) y la 5.ª del Si aumentado doble sostenido (Si – Re♯ – Fa𝄪; los demás aumentados con dobles se ofrecen por su enarmónica); en lo demás, sin dobles alteraciones */
+  function dobleAdmitida(t, k, r) { return (t === 'dim7' && k === 3) || (t === 'aug' && k === 2 && r && r[0] === 'B' && r[1] === 0) || !!(r && r[1] < 0); }
+  /* Los demás tipos (y todos en el buscador): 19 fundamentales. Con sostenido o natural, sin dobles alteraciones (se ofrece la enarmónica); con bemol, todas, aunque lleven doble bemol (Re♭ dim = Re♭ – Fa♭ – La𝄫), salvo las que pedirían triple bemol */
+  var CAND = [['C', -1], ['C', 0], ['C', 1], ['D', -1], ['D', 0], ['D', 1], ['E', -1], ['E', 0], ['F', -1], ['F', 0], ['F', 1], ['G', -1], ['G', 0], ['G', 1], ['A', -1], ['A', 0], ['A', 1], ['B', -1], ['B', 0]];
 
   /* Posiciones de guitarra (con cejilla o sin ella, las móviles valen para cualquier nota): trastes de la 6.ª a la 1.ª (null = no se toca) y dedos (0 = al aire).
      Abiertas: solo las de uso común. Móviles: «n» es el traste de la fundamental. */
@@ -39,6 +51,25 @@
       A: { f: [null, 0, 2, 0, 1, 0], d: [null, 0, 2, 0, 1, 0] },
       D: { f: [null, null, 0, 2, 1, 1], d: [null, null, 0, 2, 1, 1] },
       E: { f: [0, 2, 0, 0, 0, 0], d: [0, 2, 0, 0, 0, 0] }
+    },
+    M: {
+      C: { f: [null, 3, 2, 0, 1, 0], d: [null, 3, 2, 0, 1, 0] },
+      D: { f: [null, null, 0, 2, 3, 2], d: [null, null, 0, 1, 3, 2] },
+      E: { f: [0, 2, 2, 1, 0, 0], d: [0, 2, 3, 1, 0, 0] },
+      G: { f: [3, 2, 0, 0, 0, 3], d: [2, 1, 0, 0, 0, 3] },
+      A: { f: [null, 0, 2, 2, 2, 0], d: [null, 0, 1, 2, 3, 0] }
+    },
+    m: {
+      A: { f: [null, 0, 2, 2, 1, 0], d: [null, 0, 2, 3, 1, 0] },
+      D: { f: [null, null, 0, 2, 3, 1], d: [null, null, 0, 2, 3, 1] },
+      E: { f: [0, 2, 2, 0, 0, 0], d: [0, 2, 3, 0, 0, 0] }
+    },
+    '7': {
+      D: { f: [null, null, 0, 2, 1, 2], d: [null, null, 0, 2, 1, 3] },
+      E: { f: [0, 2, 0, 1, 0, 0], d: [0, 2, 0, 1, 0, 0] },
+      G: { f: [3, 2, 0, 0, 0, 1], d: [3, 2, 0, 0, 0, 1] },
+      A: { f: [null, 0, 2, 0, 2, 0], d: [null, 0, 2, 0, 3, 0] },
+      B: { f: [null, 2, 1, 2, 0, 2], d: [null, 2, 1, 3, 0, 4] }
     }
   };
   var MOVILES = {
@@ -49,11 +80,45 @@
     m7: [
       { cuerda: 6, f: function (n) { return [n, n + 2, n, n, n, n]; }, d: [1, 3, 1, 1, 1, 1] },
       { cuerda: 5, f: function (n) { return [null, n, n + 2, n, n + 1, n]; }, d: [null, 1, 3, 1, 2, 1] }
+    ],
+    /* min: traste mínimo de la fundamental (las que bajan un traste por detrás de ella) */
+    M: [
+      { cuerda: 6, f: function (n) { return [n, n + 2, n + 2, n + 1, n, n]; }, d: [1, 3, 4, 2, 1, 1] },
+      { cuerda: 5, f: function (n) { return [null, n, n + 2, n + 2, n + 2, n]; }, d: [null, 1, 2, 3, 4, 1] }
+    ],
+    m: [
+      { cuerda: 6, f: function (n) { return [n, n + 2, n + 2, n, n, n]; }, d: [1, 3, 4, 1, 1, 1] },
+      { cuerda: 5, f: function (n) { return [null, n, n + 2, n + 2, n + 1, n]; }, d: [null, 1, 3, 4, 2, 1] }
+    ],
+    dim: [
+      { cuerda: 6, f: function (n) { return [n, n + 1, n + 2, n, null, null]; }, d: [2, 3, 4, 1, null, null] },
+      { cuerda: 5, f: function (n) { return [null, n, n + 1, n + 2, n + 1, null]; }, d: [null, 1, 2, 4, 3, null] }
+    ],
+    aug: [
+      { cuerda: 6, f: function (n) { return [n, null, n + 2, n + 1, n + 1, null]; }, d: [1, null, 4, 2, 3, null] },
+      { cuerda: 5, f: function (n) { return [null, n, n + 3, n + 2, n + 2, null]; }, d: [null, 1, 4, 2, 3, null] }
+    ],
+    '7': [
+      { cuerda: 6, f: function (n) { return [n, n + 2, n, n + 1, n, n]; }, d: [1, 3, 1, 2, 1, 1] },
+      { cuerda: 5, f: function (n) { return [null, n, n + 2, n, n + 2, n]; }, d: [null, 1, 3, 1, 4, 1] }
+    ],
+    m7b5: [
+      { cuerda: 6, min: 2, f: function (n) { return [n, null, n, n, n - 1, null]; }, d: [2, null, 3, 4, 1, null] },
+      { cuerda: 5, f: function (n) { return [null, n, n + 1, n, n + 1, null]; }, d: [null, 1, 3, 2, 4, null] }
+    ],
+    dim7: [
+      { cuerda: 6, min: 2, f: function (n) { return [n, null, n - 1, n, n - 1, null]; }, d: [2, null, 1, 3, 1, null] },
+      { cuerda: 5, min: 2, f: function (n) { return [null, n, n + 1, n - 1, n + 1, null]; }, d: [null, 2, 3, 1, 4, null] }
     ]
   };
   var AIRE = [40, 45, 50, 55, 59, 64]; // Mi2 La2 Re3 Sol3 Si3 Mi4 (sonido real)
 
   function pc(x) { return ((x % 12) + 12) % 12; }
+  var RAICES_BUSC = {};
+  Object.keys(TIPOS).forEach(function (t) {
+    RAICES_BUSC[t] = CAND.filter(function (r) { return deletrea(r, t).every(function (n, k) { return Math.abs(n.alt) < 3 && (Math.abs(n.alt) < 2 || dobleAdmitida(t, k, r)); }); });
+    if (!RAICES[t]) RAICES[t] = RAICES_BUSC[t];
+  });
   /* Notas del acorde bien escritas: letras por terceras desde la fundamental */
   function deletrea(raiz, tipo) {
     var li = LETRAS.indexOf(raiz[0]), base = SEMI[raiz[0]] + raiz[1];
@@ -67,11 +132,11 @@
   function cifra(raiz, tipo) { return raiz[0] + ACC[raiz[1]] + TIPOS[tipo].suf; }
 
   /* ---------------- piano ---------------- */
-  function piano(notas, raizPc) {
+  function piano(notas, raizPc, sinDedos) {
     var W = 22, H = 104, BW = 13, BH = 64, x0 = 1, LOW = 60; // Do4
     var midis = [], m = LOW + raizPc;
     notas.forEach(function (n, k) { if (k) { while (pc(m) !== n.pc || m <= midis[k - 1]) m++; } midis.push(m); });
-    var dedos = [1, 2, 3, 5];
+    var dedos = notas.length === 3 ? [1, 3, 5] : [1, 2, 3, 5];
     var s = '<svg class="tm-ai-piano" viewBox="0 0 ' + (14 * W + 2) + ' ' + (H + 30) + '" role="img" aria-label="' +
       T('Teclado con las notas ', 'Keyboard with the notes ') + notas.map(nombre).join(', ') + '">';
     var blancas = [0, 2, 4, 5, 7, 9, 11], negras = [1, 3, 6, 8, 10];
@@ -91,7 +156,8 @@
       var negra = negras.indexOf(pc(mm)) >= 0;
       var cx = negra ? xDe[mm - 1] + W : xDe[mm] + W / 2;
       var cy = negra ? BH - 12 : H - 14;
-      s += '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="#1a1a1a"/><text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + dedos[k] + '</text>';
+      s += sinDedos ? '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#1a1a1a"/>' :
+        '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="#1a1a1a"/><text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + dedos[k] + '</text>';
       s += '<text x="' + cx + '" y="' + (H + 20) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">' + nombre(notas[k]) + '</text>';
     });
     return { svg: s + '</svg>', midis: midis };
@@ -100,10 +166,10 @@
   /* ---------------- guitarra ---------------- */
   function posiciones(raiz, tipo) {
     var out = [], rp = pc(SEMI[raiz[0]] + raiz[1]);
-    var ab = ABIERTAS[tipo][raiz[0]];
+    var ab = (ABIERTAS[tipo] || {})[raiz[0]];
     if (ab && raiz[1] === 0) out.push({ f: ab.f, d: ab.d, titulo: T('Posición abierta', 'Open shape') });
     MOVILES[tipo].forEach(function (mv) {
-      var n = pc(rp - pc(AIRE[6 - mv.cuerda])); if (n === 0) n = 12;
+      var n = pc(rp - pc(AIRE[6 - mv.cuerda])); if (n < (mv.min || 1)) n += 12;
       var f = mv.f(n);
       if (ab && raiz[1] === 0 && n === 12) return; // con posición abierta no hace falta subir al traste 12
       out.push({ f: f, d: mv.d, titulo: T('Posición móvil, fundamental en la ' + mv.cuerda + '.ª cuerda', 'Movable shape, root on the ' + mv.cuerda + 'th string') });
@@ -114,8 +180,11 @@
     var usados = p.f.filter(function (x) { return x != null && x > 0; });
     var min = usados.length ? Math.min.apply(null, usados) : 1, max = usados.length ? Math.max.apply(null, usados) : 1;
     var desde = max <= 4 ? 1 : min; // si cabe desde la cejuela, se dibuja desde ella
-    var NF = 4, SX = 22, SY = 26, X0 = 36, Y0 = 34, w = X0 + SX * 5 + 16, h = Y0 + SY * NF + 34;
     var porPc = {}; notas.forEach(function (n) { porPc[n.pc] = n; });
+    /* nombres bajo las cuerdas: si dos vecinos no caben (Sol♭ junto a Si𝄫), se escalonan en dos alturas */
+    var noms = p.f.map(function (f, c) { return f == null ? '' : nombre(porPc[pc(AIRE[c] + f)]); });
+    var escalon = noms.some(function (x, c) { return c && x && noms[c - 1] && x.length + noms[c - 1].length > 5; });
+    var NF = 4, SX = 22, SY = 26, X0 = 36, Y0 = 34, w = X0 + SX * 5 + 16, h = Y0 + SY * NF + 34 + (escalon ? 14 : 0);
     var s = '<svg class="tm-ai-gtr" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + p.titulo + ': ' + p.f.map(function (x) { return x == null ? 'x' : x; }).join('-') + '">';
     s += desde === 1 ? '<rect x="' + X0 + '" y="' + (Y0 - 4) + '" width="' + SX * 5 + '" height="5" fill="#1a1a1a"/>' :
       '<text x="' + (X0 - 13) + '" y="' + (Y0 + SY / 2 + 5) + '" text-anchor="end" font-size="13" fill="#1a1a1a">' + desde + T('.º', 'fr') + '</text>';
@@ -135,7 +204,7 @@
         var y = Y0 + (f - desde + 0.5) * SY;
         s += '<circle cx="' + x + '" cy="' + y + '" r="9" fill="#1a1a1a"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + p.d[c] + '</text>';
       }
-      if (f != null) s += '<text x="' + x + '" y="' + (Y0 + NF * SY + 18) + '" text-anchor="middle" font-size="12.5" fill="#1a1a1a">' + nombre(porPc[pc(AIRE[c] + f)]) + '</text>';
+      if (f != null) s += '<text x="' + x + '" y="' + (Y0 + NF * SY + 18 + (escalon && c % 2 ? 14 : 0)) + '" text-anchor="middle" font-size="12.5" fill="#1a1a1a">' + noms[c] + '</text>';
     });
     return s + '</svg>';
   }
@@ -171,6 +240,16 @@
   }
 
   /* ---------------- montaje ---------------- */
+  /* El enlace «…en el buscador» de la página lleva la nota que se está viendo (?t=tipo&r=Fs) */
+  function enlazaBuscador(t, nota) {
+    var r = nota[0] + (nota[1] > 0 ? 's' : nota[1] < 0 ? 'b' : '');
+    Array.prototype.forEach.call(document.querySelectorAll('.tm-busc-link a[href*="?t="]'), function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
+      if (u.searchParams.get('t') !== t) return;
+      u.searchParams.set('r', r);
+      a.setAttribute('href', u.pathname + u.search);
+    });
+  }
   function monta(el) {
     var tipo = el.getAttribute('data-tipo'); if (!TIPOS[tipo]) return;
     var opts = RAICES[tipo].map(function (r, i) { return '<option value="' + i + '"' + (i === 0 ? ' selected' : '') + '>' + cifra(r, tipo) + '</option>'; }).join('');
@@ -182,6 +261,7 @@
     var sel = el.querySelector('select'), cur = null;
     function pinta() {
       var raiz = RAICES[tipo][+sel.value], notas = deletrea(raiz, tipo), rp = pc(SEMI[raiz[0]] + raiz[1]);
+      enlazaBuscador(tipo, raiz);
       var p = piano(notas, rp); cur = p.midis;
       el.querySelector('.tm-ai-p').innerHTML = p.svg;
       el.querySelector('.tm-ai-nota').innerHTML = T('<strong>' + cifra(raiz, tipo) + '</strong> = ' + notas.map(nombre).join(' – ') + '. Mano derecha: dedos 1-2-3-5 (pulgar en la fundamental). Mano izquierda: 5-3-2-1.',
@@ -234,5 +314,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   // para el verificador
-  window.tmAcordeInstrumentos = { deletrea: deletrea, posiciones: posiciones, piano: piano, AIRE: AIRE, RAICES: RAICES, TIPOS: TIPOS, cifra: cifra, nombre: nombre };
+  window.tmAcordeInstrumentos = { dobleAdmitida: dobleAdmitida, deletrea: deletrea, posiciones: posiciones, piano: piano, diagrama: diagrama, rasguea: rasguea, pianoSuena: pianoSuena,
+    AIRE: AIRE, RAICES: RAICES, RAICES_BUSC: RAICES_BUSC, TIPOS: TIPOS, cifra: cifra, nombre: nombre, pc: pc, SEMI: SEMI };
 })();

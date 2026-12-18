@@ -1872,10 +1872,20 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/politica-de-privacidad/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/politica-de-privacidad/"/>
   </url>
+  <url><loc>https://www.teoriamusical.com.es/en/tools/chord-finder/</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/tools/chord-finder/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/"/>
+  </url>
   <url><loc>https://www.teoriamusical.com.es/en/tools/metronome/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/tools/metronome/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/herramientas/metronomo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/herramientas/metronomo/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/tools/scale-finder/</loc><lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/tools/scale-finder/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/"/>
   </url>
   <url><loc>https://www.teoriamusical.com.es/en/tools/tuner/alto-saxophone/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/tools/tuner/alto-saxophone/"/>
@@ -2037,7 +2047,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/herramientas/afinador/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/herramientas/afinador/"/>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/en/tools/</loc><lastmod>2026-11-05</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/en/tools/</loc><lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/tools/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/herramientas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/herramientas/"/>

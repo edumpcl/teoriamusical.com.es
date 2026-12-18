@@ -250,10 +250,20 @@
   }
 
   /* ---------------- montaje ---------------- */
+  /* El enlace «…en el buscador» de la página lleva la nota que se está viendo (?t=tipo&r=Fs) */
+  function enlazaBuscador(t, nota) {
+    var r = nota[0] + (nota[1] > 0 ? 's' : nota[1] < 0 ? 'b' : '');
+    Array.prototype.forEach.call(document.querySelectorAll('.tm-busc-link a[href*="?t="]'), function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
+      if (u.searchParams.get('t') !== t) return;
+      u.searchParams.set('r', r);
+      a.setAttribute('href', u.pathname + u.search);
+    });
+  }
   function monta(el) {
     var tipo = el.getAttribute('data-tipo'); if (!TIPOS[tipo]) return;
     var TT = TIPOS[tipo], conDesc = !!TT.desc;
-    var kAlt = TT.alt.map(function (g) { return '<b class="tm-ei-k2">' + (g + 1) + '</b>'; }).join(' ');
+    var kAlt = TT.alt.map(function (g) { return '<b class="tm-ei-k2">' + (TT.lab ? TT.lab[g] : g + 1) + '</b>'; }).join(' ');
     var leyES = TT.rojo ? '<span class="tm-ei-lalt">' + kAlt + ' ' + TT.rojo[0] + ' · </span>' : TT.alt.length ? '<span class="tm-ei-lalt">' + kAlt + (TT.alt.length > 1 ? ' notas que cambian' : ' nota que cambia') + (TT.modo === 'mayor' ? ' respecto a la mayor natural' : TT.modo === 'frigio' ? ' respecto al modo frigio' : ' respecto a la menor natural') + (conDesc ? ' (al subir)' : '') + ' · </span>' : '';
     var leyEN = TT.rojo ? '<span class="tm-ei-lalt">' + kAlt + ' ' + TT.rojo[1] + ' · </span>' : TT.alt.length ? '<span class="tm-ei-lalt">' + kAlt + (TT.alt.length > 1 ? ' notes that differ' : ' note that differs') + (TT.modo === 'mayor' ? ' from the natural major scale' : TT.modo === 'frigio' ? ' from the Phrygian mode' : ' from natural minor') + (conDesc ? ' (ascending)' : '') + ' · </span>' : '';
     var nAlt = TT.alt.length > 1;
@@ -273,8 +283,12 @@
       '<p class="tm-ei-leyenda">' + T('La misma escala en dos posiciones del mástil. Números = grado de la escala · <b class="tm-ei-k1">1</b> tónica · ' + leyES + 'la 1.ª cuerda (Mi aguda) está arriba, como en la tablatura · debajo, el número de traste',
         'The same scale in two positions on the fretboard. Numbers = scale degree · <b class="tm-ei-k1">1</b> tonic · ' + leyEN + 'the 1st string (high E) is on top, as in tablature · fret numbers below') + '</p><div class="tm-ei-g"></div></div></div>';
     var sel = el.querySelector('select'), bajando = false, cur = null;
+    /* tónica inicial (buscador de escalas): data-ton="A" | "Fs" | "Bb"; si el tipo no la ofrece, se queda la primera */
+    var ini = el.getAttribute('data-ton');
+    if (ini) TONICAS.forEach(function (t, i) { if (t[0] + (t[1] > 0 ? 's' : t[1] < 0 ? 'b' : '') === ini) sel.value = String(i); });
     function pinta() {
       var ton = TONICAS[+sel.value];
+      enlazaBuscador(tipo, ton);
       var pAsc = piano(ton, tipo, false), pDesc = conDesc ? piano(ton, tipo, true) : pAsc;
       cur = { asc: pAsc.midis, desc: pDesc.midis };
       var p = bajando ? pDesc : pAsc;
@@ -353,5 +367,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   // para el verificador
-  window.tmEscalaInstrumentos = { deletrea: deletrea, posiciones: posiciones, idaYVuelta: idaYVuelta, piano: piano, midisEscala: midisEscala, formula: formula, slug: slug, AIRE: AIRE, ANCHO: ANCHO, tonicas: tonicas, imagen: imagen, TIPOS: TIPOS, nombre: nombre, titulo: titulo };
+  window.tmEscalaInstrumentos = { monta: function (el) { if (!document.getElementById('tm-ei-css')) { var st = document.createElement('style'); st.id = 'tm-ei-css'; st.textContent = CSS; document.head.appendChild(st); } monta(el); }, deletrea: deletrea, posiciones: posiciones, idaYVuelta: idaYVuelta, piano: piano, midisEscala: midisEscala, formula: formula, slug: slug, AIRE: AIRE, ANCHO: ANCHO, tonicas: tonicas, imagen: imagen, TIPOS: TIPOS, nombre: nombre, titulo: titulo };
 })();

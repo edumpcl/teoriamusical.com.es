@@ -42,7 +42,8 @@ function listHtml(dir, acc) {
     const full = path.join(dir, name);
     const st = fs.statSync(full);
     if (st.isDirectory()) {
-      if (!SKIP_DIRS.has(name)) listHtml(full, acc);
+      // 'tools' solo se salta en la raíz: en/tools/ son páginas publicadas
+      if (!SKIP_DIRS.has(name) || (name === 'tools' && path.resolve(dir) !== ROOT)) listHtml(full, acc);
     } else if (name.endsWith('.html')) {
       acc.push(full);
     }

@@ -156,6 +156,8 @@ COOKIE_AND_HEADER = """<body class="tm-page">
         <ul class="tm-subnav">
           <li><a href="/herramientas/metronomo/">Metr&oacute;nomo</a></li>
           <li><a href="/herramientas/afinador/">Afinador</a></li>
+          <li><a href="/herramientas/buscador-de-acordes/">Buscador de acordes</a></li>
+          <li><a href="/herramientas/buscador-de-escalas/">Buscador de escalas</a></li>
         </ul>
       </li>
         <li><a href="/blog/" class="">Blog</a></li>
@@ -181,6 +183,8 @@ FOOTER = """<footer class="tm-site-footer">
         <ul class="tm-subnav">
           <li><a href="/herramientas/metronomo/">Metr&oacute;nomo</a></li>
           <li><a href="/herramientas/afinador/">Afinador</a></li>
+          <li><a href="/herramientas/buscador-de-acordes/">Buscador de acordes</a></li>
+          <li><a href="/herramientas/buscador-de-escalas/">Buscador de escalas</a></li>
         </ul>
       </li>
         <li><a href="/blog/">Blog</a></li>

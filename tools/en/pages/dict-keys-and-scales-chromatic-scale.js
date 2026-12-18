@@ -61,6 +61,7 @@ module.exports = dictionaryPage({
 <p>Pick a tonic to see the ascending scale written with sharps on the staff, on the keyboard and on the fretboard, and to hear it going up and down. On the keyboard it covers every key, white and black, between the two tonics.</p>
 
 <div class="tm-ei" data-tipo="cromatica"></div>
+<p class="tm-busc-link">This scale and fourteen others, on any tonic, in the <a href="/herramientas/buscador-de-escalas/?t=cromatica">scale finder</a>: switch the type and keep the tonic to compare them.</p>
 
 <h3 id="guitar">How to play it on guitar</h3>
 

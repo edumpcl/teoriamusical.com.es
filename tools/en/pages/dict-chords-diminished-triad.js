@@ -37,6 +37,7 @@ module.exports = dictionaryPage({
 <h2>Explore the diminished chord on any note</h2>
 <p>Choose the root and the position to see how it is written on the staff: each note has the color of its function (root, 3rd and 5th) and you can hear it as a block chord or as an arpeggio.</p>
 <div class="tm-xs" data-familia="triada" data-tipo="dim" data-fijo></div>
+<p class="tm-busc-link">Every triad and seventh chord, on any root and in any position, with piano and guitar: try the <a href="/herramientas/buscador-de-acordes/?t=dim">chord finder</a>.</p>
 
 <h2>Diminished chord symbol</h2>
 <p>In lead-sheet chord symbols the diminished chord is written with the sign <strong>"°"</strong> (a small circle) or the abbreviation <strong>"dim"</strong>; "(♭5)" is also seen, though "m(♭5)" is more common in jazz. So the diminished chord on C is written <strong>C°</strong>, <em>Cdim</em> or <em>Cm(♭5)</em>. The table below gives the symbols for all twelve.</p>

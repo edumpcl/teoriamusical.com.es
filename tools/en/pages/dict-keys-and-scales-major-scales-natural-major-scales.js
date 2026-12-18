@@ -23,6 +23,7 @@ module.exports = dictionaryPage({
 <p>Pick a tonic to see the scale written with its key signature, on the keyboard and on the fretboard, and to hear it going up and down. It is the reference scale for major keys: on the Mixolydian, harmonic major and melodic major pages, the notes that differ from it are shown in red.</p>
 
 <div class="tm-ei" data-tipo="mayor"></div>
+<p class="tm-busc-link">This scale and fourteen others, on any tonic, in the <a href="/herramientas/buscador-de-escalas/?t=mayor">scale finder</a>: switch the type and keep the tonic to compare them.</p>
 
 <h3 id="guitar">How to play it on guitar</h3>
 

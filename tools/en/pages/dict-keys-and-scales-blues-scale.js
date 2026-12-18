@@ -69,6 +69,7 @@ module.exports = dictionaryPage({
 <p>Pick a tonic to see the scale written with the key signature of the natural minor scale on its tonic, on the keyboard and on the fretboard, and to hear it going up and down. The blue note (♭5) is the only note outside the key and is shown in red; the perfect fifth that follows it restores its usual accidental (in A, E♭ then E natural). In flat keys this gives a double flat (E♭ blues: B𝄫 then B♭); in blues and jazz that note is often written as an augmented 4th instead (A natural in E♭). On the guitar, the numbers are scale degrees: the red 5 is the blue note and the white 5 is the perfect fifth.</p>
 
 <div class="tm-ei" data-tipo="blues"></div>
+<p class="tm-busc-link">This scale and fourteen others, on any tonic, in the <a href="/herramientas/buscador-de-escalas/?t=blues">scale finder</a>: switch the type and keep the tonic to compare them.</p>
 
 <h3 id="guitar">How to play it on guitar</h3>
 

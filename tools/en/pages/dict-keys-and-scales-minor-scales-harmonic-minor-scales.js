@@ -23,6 +23,7 @@ module.exports = dictionaryPage({
 <p>Pick a tonic to see the scale on the staff, on the keyboard and on the fretboard, and to hear it. The note that differs from natural minor (the 7th degree) is shown in red.</p>
 
 <div class="tm-ei" data-tipo="armonica"></div>
+<p class="tm-busc-link">This scale and fourteen others, on any tonic, in the <a href="/herramientas/buscador-de-escalas/?t=armonica">scale finder</a>: switch the type and keep the tonic to compare them.</p>
 
 <h3 id="guitar">How to play it on guitar</h3>
 

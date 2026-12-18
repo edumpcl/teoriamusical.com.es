@@ -43,6 +43,7 @@ module.exports = dictionaryPage({
 <p>Pick a tonic to see the scale written with its key signature, on the keyboard and on the fretboard, and to hear it going up and down. It is written with the key signature of its Phrygian mode, which is the same as that of the minor key whose 5th degree is its tonic: E Phrygian dominant has no key signature, like A minor, and C Phrygian dominant has the four flats of F minor. That way the only note with an accidental is the 3rd degree, shown in red. The menu offers the 12 tonics that have a real key signature, one for each pitch.</p>
 
 <div class="tm-ei" data-tipo="hispano-arabe"></div>
+<p class="tm-busc-link">This scale and fourteen others, on any tonic, in the <a href="/herramientas/buscador-de-escalas/?t=hispano-arabe">scale finder</a>: switch the type and keep the tonic to compare them.</p>
 
 <h3 id="guitar">How to play it on guitar</h3>
 

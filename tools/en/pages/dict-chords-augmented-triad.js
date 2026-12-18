@@ -37,6 +37,7 @@ module.exports = dictionaryPage({
 <h2>Explore the augmented chord on any note</h2>
 <p>Choose the root and the position to see how it is written on the staff: each note has the color of its function (root, 3rd and 5th) and you can hear it as a block chord or as an arpeggio.</p>
 <div class="tm-xs" data-familia="triada" data-tipo="aug" data-fijo></div>
+<p class="tm-busc-link">Every triad and seventh chord, on any root and in any position, with piano and guitar: try the <a href="/herramientas/buscador-de-acordes/?t=aug">chord finder</a>.</p>
 
 <h2>Augmented chord symbol</h2>
 <p>In lead-sheet chord symbols the augmented chord is written with a <strong>"+"</strong> sign or the abbreviation <strong>"aug"</strong>; a "(♯5)" or "(5+)" is also seen. So the augmented chord on C is written <strong>C+</strong>, <em>Caug</em> or <em>C(♯5)</em>. The table below gives the symbols for all twelve.</p>

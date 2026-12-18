@@ -79,6 +79,7 @@ module.exports = dictionaryPage({
 <p>Pick a tonic to see the scale on the staff, on the keyboard and on the fretboard, and to hear it going up and down. The Ascending and Descending buttons switch both the piano and the guitar between the two forms. The notes that differ from natural minor going up (the 6th and 7th degrees) are shown in red.</p>
 
 <div class="tm-ei" data-tipo="melodica"></div>
+<p class="tm-busc-link">This scale and fourteen others, on any tonic, in the <a href="/herramientas/buscador-de-escalas/?t=melodica">scale finder</a>: switch the type and keep the tonic to compare them.</p>
 
 <h3 id="guitar">How to play it on guitar</h3>
 

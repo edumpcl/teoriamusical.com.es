@@ -3,10 +3,10 @@ const INSTRUMENTS = require('../instruments');
 module.exports = {
   path: '/en/tools/',
   esPath: '/herramientas/',
-  lastmod: '2026-11-05',
+  lastmod: '2026-12-18',
   ogImage: '/assets/img/og-pages/og-en-tools.png',
-  title: 'Free Online Music Tools — Metronome & Tuner',
-  description: 'Free online music tools that run in your browser: a metronome with a drum machine, tap tempo and a speed trainer, and a chromatic tuner. No install, no sign-up.',
+  title: 'Free Music Tools: Metronome, Tuner, Chord & Scale Finder',
+  description: 'Free online music tools that run in your browser: a metronome, a chromatic tuner, and chord and scale finders with staff, piano and guitar. No install, no sign-up.',
   jsonld: [
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -38,15 +38,21 @@ module.exports = {
     <div class="tm-card-dic-titulo">Online Tuner</div>
     <div class="tm-card-dic-desc">A free chromatic tuner for guitar, violin, ukulele, winds and more. It uses your microphone and handles transposing instruments.</div>
   </a>
+  <a href="/en/tools/chord-finder/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">♯</div>
+    <div class="tm-card-dic-titulo">Chord Finder</div>
+    <div class="tm-card-dic-desc">Pick the chord type, root and inversion and see it on the staff, the piano and the guitar, with its chord symbol and figured bass. Triads and seventh chords.</div>
+  </a>
+  <a href="/en/tools/scale-finder/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">𝄞</div>
+    <div class="tm-card-dic-titulo">Scale Finder</div>
+    <div class="tm-card-dic-desc">Fifteen scales on any tonic, from major and the four minor types to blues and Phrygian dominant, written on the staff with their key signature and shown on the piano and the guitar.</div>
+  </a>
 </div>
 
 <h2>Tuners by instrument</h2>
 <div class="tm-grid-diccionario">
 ${INSTRUMENTS.map(i => `  <a href="/en/tools/tuner/${i.slug}/" class="tm-card-dic"><div class="tm-card-dic-titulo">${i.label}</div><div class="tm-card-dic-desc">${i.desc}.</div></a>`).join('\n')}
-</div><div class="tm-card-dic-desc">E-A-D-G-B-E and alternate tunings.</div></a>
-  <a href="/en/tools/tuner/ukulele/" class="tm-card-dic"><div class="tm-card-dic-titulo">Ukulele tuner</div><div class="tm-card-dic-desc">G-C-E-A for soprano, concert and tenor; D-G-B-E for baritone.</div></a>
-  <a href="/en/tools/tuner/violin/" class="tm-card-dic"><div class="tm-card-dic-titulo">Violin tuner</div><div class="tm-card-dic-desc">G-D-A-E with an adjustable A4.</div></a>
-  <a href="/en/tools/tuner/bass/" class="tm-card-dic"><div class="tm-card-dic-titulo">Bass guitar tuner</div><div class="tm-card-dic-desc">E-A-D-G for 4-string bass, with tips for 5 strings.</div></a>
 </div>
 
   </article>

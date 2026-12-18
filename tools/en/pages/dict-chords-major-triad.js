@@ -39,6 +39,7 @@ module.exports = dictionaryPage({
 <h2>Explore the major chord on any note</h2>
 <p>Choose the root and the position to see how it is written on the staff: each note has the color of its function (root, 3rd and 5th) and you can hear it as a block chord or as an arpeggio.</p>
 <div class="tm-xs" data-familia="triada" data-tipo="M" data-fijo></div>
+<p class="tm-busc-link">Every triad and seventh chord, on any root and in any position, with piano and guitar: try the <a href="/herramientas/buscador-de-acordes/?t=M">chord finder</a>.</p>
 
 <h2>Major chord symbol</h2>
 <p>In lead-sheet chord symbols, the major chord is written simply with the <strong>letter of its root</strong>, with no added symbol:</p>

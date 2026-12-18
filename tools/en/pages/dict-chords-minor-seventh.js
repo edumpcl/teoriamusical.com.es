@@ -52,6 +52,7 @@ module.exports = dictionaryPage({
 <h2>Explore the minor seventh chord on any note</h2>
 <p>Here you see how it is written on the staff (above, how it is played). Choose the root and the position: each note has the color of its function (root, 3rd, 5th and 7th) and you can hear it as a block chord or as an arpeggio.</p>
 <div class="tm-xs" data-tipo="m7" data-fijo></div>
+<p class="tm-busc-link">Every triad and seventh chord, on any root and in any position, with piano and guitar: try the <a href="/herramientas/buscador-de-acordes/?t=m7">chord finder</a>.</p>
 
 <h2>Minor seventh chord symbols</h2>
 <div class="tm-table-wrap">

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* Verifica assets/js/acorde-instrumentos.js (piano y guitarra de los acordes de séptima):
    - ortografía: letras por terceras y alturas = intervalos del tipo;
-   - piano: cuatro teclas en orden ascendente dentro del teclado (Do4–Si5) y con las alturas del acorde;
-   - guitarra: cada diagrama suena exactamente las cuatro notas del acorde (ni falta ni sobra ninguna), la más grave es la
+   - piano: las teclas en orden ascendente dentro del teclado (Do4–Si5) y con las alturas del acorde;
+   - guitarra: cada diagrama suena exactamente todas las notas del acorde (ni falta ni sobra ninguna), la más grave es la
      fundamental, entra en 4 trastes, cada dedo pisa un solo traste, y las notas caen dentro de las muestras (Mi2–Mi5).
    Uso: node tools/verificar-acorde-instrumentos.js [--sabotaje] */
 'use strict';
@@ -23,10 +23,12 @@ const pc = (x) => ((x % 12) + 12) % 12;
 function verifica(A) {
   const errores = [];
   const err = (m) => errores.push(m);
-  let nDiag = 0;
+  let nDiag = 0, nAc = 0;
   for (const tipo of Object.keys(A.TIPOS)) {
     const iv = A.TIPOS[tipo].iv;
-    for (const raiz of A.RAICES[tipo]) {
+    const vistas = new Set(); // las de las páginas y las del buscador
+    for (const raiz of A.RAICES[tipo].concat(A.RAICES_BUSC ? A.RAICES_BUSC[tipo] : [])) {
+      const clave = raiz.join(); if (vistas.has(clave)) continue; vistas.add(clave); nAc++;
       const cif = A.cifra(raiz, tipo);
       const notas = A.deletrea(raiz, tipo);
       const rp = pc({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[raiz[0]] + raiz[1]);
@@ -35,7 +37,8 @@ function verifica(A) {
         if (n.L !== L[(L.indexOf(raiz[0]) + 2 * k) % 7]) err(`${cif}: la nota ${k + 1} no va por terceras (${n.L})`);
         if (n.pc !== pc(rp + iv[k])) err(`${cif}: la nota ${k + 1} no está a ${iv[k]} semitonos`);
         if (pc({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[n.L] + n.alt) !== n.pc) err(`${cif}: alteración mal calculada en ${n.L}`);
-        if (Math.abs(n.alt) > 1) err(`${cif}: doble alteración en ${n.L} (elegir otra enarmonía)`);
+        if (Math.abs(n.alt) > 2) err(`${cif}: triple alteración en ${n.L}`);
+        if (Math.abs(n.alt) > 1 && !(A.dobleAdmitida && A.dobleAdmitida(tipo, k, raiz))) err(`${cif}: doble alteración en ${n.L} (elegir otra enarmonía)`);
       });
       const set = new Set(notas.map((n) => n.pc));
       // piano
@@ -45,7 +48,7 @@ function verifica(A) {
         if (k && m <= p.midis[k - 1]) err(`${cif}: teclas no ascendentes`);
         if (pc(m) !== notas[k].pc) err(`${cif}: tecla ${k + 1} no es la nota del acorde`);
       });
-      if (p.midis[3] - p.midis[0] !== iv[3]) err(`${cif}: el piano no está en estado fundamental cerrado`);
+      if (p.midis[iv.length - 1] - p.midis[0] !== iv[iv.length - 1]) err(`${cif}: el piano no está en estado fundamental cerrado`);
       // guitarra
       const pos = A.posiciones(raiz, tipo);
       if (pos.length < 2) err(`${cif}: menos de dos posiciones de guitarra`);
@@ -74,7 +77,7 @@ function verifica(A) {
       }
     }
   }
-  return { errores, nDiag };
+  return { errores, nDiag, nAc };
 }
 
 if (process.argv.includes('--sabotaje')) {
@@ -85,7 +88,12 @@ if (process.argv.includes('--sabotaje')) {
     ['móvil m7 5.ª cuerda', 'return [null, n, n + 2, n, n + 1, n]', 'return [null, n, n + 2, n + 2, n + 1, n]'],
     ['dedos de Dm7', 'd: [null, null, 0, 2, 1, 1]', 'd: [null, null, 0, 1, 2, 1]'],
     ['ortografía por terceras', '(li + 2 * k) % 7', '(li + 2 * k + (k === 2 ? 1 : 0)) % 7'],
-    ['piano fuera del teclado', 'm = LOW + raizPc', 'm = LOW + raizPc + 12']
+    ['piano fuera del teclado', 'm = LOW + raizPc', 'm = LOW + raizPc + 12'],
+    ['tríada aumentada', "iv: [0, 4, 8]", "iv: [0, 4, 7]"],
+    ['móvil disminuido 5.ª cuerda', 'return [null, n, n + 1, n + 2, n + 1, null]', 'return [null, n, n + 2, n + 2, n + 1, null]'],
+    ['móvil 7.ª de sensible sin traste mínimo', "{ cuerda: 6, min: 2, f: function (n) { return [n, null, n, n, n - 1, null]; }", "{ cuerda: 6, f: function (n) { return [n, null, n, n, n - 1, null]; }"],
+    ['posición abierta de G', 'G: { f: [3, 2, 0, 0, 0, 3]', 'G: { f: [3, 2, 0, 0, 1, 3]'],
+    ['dobles alteraciones', '(Math.abs(n.alt) < 2 || dobleAdmitida(t, k, r))', '(Math.abs(n.alt) < 3 || dobleAdmitida(t, k, r))']
   ];
   let ok = 0;
   for (const [nom, a, b] of sabotajes) {
@@ -100,4 +108,5 @@ if (process.argv.includes('--sabotaje')) {
 
 const r = verifica(carga(SRC));
 if (r.errores.length) { console.log(r.errores.join('\n')); console.log(`✗ ${r.errores.length} errores`); process.exit(1); }
-console.log(`✓ 28 acordes (14 maj7 + 14 m7), piano y ${r.nDiag} diagramas de guitarra correctos`);
+const nAc = r.nAc;
+console.log(`✓ ${nAc} acordes (${Object.keys(carga(SRC).TIPOS).length} tipos), piano y ${r.nDiag} diagramas de guitarra correctos`);

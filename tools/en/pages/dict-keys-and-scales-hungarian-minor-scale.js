@@ -45,6 +45,7 @@ module.exports = dictionaryPage({
 <p>Pick a tonic to see the scale written with its key signature, on the keyboard and on the fretboard, and to hear it going up and down. It is written with the key signature of the natural minor scale on its tonic, and the two notes that differ from it (the raised 4th and 7th degrees) are shown in red. The menu offers the 12 tonics that have a real key signature, one for each pitch; in C♯ Hungarian minor the 4th degree is F double sharp (F𝄪).</p>
 
 <div class="tm-ei" data-tipo="oriental"></div>
+<p class="tm-busc-link">This scale and fourteen others, on any tonic, in the <a href="/herramientas/buscador-de-escalas/?t=oriental">scale finder</a>: switch the type and keep the tonic to compare them.</p>
 
 <h3 id="guitar">How to play it on guitar</h3>
 

@@ -277,6 +277,8 @@ ${jsonld}
         <ul class="tm-subnav">
           <li><a href="/herramientas/metronomo/">Metrónomo</a></li>
           <li><a href="/herramientas/afinador/">Afinador</a></li>
+          <li><a href="/herramientas/buscador-de-acordes/">Buscador de acordes</a></li>
+          <li><a href="/herramientas/buscador-de-escalas/">Buscador de escalas</a></li>
         </ul>
       </li>
         <li><a href="/blog/" class="">Blog</a></li>
@@ -321,6 +323,8 @@ ${body}
         <ul class="tm-subnav">
           <li><a href="/herramientas/metronomo/">Metrónomo</a></li>
           <li><a href="/herramientas/afinador/">Afinador</a></li>
+          <li><a href="/herramientas/buscador-de-acordes/">Buscador de acordes</a></li>
+          <li><a href="/herramientas/buscador-de-escalas/">Buscador de escalas</a></li>
         </ul>
       </li>
         <li><a href="/blog/">Blog</a></li>

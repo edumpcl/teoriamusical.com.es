@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador de escalas: notas, armadura, piano y guitarra</title>
+<meta name="description" content="Busca cualquier escala: elige tipo y tónica y verás sus notas con la armadura en el pentagrama, el piano y la guitarra, y escúchala. 15 tipos.">
+<link rel="canonical" href="https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/">
+<!--i18n--><link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/">
+<link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/tools/scale-finder/">
+<link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/"><!--/i18n-->
+<meta property="og:title" content="Buscador de escalas: notas, armadura, piano y guitarra">
+<meta property="og:description" content="Busca cualquier escala: elige tipo y tónica y verás sus notas con la armadura en el pentagrama, el piano y la guitarra, y escúchala. 15 tipos.">
+<meta property="og:image" content="https://www.teoriamusical.com.es/assets/img/og-pages/og-herramientas-buscador-de-escalas.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Teoría Musical">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Buscador de escalas: notas, armadura, piano y guitarra">
+<meta name="twitter:description" content="Busca cualquier escala: elige tipo y tónica y verás sus notas con la armadura en el pentagrama, el piano y la guitarra, y escúchala. 15 tipos.">
+<meta name="twitter:image" content="https://www.teoriamusical.com.es/assets/img/og-pages/og-herramientas-buscador-de-escalas.png">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+
+<!-- Google Search Console verification -->
+<meta name="google-site-verification" content="-bWygyA80PPsmSsmf6FQ_oZs6YeGjN95HzprqD07fos">
+
+<!-- Google Consent Mode v2 — defaults denied until user consents -->
+<script>
+  window['googlefc'] = window['googlefc'] || {};
+  window['googlefc'].controlledMessagingFunction = function(m){ m.proceed(false); };
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage':            'denied',
+    'ad_user_data':          'denied',
+    'ad_personalization':    'denied',
+    'analytics_storage':     'denied',
+    'functionality_storage': 'granted',
+    'security_storage':      'granted',
+    'wait_for_update':       500
+  });
+  try {
+    var m = document.cookie.match('(?:^|; )tm_cookie_consent=([^;]*)');
+    if (m) {
+      var p = JSON.parse(decodeURIComponent(m[1]));
+      gtag('consent', 'update', {
+        analytics_storage:  p.analytics   ? 'granted' : 'denied',
+        ad_storage:         p.advertising ? 'granted' : 'denied',
+        ad_user_data:       p.advertising ? 'granted' : 'denied',
+        ad_personalization: p.advertising ? 'granted' : 'denied'
+      });
+    }
+  } catch (e) {}
+</script>
+
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Buscador de escalas","description":"Busca cualquier escala: elige tipo y tónica y verás sus notas con la armadura en el pentagrama, el piano y la guitarra, y escúchala. 15 tipos.","url":"https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-herramientas-buscador-de-escalas.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.teoriamusical.com.es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://www.teoriamusical.com.es/herramientas/"},{"@type":"ListItem","position":3,"name":"Buscador de escalas","item":"https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se buscan las notas de una escala?","acceptedAnswer":{"@type":"Answer","text":"Elige el tipo de escala con los botones y la tónica en el desplegable. El buscador escribe la escala con la armadura de su tonalidad, la marca en el piano y en dos posiciones de la guitarra, y la hace sonar subiendo y bajando."}},{"@type":"Question","name":"¿Por qué hay notas en rojo?","acceptedAnswer":{"@type":"Answer","text":"Porque no pertenecen a la armadura de la tonalidad: la sensible de la menor armónica, el 6.º y el 7.º grado de la menor melódica, el 6.º de la dórica o la blue note del blues. Las demás notas ya las da la armadura."}},{"@type":"Question","name":"¿Cuántas tónicas tiene cada escala?","acceptedAnswer":{"@type":"Answer","text":"Las mayores y las menores, las quince de las armaduras (de 7 bemoles a 7 sostenidos). La hispano-árabe, la oriental, la de tonos enteros y la cromática, doce: una por sonido."}},{"@type":"Question","name":"¿Qué escalas incluye el buscador?","acceptedAnswer":{"@type":"Answer","text":"Quince: mayor, mixolidia, mayor mixta principal y secundaria; menor natural, armónica, melódica y dórica; pentatónica mayor y menor, blues, hispano-árabe, oriental, de tonos enteros y cromática."}}]}
+</script>
+</head>
+<body class="tm-page">
+<a class="tm-skip" href="#main">Saltar al contenido</a>
+
+<!-- Cookie consent (RGPD) -->
+<div id="tm-cookie-overlay" role="dialog" aria-modal="true" aria-labelledby="tm-cookie-title">
+  <div id="tm-cookie-modal">
+    <div id="tm-cookie-icon" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18.5" stroke="#b8860b" stroke-width="1.5" fill="#faf8f4"/>
+        <circle cx="14" cy="15" r="2.2" fill="#b8860b"/>
+        <circle cx="24" cy="13" r="1.7" fill="#b8860b"/>
+        <circle cx="27" cy="24" r="2.2" fill="#b8860b"/>
+        <circle cx="16" cy="26" r="1.7" fill="#b8860b"/>
+        <circle cx="21" cy="20" r="1.1" fill="#b8860b"/>
+      </svg>
+    </div>
+    <h2 id="tm-cookie-title">Usamos cookies</h2>
+    <p id="tm-cookie-desc">
+      Utilizamos cookies propias —necesarias para el funcionamiento del sitio— y de
+      terceros para análisis del tráfico y publicidad. Puedes aceptarlas, rechazar las
+      opcionales o configurarlas según tus preferencias.
+      <a href="/politica-de-cookies/" id="tm-privacy-link" rel="noopener noreferrer">Política de cookies</a>.
+    </p>
+    <div id="tm-cookie-panel" hidden>
+      <div class="tm-toggle-row">
+        <div class="tm-toggle-info">
+          <strong>Necesarias</strong>
+          <span>Imprescindibles para el funcionamiento del sitio. No se pueden desactivar.</span>
+        </div>
+        <div class="tm-toggle-wrap tm-toggle-forced">
+          <input type="checkbox" id="tm-chk-necessary" checked disabled>
+          <label for="tm-chk-necessary" class="tm-switch-label"></label>
+        </div>
+      </div>
+      <div class="tm-toggle-row">
+        <div class="tm-toggle-info">
+          <strong>Analíticas</strong>
+          <span>Miden el tráfico y el comportamiento de navegación (Google Analytics 4).</span>
+        </div>
+        <div class="tm-toggle-wrap">
+          <input type="checkbox" id="tm-chk-analytics">
+          <label for="tm-chk-analytics" class="tm-switch-label"></label>
+        </div>
+      </div>
+      <div class="tm-toggle-row">
+        <div class="tm-toggle-info">
+          <strong>Publicitarias</strong>
+          <span>Permiten mostrar anuncios relevantes según tus intereses (Google AdSense).</span>
+        </div>
+        <div class="tm-toggle-wrap">
+          <input type="checkbox" id="tm-chk-advertising">
+          <label for="tm-chk-advertising" class="tm-switch-label"></label>
+        </div>
+      </div>
+    </div>
+    <div id="tm-cookie-actions">
+      <button id="tm-btn-accept"    class="tm-btn tm-btn-primary">Aceptar todo</button>
+      <button id="tm-btn-necessary" class="tm-btn tm-btn-secondary">Solo necesarias</button>
+      <button id="tm-btn-configure" class="tm-btn tm-btn-link">Configurar</button>
+      <button id="tm-btn-save"      class="tm-btn tm-btn-primary" hidden>Guardar preferencias</button>
+    </div>
+  </div>
+</div>
+<button id="tm-cookie-trigger" aria-label="Gestionar cookies" title="Gestionar cookies" hidden>
+  <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="2" fill="none"/>
+    <circle cx="14" cy="15" r="2.2" fill="currentColor"/>
+    <circle cx="24" cy="13" r="1.7" fill="currentColor"/>
+    <circle cx="27" cy="24" r="2.2" fill="currentColor"/>
+    <circle cx="16" cy="26" r="1.7" fill="currentColor"/>
+    <circle cx="21" cy="20" r="1.1" fill="currentColor"/>
+  </svg>
+</button>
+<script src="/assets/js/consent.js?v=bf8ddf19" defer></script>
+
+<header class="tm-site-header">
+  <div class="tm-container tm-header-inner">
+    <a class="tm-brand" href="/">
+      <span class="tm-brand-mark"><img src="/assets/img/favicon-32.png" width="32" height="32" alt=""></span>
+      <span class="tm-brand-text">Teoría Musical</span>
+    </a>
+    <button class="tm-nav-toggle" aria-label="Menú" aria-expanded="false" aria-controls="tm-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="tm-nav" class="tm-nav" aria-label="Principal">
+      <ul class="tm-nav-list">
+        <li><a href="/" class="">Inicio</a></li>
+        <li><a href="/diccionario-musical/" class="">Diccionario Musical</a></li>
+        <li><a href="/ejercicios/" class="">Ejercicios</a></li>
+        <li><a href="/juegos/" class="">Juegos</a></li>
+        <li class="tm-has-sub"><a href="/herramientas/" class="is-active">Herramientas</a>
+        <ul class="tm-subnav">
+          <li><a href="/herramientas/metronomo/">Metrónomo</a></li>
+          <li><a href="/herramientas/afinador/">Afinador</a></li>
+        </ul>
+      </li>
+        <li class="tm-has-sub"><a href="/agenda/" class="">Agenda</a>
+        <ul class="tm-subnav">
+          <li><a href="/agenda-conciertos-bandas-orquestas/">Agenda de conciertos</a></li>
+          <li><a href="/oposiciones-de-musica/">Oposiciones de música</a></li>
+        </ul>
+        </li>
+        <li><a href="/blog/" class="">Blog</a></li>
+        <li><a href="/tecnico-especialista-en-laboratorio/" class="">Laboratorio</a></li>
+        <li class="tm-lang"><a href="/en/tools/scale-finder/" hreflang="en" lang="en" title="View this page in English">English</a></li>
+      </ul>
+    </nav>
+    <a class="tm-buscar-btn" href="/buscar/" data-tm-buscar aria-label="Buscar en la web" title="Buscar (tecla /)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+  </div>
+</header>
+
+<main id="main" class="tm-main">
+
+  <nav class="tm-breadcrumb" aria-label="Migas">
+    <div class="tm-container">
+      <a href="/">Inicio</a><span class="tm-crumb-sep">›</span><a href="/herramientas/">Herramientas</a><span class="tm-crumb-sep">›</span><span aria-current="page">Buscador de escalas</span>
+    </div>
+  </nav>
+
+<header class="tm-page-header"><div class="tm-container"><h1>Buscador de escalas</h1></div></header>
+<div class="tm-container tm-article-wrap">
+  <article class="tm-article tm-article--wide">
+
+<p class="tm-lead">Elige el tipo de escala y la tónica: verás la escala escrita con su armadura, en el piano y en dos posiciones de la guitarra, y podrás escucharla subiendo y bajando.</p>
+
+<div class="tm-be"></div>
+
+<h2 id="tipos">Escalas que puedes buscar</h2>
+<p>Quince escalas: las cuatro mayores y las cuatro menores que se estudian en el conservatorio, las pentatónicas, la de blues y cuatro más. Cada una enlaza con su página del diccionario, donde se explica cómo se forma y para qué se usa.</p>
+<div class="tm-table-wrap">
+<table class="tm-table">
+<thead><tr><th>Escala</th><th>Fórmula</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-naturales/">Mayor</a></td><td>T – T – St – T – T – T – St</td><td>Do – Re – Mi – Fa – Sol – La – Si</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixolidias/">Mixolidia</a></td><td>T – T – St – T – T – St – T</td><td>Do – Re – Mi – Fa – Sol – La – Si♭</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixtas-principales/">Mayor mixta principal</a></td><td>T – T – St – T – St – 2A – St</td><td>Do – Re – Mi – Fa – Sol – La♭ – Si</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixtas-secundarias/">Mayor mixta secundaria</a></td><td>T – T – St – T – St – T – T</td><td>Do – Re – Mi – Fa – Sol – La♭ – Si♭</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-naturales/">Menor natural</a></td><td>T – St – T – T – St – T – T</td><td>La – Si – Do – Re – Mi – Fa – Sol</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-armonicas/">Menor armónica</a></td><td>T – St – T – T – St – 2A – St</td><td>La – Si – Do – Re – Mi – Fa – Sol♯</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-melodicas/">Menor melódica</a></td><td>T – St – T – T – T – T – St subiendo; bajando, como la natural</td><td>La – Si – Do – Re – Mi – Fa♯ – Sol♯</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-doricas/">Menor dórica</a></td><td>T – St – T – T – T – St – T</td><td>La – Si – Do – Re – Mi – Fa♯ – Sol</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escala-pentatonica/">Pentatónica mayor</a></td><td>T – T – 3m – T – 3m</td><td>Do – Re – Mi – Sol – La</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escala-pentatonica/">Pentatónica menor</a></td><td>3m – T – T – 3m – T</td><td>La – Do – Re – Mi – Sol</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escala-de-blues/">Blues</a></td><td>3m – T – St – St – 3m – T</td><td>La – Do – Re – Mi♭ – Mi – Sol</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escala-hispano-arabe/">Hispano-árabe</a></td><td>St – 2A – St – T – St – T – T</td><td>Mi – Fa – Sol♯ – La – Si – Do – Re</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escala-oriental/">Oriental (menor húngara)</a></td><td>T – St – 2A – St – St – 2A – St</td><td>La – Si – Do – Re♯ – Mi – Fa – Sol♯</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escala-de-tonos-enteros/">Tonos enteros</a></td><td>T – T – T – T – T – T</td><td>Do – Re – Mi – Fa♯ – Sol♯ – La♯</td></tr>
+<tr><td><a href="/diccionario-musical/tonalidades/escala-cromatica/">Cromática</a></td><td>12 semitonos</td><td>Do – Do♯ – Re – Re♯ – Mi – Fa – …</td></tr>
+</tbody>
+</table>
+</div>
+<p>T = tono · St = semitono · 2A = segunda aumentada · 3m = tercera menor.</p>
+
+<div class="tm-ad">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1186627650857489" data-ad-slot="3473898651" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+
+<h2 id="como-se-lee">Cómo se lee el resultado</h2>
+<ul>
+<li><strong>Pentagrama:</strong> la escala con la armadura de su tonalidad. En rojo, solo las notas ajenas a ella: la sensible de la menor armónica, el 6.º y el 7.º grado de la melódica, la blue note…</li>
+<li><strong>Tónicas:</strong> las quince de las armaduras en las escalas mayores y menores; doce, una por sonido, en la hispano-árabe, la oriental, la de tonos enteros y la cromática.</li>
+<li><strong>Piano:</strong> la escala de tónica a tónica, con la tónica marcada. En la menor melódica puedes ver la forma que sube y la que baja.</li>
+<li><strong>Guitarra:</strong> dos posiciones, con la tónica en la 6.ª y en la 5.ª cuerda; cada punto lleva el número de grado.</li>
+</ul>
+<p>Si buscas un acorde en lugar de una escala, usa el <a href="/herramientas/buscador-de-acordes/">buscador de acordes</a>. Para comparar las escalas entre sí, mira los <a href="/diccionario-musical/tonalidades/tipos-de-escalas/">tipos de escalas</a>, y para practicar, los <a href="/ejercicios/escalas/">ejercicios de escalas</a>.</p>
+
+<script src="/assets/js/tm-piano-audio.js?v=5d4cdd02" defer></script>
+<script src="/assets/js/escala-instrumentos.js?v=3cf19543" defer></script>
+<script src="/assets/js/buscador-escalas.js?v=01e999ac" defer></script>
+<div class="tm-ad">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1186627650857489" data-ad-slot="2439863051" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+
+<section class="tm-seccion">
+<div class="tm-seccion-inner">
+<div class="tm-seccion-cabecera">
+<h2 class="tm-seccion-titulo">Preguntas <span>Frecuentes</span></h2>
+</div>
+<div>
+<div class="tm-faq-list">
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">¿Cómo se buscan las notas de una escala?</div>
+      <div class="tm-faq-a">Elige el tipo de escala con los botones y la tónica en el desplegable. El buscador escribe la escala con la armadura de su tonalidad, la marca en el piano y en dos posiciones de la guitarra, y la hace sonar subiendo y bajando.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">¿Por qué hay notas en rojo?</div>
+      <div class="tm-faq-a">Porque no pertenecen a la armadura de la tonalidad: la sensible de la menor armónica, el 6.º y el 7.º grado de la menor melódica, el 6.º de la dórica o la blue note del blues. Las demás notas ya las da la armadura.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">¿Cuántas tónicas tiene cada escala?</div>
+      <div class="tm-faq-a">Las mayores y las menores, las quince de las armaduras (de 7 bemoles a 7 sostenidos). La hispano-árabe, la oriental, la de tonos enteros y la cromática, doce: una por sonido.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">¿Qué escalas incluye el buscador?</div>
+      <div class="tm-faq-a">Quince: mayor, mixolidia, mayor mixta principal y secundaria; menor natural, armónica, melódica y dórica; pentatónica mayor y menor, blues, hispano-árabe, oriental, de tonos enteros y cromática.</div>
+    </div>
+  </div>
+</div>
+</div>
+</section></article>
+
+<aside class="tm-related">
+  <h2>Páginas relacionadas</h2>
+  <ul>
+    <li><a href="/herramientas/buscador-de-acordes/">Buscador de acordes</a></li>
+    <li><a href="/diccionario-musical/tonalidades/tipos-de-escalas/">Tipos de escalas</a></li>
+    <li><a href="/diccionario-musical/tonalidades/escalas-mayores/">Escalas mayores</a></li>
+    <li><a href="/diccionario-musical/tonalidades/escalas-menores/">Escalas menores</a></li>
+    <li><a href="/ejercicios/escalas/">Ejercicios de escalas</a></li>
+  </ul>
+</aside>
+</div>
+
+</main>
+
+<footer class="tm-site-footer">
+  <div class="tm-container tm-footer-inner">
+    <div class="tm-footer-col">
+      <h3>Teoría Musical</h3>
+      <p>Música desde sus fundamentos: diccionario, ejercicios interactivos y herramientas gratuitas.</p>
+    </div>
+    <div class="tm-footer-col">
+      <h3>Secciones</h3>
+      <ul>
+        <li><a href="/diccionario-musical/">Diccionario Musical</a></li>
+        <li><a href="/ejercicios/">Ejercicios Musicales</a></li>
+        <li class="tm-has-sub"><a href="/herramientas/">Herramientas</a>
+        <ul class="tm-subnav">
+          <li><a href="/herramientas/metronomo/">Metrónomo</a></li>
+          <li><a href="/herramientas/afinador/">Afinador</a></li>
+        </ul>
+      </li>
+        <li class="tm-has-sub"><a href="/agenda/">Agenda</a>
+        <ul class="tm-subnav">
+          <li><a href="/agenda-conciertos-bandas-orquestas/">Agenda de conciertos</a></li>
+          <li><a href="/oposiciones-de-musica/">Oposiciones de música</a></li>
+        </ul>
+        </li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+    </div>
+    <div class="tm-footer-col">
+      <h3>Información</h3>
+      <ul>
+        <li><a href="/sobre-mi/">Sobre mí</a></li><li><a href="/contacto/">Contacto</a></li>
+        <li><a href="/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/politica-de-privacidad/">Política de privacidad</a></li>
+        <li><a href="/politica-de-cookies/">Política de cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="tm-footer-bottom">
+    <p>© <span id="tm-year"></span> Teoría Musical — Eduardo Escrig Zomeño. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js?v=b42b8776" defer></script>
+</body>
+</html>

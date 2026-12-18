@@ -73,6 +73,7 @@ module.exports = dictionaryPage({
 <p>Pick a tonic to see the scale written with its key signature, on the keyboard and on the fretboard, and to hear it going up and down. It is the reference scale for minor keys: on the harmonic minor, melodic minor and Dorian pages, the notes that differ from it are shown in red.</p>
 
 <div class="tm-ei" data-tipo="natural"></div>
+<p class="tm-busc-link">This scale and fourteen others, on any tonic, in the <a href="/herramientas/buscador-de-escalas/?t=natural">scale finder</a>: switch the type and keep the tonic to compare them.</p>
 
 <h3 id="guitar">How to play it on guitar</h3>
 

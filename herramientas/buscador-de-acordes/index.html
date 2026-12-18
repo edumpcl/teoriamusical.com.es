@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador de acordes: notas, piano, guitarra y cifrado</title>
+<meta name="description" content="Busca cualquier acorde: elige tipo, nota y posición y verás sus notas en el pentagrama, el piano y la guitarra, con cifrado americano y de bajo, y audio.">
+<link rel="canonical" href="https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/">
+<!--i18n--><link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/">
+<link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/tools/chord-finder/">
+<link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/"><!--/i18n-->
+<meta property="og:title" content="Buscador de acordes: notas, piano, guitarra y cifrado">
+<meta property="og:description" content="Busca cualquier acorde: elige tipo, nota y posición y verás sus notas en el pentagrama, el piano y la guitarra, con cifrado americano y de bajo, y audio.">
+<meta property="og:image" content="https://www.teoriamusical.com.es/assets/img/og-pages/og-herramientas-buscador-de-acordes.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Teoría Musical">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Buscador de acordes: notas, piano, guitarra y cifrado">
+<meta name="twitter:description" content="Busca cualquier acorde: elige tipo, nota y posición y verás sus notas en el pentagrama, el piano y la guitarra, con cifrado americano y de bajo, y audio.">
+<meta name="twitter:image" content="https://www.teoriamusical.com.es/assets/img/og-pages/og-herramientas-buscador-de-acordes.png">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+
+<!-- Google Search Console verification -->
+<meta name="google-site-verification" content="-bWygyA80PPsmSsmf6FQ_oZs6YeGjN95HzprqD07fos">
+
+<!-- Google Consent Mode v2 — defaults denied until user consents -->
+<script>
+  window['googlefc'] = window['googlefc'] || {};
+  window['googlefc'].controlledMessagingFunction = function(m){ m.proceed(false); };
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage':            'denied',
+    'ad_user_data':          'denied',
+    'ad_personalization':    'denied',
+    'analytics_storage':     'denied',
+    'functionality_storage': 'granted',
+    'security_storage':      'granted',
+    'wait_for_update':       500
+  });
+  try {
+    var m = document.cookie.match('(?:^|; )tm_cookie_consent=([^;]*)');
+    if (m) {
+      var p = JSON.parse(decodeURIComponent(m[1]));
+      gtag('consent', 'update', {
+        analytics_storage:  p.analytics   ? 'granted' : 'denied',
+        ad_storage:         p.advertising ? 'granted' : 'denied',
+        ad_user_data:       p.advertising ? 'granted' : 'denied',
+        ad_personalization: p.advertising ? 'granted' : 'denied'
+      });
+    }
+  } catch (e) {}
+</script>
+
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Buscador de acordes","description":"Busca cualquier acorde: elige tipo, nota y posición y verás sus notas en el pentagrama, el piano y la guitarra, con cifrado americano y de bajo, y audio.","url":"https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-herramientas-buscador-de-acordes.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.teoriamusical.com.es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://www.teoriamusical.com.es/herramientas/"},{"@type":"ListItem","position":3,"name":"Buscador de acordes","item":"https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se buscan las notas de un acorde?","acceptedAnswer":{"@type":"Answer","text":"Elige el tipo (mayor, menor, disminuido, aumentado o uno de los cinco de séptima), la nota fundamental y la posición. El buscador escribe las notas por terceras desde la fundamental, con su nombre correcto, y las muestra en el pentagrama, el piano y la guitarra."}},{"@type":"Question","name":"¿Qué diferencia hay entre el cifrado americano y el cifrado de bajo?","acceptedAnswer":{"@type":"Answer","text":"El cifrado americano nombra el acorde con la letra de la fundamental y un sufijo (Cmaj7, Am, G7) y se usa en la música moderna. El cifrado de bajo indica con números los intervalos sobre la nota más grave (6, 6/4, 6/5…) y se usa en armonía clásica para saber la posición del acorde."}},{"@type":"Question","name":"¿Qué es una inversión de un acorde?","acceptedAnswer":{"@type":"Answer","text":"Es el acorde con una nota distinta de la fundamental en el bajo: la 3.ª en la 1.ª inversión, la 5.ª en la 2.ª y la 7.ª en la 3.ª (solo en los acordes de séptima). Las notas son las mismas; cambia cuál suena más grave."}},{"@type":"Question","name":"¿Por qué faltan algunas fundamentales con sostenido?","acceptedAnswer":{"@type":"Answer","text":"Las siete notas con bemol, de Do♭ a Si♭, están en todos los tipos, aunque alguna obligue a escribir un doble bemol (Sol♭ menor: Sol♭ – Si𝄫 – Re♭); solo faltan Do♭ y Fa♭ séptima disminuida, que pedirían un triple bemol. Con sostenido aparecen solo las que no necesitan doble sostenido: Re♯ mayor llevaría Fa𝄪, así que se ofrece su enarmónica, Mi♭ mayor. La excepción es Si aumentado (Si – Re♯ – Fa𝄪)."}}]}
+</script>
+</head>
+<body class="tm-page">
+<a class="tm-skip" href="#main">Saltar al contenido</a>
+
+<!-- Cookie consent (RGPD) -->
+<div id="tm-cookie-overlay" role="dialog" aria-modal="true" aria-labelledby="tm-cookie-title">
+  <div id="tm-cookie-modal">
+    <div id="tm-cookie-icon" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18.5" stroke="#b8860b" stroke-width="1.5" fill="#faf8f4"/>
+        <circle cx="14" cy="15" r="2.2" fill="#b8860b"/>
+        <circle cx="24" cy="13" r="1.7" fill="#b8860b"/>
+        <circle cx="27" cy="24" r="2.2" fill="#b8860b"/>
+        <circle cx="16" cy="26" r="1.7" fill="#b8860b"/>
+        <circle cx="21" cy="20" r="1.1" fill="#b8860b"/>
+      </svg>
+    </div>
+    <h2 id="tm-cookie-title">Usamos cookies</h2>
+    <p id="tm-cookie-desc">
+      Utilizamos cookies propias —necesarias para el funcionamiento del sitio— y de
+      terceros para análisis del tráfico y publicidad. Puedes aceptarlas, rechazar las
+      opcionales o configurarlas según tus preferencias.
+      <a href="/politica-de-cookies/" id="tm-privacy-link" rel="noopener noreferrer">Política de cookies</a>.
+    </p>
+    <div id="tm-cookie-panel" hidden>
+      <div class="tm-toggle-row">
+        <div class="tm-toggle-info">
+          <strong>Necesarias</strong>
+          <span>Imprescindibles para el funcionamiento del sitio. No se pueden desactivar.</span>
+        </div>
+        <div class="tm-toggle-wrap tm-toggle-forced">
+          <input type="checkbox" id="tm-chk-necessary" checked disabled>
+          <label for="tm-chk-necessary" class="tm-switch-label"></label>
+        </div>
+      </div>
+      <div class="tm-toggle-row">
+        <div class="tm-toggle-info">
+          <strong>Analíticas</strong>
+          <span>Miden el tráfico y el comportamiento de navegación (Google Analytics 4).</span>
+        </div>
+        <div class="tm-toggle-wrap">
+          <input type="checkbox" id="tm-chk-analytics">
+          <label for="tm-chk-analytics" class="tm-switch-label"></label>
+        </div>
+      </div>
+      <div class="tm-toggle-row">
+        <div class="tm-toggle-info">
+          <strong>Publicitarias</strong>
+          <span>Permiten mostrar anuncios relevantes según tus intereses (Google AdSense).</span>
+        </div>
+        <div class="tm-toggle-wrap">
+          <input type="checkbox" id="tm-chk-advertising">
+          <label for="tm-chk-advertising" class="tm-switch-label"></label>
+        </div>
+      </div>
+    </div>
+    <div id="tm-cookie-actions">
+      <button id="tm-btn-accept"    class="tm-btn tm-btn-primary">Aceptar todo</button>
+      <button id="tm-btn-necessary" class="tm-btn tm-btn-secondary">Solo necesarias</button>
+      <button id="tm-btn-configure" class="tm-btn tm-btn-link">Configurar</button>
+      <button id="tm-btn-save"      class="tm-btn tm-btn-primary" hidden>Guardar preferencias</button>
+    </div>
+  </div>
+</div>
+<button id="tm-cookie-trigger" aria-label="Gestionar cookies" title="Gestionar cookies" hidden>
+  <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="2" fill="none"/>
+    <circle cx="14" cy="15" r="2.2" fill="currentColor"/>
+    <circle cx="24" cy="13" r="1.7" fill="currentColor"/>
+    <circle cx="27" cy="24" r="2.2" fill="currentColor"/>
+    <circle cx="16" cy="26" r="1.7" fill="currentColor"/>
+    <circle cx="21" cy="20" r="1.1" fill="currentColor"/>
+  </svg>
+</button>
+<script src="/assets/js/consent.js?v=bf8ddf19" defer></script>
+
+<header class="tm-site-header">
+  <div class="tm-container tm-header-inner">
+    <a class="tm-brand" href="/">
+      <span class="tm-brand-mark"><img src="/assets/img/favicon-32.png" width="32" height="32" alt=""></span>
+      <span class="tm-brand-text">Teoría Musical</span>
+    </a>
+    <button class="tm-nav-toggle" aria-label="Menú" aria-expanded="false" aria-controls="tm-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="tm-nav" class="tm-nav" aria-label="Principal">
+      <ul class="tm-nav-list">
+        <li><a href="/" class="">Inicio</a></li>
+        <li><a href="/diccionario-musical/" class="">Diccionario Musical</a></li>
+        <li><a href="/ejercicios/" class="">Ejercicios</a></li>
+        <li><a href="/juegos/" class="">Juegos</a></li>
+        <li class="tm-has-sub"><a href="/herramientas/" class="is-active">Herramientas</a>
+        <ul class="tm-subnav">
+          <li><a href="/herramientas/metronomo/">Metrónomo</a></li>
+          <li><a href="/herramientas/afinador/">Afinador</a></li>
+          <li><a href="/herramientas/buscador-de-acordes/">Buscador de acordes</a></li>
+          <li><a href="/herramientas/buscador-de-escalas/">Buscador de escalas</a></li>
+        </ul>
+      </li>
+        <li class="tm-has-sub"><a href="/agenda/" class="">Agenda</a>
+        <ul class="tm-subnav">
+          <li><a href="/agenda-conciertos-bandas-orquestas/">Agenda de conciertos</a></li>
+          <li><a href="/oposiciones-de-musica/">Oposiciones de música</a></li>
+        </ul>
+        </li>
+        <li><a href="/blog/" class="">Blog</a></li>
+        <li><a href="/tecnico-especialista-en-laboratorio/" class="">Laboratorio</a></li>
+        <li class="tm-lang"><a href="/en/tools/chord-finder/" hreflang="en" lang="en" title="View this page in English">English</a></li>
+      </ul>
+    </nav>
+    <a class="tm-buscar-btn" href="/buscar/" data-tm-buscar aria-label="Buscar en la web" title="Buscar (tecla /)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+  </div>
+</header>
+
+<main id="main" class="tm-main">
+
+  <nav class="tm-breadcrumb" aria-label="Migas">
+    <div class="tm-container">
+      <a href="/">Inicio</a><span class="tm-crumb-sep">›</span><a href="/herramientas/">Herramientas</a><span class="tm-crumb-sep">›</span><span aria-current="page">Buscador de acordes</span>
+    </div>
+  </nav>
+
+<header class="tm-page-header"><div class="tm-container"><h1>Buscador de acordes</h1></div></header>
+<div class="tm-container tm-article-wrap">
+  <article class="tm-article tm-article--wide">
+
+<p class="tm-lead">Elige el tipo de acorde, la nota fundamental y la posición: verás sus notas en el pentagrama, en el piano y en la guitarra, con el cifrado americano y el cifrado de bajo, y podrás escucharlo en bloque o en arpegio.</p>
+
+<div class="tm-ba"></div>
+
+<h2 id="tipos">Acordes que puedes buscar</h2>
+<p>Nueve tipos: las cuatro tríadas y los cinco acordes de séptima que se estudian en armonía. Cada uno enlaza con su página del diccionario, donde se explica qué es, cómo se forma y para qué se usa.</p>
+<div class="tm-table-wrap">
+<table class="tm-table">
+<thead><tr><th>Tipo</th><th>Cifrado</th><th>Intervalos sobre la fundamental</th><th>Sobre Do</th></tr></thead>
+<tbody>
+<tr><td><a href="/diccionario-musical/acordes/acorde-perfecto-mayor/">Mayor (perfecto)</a></td><td>C</td><td>3.ª mayor y 5.ª justa</td><td>Do – Mi – Sol</td></tr>
+<tr><td><a href="/diccionario-musical/acordes/acorde-perfecto-menor/">Menor (perfecto)</a></td><td>Cm</td><td>3.ª menor y 5.ª justa</td><td>Do – Mi♭ – Sol</td></tr>
+<tr><td><a href="/diccionario-musical/acordes/acorde-disminuido/">Disminuido</a></td><td>Cdim</td><td>3.ª menor y 5.ª disminuida</td><td>Do – Mi♭ – Sol♭</td></tr>
+<tr><td><a href="/diccionario-musical/acordes/acorde-aumentado/">Aumentado</a></td><td>Caug</td><td>3.ª mayor y 5.ª aumentada</td><td>Do – Mi – Sol♯</td></tr>
+<tr><td><a href="/diccionario-musical/acordes/acorde-de-septima-mayor/">Séptima mayor</a></td><td>Cmaj7</td><td>3.ª mayor, 5.ª justa y 7.ª mayor</td><td>Do – Mi – Sol – Si</td></tr>
+<tr><td><a href="/diccionario-musical/acordes/acorde-de-septima-menor/">Séptima menor</a></td><td>Cm7</td><td>3.ª menor, 5.ª justa y 7.ª menor</td><td>Do – Mi♭ – Sol – Si♭</td></tr>
+<tr><td><a href="/diccionario-musical/acordes/acorde-de-septima-de-dominante/">Séptima de dominante</a></td><td>C7</td><td>3.ª mayor, 5.ª justa y 7.ª menor</td><td>Do – Mi – Sol – Si♭</td></tr>
+<tr><td><a href="/diccionario-musical/acordes/acorde-de-septima-de-sensible/">Séptima de sensible (semidisminuida)</a></td><td>Cm7♭5</td><td>3.ª menor, 5.ª disminuida y 7.ª menor</td><td>Do – Mi♭ – Sol♭ – Si♭</td></tr>
+<tr><td><a href="/diccionario-musical/acordes/acorde-de-septima-disminuida/">Séptima disminuida</a></td><td>Cdim7</td><td>3.ª menor, 5.ª disminuida y 7.ª disminuida</td><td>Do – Mi♭ – Sol♭ – Si𝄫</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tm-ad">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1186627650857489" data-ad-slot="3473898651" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+
+<h2 id="como-se-lee">Cómo se lee el resultado</h2>
+<ul>
+<li><strong>Notas:</strong> escritas por terceras desde la fundamental, con su nombre correcto (Sol♯ y no La♭ en el aumentado de Do). Por eso pueden aparecer dobles alteraciones: el Si𝄫 de Do séptima disminuida (Do – Mi♭ – Sol♭ – Si𝄫), los dobles bemoles de las fundamentales con bemol y el Fa𝄪 de Si aumentado (Si – Re♯ – Fa𝄪). Las demás fundamentales con sostenido que pedirían doble sostenido se ofrecen por su enarmónica.</li>
+<li><strong>Posición:</strong> en estado fundamental la nota más grave es la fundamental; en 1.ª inversión, la 3.ª; en 2.ª, la 5.ª; y en 3.ª (solo los acordes de séptima), la 7.ª. El pentagrama y el piano muestran la posición elegida, con cada nota del color de su función.</li>
+<li><strong>Cifrado americano:</strong> el de la música moderna (Cmaj7, Cm7♭5…). En las inversiones se añade el bajo tras una barra: Cmaj7/E.</li>
+<li><strong>Cifrado español:</strong> el mismo acorde con el nombre de la nota (Do7M, Rem7), como se escribe a menudo en España, aunque sin una norma única.</li>
+<li><strong>Cifrado de bajo:</strong> los números del bajo cifrado (5/3, 6, 6/4 en las tríadas; 7, 6/5, 4/3, 4/2 en las séptimas), los que se usan en armonía clásica. Indican la posición; las alteraciones que lleven dependen de la tonalidad.</li>
+<li><strong>Guitarra:</strong> la posición abierta, si la hay, y dos posiciones móviles con la fundamental en la 6.ª y en la 5.ª cuerda, siempre en estado fundamental, con los dedos de la mano izquierda.</li>
+</ul>
+<p>Si buscas una escala en lugar de un acorde, usa el <a href="/herramientas/buscador-de-escalas/">buscador de escalas</a>. Para practicar, tienes los <a href="/ejercicios/acordes/">ejercicios de acordes</a> y, para leer cifrados, <a href="/blog/como-leer-cifrado-de-acordes/">cómo leer el cifrado de acordes</a>.</p>
+
+<script src="/assets/js/tm-piano-audio.js?v=5d4cdd02" defer></script>
+<script src="/assets/js/tm-mei.js?v=aab6408d" defer></script>
+<script src="/assets/js/tm-notacion.js?v=ae62911d" defer></script>
+<script src="/assets/js/acorde-instrumentos.js?v=80ffdecc" defer></script>
+<script src="/assets/js/buscador-acordes.js?v=082da45b" defer></script>
+<div class="tm-ad">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1186627650857489" data-ad-slot="2439863051" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+
+<section class="tm-seccion">
+<div class="tm-seccion-inner">
+<div class="tm-seccion-cabecera">
+<h2 class="tm-seccion-titulo">Preguntas <span>Frecuentes</span></h2>
+</div>
+<div>
+<div class="tm-faq-list">
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">¿Cómo se buscan las notas de un acorde?</div>
+      <div class="tm-faq-a">Elige el tipo (mayor, menor, disminuido, aumentado o uno de los cinco de séptima), la nota fundamental y la posición. El buscador escribe las notas por terceras desde la fundamental, con su nombre correcto, y las muestra en el pentagrama, el piano y la guitarra.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">¿Qué diferencia hay entre el cifrado americano y el cifrado de bajo?</div>
+      <div class="tm-faq-a">El cifrado americano nombra el acorde con la letra de la fundamental y un sufijo (Cmaj7, Am, G7) y se usa en la música moderna. El cifrado de bajo indica con números los intervalos sobre la nota más grave (6, 6/4, 6/5…) y se usa en armonía clásica para saber la posición del acorde.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">¿Qué es una inversión de un acorde?</div>
+      <div class="tm-faq-a">Es el acorde con una nota distinta de la fundamental en el bajo: la 3.ª en la 1.ª inversión, la 5.ª en la 2.ª y la 7.ª en la 3.ª (solo en los acordes de séptima). Las notas son las mismas; cambia cuál suena más grave.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">¿Por qué faltan algunas fundamentales con sostenido?</div>
+      <div class="tm-faq-a">Las siete notas con bemol, de Do♭ a Si♭, están en todos los tipos, aunque alguna obligue a escribir un doble bemol (Sol♭ menor: Sol♭ – Si𝄫 – Re♭); solo faltan Do♭ y Fa♭ séptima disminuida, que pedirían un triple bemol. Con sostenido aparecen solo las que no necesitan doble sostenido: Re♯ mayor llevaría Fa𝄪, así que se ofrece su enarmónica, Mi♭ mayor. La excepción es Si aumentado (Si – Re♯ – Fa𝄪).</div>
+    </div>
+  </div>
+</div>
+</div>
+</section></article>
+
+<aside class="tm-related">
+  <h2>Páginas relacionadas</h2>
+  <ul>
+    <li><a href="/herramientas/buscador-de-escalas/">Buscador de escalas</a></li>
+    <li><a href="/diccionario-musical/acordes/acordes-triadas/">Acordes tríadas</a></li>
+    <li><a href="/diccionario-musical/acordes/acordes-de-septima/">Acordes de séptima</a></li>
+    <li><a href="/blog/como-leer-cifrado-de-acordes/">Cómo leer el cifrado de acordes</a></li>
+    <li><a href="/ejercicios/acordes/">Ejercicios de acordes</a></li>
+  </ul>
+</aside>
+</div>
+
+</main>
+
+<footer class="tm-site-footer">
+  <div class="tm-container tm-footer-inner">
+    <div class="tm-footer-col">
+      <h3>Teoría Musical</h3>
+      <p>Música desde sus fundamentos: diccionario, ejercicios interactivos y herramientas gratuitas.</p>
+    </div>
+    <div class="tm-footer-col">
+      <h3>Secciones</h3>
+      <ul>
+        <li><a href="/diccionario-musical/">Diccionario Musical</a></li>
+        <li><a href="/ejercicios/">Ejercicios Musicales</a></li>
+        <li class="tm-has-sub"><a href="/herramientas/">Herramientas</a>
+        <ul class="tm-subnav">
+          <li><a href="/herramientas/metronomo/">Metrónomo</a></li>
+          <li><a href="/herramientas/afinador/">Afinador</a></li>
+          <li><a href="/herramientas/buscador-de-acordes/">Buscador de acordes</a></li>
+          <li><a href="/herramientas/buscador-de-escalas/">Buscador de escalas</a></li>
+        </ul>
+      </li>
+        <li class="tm-has-sub"><a href="/agenda/">Agenda</a>
+        <ul class="tm-subnav">
+          <li><a href="/agenda-conciertos-bandas-orquestas/">Agenda de conciertos</a></li>
+          <li><a href="/oposiciones-de-musica/">Oposiciones de música</a></li>
+        </ul>
+        </li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+    </div>
+    <div class="tm-footer-col">
+      <h3>Información</h3>
+      <ul>
+        <li><a href="/sobre-mi/">Sobre mí</a></li><li><a href="/contacto/">Contacto</a></li>
+        <li><a href="/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/politica-de-privacidad/">Política de privacidad</a></li>
+        <li><a href="/politica-de-cookies/">Política de cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="tm-footer-bottom">
+    <p>© <span id="tm-year"></span> Teoría Musical — Eduardo Escrig Zomeño. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js?v=b42b8776" defer></script>
+</body>
+</html>
