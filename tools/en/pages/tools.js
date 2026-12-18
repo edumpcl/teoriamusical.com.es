@@ -39,7 +39,7 @@ module.exports = {
     <div class="tm-card-dic-desc">A free chromatic tuner for guitar, violin, ukulele, winds and more. It uses your microphone and handles transposing instruments.</div>
   </a>
   <a href="/en/tools/chord-finder/" class="tm-card-dic">
-    <div class="tm-card-dic-icono">♯</div>
+    <div class="tm-card-dic-icono" style="font-weight:700">C7</div>
     <div class="tm-card-dic-titulo">Chord Finder</div>
     <div class="tm-card-dic-desc">Pick the chord type, root and inversion and see it on the staff, the piano and the guitar, with its chord symbol and figured bass. Triads and seventh chords.</div>
   </a>
