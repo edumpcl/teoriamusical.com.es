@@ -11,4 +11,4 @@ http.createServer((q, r) => {
   if (!fs.existsSync(f)) { r.writeHead(404); return r.end('404'); }
   r.writeHead(200, { 'content-type': tipos[path.extname(f)] || 'application/octet-stream', 'content-length': fs.statSync(f).size });
   fs.createReadStream(f).pipe(r);
-}).listen(8910, '127.0.0.1');
+}).listen(Number(process.argv[2]) || 8910, '127.0.0.1');

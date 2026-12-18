@@ -21,6 +21,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { norm, slugify, participacionesDe, htmlEnCertamenes } = require('./certamenes-lib.js');
 
 const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data', 'conciertos.json');
@@ -87,10 +88,9 @@ const conPagina = Object.keys(CCAA).filter(n => (porCcaa[n] || []).length >= MIN
 // ---------- agrupaciones: una página por entidad con datos suficientes ----------
 const ENT_FILE = path.join(ROOT, 'data', 'entidades.json');
 const ALIAS = fs.existsSync(ENT_FILE) ? JSON.parse(fs.readFileSync(ENT_FILE, 'utf8')).entidades : [];
-const sinAcentos = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '');
-const norm = a => sinAcentos(a.replace(/\s*\(.*?\)/g, '').trim()).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const slugify = s => norm(s).replace(/ /g, '-');
 const limpio = s => s.replace(/\s*\(.*?\)/g, '').trim();
+const CERT_FILE = path.join(ROOT, 'data', 'certamenes.json');
+const datosCert = fs.existsSync(CERT_FILE) ? JSON.parse(fs.readFileSync(CERT_FILE, 'utf8')) : { certamenes: [] };
 const mapaAlias = {};
 for (const e of ALIAS) for (const a of e.agrupaciones) mapaAlias[norm(a)] = e;
 function entidadDe(c) {
@@ -127,6 +127,9 @@ const urlAgrupacion = c => { const o = ents[entidadDe(c).slug]; return o && o.pa
 // ---------- piezas HTML ----------
 function fila(k, v) { return v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : ''; }
 
+// Campo opcional «ce»: enlace a la página del certamen o de su edición (solo rutas internas de /blog/certamenes/)
+const urlCertamenDe = c => (typeof c.ce === 'string' && c.ce.startsWith('/blog/certamenes/')) ? c.ce : '';
+
 function tarjeta(c, op = {}) {
   // Una fuente puede no tener enlace (cartel oficial recibido por un canal privado): sale como texto, con su aviso
   const sinEnlace = (c.fuentes || []).some(f => !f.url);
@@ -141,7 +144,7 @@ function tarjeta(c, op = {}) {
   <p class="tm-op-entidad">${ag}</p>
   <p class="tm-op-plazo"><strong>${fechaLarga(c.fecha)}${c.hora ? ` · ${c.hora} h` : ''}</strong></p>
   <dl class="tm-op-datos">${fila('Dónde', donde)}${fila('Programa', c.programa)}${fila('Entrada', c.entrada)}</dl>
-  ${c.nota ? `<p class="tm-op-nota">${esc(c.nota)}</p>` : ''}
+  ${c.nota ? `<p class="tm-op-nota">${esc(c.nota)}</p>` : ''}${urlCertamenDe(c) ? `\n  <p class="tm-op-nota"><a href="${esc(urlCertamenDe(c))}">Ver el certamen: bandas y resultados</a></p>` : ''}
   <p class="tm-op-fuentes">Fuente: ${fuentes}.${op.pasado ? '' : ' <span class="tm-op-nota">' + (sinEnlace ? 'Sin enlace público todavía: confirma fecha y hora con la agrupación.' : 'Confirma fecha y hora en la fuente enlazada.') + '</span>'}</p>
 </div>`;
 }
@@ -292,7 +295,7 @@ ${prox}
 ${pas}
 ${avisoEnvio(`¿Falta algún concierto de ${esc(nl)}? Mándanoslo con el enlace a su publicación oficial.`)}
 
-<h2>Fuentes oficiales</h2>
+${htmlEnCertamenes(participacionesDe(o.slug, datosCert, mapaAlias))}<h2>Fuentes oficiales</h2>
 <ul>
 ${fuentes.slice(0, 14).map(f => `<li><a href="${esc(f.url)}" rel="noopener">${esc(f.texto)}</a></li>`).join('\n')}
 </ul>
@@ -599,6 +602,7 @@ fs.writeFileSync(path.join(ROOT, BASE, 'conciertos.json'), JSON.stringify({
     c: c.comunidad, cu: conPagina.includes(c.comunidad) ? urlDe(c.comunidad) : '', ty: c.tipo,
     l: [c.lugar, c.ciudad].filter(Boolean).join(', '), p: c.programa || '', e: c.entrada || '', n: c.nota || '',
     s: (c.fuentes || []).map(x => [x.texto, x.url || '']),
+    ...(urlCertamenDe(c) ? { ce: urlCertamenDe(c) } : {}),
   })),
 }));
 const PAG_ENVIO = path.join(ROOT, ENVIAR, 'index.html');
