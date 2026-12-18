@@ -36,8 +36,6 @@ const responde = () => new Promise((res) => {
   r.on('error', () => res(false)); r.setTimeout(1500, () => { r.destroy(); res(false); });
 });
 
-// PNG de 1x1 para las miniaturas falsas de YouTube.
-const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 
 function paginasDe(datos) {
   const l = [{ url: '/blog/certamenes/', tipo: 'portada' }];
@@ -54,7 +52,6 @@ function paginasDe(datos) {
 
 async function nuevaPagina(browser, ancho) {
   const ctx = await browser.newContext({ viewport: { width: ancho, height: 900 } });
-  await ctx.route('https://i.ytimg.com/**', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
   await ctx.route('**/*youtube-nocookie.com/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>v</title>' }));
   // Consentimiento ya dado (solo lo necesario) para que el aviso de cookies no tape los clics.
   await ctx.addCookies([{ name: 'tm_cookie_consent', value: encodeURIComponent(JSON.stringify({ necessary: true, analytics: false, advertising: false })), url: BASE }]);
@@ -139,9 +136,16 @@ async function main() {
         window.__cls = 0;
         new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
       });
+      const aGoogle = [];
+      const mirar = (r) => { if (/ytimg\.com|youtube(-nocookie)?\.com|googlevideo\.com/.test(r.url())) aGoogle.push(r.url()); };
+      d.page.on('request', mirar);
       await d.page.goto(BASE + conVideo.url, { waitUntil: 'load' });
       await d.page.waitForTimeout(500);
       ok((await d.page.locator('iframe').count()) === 0, 'iframe antes de pulsar');
+      ok(aGoogle.length === 0, 'antes de pulsar no se debe pedir nada a YouTube/Google: ' + aGoogle.slice(0, 2).join(' '));
+      d.page.off('request', mirar);
+      const t = await d.page.locator('iframe').count() === 0 ? await d.page.locator('.ce-video').first().getAttribute('aria-label') : '';
+      ok(/^Reproducir el vídeo de la actuación/.test(t || ''), 'aria-label del botón: ' + t);
       const id = await d.page.locator('.ce-video').first().getAttribute('data-yt');
       const total = await d.page.locator('.ce-video').count();
       await d.page.locator('.ce-video').first().scrollIntoViewIfNeeded();

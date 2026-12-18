@@ -30,7 +30,7 @@
 
   // Buscador interno: la lupa de la cabecera (es un enlace a /buscar/, así que sin JS también funciona) abre la ventana de búsqueda.
   // buscador.js y el índice solo se descargan al usarlo; BUSCADOR_V lo actualiza tools/build-search-index.js.
-  var BUSCADOR_V = '7c7e6990';
+  var BUSCADOR_V = '8f7078e3';
   function conBuscador(fn) {
     if (window.tmBuscador) return fn();
     var s = document.createElement('script');

@@ -262,9 +262,9 @@ function htmlVideo(v, b) {
   if (!hayVideo(v)) return '';
   const id = escapar(v.youtube);
   const ini = inicioValido(v.inicio) ? ' data-inicio="' + v.inicio + '"' : '';
-  return '<button class="ce-video" data-yt="' + id + '"' + ini + ' type="button" aria-label="Reproducir el vídeo de la actuación' + (b && b.nombre ? ' de ' + escapar(b.nombre) : '') + '">' +
-    '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" width="480" height="360" loading="lazy" alt="Vídeo de la actuación' + (b && b.nombre ? ' de ' + escapar(b.nombre) : '') + '">' +
-    '<span class="ce-video__play" aria-hidden="true">▶</span></button>' + pieVideo(v, b);
+  return '<button class="ce-video" data-yt="' + id + '"' + ini + ' type="button" aria-label="Reproducir el vídeo de la actuación' + (b && b.nombre ? ' de ' + escapar(b.nombre) : '') + ' (se carga YouTube)">' +
+    '<span class="ce-video__play" aria-hidden="true">▶</span>' +
+    '<span class="ce-video__txt" aria-hidden="true">Ver la actuación<small>Al pulsar se carga YouTube (Google)</small></span></button>' + pieVideo(v, b);
 }
 
 // Director bajo el nombre de la banda (una columna menos: la tabla cabe en el móvil).

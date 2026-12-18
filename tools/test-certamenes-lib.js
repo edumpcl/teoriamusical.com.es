@@ -157,11 +157,11 @@ assert.ok(!hp.includes('<iframe') && !hr.includes('<iframe'));
 assert.ok(!hc.includes('ce-video'));
 const v = lib.htmlVideo({ youtube: 'dQw4w9WgXcQ', canal: 'Canal de prueba' });
 assert.ok(v.includes('<button class="ce-video" data-yt="dQw4w9WgXcQ"'));
-assert.ok(v.includes('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg') && v.includes('width="480" height="360" loading="lazy"'));
+// Sin peticiones a Google antes del clic: ni miniatura de i.ytimg.com ni ninguna imagen externa.
+assert.ok(!v.includes('ytimg') && !v.includes('<img') && v.includes('Al pulsar se carga YouTube (Google)'));
 assert.ok(v.includes('<small class="ce-video-pie">Vídeo: canal Canal de prueba</small>'));
 assert.ok(!v.includes('data-inicio'));
-assert.ok(lib.htmlVideo({ youtube: 'dQw4w9WgXcQ', canal: 'X' }, { nombre: 'Banda <b>' }).includes('alt="Vídeo de la actuación de Banda &lt;b&gt;"'));
-assert.ok(lib.htmlVideo({ youtube: 'dQw4w9WgXcQ', canal: 'X' }, { nombre: 'Banda <b>' }).includes('aria-label="Reproducir el vídeo de la actuación de Banda &lt;b&gt;"'));
+assert.ok(lib.htmlVideo({ youtube: 'dQw4w9WgXcQ', canal: 'X' }, { nombre: 'Banda <b>' }).includes('aria-label="Reproducir el vídeo de la actuación de Banda &lt;b&gt; (se carga YouTube)"'));
 const pie = (vv, b) => lib.htmlVideo(vv, b).match(/<small class="ce-video-pie">(.*?)<\/small>/)[1];
 assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', oficial: false }), 'Vídeo: canal C (canal no oficial)');
 assert.strictEqual(pie({ youtube: 'abcdefg', canal: 'C', oficial: true }), 'Vídeo: canal C');

@@ -1,5 +1,5 @@
 /* Certámenes de bandas (/blog/certamenes/): fachada de vídeo de YouTube y filtro de la lista de obras.
-   Sin dependencias. El iframe no existe hasta que la persona pulsa el vídeo (no se cargan terceros antes). */
+   Sin dependencias. El iframe no existe hasta que la persona pulsa el vídeo: antes no se pide nada a YouTube ni a Google, ni siquiera la miniatura. */
 (function () {
   'use strict';
 
@@ -8,13 +8,12 @@
   function abrirVideo(boton) {
     var id = boton.getAttribute('data-yt') || '';
     if (!ID_VALIDO.test(id)) return;
-    var img = boton.querySelector('img');
     var marco = document.createElement('div');
     marco.className = 'ce-video-marco';
     var f = document.createElement('iframe');
     var ini = boton.getAttribute('data-inicio') || '';
     f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1' + (/^[0-9]{1,6}$/.test(ini) ? '&start=' + parseInt(ini, 10) : '');
-    f.title = (img && img.getAttribute('alt')) || 'Vídeo de la actuación';
+    f.title = (boton.getAttribute('aria-label') || 'Vídeo de la actuación').replace(/^Reproducir el v/, 'V').replace(/ \(se carga YouTube\)$/, '');
     f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
     f.setAttribute('allowfullscreen', '');
     f.setAttribute('loading', 'lazy');
