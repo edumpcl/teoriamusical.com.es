@@ -1,5 +1,5 @@
 {
-  "comprobado": "2026-12-14",
+  "comprobado": "2026-12-20",
   "conciertos": [
     {
       "id": "bsmm-2026-11-03",
@@ -11430,6 +11430,324 @@
         {
           "texto": "Festival Spanish Brassurround Torrent",
           "url": "https://brassurround.com/"
+        }
+      ]
+    },
+    {
+      "id": "am-carrera-fuente-san-luis-palau-2027-01-09",
+      "agrupacion": "Agrupación Musical Carrera Fuente de San Luis",
+      "titulo": "Concierto solidario a beneficio de la AECC",
+      "fecha": "2027-01-09",
+      "hora": "19:00",
+      "lugar": "Palau de la Música de València (Sala Iturbi)",
+      "ciudad": "València",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "sociedad",
+      "programa": "Con la Cuarentuna Universitaria de València.",
+      "nota": "Programación sujeta a cambios según el Palau.",
+      "fuentes": [
+        {
+          "texto": "Palau de la Música de València, ficha del concierto",
+          "url": "https://palauvalencia.com/event?id=2885"
+        },
+        {
+          "texto": "Palau de la Música de València, programación",
+          "url": "https://palauvalencia.com/programacio-i-vendes/"
+        }
+      ]
+    },
+    {
+      "id": "orquestra-de-valencia-2027-02-05",
+      "agrupacion": "Orquestra de València",
+      "titulo": "Preludios de Wagner y Concierto para violonchelo de Dvořák (Abono 19)",
+      "fecha": "2027-02-05",
+      "hora": "19:30",
+      "lugar": "Palau de la Música de València (Sala Iturbi)",
+      "ciudad": "València",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "orquesta",
+      "programa": "Marc Albrecht, director; Pablo Ferrández, violonchelo. A. Dvořák: Concierto para violonchelo y orquesta en Si menor, op. 104; R. Wagner: Lohengrin, preludio del acto I; Tannhäuser, obertura y bacanal (música del Venusberg); Los maestros cantores, preludio.",
+      "nota": "Programación sujeta a cambios según el Palau.",
+      "fuentes": [
+        {
+          "texto": "Palau de la Música de València, ficha del concierto",
+          "url": "https://palauvalencia.com/event?id=2657"
+        },
+        {
+          "texto": "Palau de la Música de València, programación",
+          "url": "https://palauvalencia.com/programacio-i-vendes/"
+        }
+      ]
+    },
+    {
+      "id": "royal-concertgebouw-palau-valencia-2027-02-06",
+      "agrupacion": "Royal Concertgebouw Orchestra",
+      "titulo": "Sinfonía fantástica de Berlioz y Concierto para violín de Sibelius (Abono 20)",
+      "fecha": "2027-02-06",
+      "hora": "19:00",
+      "lugar": "Palau de la Música de València (Sala Iturbi)",
+      "ciudad": "València",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "orquesta",
+      "programa": "Klaus Mäkelä, director; Lisa Batiashvili, violín. J. Sibelius: Concierto para violín y orquesta en Re menor, op. 47; H. Berlioz: Sinfonía fantástica, op. 14.",
+      "nota": "Programación sujeta a cambios según el Palau.",
+      "fuentes": [
+        {
+          "texto": "Palau de la Música de València, ficha del concierto",
+          "url": "https://palauvalencia.com/event?id=2659"
+        },
+        {
+          "texto": "Palau de la Música de València, programación",
+          "url": "https://palauvalencia.com/programacio-i-vendes/"
+        }
+      ]
+    },
+    {
+      "id": "filarmonica-helsinki-palau-valencia-2027-02-09",
+      "agrupacion": "Orquesta Filarmónica de Helsinki",
+      "titulo": "Concierto para violín n.º 1 de Shostakóvich (Abono 21)",
+      "fecha": "2027-02-09",
+      "hora": "19:30",
+      "lugar": "Palau de la Música de València (Sala Iturbi)",
+      "ciudad": "València",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "orquesta",
+      "programa": "Jukka-Pekka Saraste, director; Minami Yoshida, violín. J. Sibelius: selección de La tempestad, op. 109/1 (Berceuse); D. Shostakóvich: Concierto para violín n.º 1 en La menor, op. 77; A. Bruckner: Sinfonía n.º 7 en Mi mayor, WAB 107.",
+      "nota": "Programación sujeta a cambios según el Palau.",
+      "fuentes": [
+        {
+          "texto": "Palau de la Música de València, ficha del concierto",
+          "url": "https://palauvalencia.com/event?id=2663"
+        },
+        {
+          "texto": "Palau de la Música de València, programación",
+          "url": "https://palauvalencia.com/programacio-i-vendes/"
+        }
+      ]
+    },
+    {
+      "id": "grup-instrumental-valencia-palau-2027-02-10",
+      "agrupacion": "Grup Instrumental de València",
+      "titulo": "Mouvements et flux sonores (Cambra al Palau)",
+      "fecha": "2027-02-10",
+      "hora": "19:30",
+      "lugar": "Palau de la Música de València (Sala Rodrigo)",
+      "ciudad": "València",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "camara",
+      "programa": "Pablo Marqués Mestre, director. Alicia Díaz de la Fuente: Rumor de nubes; Joan Gómez Alemany: Diccionario musical de José María Yturralde; Gabriel Erkoreka: Trance; Helmut Lachenmann: Mouvement (– vor der Erstarrung).",
+      "nota": "Programación sujeta a cambios según el Palau.",
+      "fuentes": [
+        {
+          "texto": "Palau de la Música de València, ficha del concierto",
+          "url": "https://palauvalencia.com/event?id=2816"
+        },
+        {
+          "texto": "Palau de la Música de València, programación",
+          "url": "https://palauvalencia.com/programacio-i-vendes/"
+        }
+      ]
+    },
+    {
+      "id": "orquestra-de-valencia-2027-02-11",
+      "agrupacion": "Orquestra de València",
+      "titulo": "Sinfonías de Mozart, Kraus y Rigel (Abono 22)",
+      "fecha": "2027-02-11",
+      "hora": "19:30",
+      "lugar": "Palau de la Música de València (Sala Iturbi)",
+      "ciudad": "València",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "orquesta",
+      "programa": "Rinaldo Alessandrini, director. J. M. Kraus: Sinfonía en Re mayor, VB 143; H.-J. Rigel: Sinfonía n.º 4 en Do menor, op. 12; W. A. Mozart: Sinfonía n.º 39 en Mi bemol mayor, K. 543.",
+      "nota": "Programación sujeta a cambios según el Palau.",
+      "fuentes": [
+        {
+          "texto": "Palau de la Música de València, ficha del concierto",
+          "url": "https://palauvalencia.com/event?id=2664"
+        },
+        {
+          "texto": "Palau de la Música de València, programación",
+          "url": "https://palauvalencia.com/programacio-i-vendes/"
+        }
+      ]
+    },
+    {
+      "id": "osa-san-vicente-adda-2027-01-10",
+      "agrupacion": "Orquesta Sinfónica Académica de San Vicente",
+      "titulo": "Voces del alma: de Mozart a Schumann",
+      "fecha": "2027-01-10",
+      "hora": "12:00",
+      "lugar": "ADDA - Auditorio de la Diputación de Alicante",
+      "ciudad": "Alicante",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "orquesta",
+      "programa": "Pablo Gutiérrez Pastor, director; Joaquín Herrero González, violín. W. A. Mozart: Concierto para violín n.º 5; G. Mahler: Blumine; F. Mendelssohn: Sinfonía n.º 3 en La menor, op. 56, «Escocesa».",
+      "nota": "Ciclo «Nuestras bandas y orquestas» del ADDA. El título de la ficha dice «de Mozart a Schumann», aunque el programa publicado no incluye obras de Schumann.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del ADDA",
+          "url": "https://addaalicante.es/concierto/orquesta-sinfonica-academica-de-san-vicente-pablo-gutierrez-pastor-director-voces-del-alma-de-mozart-a-schumann/"
+        }
+      ]
+    },
+    {
+      "id": "csm-oscar-espla-adda-2027-01-11",
+      "agrupacion": "Conservatorio Superior de Música Óscar Esplá de Alicante (CSMA)",
+      "titulo": "Concierto del Conservatorio Superior (ADDA Joven)",
+      "fecha": "2027-01-11",
+      "hora": "19:00",
+      "lugar": "ADDA - Auditorio de la Diputación de Alicante",
+      "ciudad": "Alicante",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "conservatorio",
+      "programa": "Alumnado del CSMA. Entre otras obras: J. de Meij: T-Bone Concerto; D. Pont: Concert Timonedià (III); N. Rota: Concierto para trombón; R. Mollá: La città dei sogni; Ph. Gaubert: Pièce romantique; C. M. von Weber: Trío para flauta, violonchelo y piano, op. 63.",
+      "entrada": "Gratuita",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del ADDA",
+          "url": "https://addaalicante.es/concierto/conservatorio-superior-de-musica-oscar-espla-csma-2/"
+        }
+      ]
+    },
+    {
+      "id": "cpm-alicante-jose-tomas-adda-2027-01-18",
+      "agrupacion": "Conservatorio Profesional de Música de Alicante «Guitarrista José Tomás»",
+      "titulo": "Audición del departamento de Tecla (ADDA Joven)",
+      "fecha": "2027-01-18",
+      "hora": "18:00",
+      "lugar": "ADDA - Auditorio de la Diputación de Alicante",
+      "ciudad": "Alicante",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "conservatorio",
+      "programa": "Alumnado de piano de enseñanzas profesionales. Obras de Beethoven, Debussy, Chopin, Schumann y Schubert, entre otros.",
+      "entrada": "Gratuita",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del ADDA",
+          "url": "https://addaalicante.es/concierto/conservatorio-profesional-de-musica-de-alicante-guitarrista-jose-tomas-42/"
+        }
+      ]
+    },
+    {
+      "id": "adda-simfonica-2027-02-05",
+      "agrupacion": "ADDA Simfònica",
+      "titulo": "Beethoven 100",
+      "fecha": "2027-02-05",
+      "hora": "20:00",
+      "lugar": "Auditorio ADDA",
+      "ciudad": "Alicante",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "orquesta",
+      "programa": "Friedrich Haider, director invitado. A. Dvořák: Otelo, obertura; L. van Beethoven: Sinfonías n.º 1 y n.º 2.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del ADDA",
+          "url": "https://addaalicante.es/concierto/beethoven-100-naturaleza-vida-y-amor-iii/"
+        }
+      ]
+    },
+    {
+      "id": "brass-academy-alicante-adda-2027-02-06",
+      "agrupacion": "Brass Academy Alicante",
+      "titulo": "«Camerata Amadeo» meets Brass Academy Alicante",
+      "fecha": "2027-02-06",
+      "hora": "19:00",
+      "lugar": "ADDA - Auditorio de la Diputación de Alicante",
+      "ciudad": "Alicante",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "camara",
+      "programa": "Con la Camerata Amadeo. J. Haydn: Cassatio en Re mayor; L. van Beethoven: Sexteto en Mi bemol mayor, op. 81b, y Septimino en Mi bemol mayor, op. 20.",
+      "nota": "Ciclo «Nuestras bandas y orquestas» del ADDA.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del ADDA",
+          "url": "https://addaalicante.es/concierto/brass-academy-alicante-camerata-amadeo-meets-brass-academy-alicante/"
+        }
+      ]
+    },
+    {
+      "id": "bm-castello-auditori-2027-01-05",
+      "agrupacion": "Banda Municipal de Castelló",
+      "titulo": "Concert de Reis",
+      "fecha": "2027-01-05",
+      "hora": "12:00",
+      "lugar": "Auditori i Palau de Congressos de Castelló",
+      "ciudad": "Castelló de la Plana",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "banda",
+      "programa": "José Vicente Ramón Segarra, director; con Splai Teatre y las voces de Jesús Álvarez y Carmen Bosó. Música de películas y series infantiles (Toy Story, Aladdín, El rey león, La sirenita, El libro de la selva, entre otras).",
+      "entrada": "Gratuita, con entrada que se recoge en las taquillas del Auditori",
+      "fuentes": [
+        {
+          "texto": "Programa del concierto (PDF del IVC)",
+          "url": "https://ivc.gva.es/admin/assets/docs/b/m/bmc-05012027.pdf"
+        },
+        {
+          "texto": "Ficha de la Banda Municipal en el Auditori de Castelló",
+          "url": "https://ivc.gva.es/es/escena/programacion-escena/auditorio-y-palacio-de-congresos-castello/banda-municipal-de-castellon-1t27"
+        }
+      ]
+    },
+    {
+      "id": "bm-castello-auditori-2027-01-20",
+      "agrupacion": "Banda Municipal de Castelló",
+      "titulo": "Somnis de geni: de Ripollés a Gaudí",
+      "fecha": "2027-01-20",
+      "hora": "19:30",
+      "lugar": "Auditori i Palau de Congressos de Castelló",
+      "ciudad": "Castelló de la Plana",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "banda",
+      "programa": "Carlos Pascual, director invitado. C. Pascual: Ripo, pasodoble (estreno absoluto); J. Hadermann: Guernica; M. Músorgski: Cuadros de una exposición, final (arr. A. Reed y C. Simpson); F. Ferran: El gaudir del geni, Sinfonía n.º 3.",
+      "entrada": "Gratuita, con entrada que se recoge en las taquillas del Auditori",
+      "fuentes": [
+        {
+          "texto": "Programa del concierto (PDF del IVC)",
+          "url": "https://ivc.gva.es/admin/assets/docs/b/m/bmc-20012027-auditori.pdf"
+        },
+        {
+          "texto": "Ficha de la Banda Municipal en el Auditori de Castelló",
+          "url": "https://ivc.gva.es/es/escena/programacion-escena/auditorio-y-palacio-de-congresos-castello/banda-municipal-de-castellon-1t27"
+        }
+      ]
+    },
+    {
+      "id": "jogv-cppa-castello-2027-01-02",
+      "agrupacion": "Jove Orquestra de la Generalitat Valenciana (JOGV)",
+      "titulo": "Encuentro de Invierno, con el Centre de Perfeccionament del Palau de les Arts",
+      "fecha": "2027-01-02",
+      "hora": "19:30",
+      "lugar": "Auditori i Palau de Congressos de Castelló (Sala Sinfónica)",
+      "ciudad": "Castelló de la Plana",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "orquesta",
+      "programa": "Jesús Orón Bolós, director; dirección artística de Daniel Gil de Tejada y, en la parte vocal, de María Bayo. Obras de Mozart, Verdi, Rossini, Puccini, Donizetti, Saint-Saëns, Thomas, Delibes, Chapí, Codina y Serrano.",
+      "entrada": "De 6 a 16 €",
+      "nota": "Concierto n.º 1481 de la Sociedad Filarmónica de Castellón (Abono de invierno 27).",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del IVC",
+          "url": "https://ivc.gva.es/es/escena/programacion-escena/auditorio-y-palacio-de-congresos-castello/jove-orquestra-de-la-generalitat-valenciana-centre-de-perfeccionament-del-palau-de-les-arts-27"
+        }
+      ]
+    },
+    {
+      "id": "ocv-castello-2027-02-13",
+      "agrupacion": "Orquestra de la Comunitat Valenciana",
+      "titulo": "Chausson y Debussy, con Michael Spyres",
+      "fecha": "2027-02-13",
+      "hora": "19:30",
+      "lugar": "Auditori i Palau de Congressos de Castelló (Sala Sinfónica)",
+      "ciudad": "Castelló de la Plana",
+      "comunidad": "Comunidad Valenciana",
+      "tipo": "orquesta",
+      "programa": "Mikko Franck, director; Michael Spyres, tenor. Obras de Chausson y Debussy.",
+      "entrada": "De 10 a 20 €",
+      "nota": "Concierto n.º 1484 de la Sociedad Filarmónica de Castellón (Abono de invierno 27). La ficha no detalla las obras.",
+      "fuentes": [
+        {
+          "texto": "Ficha del concierto en la web del IVC",
+          "url": "https://ivc.gva.es/es/escena/programacion-escena/auditorio-y-palacio-de-congresos-castello/orquestra-de-la-comunitat-valenciana-1t27"
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "comprobado": "2026-12-14",
+  "comprobado": "2026-12-20",
   "convocatorias": [
     {
       "id": "real-filharmonia-2026",
@@ -1524,6 +1524,217 @@
         {
           "texto": "Ajuntament d'Abrera, oferta de empleo público",
           "url": "http://www.ajuntamentabrera.cat/ajuntament/oferta-d-ocupacio-publica.htm"
+        }
+      ]
+    },
+    {
+      "id": "gva-musica-artes-escenicas-2027",
+      "entidad": "Generalitat Valenciana (Conselleria de Educación, Cultura y Universidades)",
+      "titulo": "Ingreso en los cuerpos de Catedráticos y de Profesores de Música y Artes Escénicas: 27 plazas de música",
+      "tipo": "docencia",
+      "instrumentos": [
+        "piano",
+        "canto",
+        "clave",
+        "composición",
+        "lenguaje musical"
+      ],
+      "comunidad": "Comunidad Valenciana",
+      "plazas": "Catedráticos de Música y Artes Escénicas: repertorio con piano para instrumentos, 10 (9 libres y 1 de reserva por discapacidad). Profesores de Música y Artes Escénicas: canto 2, clave 1, fundamentos de composición 4, piano 6 (5 libres y 1 de reserva) y lenguaje musical 4; además, 4 de danza clásica. La misma orden convoca plazas de secundaria, que no se recogen aquí.",
+      "acceso": "Ingreso libre (concurso-oposición)",
+      "inicio": "2026-12-15",
+      "fin": "2026-12-29",
+      "requisitos": "Los de la Orden 30/2026 (DOGV del 14/12/2026).",
+      "tasa": "Ver bases",
+      "nota_plazo": "El BOE fija el plazo literalmente: del 15 al 29 de diciembre de 2026, ambos inclusive. Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOE del 18/12/2026 (BOE-A-2026-26512)",
+          "url": "https://www.boe.es/boe/dias/2026/12/18/pdfs/BOE-A-2026-26512.pdf"
+        },
+        {
+          "texto": "DOGV del 14/12/2026 (Orden 30/2026, convocatoria)",
+          "url": "https://dogv.gva.es/datos/2026/12/14/pdf/2026_38801_es.pdf"
+        },
+        {
+          "texto": "Conselleria de Educación, inscripción",
+          "url": "https://ceice.gva.es/es/web/rrhh-educacion/-/inscripci%C3%B3n-10"
+        }
+      ]
+    },
+    {
+      "id": "girona-conservatori-albeniz-2026",
+      "entidad": "Conservatori de Música Isaac Albéniz (Diputació de Girona)",
+      "titulo": "4 plazas de profesor titular de música (clave, violín, flauta travesera y guitarra eléctrica)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "clave",
+        "violín",
+        "flauta",
+        "guitarra eléctrica"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "4 plazas de personal laboral fijo (A1), turno libre: clave 1 (al 50 %), violín 1 (27,78 %), flauta travesera 1 (62,96 %) y guitarra eléctrica 1 (55,56 %). Quienes aprueben sin plaza forman bolsa.",
+      "acceso": "Concurso-oposición libre",
+      "inicio": "2026-12-17",
+      "fin": "2027-01-18",
+      "requisitos": "Los de las bases (BOP de Girona del 07/12/2026).",
+      "tasa": "Ver bases",
+      "nota_plazo": "20 días hábiles desde el día siguiente al anuncio en el DOGC (miércoles 16/12/2026): del 17 de diciembre al lunes 18 de enero (no cuentan sábados, domingos, el 25 de diciembre, el 1 ni el 6 de enero). Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "DOGC del 16/12/2026 (anuncio de la convocatoria)",
+          "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?versionId=2184940&type=01&language=es_ES"
+        },
+        {
+          "texto": "BOP de Girona del 07/12/2026 (bases)",
+          "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/235/2026235010695.pdf"
+        },
+        {
+          "texto": "Sede electrónica del Conservatori",
+          "url": "https://www.seu-e.cat/ca/web/cmg"
+        }
+      ]
+    },
+    {
+      "id": "el-vendrell-profesores-musica-2026",
+      "entidad": "Ajuntament del Vendrell (Tarragona), Escola Municipal de Música Pau Casals",
+      "titulo": "2 plazas fijas de profesor de música (guitarra y lenguaje musical)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "guitarra",
+        "lenguaje musical"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "2 plazas de personal laboral fijo asimiladas al subgrupo A1: guitarra 1 y lenguaje musical 1.",
+      "acceso": "Concurso-oposición libre",
+      "inicio": "2026-12-15",
+      "fin": "2027-01-14",
+      "requisitos": "Los de las bases (BOPT del 14/12/2026).",
+      "tasa": "Ver bases",
+      "nota_plazo": "20 días hábiles desde el día siguiente al anuncio en el DOGC (lunes 14/12/2026): del 15 de diciembre al jueves 14 de enero (no cuentan sábados, domingos, el 25 de diciembre, el 1 ni el 6 de enero). Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "DOGC del 14/12/2026 (anuncio de la convocatoria)",
+          "url": "https://portaldogc.gencat.cat/utilsEADOP/AppJava/PdfProviderServlet?versionId=2184593&type=01&language=es_ES"
+        },
+        {
+          "texto": "BOP de Tarragona del 14/12/2026 (bases)",
+          "url": "https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/367364"
+        },
+        {
+          "texto": "Sede electrónica del Ajuntament del Vendrell",
+          "url": "https://www.seu-e.cat/ca/web/elvendrell"
+        }
+      ]
+    },
+    {
+      "id": "riba-roja-conservatorio-bolsas-2026",
+      "entidad": "Ayuntamiento de Riba-roja de Túria (Conservatorio Profesional Municipal de Música)",
+      "titulo": "19 bolsas de profesorado interino",
+      "tipo": "docencia",
+      "instrumentos": [
+        "canto",
+        "clarinete",
+        "contrabajo",
+        "fagot",
+        "flauta",
+        "guitarra",
+        "oboe",
+        "percusión",
+        "piano",
+        "saxofón",
+        "trombón",
+        "trompa",
+        "trompeta",
+        "tuba",
+        "viola",
+        "violín",
+        "violonchelo",
+        "composición",
+        "lenguaje musical"
+      ],
+      "comunidad": "Comunidad Valenciana",
+      "plazas": "19 bolsas independientes de profesorado interino (A1), sin plazas fijadas: canto, clarinete, contrabajo, fagot, flauta travesera, guitarra, oboe, percusión, piano, saxofón, trombón, trompa, trompeta, tuba, viola, violín, violonchelo, fundamentos de composición y lenguaje musical y piano.",
+      "acceso": "Concurso-oposición (bolsa)",
+      "inicio": "2026-12-14",
+      "fin": "2026-12-28",
+      "requisitos": "Los de las bases (anexo del anuncio).",
+      "tasa": "Ver bases",
+      "nota_plazo": "10 días hábiles desde el día siguiente a la publicación en el BOP de Valencia (viernes 11/12/2026): del 14 al lunes 28 de diciembre (no cuentan sábados, domingos ni el 25 de diciembre). Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de Valencia del 11/12/2026 (anuncio 2026/15033)",
+          "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/15033&lang=es"
+        },
+        {
+          "texto": "Ayuntamiento de Riba-roja de Túria, convocatorias",
+          "url": "https://ribarroja.convoca.online"
+        }
+      ]
+    },
+    {
+      "id": "constanti-escola-musica-bolsa-2026",
+      "entidad": "Ajuntament de Constantí (Tarragona), Escola Municipal de Música Rafel Gibert Recasens",
+      "titulo": "Bolsa de profesorado (piano y lenguaje musical, violín y batería)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "piano",
+        "lenguaje musical",
+        "violín",
+        "batería"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "Bolsa de personal laboral temporal (A2) para vacantes y sustituciones, sin plazas fijadas, con tres perfiles: piano y lenguaje musical, violín y batería. Dura dos años.",
+      "acceso": "Concurso-oposición (bolsa)",
+      "inicio": "2026-12-14",
+      "fin": "2026-12-28",
+      "requisitos": "Título superior de Música o equivalente y catalán C1 (ver bases).",
+      "tasa": "Ver bases",
+      "nota_plazo": "10 días hábiles desde el día siguiente a la publicación en el BOP de Tarragona (viernes 11/12/2026): del 14 al lunes 28 de diciembre (no cuentan sábados, domingos ni el 25 de diciembre). Contrastado con el boletín.",
+      "fuentes": [
+        {
+          "texto": "BOP de Tarragona del 11/12/2026 (bases y convocatoria)",
+          "url": "https://www.dipta.cat/bopt/web/anunci/descarrega-pdf/367529"
+        },
+        {
+          "texto": "Sede electrónica del Ajuntament de Constantí",
+          "url": "https://constanti.eadministracio.cat/"
+        }
+      ]
+    },
+    {
+      "id": "vilanova-geltru-bolsa-2026",
+      "entidad": "Ajuntament de Vilanova i la Geltrú (Escola Conservatori Municipal de Música Mestre Montserrat)",
+      "titulo": "Bolsa de profesorado de música (10 especialidades)",
+      "tipo": "docencia",
+      "instrumentos": [
+        "oboe",
+        "piano",
+        "arpa",
+        "violonchelo",
+        "fagot",
+        "flabiol",
+        "flauta de pico",
+        "saxofón",
+        "tenora"
+      ],
+      "comunidad": "Cataluña",
+      "plazas": "Bolsa de trabajo de profesorado (dos años), sin plazas fijadas: oboe, piano repertorista, piano jazz, arpa, violonchelo, fagot, flabiol i tamborí, flauta de pico, saxofón y tenora.",
+      "acceso": "Concurso de méritos y pruebas (bolsa)",
+      "inicio": "2026-12-17",
+      "fin": "2026-12-29",
+      "requisitos": "Titulación superior de Música de la especialidad y catalán C1 (ver bases).",
+      "tasa": "Ver bases",
+      "nota_plazo": "Fecha sin contrastar: las bases (BOP de Barcelona del 17/12/2026) remiten el plazo a la oferta publicada en la web municipal, y no hemos podido leerlo allí; el 29 de diciembre procede de un portal de empleo. Confírmalo en el Ajuntament.",
+      "fuentes": [
+        {
+          "texto": "BOP de Barcelona del 17/12/2026 (bases)",
+          "url": "https://bop.diba.cat/anunci/descarrega-pdf/4028271"
+        },
+        {
+          "texto": "Sede electrónica de Vilanova i la Geltrú (solicitud)",
+          "url": "https://seuelectronica.vilanova.cat/tramits/detall?id=17840"
         }
       ]
     }
