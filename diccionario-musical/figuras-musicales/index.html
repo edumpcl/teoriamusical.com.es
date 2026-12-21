@@ -58,6 +58,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+<link rel="stylesheet" href="/assets/css/figuras-tabla.css?v=5e55dc9b">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Figuras Musicales","description":"Las 7 figuras musicales (redonda, blanca, negra, corchea, semicorchea, fusa y semifusa), su duración y equivalencias, los silencios, el puntillo y la ligadura.","url":"https://www.teoriamusical.com.es/diccionario-musical/figuras-musicales/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-figuras-musicales.png"},"datePublished":"2026-06-02","dateModified":"2026-11-04","author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/figuras-musicales/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/favicon.png"}}}
@@ -196,6 +197,22 @@
 
 <p>Las <strong>figuras musicales</strong> son los signos que representan la <strong>duración</strong> de los sonidos. Mientras la posición de una nota en el <a href="/diccionario-musical/pentagramas/">pentagrama</a> indica su altura (lo aguda o grave que es), la figura indica cuánto tiempo dura. Existen <strong>siete figuras</strong> y cada una vale exactamente la mitad que la anterior.</p>
 
+<div class="tm-figtabla" data-tm-figtabla>
+  <p class="tm-figtabla-tit"><strong>Escucha cada figura.</strong> Al tocarla suena un compás de 4/4 con el metrónomo en cada tiempo y la figura repetida tantas veces como cabe en él.</p>
+  <div class="tm-figtabla-fila" role="group" aria-label="Las 7 figuras">
+    <button type="button" data-fig="0"><img src="/assets/img/notacion/figuras/figura-redonda.svg" width="288" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Redonda</span><span class="tm-figtabla-val">4 tiempos</span></button>
+    <button type="button" data-fig="1"><img src="/assets/img/notacion/figuras/figura-blanca.svg" width="230" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Blanca</span><span class="tm-figtabla-val">2 tiempos</span></button>
+    <button type="button" data-fig="2"><img src="/assets/img/notacion/figuras/figura-negra.svg" width="189" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Negra</span><span class="tm-figtabla-val">1 tiempo</span></button>
+    <button type="button" data-fig="3"><img src="/assets/img/notacion/figuras/figura-corchea.svg" width="173" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Corchea</span><span class="tm-figtabla-val">½ tiempo</span></button>
+    <button type="button" data-fig="4"><img src="/assets/img/notacion/figuras/figura-semicorchea.svg" width="171" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Semicorchea</span><span class="tm-figtabla-val">¼ de tiempo</span></button>
+    <button type="button" data-fig="5"><img src="/assets/img/notacion/figuras/figura-fusa.svg" width="171" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Fusa</span><span class="tm-figtabla-val">⅛ de tiempo</span></button>
+    <button type="button" data-fig="6"><img src="/assets/img/notacion/figuras/figura-semifusa.svg" width="171" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Semifusa</span><span class="tm-figtabla-val">1/16 de tiempo</span></button>
+  </div>
+  <div class="tm-figtabla-barra" aria-hidden="true"></div>
+  <div class="tm-figtabla-ctrl" hidden><label for="tm-figtabla-bpm">Tempo: ♩ = <output for="tm-figtabla-bpm">60</output></label> <input type="range" id="tm-figtabla-bpm" min="60" max="120" step="4" value="60"></div>
+  <p class="tm-figtabla-info" aria-live="polite"></p>
+</div>
+
 <h2>¿Qué es una figura musical?</h2>
 
 <p>Una figura es el dibujo de la nota: la forma de su cabeza (blanca o rellena), si tiene plica (el palito vertical) y si lleva corchetes (las banderolas). Esos tres elementos indican su duración. A cada figura le corresponde, además, un <strong>silencio</strong> de la misma duración. La <a href="/diccionario-musical/nombres-de-las-notas-musicales/">altura de la nota</a> y su figura juntas definen por completo cada nota escrita.</p>
@@ -218,9 +235,9 @@
     <tr><td data-label="Figura"><strong>Blanca</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/figura-blanca.svg" width="230" height="220" alt="Figura blanca en el pentagrama" decoding="async"></td><td data-label="Duración">2 tiempos</td><td data-label="Equivale a">2 negras</td></tr>
     <tr><td data-label="Figura"><strong>Negra</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/figura-negra.svg" width="189" height="220" alt="Figura negra en el pentagrama" decoding="async"></td><td data-label="Duración">1 tiempo</td><td data-label="Equivale a">2 corcheas</td></tr>
     <tr><td data-label="Figura"><strong>Corchea</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/figura-corchea.svg" width="173" height="220" alt="Figura corchea en el pentagrama" decoding="async"></td><td data-label="Duración">½ tiempo</td><td data-label="Equivale a">2 semicorcheas</td></tr>
-    <tr><td data-label="Figura"><strong>Semicorchea</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/figura-semicorchea.svg" width="171" height="220" alt="Figura semicorchea en el pentagrama" decoding="async"></td><td data-label="Duración">¼ tiempo</td><td data-label="Equivale a">2 fusas</td></tr>
-    <tr><td data-label="Figura"><strong>Fusa</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/figura-fusa.svg" width="171" height="220" alt="Figura fusa en el pentagrama" decoding="async"></td><td data-label="Duración">⅛ tiempo</td><td data-label="Equivale a">2 semifusas</td></tr>
-    <tr><td data-label="Figura"><strong>Semifusa</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/figura-semifusa.svg" width="171" height="220" alt="Figura semifusa en el pentagrama" decoding="async"></td><td data-label="Duración">1/16 tiempo</td><td data-label="Equivale a">—</td></tr>
+    <tr><td data-label="Figura"><strong>Semicorchea</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/figura-semicorchea.svg" width="171" height="220" alt="Figura semicorchea en el pentagrama" decoding="async"></td><td data-label="Duración">¼ de tiempo</td><td data-label="Equivale a">2 fusas</td></tr>
+    <tr><td data-label="Figura"><strong>Fusa</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/figura-fusa.svg" width="171" height="220" alt="Figura fusa en el pentagrama" decoding="async"></td><td data-label="Duración">⅛ de tiempo</td><td data-label="Equivale a">2 semifusas</td></tr>
+    <tr><td data-label="Figura"><strong>Semifusa</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/figura-semifusa.svg" width="171" height="220" alt="Figura semifusa en el pentagrama" decoding="async"></td><td data-label="Duración">1/16 de tiempo</td><td data-label="Equivale a">—</td></tr>
   </tbody>
 </table>
 </div>
@@ -249,9 +266,9 @@
     <tr><td data-label="Silencio"><strong>Silencio de blanca</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/silencio-blanca.svg" width="245" height="220" alt="Silencio de blanca en el pentagrama" decoding="async"></td><td data-label="Duración">2 tiempos</td></tr>
     <tr><td data-label="Silencio"><strong>Silencio de negra</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/silencio-negra.svg" width="245" height="220" alt="Silencio de negra en el pentagrama" decoding="async"></td><td data-label="Duración">1 tiempo</td></tr>
     <tr><td data-label="Silencio"><strong>Silencio de corchea</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/silencio-corchea.svg" width="245" height="220" alt="Silencio de corchea en el pentagrama" decoding="async"></td><td data-label="Duración">½ tiempo</td></tr>
-    <tr><td data-label="Silencio"><strong>Silencio de semicorchea</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/silencio-semicorchea.svg" width="245" height="220" alt="Silencio de semicorchea en el pentagrama" decoding="async"></td><td data-label="Duración">¼ tiempo</td></tr>
-    <tr><td data-label="Silencio"><strong>Silencio de fusa</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/silencio-fusa.svg" width="245" height="220" alt="Silencio de fusa en el pentagrama" decoding="async"></td><td data-label="Duración">⅛ tiempo</td></tr>
-    <tr><td data-label="Silencio"><strong>Silencio de semifusa</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/silencio-semifusa.svg" width="245" height="220" alt="Silencio de semifusa en el pentagrama" decoding="async"></td><td data-label="Duración">1/16 tiempo</td></tr>
+    <tr><td data-label="Silencio"><strong>Silencio de semicorchea</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/silencio-semicorchea.svg" width="245" height="220" alt="Silencio de semicorchea en el pentagrama" decoding="async"></td><td data-label="Duración">¼ de tiempo</td></tr>
+    <tr><td data-label="Silencio"><strong>Silencio de fusa</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/silencio-fusa.svg" width="245" height="220" alt="Silencio de fusa en el pentagrama" decoding="async"></td><td data-label="Duración">⅛ de tiempo</td></tr>
+    <tr><td data-label="Silencio"><strong>Silencio de semifusa</strong></td><td class="tm-celda-img" data-label="Símbolo"><img src="/assets/img/notacion/figuras/silencio-semifusa.svg" width="245" height="220" alt="Silencio de semifusa en el pentagrama" decoding="async"></td><td data-label="Duración">1/16 de tiempo</td></tr>
   </tbody>
 </table>
 </div>
@@ -359,6 +376,8 @@
   </div>
 </footer>
 
+<script src="/assets/js/tm-piano-audio.js?v=5d4cdd02" defer></script>
+<script src="/assets/js/figuras-tabla.js?v=70321ecb" defer></script>
 <script src="/assets/js/main.js?v=b42b8776" defer></script>
 </body>
 </html>

@@ -22,7 +22,25 @@ module.exports = dictionaryPage({
   h1: 'Note Values and Rests',
   crumbs: [['Music Dictionary', '/diccionario-musical/']],
   articleClass: 'tm-article tm-article--wide',
+  scripts: ['tm-piano-audio', 'figuras-tabla'],
+  styles: ['/assets/css/figuras-tabla.css'],
   body: `<p><strong>Note values</strong> are the symbols that show the <strong>duration</strong> of musical sounds. The position of a note on the <a href="/diccionario-musical/pentagramas/">staff</a> shows its pitch (how high or low it is), and the note value shows how long it lasts. There are <strong>seven note values</strong>, and each one is worth exactly half of the one before it.</p>
+
+<div class="tm-figtabla" data-tm-figtabla>
+  <p class="tm-figtabla-tit"><strong>Hear each note value.</strong> Tap one to hear a measure of 4/4 with a metronome click on every beat and the note repeated as many times as it fits in the measure.</p>
+  <div class="tm-figtabla-fila" role="group" aria-label="The 7 note values">
+    <button type="button" data-fig="0"><img src="${IMG}figura-redonda.svg" width="288" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Whole</span><span class="tm-figtabla-val">4 beats</span></button>
+    <button type="button" data-fig="1"><img src="${IMG}figura-blanca.svg" width="230" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Half</span><span class="tm-figtabla-val">2 beats</span></button>
+    <button type="button" data-fig="2"><img src="${IMG}figura-negra.svg" width="189" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Quarter</span><span class="tm-figtabla-val">1 beat</span></button>
+    <button type="button" data-fig="3"><img src="${IMG}figura-corchea.svg" width="173" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Eighth</span><span class="tm-figtabla-val">½ beat</span></button>
+    <button type="button" data-fig="4"><img src="${IMG}figura-semicorchea.svg" width="171" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Sixteenth</span><span class="tm-figtabla-val">¼ beat</span></button>
+    <button type="button" data-fig="5"><img src="${IMG}figura-fusa.svg" width="171" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Thirty-second</span><span class="tm-figtabla-val">⅛ beat</span></button>
+    <button type="button" data-fig="6"><img src="${IMG}figura-semifusa.svg" width="171" height="220" alt="" decoding="async"><span class="tm-figtabla-nom">Sixty-fourth</span><span class="tm-figtabla-val">1/16 beat</span></button>
+  </div>
+  <div class="tm-figtabla-barra" aria-hidden="true"></div>
+  <div class="tm-figtabla-ctrl" hidden><label for="tm-figtabla-bpm">Tempo: ♩ = <output for="tm-figtabla-bpm">60</output></label> <input type="range" id="tm-figtabla-bpm" min="60" max="120" step="4" value="60"></div>
+  <p class="tm-figtabla-info" aria-live="polite"></p>
+</div>
 
 <h2>What is a note value?</h2>
 
