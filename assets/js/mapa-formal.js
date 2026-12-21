@@ -93,12 +93,12 @@
         return '<button type="button" class="tm-mf-seg" data-i="' + i + '" aria-pressed="false" style="flex-grow:' + peso(s) + ';background:' + s.color + '" aria-label="' + esc(s.etiqueta + ': ' + s.nombre + (suite ? '' : ', ' + T('compases ', 'bars ') + s.desde + '–' + s.hasta + (s.repite ? T(', se repite', ', repeated') : ''))) + '"><b>' + esc(s.etiqueta) + '</b><span>' + esc(sub) + '</span></button>';
       }).join('') + '<div class="tm-mf-prog" aria-hidden="true"></div></div>'
       + '<p class="tm-mf-ayuda">' + (suite ? T('Cada bloque es un movimiento. Púlsalo para verlo entero en la partitura y oírlo con sus repeticiones.', 'Each block is a movement. Press it to see it whole in the score and hear it with its repeats.')
-        : T('El ancho de cada bloque es proporcional a sus compases (con las repeticiones). Pulsa una sección para verla entera en la partitura y oírla.', 'Each block is as wide as its bars (with repeats). Press a section to see how it begins and hear it.')) + '</p>'
+        : T('El ancho de cada bloque es proporcional a sus compases (con las repeticiones). Pulsa una sección para verla entera en la partitura y oírla.', 'Each block is as wide as its bars (with repeats). Press a section to see it in full in the score and hear it.')) + '</p>'
       + '<div class="tm-mf-ctr">' + (suite || d.todaLaObra === false ? '' : '<button type="button" class="tm-mf-btn" data-a="todo">▶ ' + T('Escuchar toda la obra', 'Play the whole piece') + '</button>')
       + '<button type="button" class="tm-mf-btn tm-2" data-a="parar" hidden>■ ' + T('Parar', 'Stop') + '</button></div>'
       + '<div class="tm-mf-panel" aria-live="polite"></div>'
       + (d.fuente ? '<p class="tm-mf-nota">' + T('Partitura y audio: ', 'Score and audio: ') + esc(d.fuente) + (d.licencia ? ' (' + esc(d.licencia) + ')' : '') + (secs.some(function (x) { return x.partitura; })
-          ? T('. Los fragmentos son los de la partitura original de esa edición.', '. The excerpts are taken from the original score of that edition.')
+          ? (d.grabada ? T('. Los fragmentos son de esa partitura.', '. The excerpts are taken from that score.') : T('. Los fragmentos son los de la partitura original de esa edición.', '. The excerpts are taken from the original score of that edition.'))
           : T('. Se dibujan los primeros compases de cada sección con las dos manos, sin trinos ni mordentes.', '. The first bars of each section are shown with both hands, without trills or mordents.')) + '</p>' : '');
     var segs = [].slice.call(el.querySelectorAll('.tm-mf-seg')), panel = el.querySelector('.tm-mf-panel');
     var bTodo = el.querySelector('[data-a="todo"]'), bParar = el.querySelector('[data-a="parar"]'), prog = el.querySelector('.tm-mf-prog'), barra = el.querySelector('.tm-mf-barra');

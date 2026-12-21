@@ -58,11 +58,24 @@ class Rejilla:
 def audio(s):
     ev = []
     for p in s.parts:
+        abiertas = {}   # nota MIDI -> su evento, mientras sigue ligada
         for n in p.flatten().notes:
             if n.duration.isGrace or n.quarterLength == 0:
                 continue
+            ini, dur = round(float(n.getOffsetInHierarchy(s)), 4), round(float(n.quarterLength), 4)
+            tipo = n.tie.type if n.tie is not None else None
             for pt in (n.pitches if n.isChord else [n.pitch]):
-                ev.append([pt.midi, round(float(n.getOffsetInHierarchy(s)), 4), round(float(n.quarterLength), 4)])
+                # music21 parte en la barra la nota que la cruza (trozos ligados): el trozo que sigue alarga la nota, no la vuelve a tocar
+                e = abiertas.get(pt.midi)
+                if tipo in ('continue', 'stop') and e is not None and abs(e[1] + e[2] - ini) < 0.01:
+                    e[2] = round(e[2] + dur, 4)
+                else:
+                    e = [pt.midi, ini, dur]
+                    ev.append(e)
+                if tipo in ('start', 'continue'):
+                    abiertas[pt.midi] = e
+                else:
+                    abiertas.pop(pt.midi, None)
     ev.sort(key=lambda e: (e[1], e[0]))
     return ev, round(float(s.highestTime), 4)
 
@@ -334,7 +347,7 @@ def stream_manual(m):
 
 def construir(id_):
     o = SPEC[id_]
-    datos = {k: o[k] for k in ('titulo', 'autor', 'fuente', 'licencia', 'titulo_en', 'autor_en', 'fuente_en', 'licencia_en') if k in o}
+    datos = {k: o[k] for k in ('titulo', 'autor', 'fuente', 'licencia', 'titulo_en', 'autor_en', 'fuente_en', 'licencia_en', 'grabada') if k in o}
     datos.update({'id': id_, 'secciones': [], 'todaLaObra': o.get('todaLaObra', True)})
     if 'movimientos' in o:   # suite: una sección por movimiento, cada uno con su MIDI
         datos['movs'] = {}

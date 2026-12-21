@@ -212,9 +212,10 @@ def segmentos(src, indice_score):
     return [[round(x, 4) for x in s] for s in seg]
 
 
-def posiciones(svg):
+def posiciones(svg, por=2):
     """Dónde está cada nota en el SVG (para el cursor del audio): {vb: [x, y, ancho, alto], sis: [[arriba, abajo]], n: [[tiempo en
-    negras desde el principio de la obra, x, sistema]]}, en unidades del viewBox. Los pentagramas se agrupan de 2 en 2 (piano)."""
+    negras desde el principio de la obra, x, sistema]]}, en unidades del viewBox. Los pentagramas se agrupan de «por» en «por»
+    (2 = piano; 4 = coro a cuatro voces, «pentagramas» en obras.json)."""
     vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
     # líneas de pentagrama = líneas largas (las adicionales de las notas son cortas); el primer sistema puede ir con sangría
     ys = sorted({float(y) for y, x2 in re.findall(r'<g transform="translate\([-\d.]+, ([-\d.]+)\)">\s*<line [^>]*x1="0\.0\d+"[^>]*x2="([-\d.]+)"', svg) if float(x2) > 8})
@@ -224,7 +225,7 @@ def posiciones(svg):
         if y - cur[-1] < 1.6: cur.append(y)
         else: pent.append((cur[0], cur[-1])); cur = [y]
     pent.append((cur[0], cur[-1]))
-    sis = [[pent[i][0], pent[i + 1][1]] for i in range(0, len(pent) - 1, 2)]
+    sis = [[pent[i][0], pent[i + por - 1][1]] for i in range(0, len(pent) - por + 1, por)]
     lim = [(sis[k][1] + sis[k + 1][0]) / 2 for k in range(len(sis) - 1)]
     # el sistema de cada instante NO se saca de la altura (con líneas adicionales una nota se sale de su sistema y entre sistemas casi no hay
     # hueco): las notas de un mismo instante están en la misma columna, así que en orden de tiempo la x crece dentro de un sistema y
@@ -332,7 +333,7 @@ def obra(id_):
             dest = os.path.join(SALIDA, '%s-%s%s.svg' % (id_, sec['id'], sufijo))
             avisos = dibujar(src, indice, ly[0], ly[1], cada, ancho, dest)
             hechos.append((os.path.basename(dest), os.path.getsize(dest), avisos))
-            pos = posiciones(open(dest, encoding='utf-8').read())
+            pos = posiciones(open(dest, encoding='utf-8').read(), o.get('pentagramas', 2))
             os.makedirs(POS, exist_ok=True)
             json.dump(pos, open(os.path.join(POS, '%s-%s%s.json' % (id_, sec['id'], sufijo)), 'w'), separators=(',', ':'))
     for (n, tam, av) in hechos:

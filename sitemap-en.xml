@@ -2052,4 +2052,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/herramientas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/herramientas/"/>
   </url>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/musical-forms/villancico/</loc><lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/musical-forms/villancico/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/formas-musicales/villancico/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/formas-musicales/villancico/"/>
+  </url>
 </urlset>

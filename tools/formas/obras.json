@@ -3569,5 +3569,1110 @@
         "desc_en": "A brilliant ending: with crescendo and fortissimo chords (bars 183-199), the refrain motif climbs from the bass to the treble. After a fermata, the theme sounds once more very softly and the sonata ends abruptly, with dry chords."
       }
     ]
+  },
+  "peces-en-el-rio": {
+    "titulo": "«Los peces en el río», villancico popular",
+    "autor": "Anónimo (tradición popular española)",
+    "fuente": "melodía tal como se canta, cotejada con la partitura de singing-bell.com; bajo sencillo de tónica y dominante; partitura grabada con LilyPond para esta página",
+    "licencia": "dominio público (tradicional)",
+    "manual": {
+      "compases": [
+        [
+          {
+            "key": "g/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "q"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "8"
+          }
+        ],
+        [
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "d#/4",
+            "d": "8"
+          },
+          {
+            "key": "b/3",
+            "d": "h"
+          }
+        ],
+        [
+          {
+            "key": "a/4",
+            "d": "q"
+          },
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "a/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          }
+        ],
+        [
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "h"
+          }
+        ],
+        [
+          {
+            "key": "g/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "q"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "8"
+          }
+        ],
+        [
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "d#/4",
+            "d": "8"
+          },
+          {
+            "key": "b/3",
+            "d": "h"
+          }
+        ],
+        [
+          {
+            "key": "a/4",
+            "d": "q"
+          },
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "a/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          }
+        ],
+        [
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "q"
+          },
+          {
+            "d": "8",
+            "silencio": true
+          },
+          {
+            "key": "e/4",
+            "d": "16"
+          },
+          {
+            "key": "f#/4",
+            "d": "16"
+          }
+        ],
+        [
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          }
+        ],
+        [
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "d": "8",
+            "silencio": true
+          },
+          {
+            "key": "f#/4",
+            "d": "16"
+          },
+          {
+            "key": "g/4",
+            "d": "16"
+          }
+        ],
+        [
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "q"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "8"
+          }
+        ],
+        [
+          {
+            "key": "d#/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "8"
+          },
+          {
+            "d": "q",
+            "silencio": true
+          }
+        ],
+        [
+          {
+            "key": "g/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "q"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          }
+        ],
+        [
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "q"
+          },
+          {
+            "d": "8",
+            "silencio": true
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          }
+        ],
+        [
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "a/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "q"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "8"
+          }
+        ],
+        [
+          {
+            "key": "d#/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "8"
+          },
+          {
+            "key": "f#/4",
+            "d": "8"
+          },
+          {
+            "key": "g/4",
+            "d": "8"
+          },
+          {
+            "key": "e/4",
+            "d": "h"
+          }
+        ]
+      ],
+      "bajo": [
+        [
+          "e/3",
+          "e/3"
+        ],
+        [
+          "b/2",
+          "b/2"
+        ],
+        [
+          "b/2",
+          "b/2"
+        ],
+        [
+          "e/3",
+          "e/3"
+        ],
+        [
+          "e/3",
+          "e/3"
+        ],
+        [
+          "b/2",
+          "b/2"
+        ],
+        [
+          "b/2",
+          "b/2"
+        ],
+        [
+          "e/3",
+          "e/3"
+        ],
+        [
+          "e/3",
+          "e/3"
+        ],
+        [
+          "b/2",
+          "b/2"
+        ],
+        [
+          "b/2",
+          "b/2"
+        ],
+        [
+          "e/3",
+          "e/3"
+        ],
+        [
+          "e/3",
+          "e/3"
+        ],
+        [
+          "b/2",
+          "b/2"
+        ],
+        [
+          "b/2",
+          "b/2"
+        ],
+        [
+          "e/3",
+          "e/3"
+        ]
+      ]
+    },
+    "compas": [
+      4,
+      4
+    ],
+    "armadura": 1,
+    "bpm": 104,
+    "pulso": 1.0,
+    "recorrido": [
+      [
+        "COP",
+        1,
+        8
+      ],
+      [
+        "EST",
+        9,
+        16
+      ],
+      [
+        "COP2",
+        1,
+        8
+      ],
+      [
+        "EST2",
+        9,
+        16
+      ]
+    ],
+    "secciones": [
+      {
+        "id": "COP",
+        "etiqueta": "C1",
+        "nombre": "Copla 1",
+        "desde": 1,
+        "hasta": 8,
+        "color": "#1f5fa6",
+        "muestra": [
+          1,
+          8
+        ],
+        "desc": "«La Virgen se está peinando / entre cortina y cortina; / los cabellos son de oro, / sus peines de plata fina». Dos veces la misma frase musical (compases 1-4 y 5-8).",
+        "etiqueta_en": "C1",
+        "nombre_en": "Copla 1",
+        "desc_en": "“La Virgen se está peinando / entre cortina y cortina; / los cabellos son de oro, / sus peines de plata fina.” The same musical phrase twice (measures 1–4 and 5–8).",
+        "ly": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": "EST",
+        "etiqueta": "E",
+        "nombre": "Estribillo",
+        "desde": 9,
+        "hasta": 16,
+        "color": "#b3261e",
+        "muestra": [
+          9,
+          16
+        ],
+        "desc": "«Pero mira cómo beben los peces en el río, / pero mira cómo beben por ver a Dios nacido. / Beben y beben y vuelven a beber, / los peces en el río por ver a Dios nacer». Más corcheas seguidas que en la copla: se distingue enseguida.",
+        "etiqueta_en": "R",
+        "nombre_en": "Refrain",
+        "desc_en": "“Pero mira cómo beben los peces en el río, / pero mira cómo beben por ver a Dios nacido. / Beben y beben y vuelven a beber, / los peces en el río por ver a Dios nacer.” More running eighth notes than the copla, so it stands out at once.",
+        "ly": [
+          9,
+          16
+        ]
+      },
+      {
+        "id": "COP2",
+        "etiqueta": "C2",
+        "nombre": "Copla 2",
+        "desde": 1,
+        "hasta": 8,
+        "color": "#1f5fa6",
+        "muestra": [
+          1,
+          8
+        ],
+        "desc": "«La Virgen está lavando / y tendiendo en el romero…». La misma música que la copla 1 con otra letra: así funcionan las coplas.",
+        "etiqueta_en": "C2",
+        "nombre_en": "Copla 2",
+        "desc_en": "“La Virgen está lavando / y tendiendo en el romero…” The same music as copla 1 with new words: that is how coplas work.",
+        "ly": [
+          1,
+          8
+        ]
+      },
+      {
+        "id": "EST2",
+        "etiqueta": "E",
+        "nombre": "Estribillo",
+        "desde": 9,
+        "hasta": 16,
+        "color": "#b3261e",
+        "muestra": [
+          9,
+          16
+        ],
+        "desc": "El estribillo vuelve igual, con la misma letra y la misma música. Si hubiera más coplas, volvería después de cada una.",
+        "etiqueta_en": "R",
+        "nombre_en": "Refrain",
+        "desc_en": "The refrain returns unchanged, same words and same music. If there were more coplas, it would come back after each one.",
+        "ly": [
+          9,
+          16
+        ]
+      }
+    ],
+    "titulo_en": "“Los peces en el río”, traditional villancico",
+    "autor_en": "Anonymous (Spanish folk tradition)",
+    "fuente_en": "melody as it is sung, checked against the singing-bell.com score; simple tonic–dominant bass; engraved with LilyPond for this page",
+    "licencia_en": "public domain (traditional)",
+    "lyFuente": "peces/peces.ly",
+    "grabada": true
+  },
+  "hoy-comamos": {
+    "titulo": "«Hoy comamos y bebamos», villancico",
+    "autor": "Juan del Encina (Cancionero de Palacio, hacia 1505-1520)",
+    "fuente": "edición de Francisco Asenjo Barbieri, Cancionero musical de los siglos XV y XVI (Madrid, 1890), n.º 357; transcrita para esta página con valores reducidos a la mitad y claves modernas, y grabada con LilyPond",
+    "licencia": "dominio público",
+    "grabada": true,
+    "compas": [
+      3,
+      2
+    ],
+    "armadura": 0,
+    "bpm": 264,
+    "pulso": 2.0,
+    "lyFuente": "encina/hoy-comamos.ly",
+    "manual": {
+      "compases": [
+        [
+          {
+            "d": "h",
+            "silencio": true
+          },
+          {
+            "d": "h",
+            "key": "e/4"
+          },
+          {
+            "d": "h",
+            "key": "f/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "key": "g/4"
+          },
+          {
+            "d": "h",
+            "key": "g/4"
+          }
+        ],
+        [
+          {
+            "d": "h",
+            "key": "g/4"
+          },
+          {
+            "d": "h",
+            "key": "e/4"
+          },
+          {
+            "d": "h",
+            "key": "f/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "key": "g/4"
+          },
+          {
+            "d": "h",
+            "key": "g/4"
+          }
+        ],
+        [
+          {
+            "d": "h",
+            "key": "g/4"
+          },
+          {
+            "d": "h",
+            "key": "f/4"
+          },
+          {
+            "d": "h",
+            "key": "g/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "key": "a/4"
+          },
+          {
+            "d": "h",
+            "key": "a/4"
+          }
+        ],
+        [
+          {
+            "d": "h",
+            "key": "g/4"
+          },
+          {
+            "d": "w",
+            "key": "f/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "key": "e/4"
+          },
+          {
+            "d": "h",
+            "key": "e/4"
+          }
+        ],
+        [
+          {
+            "d": "h",
+            "key": "e/4"
+          },
+          {
+            "d": "h",
+            "key": "e/4"
+          },
+          {
+            "d": "h",
+            "key": "f/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "key": "a/4"
+          },
+          {
+            "d": "h",
+            "key": "g/4"
+          }
+        ],
+        [
+          {
+            "d": "h",
+            "key": "f/4"
+          },
+          {
+            "d": "w",
+            "key": "e/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "puntillo": true,
+            "key": "d/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "puntillo": true,
+            "key": "d/4"
+          }
+        ],
+        [
+          {
+            "d": "h",
+            "silencio": true
+          },
+          {
+            "d": "h",
+            "key": "f/4"
+          },
+          {
+            "d": "h",
+            "key": "g/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "key": "a/4"
+          },
+          {
+            "d": "h",
+            "key": "a/4"
+          }
+        ],
+        [
+          {
+            "d": "h",
+            "key": "g/4"
+          },
+          {
+            "d": "w",
+            "key": "f/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "key": "e/4"
+          },
+          {
+            "d": "h",
+            "key": "e/4"
+          }
+        ],
+        [
+          {
+            "d": "h",
+            "key": "e/4"
+          },
+          {
+            "d": "h",
+            "key": "e/4"
+          },
+          {
+            "d": "h",
+            "key": "f/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "key": "a/4"
+          },
+          {
+            "d": "h",
+            "key": "g/4"
+          }
+        ],
+        [
+          {
+            "d": "h",
+            "key": "f/4"
+          },
+          {
+            "d": "w",
+            "key": "e/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "puntillo": true,
+            "key": "d/4"
+          }
+        ],
+        [
+          {
+            "d": "w",
+            "puntillo": true,
+            "key": "d/4"
+          }
+        ]
+      ],
+      "bajo": [
+        [
+          "",
+          "a/2",
+          "d/3"
+        ],
+        [
+          "c/3",
+          "c/3",
+          "c/3"
+        ],
+        [
+          "b/2",
+          "a/2",
+          "d/3"
+        ],
+        [
+          "c/3",
+          "c/3",
+          "c/3"
+        ],
+        [
+          "c/3",
+          "d/3",
+          "c/3"
+        ],
+        [
+          "f/3",
+          "f/3",
+          "f/3"
+        ],
+        [
+          "c/3",
+          "d/3",
+          "d/3"
+        ],
+        [
+          "a/2",
+          "a/2",
+          "a/2"
+        ],
+        [
+          "a/2",
+          "a/2",
+          "d/3"
+        ],
+        [
+          "d/3",
+          "f/3",
+          "c/3"
+        ],
+        [
+          "d/3",
+          "a/2",
+          "a/2"
+        ],
+        [
+          "d/3",
+          "d/3",
+          "d/3"
+        ],
+        [
+          "d/3",
+          "d/3",
+          "d/3"
+        ],
+        [
+          "",
+          "d/3",
+          "c/3"
+        ],
+        [
+          "f/3",
+          "f/3",
+          "f/3"
+        ],
+        [
+          "c/3",
+          "d/3",
+          "d/3"
+        ],
+        [
+          "a/2",
+          "a/2",
+          "a/2"
+        ],
+        [
+          "a/2",
+          "a/2",
+          "d/3"
+        ],
+        [
+          "d/3",
+          "f/3",
+          "c/3"
+        ],
+        [
+          "d/3",
+          "a/2",
+          "a/2"
+        ],
+        [
+          "d/3",
+          "d/3",
+          "d/3"
+        ],
+        [
+          "d/3",
+          "d/3",
+          "d/3"
+        ]
+      ]
+    },
+    "recorrido": [
+      [
+        "EST",
+        1,
+        13
+      ],
+      [
+        "MUD",
+        14,
+        22
+      ],
+      [
+        "MUD2",
+        14,
+        22
+      ],
+      [
+        "VUE",
+        1,
+        13
+      ]
+    ],
+    "secciones": [
+      {
+        "id": "EST",
+        "etiqueta": "E",
+        "nombre": "Estribillo",
+        "desde": 1,
+        "hasta": 13,
+        "color": "#b3261e",
+        "muestra": [
+          1,
+          13
+        ],
+        "ly": [
+          1,
+          13
+        ],
+        "desc": "«Hoy comamos y bebamos, / y cantemos y holguemos, / que mañana ayunaremos». Tres versos; los dos últimos riman en -emos (holguemos, ayunaremos). Está en Re dórico: la música termina en Re, su nota final.",
+        "etiqueta_en": "R",
+        "nombre_en": "Refrain",
+        "desc_en": "“Hoy comamos y bebamos, / y cantemos y holguemos, / que mañana ayunaremos” (Today let us eat and drink, sing and make merry, for tomorrow we shall fast). Three lines; the last two rhyme in -emos (holguemos, ayunaremos). It is in D Dorian: the music ends on D, its final."
+      },
+      {
+        "id": "MUD",
+        "etiqueta": "M",
+        "nombre": "Mudanza",
+        "desde": 14,
+        "hasta": 22,
+        "color": "#1f5fa6",
+        "muestra": [
+          14,
+          22
+        ],
+        "ly": [
+          14,
+          22
+        ],
+        "desc": "«Por honra de Sant Antruejo / parémonos hoy bien anchos». Rimas nuevas (-ejo, -anchos) y música nueva, que se canta dos veces (barras de repetición).",
+        "etiqueta_en": "M",
+        "nombre_en": "Mudanza",
+        "desc_en": "“Por honra de Sant Antruejo / parémonos hoy bien anchos” (In honor of Saint Carnival, let us stuff ourselves today). New rhymes (-ejo, -anchos) and new music, sung twice (repeat signs)."
+      },
+      {
+        "id": "MUD2",
+        "etiqueta": "M",
+        "nombre": "Mudanza (2.ª letra)",
+        "desde": 14,
+        "hasta": 22,
+        "color": "#1f5fa6",
+        "muestra": [
+          14,
+          22
+        ],
+        "ly": [
+          14,
+          22
+        ],
+        "desc": "«Embutamos estos panchos, / recalquemos el pellejo». La misma música con los dos versos siguientes: los cuatro versos de la mudanza riman -ejo, -anchos, -anchos, -ejo.",
+        "etiqueta_en": "M",
+        "nombre_en": "Mudanza (2nd words)",
+        "desc_en": "“Embutamos estos panchos, / recalquemos el pellejo” (let us fill these bellies, let us pack our skins). The same music with the next two lines: the four lines of the mudanza rhyme -ejo, -anchos, -anchos, -ejo."
+      },
+      {
+        "id": "VUE",
+        "etiqueta": "V",
+        "nombre": "Vuelta",
+        "desde": 1,
+        "hasta": 13,
+        "color": "#b3261e",
+        "muestra": [
+          1,
+          13
+        ],
+        "ly": [
+          1,
+          13
+        ],
+        "desc": "«Que costumbre es de concejo / que todos hoy nos hartemos, / que mañana ayunaremos». Es la letra de debajo en la partitura. Vuelve la música del estribillo (D.C. hasta «Fin»). El primer verso enlaza con la rima de la mudanza (-ejo) y los dos últimos vuelven a la del estribillo (-emos): el último verso es el mismo del estribillo.",
+        "etiqueta_en": "V",
+        "nombre_en": "Vuelta",
+        "desc_en": "“Que costumbre es de concejo / que todos hoy nos hartemos, / que mañana ayunaremos” (for it is the town’s custom that we all eat our fill today, for tomorrow we shall fast). These are the lower words in the score. The music of the refrain comes back (D.C. to “Fin”). The first line links to the mudanza’s rhyme (-ejo) and the last two return to the refrain’s (-emos): the last line is the refrain’s own."
+      }
+    ],
+    "titulo_en": "“Hoy comamos y bebamos,” villancico",
+    "autor_en": "Juan del Encina (Cancionero de Palacio, c. 1505–1520)",
+    "fuente_en": "Francisco Asenjo Barbieri’s edition, Cancionero musical de los siglos XV y XVI (Madrid, 1890), no. 357; transcribed for this page with halved note values and modern clefs, and engraved with LilyPond",
+    "licencia_en": "public domain",
+    "pentagramas": 4
   }
 }
