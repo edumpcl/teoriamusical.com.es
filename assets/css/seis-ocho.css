@@ -1,0 +1,31 @@
+/* «Escucha el 6/8» (assets/js/seis-ocho.js): solo en el compás de 6/8 ES/EN */
+.tm-seisocho { margin: 1.5rem 0 2rem; padding: 1rem 1rem 1.1rem; background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius); }
+.tm-seisocho-tit { margin: 0 0 .8rem; }
+.tm-seisocho-btns { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tm-seisocho-btns button { padding: .4rem .8rem; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); font: inherit; font-size: .95rem; cursor: pointer; }
+.tm-seisocho-btns button:hover { border-color: var(--brand); }
+.tm-seisocho-btns button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+.tm-seisocho-btns button:focus-visible, .tm-seisocho-play:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.tm-seisocho-res { margin-top: .8rem; padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.tm-seisocho-partitura { display: inline-block; max-width: 100%; }
+.tm-seisocho-img { display: block; height: 120px; width: auto; max-width: 100%; pointer-events: none; }
+.tm-seisocho-cuenta { position: relative; height: 1.9rem; margin-top: .2rem; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.tm-seisocho-cuenta > span { position: absolute; top: 0; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; color: var(--text-muted); }
+.tm-seisocho-cuenta > span.fuerte { color: var(--text); font-weight: 700; }
+.tm-seisocho-cuenta > span.activo { background: var(--brand); color: #fff; }
+.tm-seisocho-info { margin: .5rem 0 0; min-height: 4.5em; }
+.tm-seisocho-oir { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-top: .8rem; }
+.tm-seisocho-play { display: inline-flex; align-items: center; gap: .4rem; min-width: 7.5rem; padding: .45rem .95rem; background: var(--brand); border: 1px solid var(--brand); border-radius: var(--radius-sm); color: #fff; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.tm-seisocho-play::before { content: ''; border-left: .6em solid currentColor; border-top: .36em solid transparent; border-bottom: .36em solid transparent; }
+.tm-seisocho-play--parar::before { border: 0; width: .65em; height: .65em; background: currentColor; }
+.tm-seisocho-play:hover { background: var(--brand-dark); }
+.tm-seisocho-tempo { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.tm-seisocho-tempo input { width: 200px; max-width: 100%; accent-color: var(--brand); }
+@media (max-width: 640px) {
+  .tm-seisocho { padding: .9rem .7rem 1rem; }
+  .tm-seisocho-res { padding: .7rem .6rem; }
+  .tm-seisocho-img { height: 96px; }
+  .tm-seisocho-cuenta { font-size: 1rem; height: 1.6rem; }
+  .tm-seisocho-cuenta > span { width: 1.3rem; height: 1.3rem; }
+  .tm-seisocho-info { min-height: 7em; }
+}

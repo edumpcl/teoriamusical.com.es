@@ -6,9 +6,21 @@ module.exports = dictionaryPage({
   description: '6/8 is a compound meter with two dotted-quarter-note beats per measure. Learn how to count it, why it is felt in two, and how it differs from 3/4.',
   h1: '6/8 Time Signature',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Time Signatures', '/diccionario-musical/compases/']],
-  scripts: ['tm-piano-audio'],
+  scripts: ['tm-piano-audio', 'seis-ocho'],
+  dateModified: '2026-12-21',
+  styles: ['/assets/css/seis-ocho.css'],
   body: `
 <p><strong>6/8 time</strong> is a <strong>compound meter</strong> with two beats. Although the top number says that six <strong>eighth notes</strong> (UK: quavers) fit in each measure (UK: bar), it is not counted in six but <strong>in two pulses</strong>, each equal to a <a href="/diccionario-musical/puntillo/">dotted quarter note</a> (UK: dotted crotchet). It is one of the most common meters in traditional and popular music, and it is responsible for the characteristic sway of jigs, barcarolles and ballads.</p>
+
+<div class="tm-seisocho" data-tm-seisocho>
+  <p class="tm-seisocho-tit"><strong>Hear 6/8: in 2, in 6, and against 3/4.</strong> The same six eighth notes sound different depending on how they are grouped. The metronome and the count below the staff show how each one is counted.</p>
+  <div class="tm-seisocho-btns" role="group" aria-label="What to hear"><button type="button" data-modo="dos" aria-pressed="true">6/8 counted in 2</button><button type="button" data-modo="seis" aria-pressed="false">6/8 counted in 6</button><button type="button" data-modo="tres" aria-pressed="false">3/4</button></div>
+  <div class="tm-seisocho-res">
+    <div class="tm-seisocho-partitura"><img class="tm-seisocho-img" src="/assets/img/notacion/compases/compas-6-8-subdivision.svg" width="257" height="122" alt="Six eighth notes in 6/8 grouped in two groups of three (3+3)" decoding="async"><div class="tm-seisocho-cuenta" aria-hidden="true"><span class="fuerte" style="left:35.7%">1</span><span style="left:46.4%">·</span><span style="left:57.1%">·</span><span class="fuerte" style="left:67.8%">2</span><span style="left:78.5%">·</span><span style="left:89.1%">·</span></div></div>
+    <p class="tm-seisocho-info" aria-live="polite"><strong>6/8 in 2:</strong> compound duple meter: two beats per measure, one every three eighth notes (each beat divides into three). Each beat is a dotted quarter note (♩. = 60). This is how 6/8 is felt at a moderate or fast tempo.</p>
+  </div>
+  <div class="tm-seisocho-oir"><button type="button" class="tm-seisocho-play">Listen</button><label class="tm-seisocho-tempo">Eighth-note tempo: ♪ = <output>180</output> <input type="range" min="72" max="240" step="12" value="180" aria-label="Eighth-note tempo"></label></div>
+</div>
 
 <h2>What does 6/8 mean?</h2>
 
