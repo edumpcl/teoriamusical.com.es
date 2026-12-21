@@ -1,0 +1,76 @@
+<svg id="l8y54yw" viewBox="0 0 92 80" width="141" height="122" role="img" xmlns="http://www.w3.org/2000/svg"><title>Corchea ligada a semicorchea y fusa: suena igual que una corchea con doble puntillo</title>
+   <defs>
+      <g id="E050-l8y54yw">
+         <path transform="scale(1,-1)" d="M420 -206l-58 329c-59 -14 -104 -63 -104 -124c0 -49 22 -75 61 -99c12 -8 22 -13 22 -22s-9 -13 -17 -13c-80 0 -135 96 -135 166c0 94 62 190 153 217c-7 41 -14 88 -23 142c-15 -15 -31 -29 -48 -44c-88 -76 -174 -185 -174 -307c0 -151 122 -251 265 -251 c19 0 38 2 58 6zM332 822c-8 -31 -11 -65 -11 -102c0 -42 5 -81 11 -121c69 68 146 146 146 250c0 69 -24 118 -39 118c-52 0 -98 -105 -107 -145zM562 -21c0 89 -65 150 -155 150c7 -44 34 -203 55 -323c71 29 100 102 100 173zM122 -513c0 66 45 123 115 123 c75 0 116 -57 116 -111c0 -64 -47 -104 -94 -111c-3 -1 -5 -2 -5 -4c0 -1 2 -2 3 -3c2 0 23 -5 47 -5c101 0 154 55 154 159c0 53 -11 123 -30 219c-23 -4 -50 -7 -79 -7c-186 0 -349 147 -349 334c0 200 126 321 217 406c21 17 73 70 74 71c-17 112 -22 161 -22 215 c0 84 18 212 82 288c33 39 64 51 71 51c18 0 47 -35 71 -86c16 -36 44 -110 44 -201c0 -159 -73 -284 -179 -395c9 -56 19 -115 29 -175c146 0 253 -102 253 -253c0 -103 -73 -205 -171 -237c6 -39 12 -69 15 -89c10 -57 16 -102 16 -141c0 -63 -14 -129 -68 -167 c-36 -22 -77 -34 -124 -34c-135 0 -186 87 -186 153z" />
+      </g>
+      <g id="E0A4-l8y54yw">
+         <path transform="scale(1,-1)" d="M0 -42c0 92 116 174 213 174c62 0 112 -33 112 -92c0 -88 -109 -173 -213 -173c-81 0 -112 48 -112 91z" />
+      </g>
+   </defs>
+   <style type="text/css">#l8y54yw g.ending, #l8y54yw g.fing, #l8y54yw g.reh, #l8y54yw g.tempo {font-weight:bold;}#l8y54yw g.dir, #l8y54yw g.dynam, #l8y54yw g.mNum {font-style:italic;}#l8y54yw g.label {font-weight:normal;}#l8y54yw ellipse, #l8y54yw path, #l8y54yw polygon, #l8y54yw polyline, #l8y54yw rect {stroke:currentColor}#l8y54yw g.cursor {fill:dodgerblue; color:dodgerblue;}#l8y54yw g.cursor.chord {fill:limegreen; color:limegreen;}</style>
+   <svg class="definition-scale" color="black" font-family="Times, serif" viewBox="0 0 2280 2000">
+      <g class="page-margin" transform="translate(100, 100)">
+         <g id="m19szvqj" class="mdiv pageMilestone" />
+         <g id="nw59zqb" class="score pageMilestone" />
+         <g id="uhyqadh" class="system">
+            <g id="a1av7406" class="section systemMilestone" />
+            <g id="bze2eve" class="measure">
+               <g id="k1olmbac" class="staff">
+                  <path d="M0 540 L2081 540" stroke-width="13" />
+                  <path d="M0 720 L2081 720" stroke-width="13" />
+                  <path d="M0 900 L2081 900" stroke-width="13" />
+                  <path d="M0 1080 L2081 1080" stroke-width="13" />
+                  <path d="M0 1260 L2081 1260" stroke-width="13" />
+                  <g id="kp10gvb" class="clef">
+                     <use href="#E050-l8y54yw" transform="translate(90, 1080) scale(0.72, 0.72)" />
+                  </g>
+                  <g id="lpeyp2g" class="keySig" />
+                  <g id="l12qf9pu" class="layer">
+                     <g id="mr49sko" class="beam">
+                        <polygon points="1035,360 1963,360 1963,450 1035,450" />
+                        <polygon points="1594,495 1963,495 1963,585 1594,585" />
+                        <polygon points="1729,630 1963,630 1963,720 1729,720" />
+                        <g id="n0" class="note">
+                           <g class="notehead">
+                              <use href="#E0A4-l8y54yw" transform="translate(820, 1080) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="ev8t38w" class="stem">
+                              <path d="M1044 1052 L1044 378" stroke-width="18" />
+                           </g>
+                        </g>
+                        <g id="n1" class="note">
+                           <g class="notehead">
+                              <use href="#E0A4-l8y54yw" transform="translate(1370, 1080) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="f18koh7t" class="stem">
+                              <path d="M1594 1052 L1594 378" stroke-width="18" />
+                           </g>
+                        </g>
+                        <g id="n2" class="note">
+                           <g class="notehead">
+                              <use href="#E0A4-l8y54yw" transform="translate(1730, 1080) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="g1ei3qsk" class="stem">
+                              <path d="M1954 1052 L1954 378" stroke-width="18" />
+                           </g>
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="a19qqxg2" class="tie">
+                  <path d="M1099,1125 C1169,1233 1252,1233 1325,1125 C1282,1279 1139,1279 1099,1125" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+               </g>
+               <g id="b1b5wpzy" class="tie">
+                  <path d="M1487,1215 C1589,1322 1744,1322 1847,1215 C1769,1369 1564,1369 1487,1215" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+               </g>
+               <g id="j16vyk89" class="barLine">
+                  <path d="M2068 540 L2068 1260" stroke-width="27" />
+               </g>
+            </g>
+            <g id="xpd8egb" class="systemMilestoneEnd a1av7406" />
+         </g>
+         <g id="y9qamug" class="pageMilestoneEnd nw59zqb" />
+         <g id="z8jwcoq" class="pageMilestoneEnd m19szvqj" />
+      </g>
+   </svg>
+</svg>

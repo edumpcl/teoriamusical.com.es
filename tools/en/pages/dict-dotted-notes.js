@@ -19,7 +19,26 @@ module.exports = dictionaryPage({
   crumbLabel: 'Dotted Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Note Values', '/diccionario-musical/figuras-musicales/']],
   articleClass: 'tm-article tm-article--wide',
+  scripts: ['tm-piano-audio', 'puntillo-calc'],
+  dateModified: '2026-12-21',
+  styles: ['/assets/css/puntillo-calc.css'],
   body: `<p>The <strong>dot</strong> is a small point written to the right of a <a href="/diccionario-musical/figuras-musicales/">note</a> (or a rest). It <strong>lengthens the note by half of its value</strong>. It is one of the most common tools of rhythmic notation.</p>
+
+<div class="tm-puncalc" data-tm-puncalc>
+  <p class="tm-puncalc-tit"><strong>Dotted note calculator.</strong> Choose the note value, one or two dots and the time signature.</p>
+  <div class="tm-puncalc-ctrl">
+    <div class="tm-puncalc-fila"><span class="tm-puncalc-et" id="puncalc-f">Note value</span><div class="tm-puncalc-btns" role="group" aria-labelledby="puncalc-f" data-grupo="fig"><button type="button" data-v="0">Whole</button><button type="button" data-v="1">Half</button><button type="button" data-v="2">Quarter</button><button type="button" data-v="3">Eighth</button><button type="button" data-v="4">Sixteenth</button><button type="button" data-v="5">Thirty-second</button><button type="button" data-v="6">Sixty-fourth</button></div></div>
+    <div class="tm-puncalc-fila"><span class="tm-puncalc-et" id="puncalc-p">Dots</span><div class="tm-puncalc-btns" role="group" aria-labelledby="puncalc-p" data-grupo="p"><button type="button" data-v="1">One dot</button><button type="button" data-v="2">Double dot</button></div></div>
+    <div class="tm-puncalc-fila"><span class="tm-puncalc-et" id="puncalc-c">Time signature</span><div class="tm-puncalc-btns" role="group" aria-labelledby="puncalc-c" data-grupo="compas"><button type="button" data-v="simple">2/4 · 3/4 · 4/4</button><button type="button" data-v="partido">2/2</button><button type="button" data-v="compuesto">6/8 · 9/8 · 12/8</button></div></div>
+  </div>
+  <div class="tm-puncalc-res" aria-live="polite">
+    <p class="tm-puncalc-nombre">Dotted quarter note = quarter note + eighth note</p>
+    <div class="tm-puncalc-imgs"><img class="tm-puncalc-dot" src="${IMG}figura-negra-puntillo.svg" width="77" height="80" alt="Dotted quarter note" decoding="async"><span class="tm-puncalc-igual" aria-hidden="true">=</span><img class="tm-puncalc-lig" src="${IMG}ligadura-negra-puntillo.svg" width="97" height="80" alt="Quarter note tied to an eighth note" decoding="async"></div>
+    <p class="tm-puncalc-cuenta">In 2/4, 3/4 and 4/4 the beat is the quarter note: 1 + ½ = <strong>1½ beats</strong>.</p>
+    <p class="tm-puncalc-nota" hidden></p>
+  </div>
+  <div class="tm-puncalc-oir"><span>Listen:</span> <button type="button" class="tm-puncalc-play" data-tocar="sin">Undotted</button> <button type="button" class="tm-puncalc-play tm-puncalc-play--con" data-tocar="con">Dotted</button></div>
+</div>
 
 <h2>What is a dot and how is it calculated?</h2>
 
