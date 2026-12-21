@@ -8,7 +8,7 @@ module.exports = dictionaryPage({
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
   scripts: ['tm-pent-nota', 'digitaciones-fagot-engine'],
   body: `
-<p>The <strong>bassoon</strong> is the <strong>bass of the double-reed family</strong> within the woodwinds. It is pitched in <strong>C</strong> and <strong>does not transpose</strong>: the written note is the sounding note. Its deep, warm and sometimes comic voice supports the whole woodwind section. Below you will find its range register by register, the clefs it reads and how its keywork (the German or Heckel system) is organized.</p>
+<p>The <strong>bassoon</strong> is the <strong>bass of the double-reed family</strong> within the <a href="/diccionario-musical/instrumentos-de-viento-madera/">woodwind instruments</a>. It is pitched in <strong>C</strong> and <strong>does not transpose</strong>: the written note is the sounding note. Its deep, warm and sometimes comic voice supports the whole woodwind section. Below you will find its range register by register, the clefs it reads and how its keywork (the German or Heckel system) is organized.</p>
 
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/fagot/instrumento.webp"><img src="/assets/img/fagot/instrumento.jpg" width="300" height="380" loading="lazy" alt="A complete German-system (Heckel) bassoon with its bocal" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>

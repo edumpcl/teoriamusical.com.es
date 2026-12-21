@@ -8,7 +8,7 @@ module.exports = dictionaryPage({
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
   scripts: ['tm-pent-nota', 'digitaciones-oboe-engine'],
   body: `
-<p>The <strong>oboe</strong> is the <strong>soprano of the double-reed family</strong> among the woodwinds. It is pitched in <strong>C</strong> and <strong>does not transpose</strong>, and it is the instrument that gives the <strong>tuning A</strong> to the whole orchestra. Below you will find its range register by register, how the sound is made and how its keywork is organized.</p>
+<p>The <strong>oboe</strong> is the <strong>soprano of the double-reed family</strong> among the <a href="/diccionario-musical/instrumentos-de-viento-madera/">woodwind instruments</a>. It is pitched in <strong>C</strong> and <strong>does not transpose</strong>, and it is the instrument that gives the <strong>tuning A</strong> to the whole orchestra. Below you will find its range register by register, how the sound is made and how its keywork is organized.</p>
 
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/oboe/instrumento.webp"><img src="/assets/img/oboe/instrumento.jpg" width="380" height="380" loading="lazy" alt="A modern Conservatoire-system oboe with its reed in place" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
