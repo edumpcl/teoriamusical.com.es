@@ -622,7 +622,7 @@
   .note-display.no-transp .note-col + .note-col { display: none; }
 
   /* ── GAUGE ── */
-  .gauge-wrap { width: 100%; margin: 20px 0 8px; position: relative; overflow: visible; }
+  .gauge-wrap { width: 100%; max-width: 420px; margin: 12px auto 8px; position: relative; overflow: visible; }
   .gauge-svg { width: 100%; height: auto; display: block; }
   .gauge-track { fill: none; stroke: var(--bg3); stroke-width: 10; stroke-linecap: round; }
   .gauge-fill  { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke 0.1s; }
@@ -636,21 +636,27 @@
   .cents-labels { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 10px; color: var(--muted); padding: 0 4px; margin-top: 4px; }
 
   /* ── BOTÓN MIC ── */
-  .mic-row { display: flex; justify-content: center; margin: 8px 0 4px; }
+  /* El botón va encima de la nota para que se vea al entrar, también en el móvil */
+  .tm-afinador-wrap .accent-box { display: flex; flex-direction: column; scroll-margin-top: 80px; }
+  .tm-afinador-wrap .accent-box > * { order: 3; }
+  .tm-afinador-wrap .accent-box > .box-label { display: none; }
+  .tm-afinador-wrap .accent-box > .mic-row { order: 1; }
+  .tm-afinador-wrap .accent-box > #mic-error { order: 2; }
+  .mic-row { display: flex; justify-content: center; margin: 0 0 4px; }
   .btn-mic {
-    width: 72px; height: 72px;
-    border-radius: 50%;
+    min-height: 50px;
+    padding: 0 26px;
+    border-radius: 25px;
     background: var(--bg3);
-    border: 2px solid var(--border);
+    border: 2px solid var(--gold);
     cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 4px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px;
     transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
-    font-family: ui-monospace, monospace;
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--muted);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
   }
   .btn-mic:hover { border-color: var(--gold); color: var(--gold); }
   .btn-mic.active { background: var(--gold) !important; border-color: var(--gold) !important; color: #fff !important; animation: pulse 1.8s ease-in-out infinite; }
@@ -825,7 +831,6 @@
   .tm-afinador-wrap.is-fullscreen .note-display:not(.no-transp) .note-name        { font-size: 72px; letter-spacing: -2px; }
   .tm-afinador-wrap.is-fullscreen .note-display:not(.no-transp) .note-name.written { font-size: 64px; }
   .tm-afinador-wrap.is-fullscreen .cents-display { font-size: 36px; }
-  .tm-afinador-wrap.is-fullscreen .btn-mic { width: 88px; height: 88px; }
 
   /* ── AFINADOR FULLSCREEN — escritorio (modal centrado) ── */
   @media (min-width: 768px) {
@@ -845,7 +850,6 @@
     .tm-afinador-wrap.is-fullscreen .note-display:not(.no-transp) .note-name        { font-size: 80px; letter-spacing: -3px; }
     .tm-afinador-wrap.is-fullscreen .note-display:not(.no-transp) .note-name.written { font-size: 72px; }
     .tm-afinador-wrap.is-fullscreen .cents-display { font-size: 28px; }
-    .tm-afinador-wrap.is-fullscreen .btn-mic { width: 72px; height: 72px; }
   }
 
   /* ── Práctica: cuenta atrás (count-in) + modo silencio (gap trainer) ── */

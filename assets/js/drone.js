@@ -59,6 +59,11 @@
       ['clarinete-la', T('Clarinete en La', 'Clarinet in A'), -2, -3, 'clarinete'],
       ['flauta-sol', T('Flauta en Sol', 'Alto flute'), 4, 7, 'flauta']]]
   ];
+  /* Nota real (MIDI) del Do escrito con el que empieza cada uno: una octava cómoda de su registro */
+  var DO = { flauta: 72, flautin: 72, oboe: 60, contrafagot: 36, violin: 60, viola: 60, contrabajo: 36, 'trompeta-do': 60, tuba: 36,
+    clarinete: 58, 'clarinete-bajo': 46, 'clarinete-contrabajo': 34, 'saxo-soprano': 58, 'saxo-tenor': 46, trompeta: 58, fliscorno: 58, bombardino: 46,
+    'saxo-alto': 51, 'saxo-baritono': 39, requinto: 63, 'clarinete-alto': 51, trompa: 53, 'corno-ingles': 53, 'clarinete-la': 57, 'flauta-sol': 67 };
+  function doDe(ins) { return DO[ins] || 48; }
   var INS = {};
   GRUPOS.forEach(function (g) { g[1].forEach(function (i) { INS[i[0]] = { nombre: i[1], g: i[2], s: i[3], tim: i[4] || i[0] }; /* tim: su timbre, si está en FAMILIAS */ }); });
 
@@ -233,7 +238,7 @@
       if (p.has('j')) o.justa = p.get('j') !== '0';
       if (p.has('e')) o.enh = p.get('e') === '1';
       if (INS.hasOwnProperty(o.ins)) S.ins = o.ins;
-      if (o.m === null || o.m === undefined) S.m = 48 + mod(INS[S.ins].s, 12);
+      if (o.m === null || o.m === undefined) S.m = doDe(S.ins);
       else if (o.m >= 24 && o.m <= 83) S.m = Math.round(o.m);
       ['q', 'g', 'a', 'justa', 'enh'].forEach(function (k) { if (o[k] !== undefined) S[k] = o[k] ? 1 : 0; });
       if (o.t === 'M' || o.t === 'm') S.t = o.t;
@@ -394,8 +399,8 @@
       micPide = micActivo = true; sesion('play-and-record');
       navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (st) {
         micPide = false; clearTimeout(suspender); audio();
-        var an = ctx.createAnalyser(); an.fftSize = 4096; var src = ctx.createMediaStreamSource(st); src.connect(an);
-        mic = { st: st, an: an, src: src, buf: new Float32Array(4096), ult: 0 }; hist = [];
+        var an = ctx.createAnalyser(); an.fftSize = 4096 * diezmo(ctx.sampleRate); var src = ctx.createMediaStreamSource(st); src.connect(an);
+        mic = { st: st, an: an, src: src, buf: new Float32Array(an.fftSize), ult: 0 }; hist = [];
         mic.id = setInterval(escucha, 70); pantalla(true); pinta();
         micTexto(sonando ? T('Te escucho: toca una nota larga.', 'Listening: play a long note.') : T('Te escucho. Haz sonar el drone y toca una nota larga.', 'Listening. Start the drone and play a long note.'));
       }).catch(function (e) {
@@ -448,9 +453,9 @@
       else if ((v = b.getAttribute('data-a4'))) { S.a4 = +v; cambio(); }
       else if ((v = b.getAttribute('data-j')) !== null) { S.justa = +v; cambio(); }
     });
-    $('#tm-dr-i').addEventListener('change', function () { /* se conserva la nota que se lee; suena la más cercana */
-      var pc = mod(S.m - INS[S.ins].s, 12), real = mod(pc + INS[this.value].s, 12), dif = mod(real - S.m + 6, 12) - 6;
-      S.ins = this.value; nota(S.m + dif, 1);
+    $('#tm-dr-i').addEventListener('change', function () { /* se conserva la nota que se lee, en una octava cómoda del instrumento nuevo */
+      var pc = mod(S.m - INS[S.ins].s, 12);
+      S.ins = this.value; nota(doDe(S.ins) + pc, 1);
     });
     $('#tm-dr-ti').addEventListener('change', function () { S.tim = this.value; cambio(); });
     $('#tm-dr-v').addEventListener('input', function () { S.vol = +this.value; o.vol.textContent = S.vol + (EN ? '%' : ' %'); volumen(); guarda(); });
@@ -476,7 +481,15 @@
   }
 
   /* ── Altura (YIN) e intervalo respecto al drone ────────── */
+  /* Las interfaces de audio a 88-192 kHz se reducen a 44-48: si no, en la ventana no caben las notas graves */
+  function diezmo(sr) { for (var q = 1; sr / q > 50000;) q *= 2; return q; }
   function altura(b, sr) {
+    var q = diezmo(sr);
+    if (q > 1) {
+      var r = new Float32Array(Math.floor(b.length / q));
+      for (var k = 0; k < r.length; k++) { for (var j = 0; j < q; j++) r[k] += b[k * q + j]; r[k] /= q; }
+      b = r; sr /= q;
+    }
     var W = 2048, tmin = Math.floor(sr / 4700), tmax = Math.min(W - 1, Math.floor(sr / 38)), i, t, s = 0;
     for (i = 0; i < b.length; i++) s += b[i] * b[i];
     if (Math.sqrt(s / b.length) < 0.005) return 0;

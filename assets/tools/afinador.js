@@ -87,6 +87,7 @@
   const domFill        = document.getElementById('gauge-fill');
   const domBtnMic      = document.getElementById('btn-mic');
   const domMicLabel    = document.getElementById('mic-label');
+  if (domMicLabel) domMicLabel.textContent = T('Activar micrófono', 'Start microphone');
   const domStatNote    = document.getElementById('stat-note');
   const domStatFreq    = document.getElementById('stat-freq');
   const domStatCents   = document.getElementById('stat-cents');
@@ -117,6 +118,16 @@
   function noteToFreq(noteIdx, octave) {
     const midi = noteIdx + (octave + 1) * 12;
     return a4Ref * Math.pow(2, (midi - 69) / 12);
+  }
+
+  // Las interfaces de audio a 88-192 kHz se reducen a 44-48: si no, en la ventana no caben las notas graves
+  function decimation(sampleRate) { let q = 1; while (sampleRate / q > 50000) q *= 2; return q; }
+  function reduce(buffer, sampleRate) {
+    const q = decimation(sampleRate);
+    if (q === 1) return buffer;
+    const out = new Float32Array(Math.floor(buffer.length / q));
+    for (let i = 0; i < out.length; i++) { let s = 0; for (let j = 0; j < q; j++) s += buffer[i * q + j]; out[i] = s / q; }
+    return out;
   }
 
   // ── YIN PITCH DETECTION ──────────────────────────────────────────────────────
@@ -431,7 +442,7 @@
       return;
     }
 
-    const freq = yin(buffer, audioCtx.sampleRate);
+    const freq = yin(reduce(buffer, audioCtx.sampleRate), audioCtx.sampleRate / decimation(audioCtx.sampleRate));
     if (freq < 40 || freq > 4400) {
       // Frecuencia fuera de rango: mismo tratamiento que sin señal
       if (lastNoteData && (now - lastSignalTime) > HOLD_MS) {
@@ -493,7 +504,7 @@
 
       const source = audioCtx.createMediaStreamSource(mediaStream);
       analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 4096;
+      analyser.fftSize = 4096 * decimation(audioCtx.sampleRate);
       analyser.smoothingTimeConstant = 0;
       source.connect(analyser);
 
@@ -507,8 +518,13 @@
       domBtnMic.style.background = '';
       domBtnMic.style.borderColor = '';
       domBtnMic.style.color = '';
-      domMicLabel.textContent = T('Activo', 'Listening');
+      domMicLabel.textContent = T('Micrófono activo', 'Listening');
       if (domConf) domConf.hidden = false;
+      // Si la aguja queda fuera de la pantalla, se baja hasta el afinador
+      const box = domNoteDisplay && domNoteDisplay.parentElement;
+      if (box && domCents.getBoundingClientRect().bottom > window.innerHeight) {
+        box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
 
       rafId = requestAnimationFrame(analyse);
 
@@ -516,7 +532,7 @@
       domBtnMic.style.background = '';
       domBtnMic.style.borderColor = '';
       domBtnMic.style.color = '';
-      domMicLabel.textContent = T('Activar', 'Start');
+      domMicLabel.textContent = T('Activar micrófono', 'Start microphone');
       if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
         showMicError(T('Permiso de micrófono denegado. Haz clic en el icono del candado en la barra de direcciones y permite el acceso al micrófono.', 'Microphone permission denied. Click the lock icon in the address bar and allow microphone access.'));
       } else if (err.name === 'NotFoundError') {
@@ -558,7 +574,7 @@
     domBtnMic.style.background = '';
     domBtnMic.style.borderColor = '';
     domBtnMic.style.color = '';
-    domMicLabel.textContent = T('Activar', 'Start');
+    domMicLabel.textContent = T('Activar micrófono', 'Start microphone');
     if (domConf) domConf.hidden = true;
     resetExtras();
     setDisplay(null);
