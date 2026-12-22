@@ -7,7 +7,7 @@ module.exports = dictionaryPage({
   h1: 'Hymn to St. John: Where Do Re Mi Comes From',
   crumbs: [['Blog', '/blog/']],
   datePublished: '2020-01-01',
-  dateModified: '2026-05-29',
+  dateModified: '2026-12-22',
   body: `
 <figure><picture><source type="image/webp" srcset="/assets/img/2020/01/750px-UtQueantLaxis-Arezzo.svg.webp"><img src="/assets/img/2020/01/750px-UtQueantLaxis-Arezzo.svg.png" width="750" height="350" alt="Score of the hymn Ut queant laxis, in which each phrase begins one scale step higher"/></picture><figcaption>The melody of <em>Ut queant laxis</em> as used by Guido d’Arezzo: each of the first six phrases starts one step higher. Image by Romainbehar, <a href="https://commons.wikimedia.org/wiki/File:UtQueantLaxis-Arezzo.svg" rel="nofollow noopener">Wikimedia Commons</a> (public domain).</figcaption></figure>
 

@@ -326,7 +326,7 @@
     wrap.innerHTML =
       '<div class="tm-sx-wrap">' +
         '<div class="tm-sx-sel">' + selBtns + '</div>' +
-        '<div class="tm-sx-readout" id="' + uid + '_ro"><span class="tm-sx-hint">' + T('Elige un saxofón y una nota para ver su digitación', 'Choose a saxophone and a note to see its fingering') + '</span></div>' +
+        '<div class="tm-sx-readout" id="' + uid + '_ro"><span class="tm-sx-hint">' + T('Elige una nota para ver su digitación. Arriba puedes cambiar de saxofón.', 'Choose a note to see its fingering. You can switch saxophones above.') + '</span></div>' +
         '<div class="tm-sx-diagram">' +
           '<div class="tm-sx-photos">' +
             '<div class="tm-sx-photo tm-sx-front" id="' + uid + '_foto"></div>' +

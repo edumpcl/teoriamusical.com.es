@@ -7,7 +7,7 @@ module.exports = dictionaryPage({
   h1: '6/8 Time Signature',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Time Signatures', '/diccionario-musical/compases/']],
   scripts: ['tm-piano-audio', 'seis-ocho'],
-  dateModified: '2026-12-21',
+  dateModified: '2026-12-22',
   styles: ['/assets/css/seis-ocho.css'],
   body: `
 <p><strong>6/8 time</strong> is a <strong>compound meter</strong> with two beats. Although the top number says that six <strong>eighth notes</strong> (UK: quavers) fit in each measure (UK: bar), it is not counted in six but <strong>in two pulses</strong>, each equal to a <a href="/diccionario-musical/puntillo/">dotted quarter note</a> (UK: dotted crotchet). It is one of the most common meters in traditional and popular music, and it is responsible for the characteristic sway of jigs, barcarolles and ballads.</p>
@@ -75,6 +75,8 @@ module.exports = dictionaryPage({
 <h2>6/8 compared with 3/4: they are not the same</h2>
 
 <p>This is the most common confusion, because <strong>both contain six eighth notes</strong>. The difference is in the grouping: <strong><a href="/diccionario-musical/compases/compas-de-3-4/">3/4</a></strong> has <strong>three</strong> beats with a binary subdivision (2+2+2), while <strong>6/8</strong> has <strong>two</strong> beats with a ternary subdivision (3+3). That is why the waltz (3/4) has a clear triple pulse and 6/8 sounds rocking. This difference is explained in detail, with an accent table, on the page about <a href="/diccionario-musical/compases/acentuacion-ritmica-de-los-compases-compuestos/">accents in compound meters</a>.</p>
+
+<p>Composers can play on this similarity: when the six eighth notes of a 6/8 measure are accented in twos (2+2+2), the ear briefly feels 3/4, even though the time signature does not change. This is a <strong><a href="/diccionario-musical/compases/compas-de-6-4/">hemiola</a></strong>, the sway heard in the Cuban guajira and the Mexican huapango.</p>
 
 <p>To train this difference by ear, try the listening exercise <a href="/ejercicios/auditivos/reconocer-el-compas/">recognize the meter by ear</a>, which has melodies in 6/8, 3/4 and the other simple and compound meters.</p>
 

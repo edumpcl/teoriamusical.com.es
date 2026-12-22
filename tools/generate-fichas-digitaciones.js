@@ -34,7 +34,7 @@ const enNota = (x) => (EN ? String(x).replace(/^(Sol|Do|Re|Mi|Fa|La|Si)/, (m) =>
 const INSTRUMENTOS = {
   trompeta:   { transpone: -2, clef: 'sol', nombre: 'la trompeta en Si♭', corto: 'trompeta',
                 pagina: '/diccionario-musical/notas-de-la-trompeta/' },
-  fliscorno:  { transpone: -2, clef: 'sol', nombre: 'el fliscorno en Si♭', corto: 'fliscorno',
+  fliscorno:  { transpone: -2, clef: 'sol', nombre: 'el fliscorno en Si♭', de: 'del fliscorno en Si♭', corto: 'fliscorno',
                 pagina: '/diccionario-musical/notas-del-fliscorno/' },
   // No transpone: en la tradicion española se lee a sonido real en clave de fa.
   bombardino: { transpone: 0,  clef: 'fa', nombre: 'el bombardino', de: 'del bombardino', corto: 'bombardino',
