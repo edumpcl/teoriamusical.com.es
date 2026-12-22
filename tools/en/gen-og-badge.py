@@ -75,7 +75,7 @@ def make(path, tag, title, desc):
     max_w = W - 100
     tf = next((f for f in F_TITLE if d.textlength(title, font=f) <= max_w), F_TITLE[-1])
     y = 140
-    for ln in wrap(d, title, tf, max_w)[:2]:
+    for ln in wrap(d, title, tf, max_w)[:3]:
         d.text((50, y), ln, font=tf, fill=CREAM)
         y += tf.size + 6
     y += 10

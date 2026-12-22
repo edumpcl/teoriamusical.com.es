@@ -110,7 +110,7 @@ def make_image(out_path, tag, title, desc):
     # Titulo (con wrap segun tamano)
     max_w = W - 100
     tfont = pick_title_font(draw, title, max_w)
-    tlines = wrap_text(draw, title, tfont, max_w)[:2]
+    tlines = wrap_text(draw, title, tfont, max_w)[:3]
     y = 140
     for ln in tlines:
         draw.text((50, y), ln, font=tfont, fill=CREAM)
