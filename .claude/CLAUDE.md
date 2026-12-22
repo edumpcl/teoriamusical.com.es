@@ -26,9 +26,10 @@ Eduardo dirige y aprueba. Claude, en la conversación principal, es el **directo
 | Revisor técnico | agente `revisor-tecnico` | ¿Funciona y está bien hecho? |
 | Traductor | agente `traductor` | ¿El inglés dice lo mismo y suena natural? |
 | Vídeos | `/video` (`.claude/skills/video/`) | ¿Cómo lo contamos en redes? |
+| Revisor de vídeo | agente `revisor-video` | ¿El vídeo terminado está listo para enseñarlo? |
 
 **Tema nuevo** («vamos a escribir sobre…»): `/tema-nuevo` (`.claude/skills/tema-nuevo/`) encadena plan, páginas ES, versión EN, revisor musical, traductor, revisor del alumno y revisor técnico, y solo pregunta a Eduardo al aprobar el plan y antes de publicar.
 
-Procedimientos que ya existían: `/nueva-pagina` (una página) y `/revisar-oposiciones` (revisión semanal de agenda y oposiciones).
+Procedimientos que ya existían: `/nueva-pagina` (una página) y `/revisar-oposiciones` (revisión semanal de agenda y oposiciones; la hace el agente `revisor-oposiciones`, siempre en Sonnet, y el director repasa su informe).
 
 Cada puesto cuesta cupo de Claude, porque empieza de cero y tiene que leer lo que necesita. Lo que pueda hacer un script (enlaces rotos, informes de Google) se hace con el script.

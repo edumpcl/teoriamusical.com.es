@@ -1,9 +1,18 @@
 ---
 name: revisar-oposiciones
+model: sonnet
+context: fork
+agent: revisor-oposiciones
+background: false
 description: Revisión semanal (lunes) de las páginas /oposiciones-de-musica/ y /agenda-conciertos-bandas-orquestas/: buscar convocatorias y conciertos nuevos, contrastarlos con la fuente oficial y regenerar las páginas. Úsalo cuando Eduardo pida actualizar o revisar las oposiciones o la agenda de conciertos.
 ---
 
 # Revisión semanal de /oposiciones-de-musica/
+
+> **Cómo se ejecuta.** Este procedimiento corre como trabajador aparte, siempre en Sonnet, y no ve la conversación ni puede preguntar a Eduardo. Encargo concreto recibido (si está vacío, hacer la revisión completa): $ARGUMENTS
+> - Donde más abajo ponga «preguntar a Eduardo», no se pregunta: los envíos de la agenda se leen con `C:/Python314/python.exe tools/correo.py lista 20 --cuenta agenda` y `leer UID --cuenta agenda`, ejecutados desde el proyecto teoriamusical-reels (solo leer; no contestar correos).
+> - Lo que necesite una decisión o un dato de Eduardo no se publica ni se inventa: se deja fuera y se apunta en el informe final, en «Pendiente de Eduardo».
+> - Sin commit ni push. Se termina con el informe del apartado 4, que incluye también la agenda de conciertos.
 
 Datos en `data/oposiciones.json`; la página se pinta con `node tools/gen-oposiciones.js`. Regla de oro: **cada ficha enlaza al boletín oficial** (BOE, BOP, DOGC/BOG/DOE…, sede electrónica) y el plazo se contrasta leyendo ese texto. Nada de prensa ni agregadores como fuente enlazada.
 
