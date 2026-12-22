@@ -6,6 +6,29 @@
 (function () {
   'use strict';
 
+  /* Reparte los elementos barajados y no repite ninguno hasta que han salido todos. Al volver a barajar,
+     los últimos que han salido (un tercio) no pueden estar entre los primeros. */
+  function mezclar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function crearBolsa(lista) {
+    var cola = [], ultimos = [], n = Math.floor(lista.length / 3);
+    return function () {
+      if (!cola.length) {
+        var a = mezclar(lista);
+        var otros = a.filter(function (x) { return ultimos.indexOf(x) === -1; });
+        var recientes = a.filter(function (x) { return ultimos.indexOf(x) !== -1; });
+        cola = otros.slice(0, n).concat(mezclar(otros.slice(n).concat(recientes)));
+      }
+      var x = cola.shift();
+      ultimos.push(x); if (ultimos.length > n) ultimos.shift();
+      return x;
+    };
+  }
+
+
   const EN = document.documentElement.lang === 'en';
   const T = (es, en) => EN ? en : es;
   /* Los nombres de escala siguen siendo internos en castellano (claves de la lógica);
@@ -153,7 +176,7 @@
 
   /* dificultad por armadura (igual criterio que el ejercicio sin armadura) */
   var DIFF_LBL = [T('F\xe1cil', 'Easy'), T('Medio', 'Medium'), T('Dif\xedcil', 'Hard')];
-  var DIFF_BASE = [1, 4, 99];
+  var DIFF_BASE = [2, 4, 99];
   var ICONOS = ['☀️', '⚡', '🔥'];
   function buildDifficulties(scales) {
     var minA = Math.min.apply(null, scales.map(function (s) { return armaduraFor(s).n; }));
@@ -341,13 +364,18 @@
       syncTools();
     }
 
-    function genQ() {
+    var bolsa = null, altsBolsa = null;   /* una bolsa por nivel; sigue de un test al siguiente */
+    function fondo() {
       var pool = SCALES.filter(function (s) { return armaduraFor(s).n <= maxAlts; });
       if (!pool.length) {
         var minA = Math.min.apply(null, SCALES.map(function (s) { return armaduraFor(s).n; }));
         pool = SCALES.filter(function (s) { return armaduraFor(s).n === minA; });
       }
-      cQ = pool[Math.floor(Math.random() * pool.length)];
+      return pool;
+    }
+    function genQ() {
+      if (altsBolsa !== maxAlts) { bolsa = crearBolsa(fondo()); altsBolsa = maxAlts; }
+      cQ = bolsa();
       arm = armaduraFor(cQ);
       expNotes = expectedScale(cQ, arm);
       vW = isSeqScale(cQ) ? 940 : SVG_W;   // las secuencias (15 notas) necesitan más ancho

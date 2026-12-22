@@ -1,6 +1,49 @@
 /* Motor de ejercicios de acordes tríada — v3 construir inversiones (se dibuja con Verovio: tm-mei.js + tm-notacion.js) */
 (function () {
   'use strict';
+
+  /* Reparte los elementos barajados y no repite ninguno hasta que han salido todos. Al volver a barajar,
+     los últimos que han salido (un tercio) no pueden estar entre los primeros. */
+  function mezclar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function crearBolsa(lista) {
+    var cola = [], ultimos = [], n = Math.floor(lista.length / 3);
+    return function () {
+      if (!cola.length) {
+        var a = mezclar(lista);
+        var otros = a.filter(function (x) { return ultimos.indexOf(x) === -1; });
+        var recientes = a.filter(function (x) { return ultimos.indexOf(x) !== -1; });
+        cola = otros.slice(0, n).concat(mezclar(otros.slice(n).concat(recientes)));
+      }
+      var x = cola.shift();
+      ultimos.push(x); if (ultimos.length > n) ultimos.shift();
+      return x;
+    };
+  }
+
+  /* Todos los acordes que caben en la dificultad (los mismos que antes salían del sorteo), en una bolsa por nivel.
+     Si un acorde vuelve a salir en «todas las inversiones», sale en otra inversión. */
+  function acordesPosibles(maxAlt, maxRes) {
+    var out = [];
+    TRIADS.forEach(function (triad) {
+      for (var n1 = 0; n1 < 7; n1++) for (var a1 = -maxAlt; a1 <= maxAlt; a1++) {
+        var n2 = (n1 + 2) % 7, n3 = (n1 + 4) % 7;
+        var a2 = triad.third - (NS[n2] - NS[n1] + 12) % 12 + a1, a3 = triad.fifth - (NS[n3] - NS[n1] + 12) % 12 + a1;
+        if (Math.abs(a2) <= maxRes && Math.abs(a3) <= maxRes) out.push({ n1: n1, a1: a1, n2: n2, a2: a2, n3: n3, a3: a3, triad: triad });
+      }
+    });
+    return out;
+  }
+  function otraInversion(previas, clave, total) {
+    var i = Math.floor(Math.random() * total);
+    if (previas[clave] === i) i = (i + 1 + Math.floor(Math.random() * (total - 1))) % total;
+    previas[clave] = i;
+    return i;
+  }
+
   const EN = document.documentElement.lang === 'en';
   const T = (es, en) => EN ? en : es;
 
@@ -196,35 +239,19 @@
     }
 
     /* ---- Genera una pregunta válida para la dificultad actual ---- */
+    var bolsas = {}, invPrevias = {};
     function genQ() {
-      var attempts = 0;
-      var n1, a1, triad, n2, n3, nd3, nd5, a2, a3;
-
-      do {
-        n1    = Math.floor(Math.random() * 7);
-        a1    = Math.floor(Math.random() * (2 * maxAlt + 1)) - maxAlt;
-        triad = TRIADS[Math.floor(Math.random() * TRIADS.length)];
-
-        n2 = (n1 + 2) % 7;
-        n3 = (n1 + 4) % 7;
-
-        nd3 = NS[n2] - NS[n1]; if (nd3 < 0) nd3 += 12;
-        nd5 = NS[n3] - NS[n1]; if (nd5 < 0) nd5 += 12;
-
-        a2 = triad.third - nd3 + a1;
-        a3 = triad.fifth  - nd5 + a1;
-
-        attempts++;
-      } while ((Math.abs(a1) > maxAlt || Math.abs(a2) > maxAlt || Math.abs(a3) > maxAlt) && attempts < 300);
+      if (!bolsas[maxAlt]) bolsas[maxAlt] = crearBolsa(acordesPosibles(maxAlt, maxAlt));
+      var c = bolsas[maxAlt]();
 
       /* Inversión para esta pregunta */
       var inv;
       if      (invType === 'fundamental') inv = 0;
       else if (invType === '1a')          inv = 1;
       else if (invType === '2a')          inv = 2;
-      else                                inv = Math.floor(Math.random() * 3);
+      else                                inv = otraInversion(invPrevias, [c.triad.id, c.n1, c.a1].join(), 3);
 
-      cQ = { n1: n1, a1: a1, n2: n2, a2: a2, n3: n3, a3: a3, triad: triad, inv: inv };
+      cQ = { n1: c.n1, a1: c.a1, n2: c.n2, a2: c.a2, n3: c.n3, a3: c.a3, triad: c.triad, inv: inv };
     }
 
     /* ---- Dibuja el acorde con la inversión correcta ---- */
@@ -468,23 +495,12 @@
     }
 
     /* ---- Generate question ---- */
+    var bolsas = {}, invPrevias = {};
     function genQ() {
-      var att = 0, n1, a1, triad, n2, n3, nd3, nd5, a2, a3;
-      var maxRes = Math.max(1, maxAlt);
-      var inv_use = invType === 'todas'
-        ? ['fundamental','1a','2a'][Math.floor(Math.random()*3)]
-        : invType;
-      do {
-        n1    = Math.floor(Math.random() * 7);
-        a1    = maxAlt === 0 ? 0 : (Math.floor(Math.random() * (2*maxAlt+1)) - maxAlt);
-        triad = TRIADS[Math.floor(Math.random() * TRIADS.length)];
-        n2 = (n1+2)%7; n3 = (n1+4)%7;
-        nd3 = (NS[n2]-NS[n1]+12)%12;
-        nd5 = (NS[n3]-NS[n1]+12)%12;
-        a2 = triad.third - nd3 + a1;
-        a3 = triad.fifth  - nd5 + a1;
-        att++;
-      } while ((Math.abs(a1)>maxAlt || Math.abs(a2)>maxRes || Math.abs(a3)>maxRes) && att<300);
+      if (!bolsas[maxAlt]) bolsas[maxAlt] = crearBolsa(acordesPosibles(maxAlt, Math.max(1, maxAlt)));
+      var c = bolsas[maxAlt]();
+      var n1 = c.n1, a1 = c.a1, n2 = c.n2, a2 = c.a2, n3 = c.n3, a3 = c.a3, triad = c.triad;
+      var inv_use = invType === 'todas' ? ['fundamental','1a','2a'][otraInversion(invPrevias, [triad.id, n1, a1].join(), 3)] : invType;
       var bass, exp1, exp2;
       if (inv_use === 'fundamental') {
         bass = {n:n1,a:a1,vfn:VF_NAMES[n1],oct:4};

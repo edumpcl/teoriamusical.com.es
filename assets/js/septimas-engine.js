@@ -9,6 +9,29 @@
    es el objetivo del ejercicio, igual que en tríadas. */
 (function () {
   'use strict';
+
+  /* Reparte los elementos barajados y no repite ninguno hasta que han salido todos. Al volver a barajar,
+     los últimos que han salido (un tercio) no pueden estar entre los primeros. */
+  function mezclar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function crearBolsa(lista) {
+    var cola = [], ultimos = [], n = Math.floor(lista.length / 3);
+    return function () {
+      if (!cola.length) {
+        var a = mezclar(lista);
+        var otros = a.filter(function (x) { return ultimos.indexOf(x) === -1; });
+        var recientes = a.filter(function (x) { return ultimos.indexOf(x) !== -1; });
+        cola = otros.slice(0, n).concat(mezclar(otros.slice(n).concat(recientes)));
+      }
+      var x = cola.shift();
+      ultimos.push(x); if (ultimos.length > n) ultimos.shift();
+      return x;
+    };
+  }
+
   const EN = document.documentElement.lang === 'en';
   const T = (es, en) => EN ? en : es;
 
@@ -147,43 +170,40 @@
     startReconocerMode(containerId, config);
   }
 
-  /* ---- pickTipo: en construir con tipo fijo, siempre ese; si no, al azar entre los 3 ---- */
-  function pickTipo(config) {
-    if (config.tipo && config.tipo !== 'todas') {
-      var t = chordById(config.tipo);
-      if (t) return t;
+  /* Reparto de acordes sin repetir. El tipo (dominante, sensible, disminuida) sale de una bolsa, para que los tres salgan
+     las mismas veces; y para cada tipo y dificultad hay otra con todas las fundamentales cuyas alteraciones no superan la
+     dificultad elegida. En «todas las inversiones», un acorde que vuelve a salir lo hace en otra inversión. */
+  function crearReparto(tipoFijo) {
+    var siguienteTipo = tipoFijo ? function () { return tipoFijo; } : crearBolsa(CHORDS7);
+    var bolsas = {}, invPrevias = {};
+    return {
+      acorde: function (maxAlt) {
+        var chord = siguienteTipo(), k = chord.id + maxAlt;
+        if (!bolsas[k]) bolsas[k] = crearBolsa(acordesPosibles(chord, maxAlt, Math.max(1, maxAlt)));
+        return { chord: chord, a: bolsas[k]() };
+      },
+      inversion: function (q) {
+        var k = [q.chord.id, q.a.n1, q.a.a1].join(), i = Math.floor(Math.random() * 4);
+        if (invPrevias[k] === i) i = (i + 1 + Math.floor(Math.random() * 3)) % 4;
+        invPrevias[k] = i;
+        return i;
+      }
+    };
+  }
+
+  /* Todas las fundamentales posibles de un tipo de acorde de 4 notas, con sus alteraciones (a1..a4) */
+  function acordesPosibles(chord, maxAlt, maxRes) {
+    var out = [];
+    for (var n1 = 0; n1 < 7; n1++) for (var a1 = -maxAlt; a1 <= maxAlt; a1++) {
+      var n2 = (n1 + 2) % 7, n3 = (n1 + 4) % 7, n4 = (n1 + 6) % 7;
+      var a2 = chord.third   - (NS[n2] - NS[n1] + 12) % 12 + a1;
+      var a3 = chord.fifth   - (NS[n3] - NS[n1] + 12) % 12 + a1;
+      var a4 = chord.seventh - (NS[n4] - NS[n1] + 12) % 12 + a1;
+      if (Math.abs(a2) <= maxRes && Math.abs(a3) <= maxRes && Math.abs(a4) <= maxRes) {
+        out.push({ n1: n1, a1: a1, n2: n2, a2: a2, n3: n3, a3: a3, n4: n4, a4: a4 });
+      }
     }
-    return CHORDS7[Math.floor(Math.random() * CHORDS7.length)];
-  }
-
-  function pickInv(invType) {
-    var idx;
-    if (invType === 'fundamental') idx = 0;
-    else if (invType === '1a')     idx = 1;
-    else if (invType === '2a')     idx = 2;
-    else if (invType === '3a')     idx = 3;
-    else                           idx = Math.floor(Math.random() * 4);
-    return idx;
-  }
-
-  /* Calcula (a1..a4) para una tónica n1/a1 y un tipo de acorde de 4 notas,
-     buscando (hasta 300 intentos) una tónica/tipo cuyas alteraciones no
-     superen la dificultad elegida. */
-  function generarAcorde(chord, maxAlt, maxRes, forceNatRoot) {
-    var att = 0, n1, a1, n2, n3, n4, nd3, nd5, nd7, a2, a3, a4;
-    do {
-      n1 = Math.floor(Math.random() * 7);
-      a1 = forceNatRoot ? 0 : (maxAlt === 0 ? 0 : (Math.floor(Math.random() * (2 * maxAlt + 1)) - maxAlt));
-      n2 = (n1 + 2) % 7; n3 = (n1 + 4) % 7; n4 = (n1 + 6) % 7;
-      nd3 = (NS[n2] - NS[n1] + 12) % 12;
-      nd5 = (NS[n3] - NS[n1] + 12) % 12;
-      nd7 = (NS[n4] - NS[n1] + 12) % 12;
-      a2 = chord.third   - nd3 + a1;
-      a3 = chord.fifth   - nd5 + a1;
-      a4 = chord.seventh - nd7 + a1;
-      att++;
-    } while ((Math.abs(a1) > maxAlt || Math.abs(a2) > maxRes || Math.abs(a3) > maxRes || Math.abs(a4) > maxRes) && att < 300);
-    return { n1: n1, a1: a1, n2: n2, a2: a2, n3: n3, a3: a3, n4: n4, a4: a4 };
+    return out;
   }
 
   /* Apila [ {n,a}, ... ] en orden ascendente asignando octavas: la primera
@@ -268,12 +288,11 @@
       nextQ();
     }
 
+    var reparto = crearReparto(null);
     function genQ() {
-      var chord = CHORDS7[Math.floor(Math.random() * CHORDS7.length)];
-      var maxRes = Math.max(1, maxAlt);
-      var a = generarAcorde(chord, maxAlt, maxRes, maxAlt === 0);
-      var inv = pickInv(invType);
-      cQ = { a: a, chord: chord, inv: inv };
+      var q = reparto.acorde(maxAlt);
+      var inv = invType === 'todas' ? reparto.inversion(q) : INV_KEYS.indexOf(invType);
+      cQ = { a: q.a, chord: q.chord, inv: inv };
     }
 
     function drawStaff() {
@@ -507,12 +526,11 @@
       nextQ();
     }
 
+    var reparto = crearReparto(config.tipo && config.tipo !== 'todas' ? chordById(config.tipo) : null);
     function genQ() {
-      var maxRes = Math.max(1, maxAlt);
-      var chord = pickTipo(config);
-      var inv_use = invType === 'todas' ? INV_KEYS[Math.floor(Math.random() * 4)] : invType;
+      var q = reparto.acorde(maxAlt), chord = q.chord, a = q.a;
+      var inv_use = invType === 'todas' ? INV_KEYS[reparto.inversion(q)] : invType;
       var invIdx = INV_KEYS.indexOf(inv_use);
-      var a = generarAcorde(chord, maxAlt, maxRes, maxAlt === 0);
       var stack = stackOrder(a, invIdx);
       /* stack[0] = bajo (dado); stack[1..3] = lo que hay que dibujar */
       cQ = { a: a, chord: chord, inv: inv_use, invIdx: invIdx, bass: stack[0], exp: [stack[1], stack[2], stack[3]] };

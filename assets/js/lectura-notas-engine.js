@@ -5,6 +5,29 @@
 (function () {
   'use strict';
 
+  /* Reparte los elementos barajados y no repite ninguno hasta que han salido todos. Al volver a barajar,
+     los últimos que han salido (un tercio) no pueden estar entre los primeros. */
+  function mezclar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function crearBolsa(lista) {
+    var cola = [], ultimos = [], n = Math.floor(lista.length / 3);
+    return function () {
+      if (!cola.length) {
+        var a = mezclar(lista);
+        var otros = a.filter(function (x) { return ultimos.indexOf(x) === -1; });
+        var recientes = a.filter(function (x) { return ultimos.indexOf(x) !== -1; });
+        cola = otros.slice(0, n).concat(mezclar(otros.slice(n).concat(recientes)));
+      }
+      var x = cola.shift();
+      ultimos.push(x); if (ultimos.length > n) ultimos.shift();
+      return x;
+    };
+  }
+
+
   var EN = document.documentElement.lang === 'en';
   var T = function (es, en) { return EN ? en : es; };
 
@@ -188,14 +211,21 @@
       nextQ();
     }
 
+    var siguienteClave = crearBolsa(CLAVE_ORDER);
     function pickClave() {
-      if (modeClave === 'todas') return CLAVES[CLAVE_ORDER[Math.floor(Math.random() * CLAVE_ORDER.length)]];
+      if (modeClave === 'todas') return CLAVES[siguienteClave()];
       return CLAVES[modeClave];
     }
 
+    var bolsasNotas = {};   /* una bolsa de notas por clave */
     function genQ() {
       var clave = pickClave();
-      var idx = clave.lo + Math.floor(Math.random() * (clave.hi - clave.lo + 1));
+      if (!bolsasNotas[clave.id]) {
+        var notas = [];
+        for (var i = clave.lo; i <= clave.hi; i++) notas.push(i);
+        bolsasNotas[clave.id] = crearBolsa(notas);
+      }
+      var idx = bolsasNotas[clave.id]();
       cQ = { clave: clave, idx: idx, letter: letterIdx(idx) };
     }
 
@@ -337,11 +367,13 @@
       nextQ();
     }
 
+    var siguienteClave = crearBolsa(CLAVE_ORDER);
     function pickClave() {
-      if (modeClave === 'todas') return CLAVES[CLAVE_ORDER[Math.floor(Math.random() * CLAVE_ORDER.length)]];
+      if (modeClave === 'todas') return CLAVES[siguienteClave()];
       return CLAVES[modeClave];
     }
 
+    var siguienteLetra = crearBolsa([0, 1, 2, 3, 4, 5, 6]);
     function genQ() {
       var clave = pickClave();
       var top = TOPLINE[clave.id];
@@ -350,7 +382,7 @@
         var idx = top - Math.round(L * 2);
         rows.push({ line: L, idx: idx, vfn: vfnOf(idx), oct: octOf(idx) });
       }
-      cQ = { clave: clave, target: Math.floor(Math.random() * 7), rows: rows };
+      cQ = { clave: clave, target: siguienteLetra(), rows: rows };
       placed = null; placedStyle = null;
     }
 

@@ -16,6 +16,29 @@
 (function () {
   'use strict';
 
+  /* Reparte los elementos barajados y no repite ninguno hasta que han salido todos. Al volver a barajar,
+     los últimos que han salido (un tercio) no pueden estar entre los primeros. */
+  function mezclar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function crearBolsa(lista) {
+    var cola = [], ultimos = [], n = Math.floor(lista.length / 3);
+    return function () {
+      if (!cola.length) {
+        var a = mezclar(lista);
+        var otros = a.filter(function (x) { return ultimos.indexOf(x) === -1; });
+        var recientes = a.filter(function (x) { return ultimos.indexOf(x) !== -1; });
+        cola = otros.slice(0, n).concat(mezclar(otros.slice(n).concat(recientes)));
+      }
+      var x = cola.shift();
+      ultimos.push(x); if (ultimos.length > n) ultimos.shift();
+      return x;
+    };
+  }
+
+
   var EN = document.documentElement.lang === 'en';
   var T = function (es, en) { return EN ? en : es; };
 
@@ -130,14 +153,6 @@
     return g === 6 ? esc.septimo : NOMBRES[g];
   }
 
-  function shuffle(a) {
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
-
   var CSS = [
     '.tm-gr-wrap{max-width:640px;margin:0 auto;font-family:inherit;}',
     '.tm-gr-card{background:#fff;border:1px solid #d8d0b8;border-radius:6px;padding:22px 20px;}',
@@ -213,21 +228,19 @@
       return out;
     }
 
+    var bolsas = {}, siguienteGrado = crearBolsa([0, 1, 2, 3, 4, 5, 6]), nombrePrevio = {};
     function buildQueue() {
-      var p = pool();
+      if (!bolsas[modo]) bolsas[modo] = crearBolsa(pool());
       queue = [];
       while (queue.length < TOTAL) {
-        shuffle(p.slice()).forEach(function (x) {
-          if (queue.length >= TOTAL * 2) return;
-          queue.push({
-            ton: x.ton, esc: x.esc, grado: Math.floor(Math.random() * 7),
-            // En el ejercicio inverso se pide unas veces por número romano y
-            // otras por nombre, para que se practiquen las dos asociaciones.
-            porNombre: Math.random() < 0.5
-          });
-        });
+        var x = bolsas[modo](), g = siguienteGrado(), k = JSON.stringify(x.esc.notas) + g;
+        // En el ejercicio inverso se pide unas veces por número romano y
+        // otras por nombre, para que se practiquen las dos asociaciones.
+        // Si la misma pregunta vuelve a salir, se pide de la otra manera.
+        var porNombre = k in nombrePrevio ? !nombrePrevio[k] : Math.random() < 0.5;
+        nombrePrevio[k] = porNombre;
+        queue.push({ ton: x.ton, esc: x.esc, grado: g, porNombre: porNombre });
       }
-      queue = shuffle(queue).slice(0, TOTAL);
     }
 
     function showModeScreen() {

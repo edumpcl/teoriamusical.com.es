@@ -7,6 +7,29 @@
    las tonalidades por tools/verificar-armonia-cromatica.js: cada respuesta del ejercicio está comprobada. */
 (function () {
   'use strict';
+
+  /* Reparte los elementos barajados y no repite ninguno hasta que han salido todos. Al volver a barajar,
+     los últimos que han salido (un tercio) no pueden estar entre los primeros. */
+  function mezclar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function crearBolsa(lista) {
+    var cola = [], ultimos = [], n = Math.floor(lista.length / 3);
+    return function () {
+      if (!cola.length) {
+        var a = mezclar(lista);
+        var otros = a.filter(function (x) { return ultimos.indexOf(x) === -1; });
+        var recientes = a.filter(function (x) { return ultimos.indexOf(x) !== -1; });
+        cola = otros.slice(0, n).concat(mezclar(otros.slice(n).concat(recientes)));
+      }
+      var x = cola.shift();
+      ultimos.push(x); if (ultimos.length > n) ultimos.shift();
+      return x;
+    };
+  }
+
   var EN = document.documentElement.lang === 'en', LANG = EN ? 'en' : 'es';
   var T = function (es, en) { return EN ? en : es; };
   var AC = window.tmAC, UI = window.tmACui;
@@ -28,7 +51,7 @@
   function montar(el) {
     var uid = 'eac' + (++cuenta);
     var nivel = NIVELES[el.getAttribute('data-nivel')] ? el.getAttribute('data-nivel') : 'secundarias';
-    var estado = { nivel: nivel, real: null, f: -1, respondido: false, bien: 0, total: 0, ultimo: null };
+    var estado = { nivel: nivel, real: null, f: -1, respondido: false, bien: 0, total: 0 };
 
     el.innerHTML =
       '<div class="tm-ac-grupo" id="' + uid + '_n">' + T('Nivel', 'Level') + '</div>' +
@@ -49,10 +72,11 @@
     function etiquetaFoco(p) { var a = p.acordes.filter(function (x) { return x.crom; })[0]; return a.et[LANG]; }
     function textoEt(e) { return e.r + (e.f.length ? ' ' + e.f.join('/') : '') + (e.s || ''); }   // clave para comparar opciones
 
+    var bolsas = {};
     function nueva() {
-      var pls = plantillasNivel(), pl;
-      do { pl = azar(pls); } while (pls.length > 1 && pl === estado.ultimo);
-      estado.ultimo = pl;
+      var pls = plantillasNivel();
+      if (!bolsas[estado.nivel]) bolsas[estado.nivel] = crearBolsa(pls);
+      var pl = bolsas[estado.nivel]();
       var ton = azar(AC.tonalidadesDe(pl.modo));
       estado.real = AC.realizar(pl, ton.id, LANG); estado.f = foco(estado.real); estado.respondido = false;
       // opciones: la buena y tres cifrados distintos
@@ -113,7 +137,7 @@
       bSig.focus();
     }
     function ponerNivel(k) {
-      estado.nivel = k; estado.bien = 0; estado.total = 0; estado.ultimo = null; marcador.textContent = '';
+      estado.nivel = k; estado.bien = 0; estado.total = 0; marcador.textContent = '';
       el.querySelectorAll('[data-niv]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-niv') === k)); });
       nueva();
     }

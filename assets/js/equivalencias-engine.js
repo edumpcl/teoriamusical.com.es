@@ -4,6 +4,29 @@
          <script>tmEquivEngine('x');</script>  */
 (function () {
   'use strict';
+
+  /* Reparte los elementos barajados y no repite ninguno hasta que han salido todos. Al volver a barajar,
+     los últimos que han salido (un tercio) no pueden estar entre los primeros. */
+  function mezclar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function crearBolsa(lista) {
+    var cola = [], ultimos = [], n = Math.floor(lista.length / 3);
+    return function () {
+      if (!cola.length) {
+        var a = mezclar(lista);
+        var otros = a.filter(function (x) { return ultimos.indexOf(x) === -1; });
+        var recientes = a.filter(function (x) { return ultimos.indexOf(x) !== -1; });
+        cola = otros.slice(0, n).concat(mezclar(otros.slice(n).concat(recientes)));
+      }
+      var x = cola.shift();
+      ultimos.push(x); if (ultimos.length > n) ultimos.shift();
+      return x;
+    };
+  }
+
   const IS_EN = document.documentElement.lang === 'en';   // (EN ya es la lista de letras inglesas)
   const T = (es, en) => IS_EN ? en : es;
 
@@ -60,10 +83,12 @@
   }
 
   /* Genera una pregunta {prompt, options[], answer(idx), explain} */
+  var TIPOS = ['es2en', 'es2en', 'es2en', 'es2de', 'es2de', 'es2de', 'en2es', 'en2es', 'en2es', 'germanB', 'germanH'];
+  var siguienteTipo = crearBolsa(TIPOS.map(function (t, k) { return k; })), bolsasNotas = {};   /* las 7 notas, una bolsa por tipo */
   function makeQuestion() {
-    var pool = ['es2en', 'es2en', 'es2en', 'es2de', 'es2de', 'es2de', 'en2es', 'en2es', 'en2es', 'germanB', 'germanH'];
-    var t = pool[Math.floor(Math.random() * pool.length)];
-    var i = Math.floor(Math.random() * 7);
+    var t = TIPOS[siguienteTipo()];
+    if (!bolsasNotas[t]) bolsasNotas[t] = crearBolsa([0, 1, 2, 3, 4, 5, 6]);
+    var i = bolsasNotas[t]();
     var q, opts, ans, explain;
 
     if (t === 'es2en') {
