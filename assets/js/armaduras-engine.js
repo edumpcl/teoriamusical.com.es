@@ -55,6 +55,28 @@
     window.tmNotacion.listo().then(cb);
   }
 
+  /* Reparte los elementos barajados y no repite ninguno hasta que han salido todos. Al volver a barajar,
+     los últimos que han salido (un tercio) no pueden estar entre los primeros. */
+  function mezclar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function crearBolsa(lista) {
+    var cola = [], ultimos = [], n = Math.floor(lista.length / 3);
+    return function () {
+      if (!cola.length) {
+        var a = mezclar(lista);
+        var otros = a.filter(function (x) { return ultimos.indexOf(x) === -1; });
+        var recientes = a.filter(function (x) { return ultimos.indexOf(x) !== -1; });
+        cola = otros.slice(0, n).concat(mezclar(otros.slice(n).concat(recientes)));
+      }
+      var x = cola.shift();
+      ultimos.push(x); if (ultimos.length > n) ultimos.shift();
+      return x;
+    };
+  }
+
   /* Número de alteraciones con signo (+ sostenidos, - bemoles) de una tonalidad de KEYS */
   function nAlteraciones(k) { return k.seq.length ? (k.seq[0].slice(-1) === '#' ? k.seq.length : -k.seq.length) : 0; }
 
@@ -226,9 +248,12 @@
       elPbar.style.width = st.total > 0 ? Math.round(st.correct / st.total * 100) + '%' : '0%';
     }
 
+    var siguienteArmadura = crearBolsa(KEYS), modoPrevio = {};
     function genQ() {
-      var base = KEYS[Math.floor(Math.random() * KEYS.length)];
-      var askMinor = st.diff !== 'easy' && Math.random() > 0.5;
+      var base = siguienteArmadura();
+      /* si la armadura ya salió, esta vez se pregunta el otro modo */
+      var askMinor = st.diff !== 'easy' && (base.vex in modoPrevio ? !modoPrevio[base.vex] : Math.random() > 0.5);
+      if (st.diff !== 'easy') modoPrevio[base.vex] = askMinor;
       var correctLabel = lbl(askMinor ? base.min : base.maj);
       var wrongPool = KEYS.filter(function (k) { return k.vex !== base.vex; });
       var wrongs = wrongPool.sort(function () { return Math.random() - 0.5; }).slice(0, 3);
@@ -561,8 +586,9 @@
       updateScore();
     }
 
+    var siguienteArmadura = crearBolsa(KEYS);
     function nextQ() {
-      currentQ = KEYS[Math.floor(Math.random() * KEYS.length)];
+      currentQ = siguienteArmadura();
       st.answered = false; st.qnum++;
       userDrawing = [];
       elQnum.textContent = st.qnum;

@@ -20,6 +20,28 @@
   function tonalidad(t, mayor) { return nombre(t) + (EN ? (mayor ? ' major' : ' minor') : (mayor ? ' M' : ' m')); }
   function tonalidadLarga(t, mayor) { return nombre(t) + (EN ? (mayor ? ' major' : ' minor') : (mayor ? ' mayor' : ' menor')); }
 
+  /* Reparte los elementos barajados y no repite ninguno hasta que han salido todos. Al volver a barajar,
+     los últimos que han salido (un tercio) no pueden estar entre los primeros. */
+  function mezclar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function crearBolsa(lista) {
+    var cola = [], ultimos = [], n = Math.floor(lista.length / 3);
+    return function () {
+      if (!cola.length) {
+        var a = mezclar(lista);
+        var otros = a.filter(function (x) { return ultimos.indexOf(x) === -1; });
+        var recientes = a.filter(function (x) { return ultimos.indexOf(x) !== -1; });
+        cola = otros.slice(0, n).concat(mezclar(otros.slice(n).concat(recientes)));
+      }
+      var x = cola.shift();
+      ultimos.push(x); if (ultimos.length > n) ultimos.shift();
+      return x;
+    };
+  }
+
   var NIVELES = [
     { id: 'easy',   lbl: T('F\xe1cil', 'Easy'),   icon: '☀️', desc: T('Hasta 2 alteraciones', 'Up to 2 sharps or flats'), max: 2 },
     { id: 'medium', lbl: T('Medio', 'Medium'),    icon: '⚡',       desc: T('Hasta 4 alteraciones', 'Up to 4 sharps or flats'), max: 4 },
@@ -85,19 +107,15 @@
     if (!wrap) return;
     wrap.className = 'tm-rel-wrap';
     var uid = containerId;
-    var nivel, cQ, sel, answered, currentQ, score, usados;
+    var nivel, cQ, sel, answered, currentQ, score, bolsas = {}, sentidoPrevio = {};
 
     function genQ() {
-      var pool = ARM.filter(function (a) { return Math.abs(a[0]) <= nivel.max; });
-      for (var i = 0; i < 200; i++) {
-        var a = pool[Math.floor(Math.random() * pool.length)];
-        var deMayor = Math.random() < 0.5;
-        var h = a[0] + (deMayor ? 'M' : 'm');
-        if (usados.indexOf(h) !== -1 && i < 150) continue;
-        usados.push(h);
-        cQ = { arm: a[0], dada: deMayor ? a[1] : a[2], resp: deMayor ? a[2] : a[1], deMayor: deMayor };
-        return;
-      }
+      /* la bolsa de cada nivel sigue de un test al siguiente; si la armadura ya salió, se pregunta en el otro sentido */
+      if (!bolsas[nivel.id]) bolsas[nivel.id] = crearBolsa(ARM.filter(function (a) { return Math.abs(a[0]) <= nivel.max; }));
+      var a = bolsas[nivel.id]();
+      var deMayor = a[0] in sentidoPrevio ? !sentidoPrevio[a[0]] : Math.random() < 0.5;
+      sentidoPrevio[a[0]] = deMayor;
+      cQ = { arm: a[0], dada: deMayor ? a[1] : a[2], resp: deMayor ? a[2] : a[1], deMayor: deMayor };
     }
 
     function pantallaNiveles() {
@@ -110,7 +128,7 @@
       wrap.querySelectorAll('.tm-rel-mode-btn').forEach(function (b) {
         b.addEventListener('click', window.tmNotacion.diferido(function () {
           nivel = NIVELES[parseInt(b.dataset.i, 10)];
-          currentQ = 0; score = 0; usados = [];
+          currentQ = 0; score = 0;
           pantallaTest();
         }));
       });

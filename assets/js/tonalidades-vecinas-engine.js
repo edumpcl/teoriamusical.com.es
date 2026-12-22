@@ -112,6 +112,28 @@
       'their key signatures differ by <strong>' + diff + ' accidentals</strong> — they are too far apart on the circle of fifths.');
   }
 
+  /* Reparte los elementos barajados y no repite ninguno hasta que han salido todos. Al volver a barajar,
+     los últimos que han salido (un tercio) no pueden estar entre los primeros. */
+  function mezclar(lista) {
+    var a = lista.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function crearBolsa(lista) {
+    var cola = [], ultimos = [], n = Math.floor(lista.length / 3);
+    return function () {
+      if (!cola.length) {
+        var a = mezclar(lista);
+        var otros = a.filter(function (x) { return ultimos.indexOf(x) === -1; });
+        var recientes = a.filter(function (x) { return ultimos.indexOf(x) !== -1; });
+        cola = otros.slice(0, n).concat(mezclar(otros.slice(n).concat(recientes)));
+      }
+      var x = cola.shift();
+      ultimos.push(x); if (ultimos.length > n) ultimos.shift();
+      return x;
+    };
+  }
+
   function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
   function injectCSS(id, css) {
@@ -434,7 +456,9 @@
       elPbar.style.width = st.possible > 0 ? Math.round(st.points / st.possible * 100) + '%' : '0%';
     }
 
+    var bolsas = {};
     function pickBase() {
+      if (bolsas[st.diff]) return bolsas[st.diff]();
       var pool;
       if (st.diff === 'easy') {
         pool = ALL.filter(function (t) { return t.key.pos >= -2 && t.key.pos <= 2; });
@@ -443,7 +467,8 @@
       } else {
         pool = ALL;
       }
-      return rand(pool);
+      bolsas[st.diff] = crearBolsa(pool);
+      return bolsas[st.diff]();
     }
 
     /* ── Renderiza la cuadrícula ─────────────────────────────────────────── */
@@ -600,17 +625,27 @@
       elPbar.style.width = st.total > 0 ? Math.round(st.correct / st.total * 100) + '%' : '0%';
     }
 
+    var siguienteTon = crearBolsa(ALL_SV), recientes = [], parejas = [];
+    function pareja(x, y) { return [x.label, y.label].sort().join('|'); }
     function genQ() {
-      var a = rand(ALL_SV);
+      var a = siguienteTon();
+      /* la segunda tonalidad: ni de las dos últimas preguntas ni formando una pareja que ya haya salido hace poco */
+      function elegir(lista) {
+        var nuevas = lista.filter(function (x) { return parejas.indexOf(pareja(a, x)) === -1; });
+        var frescas = nuevas.filter(function (x) { return recientes.indexOf(x) === -1; });
+        return rand(frescas.length ? frescas : nuevas.length ? nuevas : lista);
+      }
       var neighbors    = ALL_SV.filter(function (x) { return isNeighbor(x, a); });
       var nonNeighbors = ALL_SV.filter(function (x) { return !isNeighbor(x, a) && x !== a; });
       var useNeighbor  = Math.random() > 0.45;
       var b, areNeighbors;
       if (useNeighbor && neighbors.length > 0) {
-        b = rand(neighbors); areNeighbors = true;
+        b = elegir(neighbors); areNeighbors = true;
       } else {
-        b = rand(nonNeighbors); areNeighbors = false;
+        b = elegir(nonNeighbors); areNeighbors = false;
       }
+      recientes = recientes.concat([a, b]).slice(-4);
+      parejas = parejas.concat(pareja(a, b)).slice(-40);
       return { a: a, b: b, areNeighbors: areNeighbors };
     }
 
