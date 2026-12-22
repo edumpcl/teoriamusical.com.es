@@ -53,7 +53,8 @@ Sancte&nbsp;Iohannes</em></pre>
 
 <p>The medieval hexachord had no seventh name. The syllable <strong>si</strong>, made from the initials of <em>Sancte Iohannes</em>, was added when singers began to treat the scale as seven notes. When exactly, and by whom, is not settled: accounts mention the Flemish musician Anselmus of Flanders around 1600 and others, and the use of seven syllables spread slowly during the 16th and 17th centuries. In English-speaking countries <em>si</em> was later changed to <strong>ti</strong> (by the 19th-century teacher Sarah Glover) so that each syllable starts with a different letter.</p>
 
-<p><em>Ut</em> is a closed syllable that is awkward to sing. In the 17th century the Italian theorist <strong>Giovanni Battista Doni</strong> proposed replacing it with <strong>do</strong>, an open syllable. Where he took it from is uncertain: it is said to come from the word <em>Dominus</em> (Lord) or from his own surname. The change was gradually adopted in Italy, Spain and other countries. In French, <em>ut</em> survives only in a few traditional terms such as <em>clef d’ut</em> (C clef).</p>
+<p><em>Ut</em> is a closed syllable that is awkward to sing, so it was gradually replaced by <strong>do</strong>, an open syllable. The new name spread through Italy in the 17th century and later reached other countries. In French, <em>ut</em> survives only in a few traditional terms such as <em>clef d’ut</em> (C clef).</p>
+<p>Many sources credit the change to the Italian theorist <strong>Giovanni Battista Doni</strong> (1594–1647) and say that <em>do</em> is the first syllable of his surname. It is the most common explanation, but it has not been proven: the Italian <a href="https://www.treccani.it/vocabolario/do/" target="_blank" rel="noopener noreferrer">Treccani dictionary</a> calls it only probable, and the French <a href="https://www.cnrtl.fr/etymologie/do" target="_blank" rel="noopener noreferrer">CNRTL</a> rejects it, citing an earlier <em>do</em> in Pietro Aretino (16th century). That example is doubtful too, since old editions of Aretino’s text read “da la solfa” instead. A derivation from the Latin <em>Dominus</em> (Lord) is another unconfirmed theory. Nobody knows for certain who introduced the name.</p>
 
 <p>With that last change we reach the seven <a href="/diccionario-musical/nombres-de-las-notas-musicales/">note names</a> used in fixed-do countries today: <strong>Do – Re – Mi – Fa – Sol – La – Si</strong> (C D E F G A B).</p>
 
@@ -74,7 +75,7 @@ Sancte&nbsp;Iohannes</em></pre>
   </div>
   <div class="tm-faq-item">
     <div class="tm-faq-q">Why do we say do instead of ut?</div>
-    <div class="tm-faq-a">In the 17th century the Italian theorist Giovanni Battista Doni proposed do in place of ut, because do is an open syllable that is easier to sing. Ut is a closed syllable and harder to sing.</div>
+    <div class="tm-faq-a">Because do ends in a vowel (an open syllable) and is easier to sing than ut, which ends in a consonant. The change spread through Italy in the 17th century and is often credited to Giovanni Battista Doni, but nobody knows for certain who introduced it.</div>
   </div>
   <div class="tm-faq-item">
     <div class="tm-faq-q">Where does the note name si come from?</div>
