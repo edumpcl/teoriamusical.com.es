@@ -65,6 +65,8 @@ module.exports = dictionaryPage({
 
 <p>To practice, there are <a href="/ejercicios/compases/">time signature exercises</a>: analyze the time signature, complete measures that are missing a note value, and recognize the meter from a written rhythm, with printable PDF worksheets.</p>
 
+<p>To hear the difference, set the <a href="/en/tools/metronome/">online metronome</a> to 2/4 with the eighth-note subdivision and then to 6/8, also with eighth notes: both have two beats per measure, but each beat divides into two in the first and into three in the second.</p>
+
 <h2>Bar lines</h2>
 
 <p><strong>Bar lines</strong> mark the limits of each measure on the staff (UK: stave). They are thin vertical lines that cross the staff from top to bottom. Each time a bar line appears, the previous measure ends and a new one begins.</p>

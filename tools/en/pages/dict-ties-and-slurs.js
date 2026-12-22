@@ -15,6 +15,8 @@ module.exports = dictionaryPage({
 
 <figure class="tm-staff"><img src="/assets/img/notacion/figuras/ligadura-union.svg" width="309" height="195" alt="Tie between two notes of the same pitch" decoding="async"><figcaption>Tie: two Gs of the same pitch sound as one long note.</figcaption></figure>
 
+<p>To give a tied note its full length, practice with the <a href="/en/tools/metronome/">online metronome</a> and the eighth-note subdivision: count straight through both notes without rearticulating the second one.</p>
+
 <h2>The slur</h2>
 
 <p>The <strong>slur</strong> joins notes of <strong>different pitches</strong> and tells the performer to play them <strong>smoothly connected</strong>, with no break between them. The Italian word for this is <strong>legato</strong>. A slur does not change the length of the notes. It is a mark of articulation and phrasing (a phrase mark is a longer slur that shows a musical phrase).</p>

@@ -77,6 +77,8 @@ ${rows}
 
 <p>The durations on this page take the quarter note as the beat, as in 2/4, 3/4 and 4/4. In compound meters (6/8, 9/8, 12/8) the beat is the dotted quarter note, so the counting changes: a <strong>dotted quarter note</strong> is worth <strong>1.5 beats in 2/4</strong> but <strong>1 beat in 6/8</strong>. To practice, try the exercise on the <a href="/ejercicios/figuras/valor-de-las-figuras/">value of notes in each time signature</a>, with a PDF worksheet and answers.</p>
 
+<p>You can hear this clearly with the <a href="/en/tools/metronome/#dotted-quarter-beat">metronome in 6/8</a>: each beat lasts a dotted quarter note, and with the eighth-note subdivision you can count the three eighth notes inside it.</p>
+
 <h2>Practice: the dot is a tie</h2>
 
 <p>One thing does not depend on the time signature: every dotted note sounds <strong>exactly the same</strong> as a pair of tied notes (with a double dot, three tied notes). A dotted quarter note and a quarter note tied to an eighth note are the same sound written two ways. Test this equivalence in both directions with the <a href="/ejercicios/figuras/puntillo-y-ligadura/">interactive exercise</a>.</p>

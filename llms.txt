@@ -42,7 +42,7 @@ Autor: Eduardo Escrig Zomeño. Idioma: español (edición en inglés en /en/, m�
 - [Buscador de acordes: notas, piano, guitarra y cifrado](https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/): Busca cualquier acorde: elige tipo, nota y posición y verás sus notas en el pentagrama, el piano y la guitarra, con cifrado americano y de bajo, y audio.
 - [Buscador de escalas: notas, armadura, piano y guitarra](https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/): Busca cualquier escala: elige tipo y tónica y verás sus notas con la armadura en el pentagrama, el piano y la guitarra, y escúchala. 15 tipos.
 - [Drone online para afinar, transpositor y gratis](https://www.teoriamusical.com.es/herramientas/drone/): Drone online para afinar de oído: elige tu instrumento y la nota que lees y suena la real. Con quinta, tercera, 26 timbres y comprobación con micrófono.
-- [Metrónomo Online Gratis — 23 Compases, Caja de Ritmos y Modo Ensayo](https://www.teoriamusical.com.es/herramientas/metronomo/): Metrónomo online con 23 compases (incluye 5/8, 7/8 y 6/8), caja de ritmos Rock/Jazz/Bossa, TAP tempo y Modo Ensayo automático. Gratis, sin instalar, funciona en el móvil.
+- [Metrónomo Online Gratis: 6/8, Subdivisiones y Caja de Ritmos](https://www.teoriamusical.com.es/herramientas/metronomo/): Metrónomo online gratis con péndulo, TAP tempo y subdivisiones. Compases de 1/4 a 15/8 y compás libre (5/8, 7/8), caja de ritmos y Modo Ensayo. Sin instalar.
 
 ## Diccionario musical
 

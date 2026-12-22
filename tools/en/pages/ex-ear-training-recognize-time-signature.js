@@ -28,6 +28,8 @@ module.exports = dictionaryPage({
 
 <p>The pairs that are confused most are the ones that last the same. <strong>3/4 and 6/8</strong> both have six eighth notes, but 3/4 groups them in twos (three pulses per measure) and 6/8 in threes (two pulses). <strong>2/4 and 4/4</strong>, or <strong>6/8 and 12/8</strong>, divide the beat the same way: there, all that matters is how many beats pass before the accent returns.</p>
 
+<p>To get your ear used to them before you start, listen to each time signature on the <a href="/en/tools/metronome/">online metronome</a>: the first beat is accented, and the eighth-note subdivision lets you hear whether the beat divides into two or three.</p>
+
 <h2>What the melodies are like</h2>
 
 <p>Each melody is made up on the spot and has <strong>8 measures</strong>. The first beat of each measure always has a note and sounds clearly louder than the rest. This is an aid in the exercise, to find where each measure begins: in real music there are also secondary accents (the 3rd beat of 4/4 or 12/8 is a medium-strong beat, for example), as explained in the pages on <a href="/diccionario-musical/compases/acentuacion-ritmica-de-los-compases-simples/">accents in simple meters</a> and in <a href="/diccionario-musical/compases/acentuacion-ritmica-de-los-compases-compuestos/">compound meters</a>.</p>

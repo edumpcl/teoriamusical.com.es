@@ -41,10 +41,15 @@ const PANEL = [
   ['<span class="subdiv-label">Quintillo</span>', '<span class="subdiv-label">Quintuplet</span>'],
   ['<span class="subdiv-label">Seisillo</span>', '<span class="subdiv-label">Sextuplet</span>'],
   ['<span class="subdiv-label">Septillo</span>', '<span class="subdiv-label">Septuplet</span>'],
+  ['<span class="subdiv-label">Fusa</span>', '<span class="subdiv-label">32nd</span>'],
   ['<div class="box-label">Volúmenes</div>', '<div class="box-label">Volume</div>'],
   ['aria-label="Volumen del clic"', 'aria-label="Click volume"'],
   ['<span class="vol-label">Acento</span>', '<span class="vol-label">Accent</span>'],
   ['aria-label="Volumen del acento"', 'aria-label="Accent volume"'],
+  ['<div class="box-label">Datos</div>', '<div class="box-label">Stats</div>'],
+  ['<span class="stat-lbl">Tiempo</span>', '<span class="stat-lbl">Beat</span>'],
+  ['<span class="stat-lbl">ms/tiempo</span>', '<span class="stat-lbl">ms/beat</span>'],
+  ['<span class="key-badge">Espacio</span>', '<span class="key-badge">Space</span>'],
   ['<span class="stat-lbl">Compás</span>', '<span class="stat-lbl">Measure</span>'],
   ['<div class="box-label">Tiempo de práctica</div>', '<div class="box-label">Practice time</div>'],
   ['<span class="stat-lbl">Hoy</span>', '<span class="stat-lbl">Today</span>'],
@@ -79,10 +84,10 @@ const subdiv = SUBDIV_SCRIPT
   .replace("l: 'Negra c/p'", "l: 'Dotted qtr'").replace("l: 'Dosillo'", "l: 'Duplet'").replace("3: { i: '♪♪♪', l: 'Corchea' }", "3: { i: '♪♪♪', l: 'Eighth' }")
   .replace("l: 'Cuatrillo'", "l: 'Quadruplet'")
   .replace(/l: 'Semicorch\.'/g, "l: '16th'")
-  .replace("l: 'Tiempo'", "l: 'Beat'").replace("2: { i: '♪', l: 'Corchea' }", "2: { i: '♪', l: 'Eighth' }").replace("l: 'Fusa'", "l: '32nd'")
+  .replace("1: { i: '♪', l: 'Corchea' }", "1: { i: '♪', l: 'Eighth' }").replace("l: 'Tiempo'", "l: 'Beat'").replace("2: { i: '♪', l: 'Corchea' }", "2: { i: '♪', l: 'Eighth' }").replace(/l: 'Fusa'/g, "l: '32nd'").replace("l: 'partes'", "l: 'Octuplet'").replace("l: 'Tresillo'", "l: 'Triplet'").replace("l: 'Semifusa'", "l: '64th'")
   .replace('/sin grupos/i', '/no groups/i')
   .replace(/\/\*[\s\S]*?\*\//, '/* Subdivision labels change with the time signature (compound meters divide the beat in three). Same logic as the Spanish page. */');
-if (/Negra|Dosillo|Cuatrillo|Semicorch|Tiempo'|Fusa|sin grupos/.test(subdiv.replace(/\/\/.*$/gm, ''))) throw new Error('metronome: subdivision script not fully translated');
+if (/Negra|Dosillo|Cuatrillo|Semicorch|Tiempo'|[Ff]usa|partes'|Tresillo|sin grupos/.test(subdiv.replace(/\/\/.*$/gm, ''))) throw new Error('metronome: subdivision script not fully translated');
 
 const BPM_ROWS = [
   [30, 'Grave', '15–39', 'Very slow and solemn'],
@@ -105,7 +110,8 @@ const PATTERNS = [
   ['4/4', 'Funk', 'Accented syncopation over 16 steps. For electric bass, rhythm guitar and keyboards that stress the off-beats.'],
   ['4/4', 'Bossa', 'Displaced kick, open hi-hat on the off-beat. A reference for classical guitar and Brazilian jazz piano.'],
   ['4/4', 'Reggae', 'Accent on 2 and 4, hi-hat on the off-beats. Perfect for practicing the guitar “skank”.'],
-  ['4/4', 'Shuffle', 'Hi-hat in a triplet swing pattern. Essential for blues, country and swing jazz.'],
+  ['4/4', 'Shuffle', 'Triplet-feel hi-hat: the first and third notes of each eighth-note triplet. Sometimes written as a dotted eighth and a sixteenth. Typical of blues and rock and roll.'],
+  ['4/4', 'Dotted shuffle', 'Hi-hat in dotted eighth and sixteenth notes, played exactly as written: a harder-edged version of the shuffle.'],
   ['3/4', 'Waltz', 'Kick on 1, snare on 2 and 3. The classic triple-meter pattern for piano and accordion.'],
   ['3/4', 'Bolero', 'Latin pattern with a melancholy character. Common in classical guitar and romantic piano.'],
   ['3/4', 'Mazurka', 'Polish dance with the accent moved to the 2nd or 3rd beat. Found in Chopin and in Slavic folk music.'],
@@ -146,7 +152,7 @@ const DESC = 'Free online metronome with simple, compound and custom time signat
 module.exports = {
   path: '/en/tools/metronome/',
   esPath: '/herramientas/metronomo/',
-  lastmod: '2026-11-05',
+  lastmod: '2026-12-22',
   styles: ['/assets/tools/tools.css'],
   title: TITLE,
   description: DESC,
@@ -156,11 +162,11 @@ module.exports = {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication',
       name: 'Online Metronome', description: 'Free online metronome with simple and compound time signatures, custom meters, tap tempo, a visual pendulum and tempo control from 15 to 300 BPM. No installation.',
       url: 'https://www.teoriamusical.com.es/en/tools/metronome/', applicationCategory: 'MusicApplication', operatingSystem: 'Web', inLanguage: 'en',
-      isAccessibleForFree: true, datePublished: '2026-11-05', dateModified: '2026-11-05',
+      isAccessibleForFree: true, datePublished: '2026-11-05', dateModified: '2026-12-22',
       featureList: [
-        'Simple meters: 1/4, 2/4, 3/4, 4/4, 5/4', 'Compound meters: 3/8, 6/8, 9/8, 12/8, 15/8', 'Custom meters with asymmetric groupings',
-        'Tap tempo', 'Animated visual pendulum', 'Subdivisions: quarter, eighth, triplet, sixteenth, quintuplet, sextuplet, septuplet, ×8',
-        'Built-in drum machine with preset patterns', 'Speed Trainer with an automatic tempo ramp', 'Per-beat accent control',
+        'Simple meters: 1/4, 2/4, 3/4, 4/4, 5/4, 3/8', 'Compound meters: 6/8, 9/8, 12/8, 15/8', 'Custom meters with asymmetric groupings',
+        'Tap tempo', 'Animated visual pendulum', 'Subdivisions: quarter, eighth, triplet, sixteenth, quintuplet, sextuplet, septuplet, thirty-second',
+        'Built-in drum machine with preset patterns', 'Speed Trainer with an automatic tempo ramp', 'Per-beat accent control', 'Mute mode: measures that play and measures that stay silent', 'One-measure count-in',
         'Sounds: temple block, claves, cowbell, classic, electronic, digital', 'Keyboard shortcuts'],
       author: { '@type': 'Person', name: 'Eduardo Escrig Zomeño', url: 'https://www.teoriamusical.com.es/en/about/' },
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -185,7 +191,7 @@ module.exports = {
     </div>
   </nav>
 
-<header class="tm-page-header"><div class="tm-container"><h1>Free Online Metronome</h1><p class="tm-page-header-sub">Custom and odd meters, drum machine, tap tempo and a speed trainer</p></div></header>
+<header class="tm-page-header"><div class="tm-container"><h1>Free Online Metronome</h1><p class="tm-page-header-sub">Subdivisions, compound and custom meters, drum machine, tap tempo and a speed trainer</p></div></header>
 <div class="tm-container tm-article-wrap">
   <article class="tm-article">
 
@@ -229,11 +235,13 @@ ${subdiv}
 <p>This metronome goes beyond the basic click. These are the features that make it especially useful for studying music:</p>
 
 <ul>
-<li><strong>Simple and compound meters:</strong> choose from 1/4, 2/4, 3/4, 4/4, 5/4 (simple) and 3/8, 6/8, 9/8, 12/8, 15/8 (compound). The first beat of each measure is accented automatically.</li>
+<li><strong>Simple and compound meters:</strong> choose from 1/4, 2/4, 3/4, 4/4, 5/4, 3/8 (simple) and 6/8, 9/8, 12/8, 15/8 (compound). The first beat of each measure is accented automatically.</li>
 <li><strong>Custom meters:</strong> build the asymmetric meters of contemporary music, flamenco or modern jazz — such as 5/8, 7/8 or 11/8 — by grouping eighth notes freely (groups of 1, 2 or 3).</li>
-<li><strong>Subdivisions:</strong> switch on quarter, eighth, triplet, sixteenth, quintuplet, sextuplet, septuplet or ×8 to practice any rhythmic figure.</li>
+<li><strong>Subdivisions:</strong> switch on quarter, eighth, triplet, sixteenth, quintuplet, sextuplet, septuplet or thirty-second to practice any rhythmic figure.</li>
 <li><strong>Built-in drum machine:</strong> accompany the click with drum patterns (kick, snare, open and closed hi-hat), with presets for each time signature: Rock, Pop, Funk, Bossa, Reggae, Shuffle, Waltz, Jig…</li>
 <li><strong>Speed Trainer:</strong> set a BPM range (start → end) and a number of measures. The metronome raises the tempo gradually and automatically, which is ideal for getting through difficult passages.</li>
+<li><strong>Mute mode:</strong> the metronome plays for some measures and stays silent for others (for example, 2 and 2). When it comes back, you find out whether you kept the beat. It is in the Practice box.</li>
+<li><strong>Count-in:</strong> one measure of clicks before you start, so you come in on time. It is also in the Practice box.</li>
 <li><strong>Tap tempo:</strong> hit the <kbd>T</kbd> key or the TAP button in time with a song to find its BPM.</li>
 <li><strong>Per-beat accents:</strong> click any beat of the measure to cycle through Strong, Medium, Weak and Muted — useful for working on polyrhythms and off-beats.</li>
 <li><strong>Click sounds:</strong> temple block, claves, cowbell, classic (a bright digital click), electronic (sine plus transient) or digital (a pure beep). The click and accent volumes are adjusted separately.</li>
@@ -251,13 +259,13 @@ ${subdiv}
 
 <h2>How to use the Speed Trainer to raise the tempo step by step</h2>
 
-<p>The <strong>Speed Trainer</strong> automates the most effective technique in instrumental practice: start slow and speed up gradually. Instead of changing the BPM by hand every few minutes, you set a start tempo, an end tempo and the number of measures at each level. The metronome does the rest.</p>
+<p>The <strong>Speed Trainer</strong> automates the most effective technique in instrumental practice: start slow and speed up gradually. Instead of changing the BPM by hand every few minutes, you set a start tempo, an end tempo and how many measures it should take to get from one to the other. The tempo goes up a little in every measure: the first plays at the start tempo and the last at the end tempo.</p>
 
 <p>A typical routine for getting past a difficult passage:</p>
 
 <ol>
 <li><strong>Find the point of failure:</strong> play the passage and note the BPM where the mistakes begin (say, 88 BPM).</li>
-<li><strong>Set up the trainer:</strong> start BPM = 70, end BPM = 100, measures = 8. The tempo then rises 1–2 BPM every 8 measures, automatically.</li>
+<li><strong>Set up the trainer:</strong> start BPM = 70, end BPM = 100, measures = 31. The tempo then rises 1 BPM per measure; with fewer measures the climb is steeper.</li>
 <li><strong>No interruptions:</strong> the metronome raises the tempo for you, so you can focus entirely on playing it correctly without touching anything.</li>
 <li><strong>Repeat the session</strong> the next day from the same starting point. In 3–5 sessions the passage will be solid.</li>
 </ol>
@@ -284,6 +292,25 @@ ${patternRows}
 </div>
 
 <p>The 5/4 and 7/4 meters use the 4/4 patterns as a base; 3/8, 12/8 and 15/8 use the 6/8 patterns. With a <strong>Custom</strong> meter the drum machine switches off automatically, because an irregular grouping needs practice without a fixed accompaniment until you have absorbed it.</p>
+
+<h2 id="dotted-quarter-beat">Metronome in 6/8, 9/8 and 12/8: the dotted quarter note</h2>
+
+<p>In compound meters each beat lasts a <a href="/en/music-dictionary/dotted-notes/">dotted quarter note</a>, that is, three eighth notes. That is why this metronome counts <strong>two</strong> beats per measure in 6/8, not six, and the BPM refers to dotted quarter notes. To hear the eighth notes as well, turn on the “Eighth” subdivision.</p>
+
+<div class="tm-table-wrap">
+<table class="tm-table">
+  <thead>
+    <tr><th>Time signature</th><th>Beats per measure</th><th>Try it at 60, with eighth notes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>6/8</strong></td><td>2 (six eighth notes)</td><td><button type="button" class="tm-btn tm-btn-secondary" onclick="metronomoPon('6/8',60,3)">Set 6/8</button></td></tr>
+    <tr><td><strong>9/8</strong></td><td>3 (nine eighth notes)</td><td><button type="button" class="tm-btn tm-btn-secondary" onclick="metronomoPon('9/8',60,3)">Set 9/8</button></td></tr>
+    <tr><td><strong>12/8</strong></td><td>4 (twelve eighth notes)</td><td><button type="button" class="tm-btn tm-btn-secondary" onclick="metronomoPon('12/8',60,3)">Set 12/8</button></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>If the score gives the tempo in eighth notes, divide it by three: eighth note = 180 is the same as dotted quarter note = 60. If you are just starting out and would rather hear all six eighth notes of a slow 6/8, lower the tempo and keep the subdivision on. The difference from simple meters is explained in <a href="/en/music-dictionary/time-signatures/">time signatures</a>.</p>
 
 <h2>Metronome for odd meters: 5/8, 7/8 and polyrhythms</h2>
 

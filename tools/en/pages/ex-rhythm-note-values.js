@@ -23,6 +23,8 @@ module.exports = dictionaryPage({
 
 <p>The theory of each topic is in the dictionary: <a href="/diccionario-musical/figuras-musicales/">note values</a>, <a href="/diccionario-musical/puntillo/">the dot</a>, <a href="/diccionario-musical/ligaduras/">ties and slurs</a> and <a href="/diccionario-musical/compases/">time signatures</a>. To go on, see the <a href="/ejercicios/compases/">time signature exercises</a>.</p>
 
+<p>Afterward, clap the notes from “Add up the notes in a measure” with the <a href="/en/tools/metronome/">online metronome</a> at a comfortable tempo, around 60 BPM, and turn on the eighth-note subdivision if you find it hard to divide the beat.</p>
+
 <h2>Printable worksheets (PDF)</h2>
 
 <p>Five of the six exercises have a one-sided A4 worksheet with its answer sheet, with the answers in red (the “dotted notes and ties” exercise is interactive only for now). You can print and photocopy them freely for class.</p>

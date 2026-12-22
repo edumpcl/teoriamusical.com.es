@@ -174,7 +174,7 @@
     border-radius: 8px;
     background: var(--bg3);
     border: 2px solid var(--border);
-    transition: background 0.1s, border-color 0.1s, transform 0.06s, box-shadow 0.1s;
+    transition: transform 0.06s, box-shadow 0.1s; /* el color cambia de golpe: con transición, el número se perdía un instante */
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -288,6 +288,9 @@
   .pill:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-bg); }
   .pill.active { background: var(--gold); border-color: var(--gold); color: #fff; font-weight: 500; }
   .meter-pill { white-space: normal; }
+  .tm-metronomo-wrap [role="button"]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  /* En pantallas táctiles, botones más altos para el dedo */
+  @media (pointer: coarse) { .tm-metronomo-wrap .pill { padding: 9px 14px; font-size: 14px; } }
 
   /* ── SUBDIVISIÓN ── */
   .subdiv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -423,7 +426,8 @@
   .dr-instruments { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
   .dr-row { display: flex; align-items: center; gap: 6px; }
   .dr-inst-label { font-family: ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); width: 44px; flex-shrink: 0; }
-  .dr-steps { display: flex; gap: 3px; flex: 1; }
+  .dr-steps { display: flex; gap: 3px; flex: 1; min-width: 0; }
+  .dr-steps.largo { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); } /* compás libre largo: en varias filas */
   .dr-step {
     flex: 1;
     height: 26px;
@@ -472,7 +476,7 @@
     .ctrl-box { padding: 13px; }
     .box-label { margin-bottom: 8px; padding-bottom: 6px; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    .subdiv-grid { grid-template-columns: repeat(4, 1fr); }
+    .subdiv-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .subdiv-btn { padding: 10px 4px; }
     .subdiv-icon { font-size: 18px; }
     .subdiv-label { font-size: 10px; }
@@ -528,6 +532,94 @@
   .met-hdr-btn.copied { border-color: var(--green); color: var(--green); background: #edf8f2; }
   .met-hdr-btn svg { flex-shrink: 0; }
 
+  /* ── METRÓNOMO EN ORDENADOR: tempo, Play y péndulo en la misma fila, a la vista al entrar ── */
+  @media (min-width: 768px) {
+    .tm-metronomo-wrap .met-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tm-metronomo-wrap .ctrl-box { grid-column: span 2; }
+    .tm-metronomo-wrap .ctrl-box.full { grid-column: span 4; }
+    .tm-metronomo-wrap #box-tempo { grid-column: span 2; display: flex; flex-direction: column; }
+    .tm-metronomo-wrap #box-tempo .bpm-display { margin-top: auto; }
+    .tm-metronomo-wrap #box-tempo .bpm-range-labels { margin-bottom: auto; }
+    .tm-metronomo-wrap #box-tempo + .ctrl-box, .tm-metronomo-wrap .pendulum-box { grid-column: span 1; padding: 20px 9px; }
+    .tm-metronomo-wrap .pendulum-svg-wrap { max-width: 120px; }
+    .tm-metronomo-wrap .beat-dots { gap: 5px; }
+    .tm-metronomo-wrap .beat-dot { width: 40px; }
+  }
+
+  /* Los atajos de teclado no sirven en una pantalla táctil sin ratón */
+  @media (hover: none) and (pointer: coarse) { .tm-metronomo-wrap #box-atajos, .tm-metronomo-wrap .solo-teclado { display: none; } }
+
+  /* Al saltar a la herramienta o a su apartado de compases compuestos, que la cabecera fija no los tape */
+  .tm-metronomo-wrap, #compases-compuestos, #dotted-quarter-beat { scroll-margin-top: calc(var(--bajo-cabecera, 70px) + 14px); }
+
+  #box-control { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+
+  /* ── METRÓNOMO EN MÓVIL: tempo, péndulo grande con los tiempos debajo, y TAP-Play-RESET.
+     Los alumnos siguen el péndulo y el número del tiempo: son lo más grande de la pantalla. ── */
+  @media (max-width: 767px) {
+    .tm-metronomo-wrap { --pendulo: clamp(112px, 20svh, 200px); }
+    .tm-metronomo-wrap .met-grid { gap: 8px; }
+    .tm-article-wrap:has(.tm-metronomo-wrap) { padding-top: 8px; }
+    .tm-article-wrap:has(.tm-metronomo-wrap) .tm-article { padding-top: 0; margin-top: 0; }
+    .tm-page-header:has(+ .tm-article-wrap .tm-metronomo-wrap) { padding-top: 8px; padding-bottom: 8px; }
+    .tm-page-header:has(+ .tm-article-wrap .tm-metronomo-wrap) .tm-page-header-sub { display: none; } /* lo mismo se lee más abajo; aquí hace falta el sitio */
+    .tm-metronomo-wrap .tempo-name { margin-bottom: 2px; }
+    .tm-metronomo-wrap .bpm-slider { margin-top: 4px; margin-bottom: 0; }
+    .tm-metronomo-wrap #box-tempo { order: -3; padding: 8px 13px 8px; }
+    .tm-metronomo-wrap .pendulum-box { order: -2; grid-column: span 2; padding: 8px 10px 10px; justify-content: flex-start; overflow: hidden; overflow: clip; }
+    .tm-metronomo-wrap #box-control {
+      order: -1; grid-column: span 2; padding: 6px 12px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: center; gap: 12px;
+      position: sticky; top: var(--bajo-cabecera, 70px); z-index: 20; /* al bajar a los ajustes, Play sigue a mano */
+    }
+    .tm-metronomo-wrap #box-control > .box-label, .tm-metronomo-wrap .pendulum-box > .box-label { display: none; }
+    .tm-metronomo-wrap .play-row { order: 1; }
+    .tm-metronomo-wrap #btn-tap { order: 0; width: 100%; max-width: 110px; min-height: 52px; font-size: 14px; }
+    .tm-metronomo-wrap #btn-reset { order: 2; min-height: 40px; }
+    .tm-metronomo-wrap .btn-play { width: 72px; height: 72px; }
+    .tm-metronomo-wrap .btn-play svg { width: 32px; height: 32px; }
+
+    .tm-metronomo-wrap .pendulum-svg-wrap { max-width: none; aspect-ratio: auto; height: var(--pendulo); }
+    .tm-metronomo-wrap #pendulum-svg { display: block; height: 118%; width: 200%; margin-left: -50%; pointer-events: none; }
+    .tm-metronomo-wrap .pend-rod { stroke: var(--muted); stroke-width: 3; }
+
+    .tm-metronomo-wrap .beat-dots { width: 100%; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tm-metronomo-wrap .beat-dot-wrap { flex: 1 1 38px; max-width: 86px; min-width: 0; }
+    .tm-metronomo-wrap .beat-dot { width: 100%; height: 62px; }
+    .tm-metronomo-wrap .beat-dot-num { font-size: 26px; font-weight: 700; }
+    .tm-metronomo-wrap .dot-accent-label { font-size: 8.5px; letter-spacing: 0; }
+
+    /* Compartir y pantalla completa: solo el icono, en las esquinas de la caja del tempo */
+    .tm-metronomo-wrap #box-tempo > .box-label { display: none; }
+    .tm-metronomo-wrap:not(.is-fullscreen) .met-toolbar { position: relative; z-index: 2; height: 0; margin: 0 8px; justify-content: space-between; }
+    .tm-metronomo-wrap:not(.is-fullscreen) .met-hdr-btn { position: relative; top: 8px; width: 40px; height: 40px; padding: 0; justify-content: center; }
+    .tm-metronomo-wrap:not(.is-fullscreen) .met-hdr-btn.copied { width: auto; padding: 0 10px; }
+    .tm-metronomo-wrap:not(.is-fullscreen) .met-hdr-btn svg { width: 17px; height: 17px; }
+    .tm-metronomo-wrap:not(.is-fullscreen) .fs-label, .tm-metronomo-wrap:not(.is-fullscreen) .met-hdr-btn:not(.copied) .share-label { display: none; }
+
+    /* Pantalla completa: el péndulo ocupa todo el alto que queda (dejando sitio al anuncio anclado, si lo hay) */
+    body .tm-metronomo-wrap.is-fullscreen { --pendulo: clamp(112px, calc(100dvh - 482px - var(--ancla, 0px)), 70vw); }
+    body .tm-metronomo-wrap.is-fullscreen .pendulum-svg-wrap { max-width: none; }
+    body .tm-metronomo-wrap.is-fullscreen #box-tempo { padding: 6px 13px 10px; }
+    body .tm-metronomo-wrap.is-fullscreen #box-control { top: 46px; }
+    body .tm-metronomo-wrap.is-fullscreen .ctrl-box#box-control { padding: 6px 12px; }
+    .tm-metronomo-wrap .bpm-num { line-height: 1; }
+    body .tm-metronomo-wrap.is-fullscreen .bpm-num { font-size: 62px; }
+    body .tm-metronomo-wrap.is-fullscreen .btn-play { width: 84px; height: 84px; }
+    body .tm-metronomo-wrap.is-fullscreen .beat-dot { height: 76px; }
+    body .tm-metronomo-wrap.is-fullscreen .beat-dot-num { font-size: 34px; }
+    body:has(ins.adsbygoogle[data-anchor-status="displayed"]) .tm-metronomo-wrap { --ancla: 90px; }
+  }
+  /* Pantallas muy bajas: el péndulo cede sitio para que Play se vea */
+  @media (max-width: 767px) and (max-height: 650px) {
+    .tm-metronomo-wrap { --pendulo: 84px; }
+    body .tm-metronomo-wrap.is-fullscreen { --pendulo: clamp(84px, calc(100dvh - 482px - var(--ancla, 0px)), 70vw); }
+  }
+  @media (max-width: 350px) {
+    .tm-metronomo-wrap:not(.is-fullscreen) .bpm-display { gap: 2px; }
+    .tm-metronomo-wrap:not(.is-fullscreen) .bpm-num { min-width: 82px; font-size: 46px; }
+  }
+
   /* ── FULLSCREEN ── */
   /* ── METRÓNOMO FULLSCREEN — móvil (pantalla completa) ── */
   .tm-metronomo-wrap.is-fullscreen {
@@ -542,9 +634,9 @@
   }
   .tm-metronomo-wrap.is-fullscreen #box-volumenes,
   .tm-metronomo-wrap.is-fullscreen #box-stats,
+  .tm-metronomo-wrap.is-fullscreen #box-practica-modos,
   .tm-metronomo-wrap.is-fullscreen #box-practica,
   .tm-metronomo-wrap.is-fullscreen #box-ensayo,
-  .tm-metronomo-wrap.is-fullscreen #box-cajaritmos,
   .tm-metronomo-wrap.is-fullscreen #box-atajos { display: none; }
   .tm-metronomo-wrap.is-fullscreen .bpm-num { font-size: 112px; }
   .tm-metronomo-wrap.is-fullscreen .btn-play { width: 88px; height: 88px; }
@@ -910,3 +1002,5 @@
   .afin-conserv-body dt { font-family: 'Roboto Mono', monospace; font-size: 12px; color: var(--muted); }
   .afin-conserv-body dd { margin: 0; }
   .afin-conserv-body a { color: var(--gold); }
+
+  @media (max-width: 360px) { .subdiv-label { font-size: 9px; letter-spacing: -0.3px; } }

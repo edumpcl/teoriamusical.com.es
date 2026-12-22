@@ -38,6 +38,8 @@ module.exports = dictionaryPage({
 
 <p>The full theory, with staff examples of the three types, is in <a href="/diccionario-musical/compases/sincopa/">syncopation</a>.</p>
 
+<p>You only feel a syncopation against a steady beat: sing it on a syllable (“ta”) over the <a href="/en/tools/metronome/">online metronome</a> and notice that the note starts on a weak part and is still sounding when the next strong part arrives.</p>
+
 <h2>Printable worksheet (PDF)</h2>
 <p>The same exercise on paper, for class: <strong>seventeen rhythmic excerpts</strong> on one A4 sheet. The student circles the note where they think the syncopation starts, or ticks the "No syncopation" box. With a separate <strong>answer sheet</strong>, with the syncopation in red.</p>
 <figure class="tm-staff">

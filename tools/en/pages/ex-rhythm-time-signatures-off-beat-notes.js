@@ -37,6 +37,8 @@ module.exports = dictionaryPage({
 
 <p>The full theory, with staff examples, is in <a href="/diccionario-musical/compases/notas-a-contratiempo/">off-beat notes</a>.</p>
 
+<p>To practice off-beat eighth notes, turn on the <a href="/en/tools/metronome/">online metronome</a> and clap exactly halfway between two clicks: silence on the click, and the note on the second half of the beat.</p>
+
 <h2>Printable worksheet (PDF)</h2>
 <p>The same exercise on paper, for class: <strong>seventeen rhythmic excerpts</strong> on one A4 sheet. The student circles the note they think is off the beat, or ticks the "No off-beat" box. With a separate <strong>answer sheet</strong>, with the note in red.</p>
 <figure class="tm-staff">

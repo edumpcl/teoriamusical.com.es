@@ -23,6 +23,8 @@ module.exports = dictionaryPage({
 
 <p>The measures are generated from real rhythms, grouped by beats: eighth notes are beamed by beat, and long note values start where they are actually written (a half note in 4/4 goes on beat 1 or beat 3). When several notes are missing, <strong>there can be more than one correct answer</strong>: any combination that exactly fills the missing duration is accepted, even if the score had it written another way. The feedback also shows how it was written.</p>
 
+<p>To check your answer, clap the completed measure several times in a row with the <a href="/en/tools/metronome/">online metronome</a> set to that time signature: if the measure is too short or too long, the accent will stop lining up with your first beat.</p>
+
 <h2>Printable worksheet (PDF)</h2>
 <p>The same exercise on paper, for class: <strong>eighteen measures</strong> with the gap marked, six from each level, on one A4 sheet. The student writes what is missing above the line. With a separate <strong>answer sheet</strong>, with the missing part in red.</p>
 <figure class="tm-staff">
