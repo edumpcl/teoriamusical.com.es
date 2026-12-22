@@ -15,7 +15,7 @@ Reglas que no cambian: las de `.claude/CLAUDE.md` (castellano, tradición españ
 - Presenta el plan a Eduardo en pocas líneas: qué páginas (con URL en español y en inglés), qué ejercicios, qué páginas existentes se enlazan y qué decisiones de terminología hacen falta. **Pregunta 1**: aprobación del plan y de esas decisiones.
 
 ## 2. Páginas en español
-- Cada página con `/nueva-pagina`: canibalización, notación con Verovio, anuncios, OG, sitemap, JSON-LD, buscador interno y versiones de assets.
+- Cada página con `/nueva-pagina`: canibalización, notación con Verovio, anuncios, OG, sitemap, `llms.txt`, JSON-LD, buscador interno y versiones de assets.
 - Ejercicios: si llevan generador o banco, cada respuesta pasa por un verificador automático; lo que no pasa, se descarta.
 - Enlaza el tema desde todas las páginas que ya hablan de él (busca el término con grep en todo el sitio), en los dos sentidos.
 

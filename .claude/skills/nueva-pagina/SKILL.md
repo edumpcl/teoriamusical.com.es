@@ -43,6 +43,7 @@ El config admite: `dir, title, desc, h1, breadcrumb[{name,url}], body|bodyFile, 
 ## 6. OG, sitemap, validación
 - `python tools/gen_og_pages.py` (genera el OG desde H1+meta; el archivo `og-<dir-con-guiones>.png` debe existir después).
 - Añade la entrada `<url><loc>…/</loc><lastmod>HOY</lastmod></url>` a `sitemap.xml`.
+- `node tools/gen-llms-es.js` → regenera la parte española de `llms.txt` desde `sitemap.xml` (por eso va DESPUÉS de añadir la entrada). Si la página lleva inglés, lanza también `node tools/en/gen-llms.js` tras el build de `/en/`. Si dice «Páginas sin sección», añade su ruta a `SECCIONES` en el script (o a `FUERA` si no debe listarse). No edites `llms.txt` a mano. También hay que lanzarlos al cambiar el título o la descripción de una página.
 - `node tools/validate_jsonld.js <ruta>/index.html` → "All JSON-LD blocks are valid."
 
 ## 7. Versionar y comprobar

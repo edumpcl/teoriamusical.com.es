@@ -172,6 +172,6 @@ function main() {
   console.log('OK -> ' + path.relative(ROOT, outFile));
   console.log('   canonical: ' + canonical);
   console.log('   og:image:  ' + ogImage);
-  console.log('Siguiente: gen_og_pages.py · sitemap.xml · validate_jsonld.js · version_assets.cjs · check móvil');
+  console.log('Siguiente: gen_og_pages.py · sitemap.xml · gen-llms-es.js · validate_jsonld.js · version_assets.cjs · check móvil');
 }
 main();
