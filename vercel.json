@@ -795,6 +795,14 @@
   ],
   "rewrites": [
     {
+      "source": "/panel/rrss-datos/",
+      "destination": "/api/panel-rrss"
+    },
+    {
+      "source": "/panel/rrss-datos",
+      "destination": "/api/panel-rrss"
+    },
+    {
       "source": "/panel/datos-vivo/",
       "destination": "/api/panel-datos"
     },
