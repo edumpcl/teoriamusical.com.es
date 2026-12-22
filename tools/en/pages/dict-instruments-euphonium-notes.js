@@ -12,8 +12,8 @@ const NOTES = [
   ['G3', '', 'fa-g3', 88, '1100'], ['G♯3', 'A♭3', 'fa-gs3', 96, '1000'], ['A3', '', 'fa-a3', 88, '0100'],
   ['A♯3', 'B♭3', 'fa-as3', 96, '0000'], ['B3', '', 'fa-b3', 88, '1100'], ['C4', '', 'fa-c4', 88, '1000'],
   ['C♯4', 'D♭4', 'fa-cs4', 97, '0100'], ['D4', '', 'fa-d4', 88, '0000'], ['D♯4', 'E♭4', 'fa-ds4', 97, '1000'],
-  ['E4', '', 'fa-e4', 88, '0100'], ['F4', '', 'fa-f4', 88, '0000'], ['F♯4', 'G♭4', 'fa-fs4', 97, '1000'],
-  ['G4', '', 'fa-g4', 88, '0100'], ['G♯4', 'A♭4', 'fa-gs4', 97, '0000'], ['A4', '', 'fa-a4', 88, '0100'],
+  ['E4', '', 'fa-e4', 88, '0100'], ['F4', '', 'fa-f4', 88, '0000'], ['F♯4', 'G♭4', 'fa-fs4', 97, '0110'],
+  ['G4', '', 'fa-g4', 88, '1100'], ['G♯4', 'A♭4', 'fa-gs4', 97, '1000'], ['A4', '', 'fa-a4', 88, '0100'],
   ['A♯4', 'B♭4', 'fa-as4', 97, '0000'],
 ];
 const ORD = ['1st', '2nd', '3rd', '4th'];
@@ -35,7 +35,7 @@ module.exports = dictionaryPage({
   dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-bombardino-engine'],
   body: `
-<p>The <strong>euphonium</strong> (in Spanish, <em>bombardino</em>) is the <strong>warm baritone of the brass family</strong>: a conical-bore instrument in <strong>B♭</strong>, related to the <a href="/diccionario-musical/notas-de-la-tuba/">tuba</a> but higher, with a round, singing sound. It is one of the leading voices of the <strong>concert band</strong>, especially in the Valencian tradition. Like the <a href="/diccionario-musical/notas-de-la-trompeta/">trumpet</a>, it picks a note by combining <strong>valves</strong> with the harmonics, but it sounds much lower and usually has <strong>four valves</strong>. In Spanish bands, and in many US bands, it is read at <strong>concert pitch in <a href="/diccionario-musical/claves-musicales/clave-de-fa/">bass clef</a></strong> (it does not transpose). This page gives its notes and fingerings.</p>
+<p>The <strong>euphonium</strong> (in Spanish, <em>bombardino</em>) is the <strong>warm baritone of the brass family</strong>: a conical-bore instrument in <strong>B♭</strong>, related to the <a href="/diccionario-musical/notas-de-la-tuba/">tuba</a> but higher, with a round, singing sound. It is one of the leading voices of the <strong>concert band</strong>, especially in the Valencian tradition. Like the <a href="/diccionario-musical/notas-de-la-trompeta/">trumpet</a>, it picks a note by combining <strong>valves</strong> with the harmonics, but it sounds much lower and usually has <strong>four valves</strong>. In Spanish bands, and in many US bands, it is read at <strong>concert pitch in <a href="/diccionario-musical/claves-musicales/clave-de-fa/">bass clef</a></strong> (it does not transpose). Its usual range is <strong>B♭1 to B♭4</strong>. This page gives its notes and fingerings.</p>
 
 <div class="tm-instr-top">
 <p><strong>Pick a note</strong> using the buttons below the instrument to see its fingering and the note on the staff.</p>
@@ -56,7 +56,7 @@ module.exports = dictionaryPage({
 <tr><th scope="row">Family</th><td>Brass (conical tube)</td></tr>
 <tr><th scope="row">Pitch</th><td>B♭</td></tr>
 <tr><th scope="row">Transposition</th><td>None in bass clef (concert pitch: Spanish and most US bands); in treble clef (British brass band, and many US parts) it sounds a major 9th lower than written</td></tr>
-<tr><th scope="row">Range in the table below</th><td>B♭1 (pedal tone) to B♭4, sounding; advanced players go higher</td></tr>
+<tr><th scope="row">Range</th><td>B♭1 (pedal tone) to B♭4, sounding; advanced players go higher</td></tr>
 <tr><th scope="row">Valves</th><td>3 or 4 (the 4th opens the low register)</td></tr>
 <tr><th scope="row">Clef</th><td>Bass (treble in the British brass band tradition)</td></tr>
 <tr><th scope="row">Also called</th><td><em>Bombardino</em> (Spanish) · euphonium</td></tr>
@@ -66,6 +66,32 @@ module.exports = dictionaryPage({
 <div class="tm-callout">
 <p><strong>Euphonium or baritone horn?</strong> The Spanish <em>bombardino</em> is the <strong>euphonium</strong>. In the US, the <em>baritone horn</em> (often just "baritone") is a different, smaller instrument: also in B♭ and fingered the same way, but with a narrower bore, usually three valves and a lighter sound. The German <em>Baritonhorn</em> is another narrow-bore instrument. Do not confuse <em>bombardon</em> either: in French and German it means a tuba, not a euphonium.</p>
 </div>
+
+<h2>What key is the euphonium in?</h2>
+
+<p>The euphonium is in <strong>B♭</strong>: with no valves pressed, it plays the harmonic series of B♭. That does not always mean the music is transposed. <strong>Bass-clef</strong> parts are written at concert pitch, so a written C sounds C. <strong>Treble-clef</strong> parts are B♭ transposing parts: a written C4 sounds B♭2, a major 9th lower.</p>
+
+<h2>Euphonium range: lowest and highest notes</h2>
+
+<p>The usual range of the euphonium is <strong>B♭1 to B♭4</strong> at concert pitch, three octaves. In a treble-clef part the same notes are written <strong>C3 to C6</strong>.</p>
+
+<div class="tm-tesitura-row" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:18px 0;">
+  <figure class="tm-staff" style="margin:0;text-align:center;"><img src="/assets/img/digitaciones/pentagramas/fab-bf1.svg" width="112" height="100" alt="B♭1 in bass clef" loading="lazy" decoding="async"><figcaption>Lowest: B♭1</figcaption></figure>
+  <figure class="tm-staff" style="margin:0;text-align:center;"><img src="/assets/img/digitaciones/pentagramas/fab-bf4.svg" width="112" height="100" alt="B♭4 in bass clef" loading="lazy" decoding="async"><figcaption>Highest in normal use: B♭4</figcaption></figure>
+</div>
+
+<p>How far down you can play <strong>chromatically</strong>, above the pedal B♭1, depends on the valves:</p>
+
+<div class="tm-table-wrap"><table class="tm-table">
+<thead><tr><th>Instrument</th><th>Chromatic down to</th></tr></thead>
+<tbody>
+<tr><td>3 valves</td><td>E2 (1st + 2nd + 3rd)</td></tr>
+<tr><td>4 valves, non-compensating</td><td>C2 (all four valves)</td></tr>
+<tr><td>4 valves, compensating</td><td>B1 (all four valves), which joins up with the pedal B♭1</td></tr>
+</tbody>
+</table></div>
+
+<p>The <strong>pedal tones</strong> start at B♭1, with no valves, and continue downward for trained players. At the other end, B♭4 is not a hard limit: fingering charts for advanced players go up to F5.</p>
 
 <h2>How are the notes produced? Valves and harmonics</h2>
 
@@ -109,12 +135,29 @@ module.exports = dictionaryPage({
 
 <div class="tm-table-wrap">
 <table class="tm-table tm-digitaciones">
-<caption style="caption-side:top;text-align:left;font-weight:600;padding:0 0 8px">All euphonium fingerings: 37 notes (4-valve B♭ euphonium, bass clef, concert pitch)</caption>
+<caption style="caption-side:top;text-align:left;font-weight:600;padding:0 0 8px">4-valve euphonium finger chart: 37 notes (compensating B♭ euphonium, bass clef, concert pitch)</caption>
 <thead><tr><th scope="col">Sounding note</th><th scope="col">On the staff<small>bass clef</small></th><th scope="col">Valves<small>1 2 3 4</small></th></tr></thead>
 <tbody>
 ${ROWS}
 </tbody></table></div>
-<p class="tm-nota-tabla"><strong>●</strong> means the valve is pressed and <strong>○</strong> released, in the order they are under the fingers (1st to 4th). "Open" means no valves: only the lips. Altered notes show their equivalent name below, because <strong>F♯ and G♭ are the same note</strong> and, depending on the key, you will see one or the other. The notes are written at concert pitch: this is also what sounds. For the treble-clef version, add a major 9th to each note.</p>
+<p class="tm-nota-tabla"><strong>●</strong> means the valve is pressed and <strong>○</strong> released, in the order they are under the fingers (1st to 4th). "Open" means no valves: only the lips. Altered notes show their equivalent name below, because <strong>F♯ and G♭ are the same note</strong> and, depending on the key, you will see one or the other. The notes are written at concert pitch: this is also what sounds. For the treble-clef version, write each note a major 9th higher; the valves do not change.</p>
+
+<h3>If your 4-valve euphonium is not compensating</h3>
+
+<p>From E2 up, the fingerings are the same. Below E2, the chart above shows the fingerings for a <strong>compensating</strong> instrument. Without compensation, combinations with the 4th valve come out sharp, so you usually need a combination with more tubing:</p>
+
+<div class="tm-table-wrap"><table class="tm-table">
+<thead><tr><th>Note</th><th>Compensating</th><th>Non-compensating</th></tr></thead>
+<tbody>
+<tr><td>E♭2</td><td>1-4</td><td>1-2-4 (or 1-4)</td></tr>
+<tr><td>D2</td><td>1-2-4</td><td>2-3-4</td></tr>
+<tr><td>D♭2</td><td>2-3-4</td><td>1-3-4</td></tr>
+<tr><td>C2</td><td>1-3-4</td><td>1-2-3-4</td></tr>
+<tr><td>B1</td><td>1-2-3-4</td><td>Not a regular note of the instrument</td></tr>
+</tbody>
+</table></div>
+
+<p class="tm-nota-tabla">Fingerings checked against the <a href="https://olemiss.edu/lowbrass/lowbrassmethods/charts/euphoniumbcfingering.pdf" rel="nofollow">euphonium chart by Micah Everett, University of Mississippi</a>.</p>
 
 <h2>Euphonium fingerings</h2>
 
@@ -175,6 +218,10 @@ ${ROWS}
     <div class="tm-faq-item">
       <div class="tm-faq-q">Are the bombardino and the euphonium the same instrument?</div>
       <div class="tm-faq-a">Yes, in practice: the Spanish bombardino is what other countries call the euphonium. It is a conical-bore brass instrument in B♭, in the tuba family but higher. It is not the same as the US baritone horn, which is a smaller, narrower-bore instrument usually with three valves.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">What is the range of the euphonium?</div>
+      <div class="tm-faq-a">The usual range is B♭1 to B♭4 at concert pitch (written C3 to C6 in treble clef). Above the pedal B♭1, a three-valve euphonium is chromatic down to E2, a non-compensating four-valve one down to C2, and a compensating four-valve one down to B1. Advanced players go above B♭4.</div>
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">Does the euphonium transpose?</div>

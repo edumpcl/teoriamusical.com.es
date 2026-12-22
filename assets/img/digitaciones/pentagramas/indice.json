@@ -538,5 +538,17 @@
   "w": 160,
   "h": 142,
   "alt": "Fa₆ en clave de sol"
+ },
+ "fab|Sib1": {
+  "f": "fab-bf1.svg",
+  "w": 174,
+  "h": 155,
+  "alt": "Si♭₁ en clave de fa"
+ },
+ "fab|Sib4": {
+  "f": "fab-bf4.svg",
+  "w": 174,
+  "h": 155,
+  "alt": "Si♭₄ en clave de fa"
  }
 }

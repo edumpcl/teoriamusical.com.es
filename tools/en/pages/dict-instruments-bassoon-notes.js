@@ -38,12 +38,17 @@ module.exports = dictionaryPage({
 </tbody>
 </table></div>
 
-<h2>Does the bassoon transpose? Which clef does it read?</h2>
+<h2>What key is the bassoon in?</h2>
 
-<p>No: the written note is the one that sounds. The bassoon usually reads in <a href="/diccionario-musical/claves-musicales/clave-de-fa/">bass clef</a>. When the music climbs into the upper register it is written in <a href="/diccionario-musical/claves-musicales/clave-de-do/">tenor clef</a> (the C clef on the fourth line), and in the highest register sometimes in treble clef, to avoid a pile of ledger lines. Why three clefs? Because the range is more than three octaves. Written in bass clef alone, an E♭5 would need five ledger lines, which is almost unreadable. By changing clef, each register falls inside the staff (UK: stave). That is why bassoonists learn to read fluently in all three.</p>
+<p>The bassoon is in the key of <strong>C</strong>. It is a non-transposing instrument: a written C sounds C, in the same octave, so bassoonists can read directly from a piano or cello part.</p>
+
 <p>To see <strong>all the transposing instruments</strong> side by side and try the converter from written to sounding pitch, see the table of <a href="/diccionario-musical/instrumentos-transpositores/">transposing instruments</a>.</p>
 
-<h2>Range and registers</h2>
+<h2>What clef does the bassoon use?</h2>
+
+<p>The bassoon mainly uses <a href="/diccionario-musical/claves-musicales/clave-de-fa/"><strong>bass clef</strong></a>. When the music climbs into the upper register it is written in <a href="/diccionario-musical/claves-musicales/clave-de-do/">tenor clef</a> (the C clef on the fourth line), and in the highest register sometimes in treble clef, to avoid a pile of ledger lines. Why three clefs? Because the range is more than three octaves. Written in bass clef alone, an E♭5 would need five ledger lines, which is almost unreadable. By changing clef, each register falls inside the staff (UK: stave). That is why bassoonists learn to read fluently in all three.</p>
+
+<h2>Bassoon range: lowest and highest notes</h2>
 
 <p>The standard range runs from the low <strong>B♭1</strong> (the B♭ below the bass staff) to the very high <strong>E♭5</strong>: a little more than three octaves. Advanced players go above E♭5, and with the long bell extension the bottom note goes down to <strong>A1</strong>. This page divides the range into four registers:</p>
 
@@ -155,8 +160,8 @@ module.exports = dictionaryPage({
       <div class="tm-faq-a">From the low B♭1 to the very high E♭5, a little more than three octaves (about 42 pitches). With the long bell extension it can go down to A1, and professionals go above E♭5.</div>
     </div>
     <div class="tm-faq-item">
-      <div class="tm-faq-q">Is the bassoon a transposing instrument?</div>
-      <div class="tm-faq-a">No. It is pitched in C and sounds exactly what is written. Its low relative, the contrabassoon, does sound an octave lower than written.</div>
+      <div class="tm-faq-q">What key is the bassoon in? Does it transpose?</div>
+      <div class="tm-faq-a">The bassoon is in C and does not transpose: it sounds exactly what is written. Its low relative, the contrabassoon, does sound an octave lower than written.</div>
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">Why is the bassoon so hard to finger?</div>

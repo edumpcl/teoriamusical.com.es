@@ -37,7 +37,8 @@ const INSTRUMENTOS = {
   fliscorno:  { transpone: -2, clef: 'sol', nombre: 'el fliscorno en Si♭', corto: 'fliscorno',
                 pagina: '/diccionario-musical/notas-del-fliscorno/' },
   // No transpone: en la tradicion española se lee a sonido real en clave de fa.
-  bombardino: { transpone: 0,  clef: 'fa', nombre: 'el bombardino', corto: 'bombardino',
+  bombardino: { transpone: 0,  clef: 'fa', nombre: 'el bombardino', de: 'del bombardino', corto: 'bombardino',
+                notaPie: ['Por debajo del Mi₂, digitaciones para bombardino compensado.', 'Below E₂, fingerings for a compensating euphonium.'],
                 pagina: '/diccionario-musical/notas-del-bombardino/' },
   tuba:       { transpone: 0,  clef: 'fa', nombre: 'la tuba', corto: 'tuba',
                 pagina: '/diccionario-musical/notas-de-la-tuba/' },
@@ -307,7 +308,7 @@ function htmlDoble(inst, rellenar) {
   const grupos = [['fa', T('Notas graves, en clave de fa', 'Low notes, in bass clef')], ['sol', T('Notas agudas, en clave de sol', 'High notes, in treble clef')]]
     .map(([clef, rotulo]) => ({ rotulo, filas: filas.filter((f) => f.clef === clef) }));
   const titulo = EN ? (rellenar ? `Fingerings for ${cfg.nombre}: fill them in` : `Fingerings for ${cfg.nombre}`)
-    : (rellenar ? `Digitaciones de ${cfg.nombre}: complétalas` : `Digitaciones de ${cfg.nombre}`);
+    : (rellenar ? `Digitaciones ${cfg.de || 'de ' + cfg.nombre}: complétalas` : `Digitaciones ${cfg.de || 'de ' + cfg.nombre}`);
   const instr = EN ? (rellenar
     ? 'Write which rotors must be pressed for each note, on the F side (thumb pressed) and on the B♭ side (thumb released): ● pressed, ○ released. If a note is not played on one side, draw a dash. The "Sounds" column is given as a hint.'
     : `The ${filas.length} notes of the double horn, with their two fingerings. ● is a pressed rotor and ○ a released one; 1, 2 and 3 are the finger rotors and 4 is the thumb rotor, which switches sides. "—": that note is not played on that side.`)
@@ -454,8 +455,8 @@ function html(inst, rellenar) {
   const corte = Math.ceil(filas.length / 2);
   const titulo = EN ? (rellenar ? `Fingerings for ${cfg.nombre}: fill them in` : `Fingerings for ${cfg.nombre}`)
     : rellenar
-    ? `Digitaciones de ${cfg.nombre}: complétalas`
-    : `Digitaciones de ${cfg.nombre}`;
+    ? `Digitaciones ${cfg.de || 'de ' + cfg.nombre}: complétalas`
+    : `Digitaciones ${cfg.de || 'de ' + cfg.nombre}`;
   const instr = EN ? (rellenar
     ? 'Write which valves must be pressed for each note: first by drawing them (● pressed, ○ released) and then with their number.' + (cfg.transpone ? ' The "Sounds" column is given as a hint, because it is the hardest one.' : '')
     : `The ${filas.length} notes of the usual range with their fingering. ● is a pressed valve and ○ a released one, in the order they lie under your fingers.`)
@@ -485,9 +486,9 @@ function html(inst, rellenar) {
   <div class="leyenda">
 ${EN ? `    <p><b>"Open"</b> means no valve pressed: the note comes from the lips alone, by adjusting the harmonic. These are the highlighted rows${rellenar ? ' on the reference sheet' : ''}.</p>
     ${cfg.transpone ? `<p><b>It is a transposing instrument:</b> what you read and what sounds are not the same note. A <b>written C</b> sounds a <b>B♭</b>, a whole step lower. In a band this matters: your C is not the saxophone's C or the tuba's.</p>` : ''}
-    <p><b>F♯ and G♭ are the same note</b>, only the way it is written changes with the key. That is why the altered notes carry both names. The subscripts are the octave.</p>` : `    <p><b>«Al aire»</b> es sin pulsar ningún pistón: la nota sale solo con los labios, ajustando el armónico. Son las filas resaltadas${rellenar ? ' en la hoja de referencia' : ''}.</p>
+    <p><b>F♯ and G♭ are the same note</b>, only the way it is written changes with the key. That is why the altered notes carry both names. The subscripts are the octave.${cfg.notaPie ? ' ' + cfg.notaPie[1] : ''}</p>` : `    <p><b>«Al aire»</b> es sin pulsar ningún pistón: la nota sale solo con los labios, ajustando el armónico. Son las filas resaltadas${rellenar ? ' en la hoja de referencia' : ''}.</p>
     ${cfg.transpone ? `<p><b>Es un instrumento transpositor:</b> lo que lees y lo que suena no son la misma nota. Un <b>Do escrito</b> suena un <b>Si♭</b>, un tono por debajo. En una banda esto importa: tu Do no es el Do del saxofón ni el de la tuba.</p>` : ''}
-    <p><b>Fa♯ y Sol♭ son la misma nota</b>, solo cambia cómo se escribe según la tonalidad. Por eso las alteradas llevan los dos nombres. Los subíndices son la octava.</p>`}
+    <p><b>Fa♯ y Sol♭ son la misma nota</b>, solo cambia cómo se escribe según la tonalidad. Por eso las alteradas llevan los dos nombres. Los subíndices son la octava.${cfg.notaPie ? ' ' + cfg.notaPie[0] : ''}</p>`}
   </div>
 
   <div class="pie"><span>${T('Digitaciones de ' + cfg.corto, 'Fingerings: ' + cfg.corto)}${rellenar ? T(' · para completar', ' · to complete') : ''} · teoriamusical.com.es${cfg.pagina}</span><span>teoriamusical.com.es</span></div>

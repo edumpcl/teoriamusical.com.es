@@ -44,6 +44,25 @@ module.exports = dictionaryPage({
 <p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Sound: samples from the <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>); the four low F-attachment notes (C2 to E♭2), from the <a href="https://github.com/peastman/sso" rel="nofollow">Sonatina Symphonic Orchestra</a> (CC Sampling Plus). To tune, use the <a href="/herramientas/afinador/trombon/">trombone tuner</a>.</p>
 </div>
 
+<h2>Trombone positions: the 7 slide positions and their notes</h2>
+
+<p>The trombone has <strong>seven slide positions</strong>. In the <strong>1st position</strong> the slide is closed; in the <strong>7th</strong> it is fully extended. Each position lowers the pitch by about one half step (UK: semitone) compared with the one before, and in each one the lips choose among several notes, the <a href="/diccionario-musical/serie-armonica/">harmonics</a>:</p>
+
+<div class="tm-table-wrap"><table class="tm-table">
+<thead><tr><th>Position</th><th>Pedal (1st harmonic)</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead>
+<tbody>
+<tr><td>1st (slide closed)</td><td>B♭1</td><td>B♭2</td><td>F3</td><td>B♭3</td><td>D4</td><td>F4</td></tr>
+<tr><td>2nd</td><td>A1</td><td>A2</td><td>E3</td><td>A3</td><td>C♯4</td><td>E4</td></tr>
+<tr><td>3rd</td><td>A♭1</td><td>A♭2</td><td>E♭3</td><td>A♭3</td><td>C4</td><td>E♭4</td></tr>
+<tr><td>4th</td><td>G1</td><td>G2</td><td>D3</td><td>G3</td><td>B3</td><td>D4</td></tr>
+<tr><td>5th</td><td>F♯1</td><td>F♯2</td><td>C♯3</td><td>F♯3</td><td>A♯3</td><td>C♯4</td></tr>
+<tr><td>6th</td><td>F1</td><td>F2</td><td>C3</td><td>F3</td><td>A3</td><td>C4</td></tr>
+<tr><td>7th (slide extended)</td><td>E1</td><td>E2</td><td>B2</td><td>E3</td><td>G♯3</td><td>B3</td></tr>
+</tbody>
+</table></div>
+
+<p class="tm-nota-tabla">Sounding pitch, which is also the written pitch in bass clef. The 5th harmonic is naturally about 14 cents flat, so the player lips it up. The 7th harmonic is very flat and cannot be used in 1st position, but the slide can correct it: many players take G4 in a short 2nd position and F♯4 in a short 3rd. In the chart below, the notes from F♯4 to B♭4 are given on the 8th harmonic, not shown in this table.</p>
+
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/trombon/instrumento.webp"><img src="/assets/img/trombon/instrumento.jpg" width="560" height="126" loading="lazy" alt="A brass tenor trombone with the slide closed: the mouthpiece in the middle, the bell toward the right and, left of the mouthpiece, the F-attachment (the silver rotary valve with its extra loop of tubing)" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
 <figcaption style="font-size:.85rem;color:#686868;margin-top:6px">A tenor trombone with an F-attachment (the silver rotary valve next to the mouthpiece, with its extra loop of tubing). Photo by <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Tenor_trombone_YSL-882OR.tif" rel="nofollow">Yamaha Corporation</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, via Wikimedia Commons.</figcaption>
@@ -62,30 +81,15 @@ module.exports = dictionaryPage({
 </tbody>
 </table></div>
 
-<h2>How are the notes produced? Seven positions and the harmonics</h2>
+<h2>How are the notes produced? The slide and the harmonics</h2>
 
-<p>The physics is the same as on the <a href="/diccionario-musical/notas-de-la-trompeta/">trumpet</a>: the lips choose one <a href="/diccionario-musical/serie-armonica/">harmonic</a> of the series. But instead of valves, the <strong>slide</strong> makes the tube longer or shorter. There are <strong>seven positions</strong>. In the 1st position the slide is closed (the shortest tube) and in the 7th it is fully extended. Each position lowers the pitch by about one half step (UK: semitone) compared with the one before. The positions get <strong>farther apart</strong> as the slide goes out, so the 7th is much farther from the 6th than the 2nd is from the 1st.</p>
+<p>The physics is the same as on the <a href="/diccionario-musical/notas-de-la-trompeta/">trumpet</a>: the lips choose one <a href="/diccionario-musical/serie-armonica/">harmonic</a> of the series. But instead of valves, the <strong>slide</strong> makes the tube longer or shorter. The positions get <strong>farther apart</strong> as the slide goes out, so the 7th is much farther from the 6th than the 2nd is from the 1st.</p>
 
-<p>Every position has its own harmonic series. The lowest note of each series, the <strong>fundamental</strong> (or pedal tone), is very low, so most playing happens on the harmonics above it:</p>
-
-<div class="tm-table-wrap"><table class="tm-table">
-<thead><tr><th>Position</th><th>Pedal (1st harmonic)</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th><th>6th</th></tr></thead>
-<tbody>
-<tr><td>1st (slide closed)</td><td>B♭1</td><td>B♭2</td><td>F3</td><td>B♭3</td><td>D4</td><td>F4</td></tr>
-<tr><td>2nd</td><td>A1</td><td>A2</td><td>E3</td><td>A3</td><td>C♯4</td><td>E4</td></tr>
-<tr><td>3rd</td><td>A♭1</td><td>A♭2</td><td>E♭3</td><td>A♭3</td><td>C4</td><td>E♭4</td></tr>
-<tr><td>4th</td><td>G1</td><td>G2</td><td>D3</td><td>G3</td><td>B3</td><td>D4</td></tr>
-<tr><td>5th</td><td>F♯1</td><td>F♯2</td><td>C♯3</td><td>F♯3</td><td>A♯3</td><td>C♯4</td></tr>
-<tr><td>6th</td><td>F1</td><td>F2</td><td>C3</td><td>F3</td><td>A3</td><td>C4</td></tr>
-<tr><td>7th (slide extended)</td><td>E1</td><td>E2</td><td>B2</td><td>E3</td><td>G♯3</td><td>B3</td></tr>
-</tbody>
-</table></div>
-
-<p class="tm-nota-tabla">Sounding pitch, which is also the written pitch in bass clef. The 5th harmonic is naturally about 14 cents flat, so the player lips it up. The 7th harmonic is too flat to use in tune and is skipped.</p>
+<p>As the position table above shows, every position has its own harmonic series. The lowest note of each series, the <strong>fundamental</strong> (or pedal tone), is very low, so most playing happens on the harmonics above it.</p>
 
 <p>Because the same note appears in several series, <strong>one position serves many notes</strong>: the harmonic makes the difference. Some notes can also be played in two different positions. For example, <strong>F3</strong> is the 3rd harmonic in 1st position and the 4th harmonic in 6th position, and <strong>D4</strong> is the 5th harmonic in 1st position and the 6th harmonic in 4th position. Choosing the better position for the context (the previous note, the speed) is part of trombone technique.</p>
 
-<p>Why seven positions exactly? Between two neighboring harmonics there are gaps. The widest one in the playing range is between the 2nd and 3rd harmonic, a perfect 5th (7 half steps). The seven positions cover 6 half steps from each harmonic downward (from B♭ to E, a tritone), and together with the neighboring series they leave no half step uncovered in the low and middle register. The notes between E2 and B♭2 come from the 2nd harmonic, and those between B2 and F3 from the 3rd. An eighth position would only repeat notes that already exist.</p>
+<p>Why seven positions exactly? Between two neighboring harmonics there are gaps. The widest one in the playing range is between the 2nd and 3rd harmonic, a perfect 5th (7 half steps). The seven positions cover 6 half steps from each harmonic downward (from B♭ to E, a tritone), and together with the neighboring series they leave no half step uncovered in the low and middle register. The notes between E2 and B♭2 come from the 2nd harmonic, and those between B2 and F3 from the 3rd. An eighth position would only be useful below E2 (it would give E♭2), and the slide is not long enough for it: those notes are what the F-attachment is for.</p>
 
 <p>A history note: from the Renaissance to the Baroque the instrument was called the <strong>sackbut</strong> (<em>sacabuche</em> in Spanish), a slightly smaller trombone with a narrower bore, used in church and court music.</p>
 
@@ -111,7 +115,13 @@ module.exports = dictionaryPage({
   <figure class="tm-staff" style="margin:0;text-align:center;"><img src="/assets/img/notacion/tesituras/trombon-tesitura-agudo.svg" width="176" height="193" alt="High register of the trombone: C4 to B♭4, in bass clef" loading="lazy" decoding="async"><figcaption>High (C4–B♭4)</figcaption></figure>
 </div>
 
-<p>These pitches use scientific pitch notation (C4 is middle C, A4 is 440 Hz). Counting the sharps and flats, the chart below covers <strong>31 notes</strong>.</p>
+<p>These pitches use scientific pitch notation (C4 is middle C, A4 is 440 Hz). The chart below covers all of them.</p>
+
+<h2>How many notes does a trombone have?</h2>
+
+<p>A tenor trombone without an F-attachment has <strong>31 notes</strong> in its standard range, counting every half step from <strong>E2</strong> to <strong>B♭4</strong>. The F-attachment adds four more at the bottom (E♭2, D2, C♯2 and C2), which makes <strong>35</strong>. The seven <strong>pedal tones</strong>, from B♭1 down to E1, are counted separately, and advanced players add more notes above B♭4.</p>
+
+<p>The <strong>lowest note</strong> in the standard range is E2, or C2 with the F-attachment; the lowest pedal tone is E1.</p>
 
 <h2>The F-attachment (trigger): the valve most trombones have today</h2>
 
@@ -124,7 +134,7 @@ module.exports = dictionaryPage({
   <li><strong>Alternate positions.</strong> This is the most frequent use. Many notes that need a long 6th or 7th position in the normal mode can be played with the trigger in a shorter position. The trigger positions are farther apart, so they are not simply "the same positions". This allows fast passages and shorter slide movements.</li>
 </ul>
 
-<p>The F-attachment is standard on advanced and orchestral tenor trombones, and student models often do not have it. The interactive diagram on this page starts with the <strong>standard positions</strong> (without the trigger), the base you need to master; the <em>With F attachment</em> button also shows the four low notes it adds and, for every note that can be played with it too, both ways: the normal position and the trigger one. The most common alternates (those that avoid 6th and 7th position) are highlighted. Notice that with the trigger the positions are farther apart and there are only <strong>six</strong>: the tube is longer, so each semitone needs more slide. The <a href="/diccionario-musical/notas-del-trombon-bajo/">bass trombone</a> goes further: it has two valves and a wider bore.</p>
+<p>The F-attachment is standard on advanced and orchestral tenor trombones, and student models often do not have it. The interactive diagram on this page starts with the <strong>standard positions</strong> (without the trigger), the base you need to master; the <em>With F attachment</em> button also shows the four low notes it adds and, for every note that can be played with it too, both ways: the normal position and the trigger one. The most common alternates (those that avoid 6th and 7th position) are highlighted. Notice that with the trigger the positions are farther apart and there are only <strong>six</strong>: the tube is longer, so each half step needs more slide. The <a href="/diccionario-musical/notas-del-trombon-bajo/">bass trombone</a> goes further: it has two valves and a wider bore.</p>
 
 <h2>The trombone in the band, the orchestra and jazz</h2>
 
@@ -139,7 +149,7 @@ ${ROWS}
 </tbody></table></div>
 <p class="tm-nota-tabla"><strong>●</strong> marks the slide position: <strong>1st</strong> is the slide closed and <strong>7th</strong> the slide fully extended; each position lowers the note by about a half step. The <strong>Harmonic</strong> column says which harmonic of that position gives the note; the player adjusts it with the lips. Altered notes show their enharmonic name below, because <strong>F♯ and G♭ are the same note</strong> and you will see one or the other depending on the key. The notes of the chart are at concert pitch. The trombone does <strong>not transpose</strong> in bass clef: what is written is what sounds.</p>
 
-<h2>Trombone slide positions</h2>
+<h2>How to use the slide diagram</h2>
 
 <p>The diagram is a <strong>real photo</strong> of the trombone: when you choose a note, the <strong>slide</strong> moves to its position, at the real distance of each one, and the number of the <strong>position</strong> (1 to 7) lights up under the tip. With the <em>With F attachment</em> button, the rotary valve lights up too and you get the trigger positions. Remember that, as on the trumpet, one position can give several notes: the lips do the rest by adjusting the harmonic.</p>
 
@@ -197,6 +207,18 @@ ${ROWS}
     <div class="tm-faq-item">
       <div class="tm-faq-q">How many positions does the trombone have?</div>
       <div class="tm-faq-a">Seven. The 1st is the slide closed (the shortest tube, the series of B♭) and the 7th is the slide fully extended (the series of E). Each position lowers the pitch by about a half step compared with the previous one. In each position the lips move up through the harmonics, so one position serves several notes.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">How many notes does a trombone have?</div>
+      <div class="tm-faq-a">31 in the standard range of a tenor trombone, from E2 to B♭4 counting every half step. With an F-attachment there are 35, because it adds E♭2, D2, C♯2 and C2. The seven pedal tones, from B♭1 down to E1, are counted separately.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">What key is the trombone in?</div>
+      <div class="tm-faq-a">The tenor trombone is built in B♭: with the slide closed it plays the harmonic series of B♭. Its music, however, is usually written at concert pitch in bass clef, so a written C sounds C.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">What is the lowest note on a trombone?</div>
+      <div class="tm-faq-a">On a tenor trombone the lowest note of the standard range is E2, in 7th position. With an F-attachment it goes down to C2. Below that are the pedal tones, from B♭1 to E1.</div>
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">Is the trombone a transposing instrument?</div>

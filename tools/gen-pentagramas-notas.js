@@ -43,6 +43,8 @@ const CLAVES = {
   // La corneta (Sol4–Fa6, con bemoles) lleva su PROPIO lienzo: sube dos líneas adicionales más que la trompeta y
   // alinearla con ella agrandaría todas las filas de las tablas de trompeta, fliscorno y trompa.
   solc: { shape: 'G', line: 2, glifo: 'E050', base: 4 * 7 + 2, nombre: 'clave de sol' },
+  // Clave de fa con bemoles: lienzo propio, para no agrandar las filas de bombardino, tuba y trombones.
+  fab: { shape: 'F', line: 4, glifo: 'E062', base: 2 * 7 + 4, nombre: 'clave de fa' },
 };
 const LETRA = { Do: 'c', Re: 'd', Mi: 'e', Fa: 'f', Sol: 'g', La: 'a', Si: 'b' };
 const GRADO = { c: 0, d: 1, e: 2, f: 3, g: 4, a: 5, b: 6 };
@@ -151,8 +153,10 @@ if (require.main !== module) return;
   const tk = new VerovioToolkit(await createVerovioModule());
 
   /* Reúne, por clave, todas las notas que hacen falta. */
-  const porClave = { sol: new Set(), fa: new Set(), solc: new Set() };
+  const porClave = { sol: new Set(), fa: new Set(), solc: new Set(), fab: new Set() };
   for (const [inst, clave] of Object.entries(INSTRUMENTOS)) for (const n of notasDe(inst)) porClave[clave].add(n);
+  // extremos de la tesitura del bombardino, escritos con bemol (página inglesa)
+  for (const n of ['Sib1', 'Sib4']) porClave.fab.add(n);
   // corneta: sus 16 notas estan en NOTES = [{ n: 'Sol4', ...}, ...] del motor
   const srcCorneta = fs.readFileSync(path.join(RAIZ, 'assets/js/digitaciones-corneta-engine.js'), 'utf8');
   for (const m of srcCorneta.matchAll(/n:'([A-Za-z]+\d)'/g)) porClave.solc.add(m[1]);

@@ -6,11 +6,12 @@ module.exports = dictionaryPage({
   description: 'Marimba notes: sizes from 4 to 5 octaves and their ranges, why it does not transpose, writing on two staves and four-mallet technique.',
   h1: 'Marimba Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['laminas-engine'],
   body: `
 <p>The <strong>marimba</strong> is the warm voice of mallet percussion: wide wooden bars, long resonators and a round sound that lasts. Compared with the dry strike of the <a href="/diccionario-musical/notas-del-xilofono/">xylophone</a>, here the note sustains and sings.</p>
 
-<p>It also gives readers an advantage: <strong>the marimba sounds exactly where it is written</strong>. It does not transpose. What is on the page is what comes out of the instrument.</p>
+<p>It also gives readers an advantage: <strong>the marimba sounds exactly where it is written</strong>. It does not transpose. What is on the page is what comes out of the instrument. Its range depends on the size: a 4.3-octave marimba goes from <strong>A2 to C7</strong> and a 5-octave one from <strong>C2 to C7</strong>.</p>
 
 <h2>Every note, on its bar</h2>
 
@@ -21,9 +22,9 @@ module.exports = dictionaryPage({
 
 <p class="tm-embed-cap" style="font-size:.9rem;color:#686868">A 4.3-octave Adams marimba (A2–C7) at the conservatory. Photo by Eduardo Escrig. Sound generated with MuseScore. On narrow screens the photo is split into three sections.</p>
 
-<h2>How many octaves does a marimba have?</h2>
+<h2>Marimba range: 4, 4.3, 4.5 and 5 octaves</h2>
 
-<p>There is not just one marimba: the size changes with the model, and with it the lowest note. On concert marimbas the top end is always the same, <strong>C7</strong>; what grows from one model to the next is the low register, which is also what drives up the price and the size of the frame.</p>
+<p>A marimba covers <strong>4 to 5 octaves</strong>, depending on the model; the largest standard size goes from <strong>C2 to C7</strong>. The lowest note changes with the size. On the usual sizes the top note is always the same, <strong>C7</strong>; what grows from one model to the next is the low register, which is also what drives up the price and the size of the frame.</p>
 
 <div class="tm-table-wrap">
 <table class="tm-table">
@@ -31,19 +32,20 @@ module.exports = dictionaryPage({
     <tr>
       <th>Size</th>
       <th>Range</th>
+      <th>Bars</th>
       <th>Where you see it</th>
     </tr>
   </thead>
   <tbody>
-    <tr><td>4 octaves</td><td><span class="tm-nb">C3–C7</span></td><td>Practice rooms and conservatories</td></tr>
-    <tr><td>4.3 octaves</td><td><span class="tm-nb">A2–C7</span></td><td>A very widespread size</td></tr>
-    <tr><td>4.5 octaves</td><td><span class="tm-nb">F2–C7</span></td><td>Modern repertoire</td></tr>
-    <tr><td>5 octaves</td><td><span class="tm-nb">C2–C7</span></td><td>Soloists and demanding works</td></tr>
+    <tr><td>4 octaves</td><td><span class="tm-nb">C3–C7</span></td><td>49</td><td>Practice rooms and conservatories</td></tr>
+    <tr><td>4.3 octaves</td><td><span class="tm-nb">A2–C7</span></td><td>52</td><td>A very widespread size</td></tr>
+    <tr><td>4.5 octaves</td><td><span class="tm-nb">F2–C7</span></td><td>56</td><td>Modern repertoire</td></tr>
+    <tr><td>5 octaves</td><td><span class="tm-nb">C2–C7</span></td><td>61</td><td>Soloists and demanding works</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>The decimals in those names are not split octaves: they say <strong>how far past four</strong> the instrument goes. A 4.3-octave marimba goes a minor 3rd below the C3 of the four-octave model, down to A2, and a 4.5-octave one reaches F2.</p>
+<p>The decimals in those names are not split octaves: they say <strong>how far past four</strong> the instrument goes. A 4.3-octave marimba goes a minor 3rd below the C3 of the four-octave model, down to A2, and a 4.5-octave one reaches F2. Larger models are rare: Yamaha, for example, makes a <a href="https://usa.yamaha.com/products/musical_instruments/percussion/marimbas/ym-5104a/specs.html" rel="nofollow">5½-octave marimba</a> that also extends the top end, up to G7.</p>
 
 <p>This matters when choosing repertoire: a piece written for a five-octave marimba <strong>cannot be played in full</strong> on a four-octave one. The low notes simply do not exist on the instrument, and moving them up an octave changes the piece.</p>
 
@@ -111,7 +113,11 @@ module.exports = dictionaryPage({
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">How many octaves does a marimba have?</div>
-      <div class="tm-faq-a">It depends on the model: 4 octaves (C3–C7), 4.3 octaves (A2–C7, a very widespread size), 4.5 octaves (F2–C7) and 5 octaves (C2–C7). All of them reach C7 at the top; what changes is how far down they go.</div>
+      <div class="tm-faq-a">It depends on the model: 4 octaves (C3–C7), 4.3 octaves (A2–C7, a very widespread size), 4.5 octaves (F2–C7) and 5 octaves (C2–C7). All of these reach C7 at the top; what changes is how far down they go.</div>
+    </div>
+    <div class="tm-faq-item">
+      <div class="tm-faq-q">How many bars (keys) does a marimba have?</div>
+      <div class="tm-faq-a">One bar for each note in its range, counting every half step (UK: semitone): 49 on a 4-octave marimba, 52 on a 4.3-octave one, 56 on a 4.5-octave one and 61 on a 5-octave one.</div>
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">What clef is the marimba written in?</div>

@@ -6,6 +6,7 @@ module.exports = dictionaryPage({
   description: 'Music theory dictionary: intervals, chords, time signatures, scales, keys and clefs. Clear explanations with staff examples, audio and exercises. Free.',
   h1: 'Music Dictionary',
   crumbs: [],
+  dateModified: '2026-12-14',
   articleClass: 'tm-article tm-article--wide',
   body: `<p>The language of music is universal, but to master it and understand how sounds interact, you need to know its foundations. The <strong>Music Dictionary</strong> is the starting point for students, musicians and curious people who want to learn music theory from the most basic ideas up.</p>
 
