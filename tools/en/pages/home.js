@@ -111,6 +111,11 @@ module.exports = {
         <div class="tm-card-dic-titulo">Scale Finder</div>
         <div class="tm-card-dic-desc">Fifteen scales on any tonic, with their key signature, on the staff, the piano and the guitar.</div>
       </a>
+      <a href="/en/tools/drone/" class="tm-card-dic">
+        <div class="tm-card-dic-icono">〰</div>
+        <div class="tm-card-dic-titulo">Tuning Drone</div>
+        <div class="tm-card-dic-desc">A sustained note for tuning by ear. Pick your instrument and the note you read, and it plays the concert pitch.</div>
+      </a>
     </div>
     <p class="tm-seccion-pie">The exercises and the games are in Spanish for now. <a href="/" hreflang="es" lang="es">Ver la web en español</a>.</p>
   </div>

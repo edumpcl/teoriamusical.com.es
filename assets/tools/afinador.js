@@ -25,6 +25,8 @@
   const strItems = [];
   // Features avanzadas
   let lastClarity = -1;
+  const MAX_CLARITY = 0.35; // por encima, la señal no tiene altura clara
+  let jumpFreq = 0, jumpTime = 0;
   let strobeOn = false, strobeOffset = 0, strobeLastT = 0, conservOn = false, lastConservKey = '';
   const HIST_LEN = 180;
   const histBuf = [];
@@ -121,8 +123,7 @@
   function yin(buffer, sampleRate) {
     const bufLen = buffer.length;
     const half = Math.floor(bufLen / 2);
-    const threshold = 0.15;
-    const tauMin = Math.max(2, Math.ceil(sampleRate / 4200));
+    const tauMin = Math.max(2, Math.ceil(sampleRate / 4700));
     const tauMax = Math.min(half - 1, Math.floor(sampleRate / 40));
     const diff = new Float32Array(tauMax + 1);
 
@@ -146,33 +147,36 @@
       cmnd[tau] = runSum === 0 ? 0 : diff[tau] * tau / runSum;
     }
 
-    // Absolute threshold (search from tauMin)
-    let tau = tauMin;
-    while (tau <= tauMax) {
-      if (cmnd[tau] < threshold) {
-        while (tau + 1 <= tauMax && cmnd[tau + 1] < cmnd[tau]) tau++;
-        break;
-      }
-      tau++;
+    // Un umbral fijo (0,15) toma por buena la mitad del período si la nota tiene mucho 2.º armónico
+    // (tuba, fagot, contrabajo…) y la lee una octava alta. Se elige el primer mínimo casi tan bueno
+    // como el mejor de todos, ya interpolado; en los agudos, donde el período son pocas muestras, con más margen.
+    const taus = [], vals = [];
+    let best = MAX_CLARITY;
+    for (let tau = tauMin; tau < tauMax; tau++) {
+      const a = cmnd[tau - 1], b = cmnd[tau], c = cmnd[tau + 1];
+      if (b > a || b >= c) continue;
+      const shift = (a - c) / (2 * (a - 2 * b + c));
+      const val = b - (a - c) * shift / 4;
+      taus.push(tau + shift); vals.push(val);
+      if (val < best) best = val;
     }
-    if (tau > tauMax || cmnd[tau] >= threshold) { lastClarity = -1; return -1; }
+    const k = best < MAX_CLARITY ? vals.findIndex((v, i) => v <= best + 0.03 + 12 / (taus[i] * taus[i])) : -1;
+    if (k < 0) { lastClarity = -1; return -1; }
+    lastClarity = Math.max(0, vals[k]);
+    return sampleRate / refineTau(diff, taus[k], tauMax);
+  }
 
-    // Parabolic interpolation
-    const x0 = tau > 1 ? tau - 1 : tau;
-    const x2 = tau + 1 <= tauMax ? tau + 1 : tau;
-    let betterTau;
-    if (x0 === tau) {
-      betterTau = cmnd[tau] <= cmnd[x2] ? tau : x2;
-    } else if (x2 === tau) {
-      betterTau = cmnd[tau] <= cmnd[x0] ? tau : x0;
-    } else {
-      const s0 = cmnd[x0], s1 = cmnd[tau], s2 = cmnd[x2];
-      betterTau = tau + (s2 - s0) / (2 * (2 * s1 - s2 - s0));
+  // Medida fina: el mismo mínimo, buscado 2, 4, 8… períodos más allá, reparte el error de medida entre todos ellos
+  function refineTau(diff, tau0, tauMax) {
+    for (let k = 1, t = tau0; ; k *= 2) {
+      let j = Math.round(t * k);
+      if (j + 2 > tauMax) return t;
+      if (diff[j - 1] < diff[j]) j--; else if (diff[j + 1] < diff[j]) j++;
+      const den = diff[j - 1] - 2 * diff[j] + diff[j + 1];
+      const shift = den > 0 ? (diff[j - 1] - diff[j + 1]) / (2 * den) : 9;
+      if (Math.abs(shift) > 1 || Math.abs((j + shift) / k / t - 1) > 0.02) return t;
+      t = (j + shift) / k;
     }
-
-    if (!isFinite(betterTau) || betterTau <= 0) betterTau = tau; // tono casi puro: evita NaN
-    lastClarity = cmnd[tau];
-    return sampleRate / betterTau;
   }
 
   // ── RMS ──────────────────────────────────────────────────────────────────────
@@ -306,7 +310,7 @@
     // Confianza / nivel de señal
     if (domConf && !domConf.hidden) {
       const sig = Math.min(1, amplitude / 0.08);
-      const clr = (valid && clarity >= 0) ? Math.max(0, Math.min(1, 1 - clarity / 0.15)) : 0;
+      const clr = (valid && clarity >= 0) ? Math.max(0, Math.min(1, 1 - clarity / MAX_CLARITY)) : 0;
       if (domSignalFill) {
         domSignalFill.style.width = Math.round(sig * 100) + '%';
         domSignalFill.style.background = sig < 0.15 ? 'var(--red)' : sig < 0.4 ? 'var(--rust)' : 'var(--green)';
@@ -428,7 +432,7 @@
     }
 
     const freq = yin(buffer, audioCtx.sampleRate);
-    if (freq < 40 || freq > 4200) {
+    if (freq < 40 || freq > 4400) {
       // Frecuencia fuera de rango: mismo tratamiento que sin señal
       if (lastNoteData && (now - lastSignalTime) > HOLD_MS) {
         setDisplay(null);
@@ -442,7 +446,17 @@
 
     // Señal válida — actualizar timestamp y suavizado
     lastSignalTime = now;
-    smoothFreq = smoothFreq === 0 ? freq : smoothFreq * 0.75 + freq * 0.25;
+    // Un salto de más de medio semitono es otra nota (o una lectura suelta equivocada): se espera a que
+    // dure 90 ms y se pasa a ella de golpe, sin promediar, para no enseñar las notas intermedias.
+    const isJump = (a, b) => Math.abs(Math.log2(a / b)) > 1 / 24;
+    if (smoothFreq !== 0 && isJump(freq, smoothFreq)) {
+      if (!jumpFreq || isJump(freq, jumpFreq)) { jumpFreq = freq; jumpTime = now; }
+      if (now - jumpTime < 90) { rafId = requestAnimationFrame(analyse); return; }
+      smoothFreq = freq;
+    } else {
+      smoothFreq = smoothFreq === 0 ? freq : smoothFreq * 0.75 + freq * 0.25;
+    }
+    jumpFreq = 0;
     const noteData = freqToNote(smoothFreq);
     if (noteData) {
       lastNoteData = noteData;

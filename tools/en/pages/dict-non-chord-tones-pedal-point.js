@@ -25,7 +25,7 @@ ${F('ped-tonica', 'C major: the bass holds C while I, IV, V7 and I sound above i
 <p class="tm-nota">Convention: here the chords above a dominant pedal are labeled as if the pedal were not there, so the tonic is labeled I even though, with the dominant in the bass, it sounds as a second-inversion (6/4) chord. Some American textbooks would write I 6/4 or V 6-4 there.</p>
 <ul>
 </ul>
-<p>Unlike the other <a href="${H}">non-chord tones</a>, a pedal does not decorate a melody: it is a fixed background over which the harmony moves.</p>
+<p>Unlike the other <a href="${H}">non-chord tones</a>, a pedal does not decorate a melody: it is a fixed background over which the harmony moves. If you want a sustained note for practicing intonation, use the <a href="/herramientas/drone/">tuning drone</a>.</p>
 
 <h2>Tonic pedal and dominant pedal</h2>
 <p>They have opposite effects. A <strong>tonic pedal</strong>, like the one above, gives a sense of rest and stability: it is typical of <strong>endings</strong> (the last measures of many fugues and preludes rest on the tonic; Bach's Prelude in C major, BWV 846, ends this way) and of openings. A <strong>dominant pedal</strong> creates tension and <strong>announces the return of the tonic</strong>: it is typical of the end of the development in <a href="/diccionario-musical/formas-musicales/forma-sonata/">sonata form</a>, just before the recapitulation, and of passages that prepare a cadence.</p>

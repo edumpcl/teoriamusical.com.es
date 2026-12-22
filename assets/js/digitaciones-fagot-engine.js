@@ -152,7 +152,8 @@
 
   var LETTER = { Do: 'C', Re: 'D', Mi: 'E', Fa: 'F', Sol: 'G', La: 'A', Si: 'B' };
   var AUDIO_BASE = '/assets/audio/fagot/';
-  var AUDIO_V = '2'; // bumpear al cambiar cualquier fichero de audio (los mp3 se sirven con caché de un año). v2 (nov-2026): las 45 notas igualadas a -20 dB de sonoridad
+  var AUDIO_V = '3'; // v3 (dic-2026): Sol5 rehecho desde Fa5; el G5 de la librería estaba mal rotulado (era un Si3)
+  // bumpear al cambiar cualquier fichero de audio (los mp3 se sirven con caché de un año). v2 (nov-2026): las 45 notas igualadas a -20 dB de sonoridad
   function sampleFile(n) {
     var m = /^(Do|Re|Mi|Fa|Sol|La|Si)(#?)(\d)$/.exec(n);
     return m ? LETTER[m[1]] + (m[2] ? 's' : '') + m[3] : null;

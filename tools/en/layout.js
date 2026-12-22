@@ -30,7 +30,7 @@ const NAV = [
   { href: '/en/music-dictionary/', label: 'Music Dictionary' },
   { href: '/en/exercises/', label: 'Exercises' },
   { href: '/en/games/', label: 'Games' },
-  { href: '/en/tools/', label: 'Tools', sub: [{ href: '/en/tools/metronome/', label: 'Metronome' }, { href: '/en/tools/tuner/', label: 'Tuner' }, { href: '/en/tools/chord-finder/', label: 'Chord finder' }, { href: '/en/tools/scale-finder/', label: 'Scale finder' }] },
+  { href: '/en/tools/', label: 'Tools', sub: [{ href: '/en/tools/metronome/', label: 'Metronome' }, { href: '/en/tools/tuner/', label: 'Tuner' }, { href: '/en/tools/chord-finder/', label: 'Chord finder' }, { href: '/en/tools/scale-finder/', label: 'Scale finder' }, { href: '/en/tools/drone/', label: 'Tuning drone' }] },
   { href: '/en/blog/', label: 'Blog' },
 ];
 

@@ -6,7 +6,7 @@ module.exports = {
   lastmod: '2026-12-18',
   ogImage: '/assets/img/og-pages/og-en-tools.png',
   title: 'Free Music Tools: Metronome, Tuner, Chord & Scale Finder',
-  description: 'Free online music tools that run in your browser: a metronome, a chromatic tuner, and chord and scale finders with staff, piano and guitar. No install, no sign-up.',
+  description: 'Free online music tools that run in your browser: a metronome, a chromatic tuner, a tuning drone, and chord and scale finders. No install, no sign-up.',
   jsonld: [
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -47,6 +47,11 @@ module.exports = {
     <div class="tm-card-dic-icono">𝄞</div>
     <div class="tm-card-dic-titulo">Scale Finder</div>
     <div class="tm-card-dic-desc">Fifteen scales on any tonic, from major and the four minor types to blues and Phrygian dominant, written on the staff with their key signature and shown on the piano and the guitar.</div>
+  </a>
+  <a href="/en/tools/drone/" class="tm-card-dic">
+    <div class="tm-card-dic-icono">〰</div>
+    <div class="tm-card-dic-titulo">Tuning Drone</div>
+    <div class="tm-card-dic-desc">A sustained note for tuning by ear, alone or with a fifth and a third. Pick your instrument and the note you read, and it plays the concert pitch.</div>
   </a>
 </div>
 

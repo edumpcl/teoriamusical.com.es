@@ -41,6 +41,7 @@ Autor: Eduardo Escrig Zomeño. Idioma: español (edición en inglés en /en/, m�
 - [Afinador de Violonchelo Gratis | Do Sol Re La](https://www.teoriamusical.com.es/herramientas/afinador/violonchelo/): Afina tu violonchelo online gratis con el micrófono. Afinación estándar Do-Sol-Re-La, frecuencias exactas y A4 ajustable de 430 a 450 Hz.
 - [Buscador de acordes: notas, piano, guitarra y cifrado](https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/): Busca cualquier acorde: elige tipo, nota y posición y verás sus notas en el pentagrama, el piano y la guitarra, con cifrado americano y de bajo, y audio.
 - [Buscador de escalas: notas, armadura, piano y guitarra](https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/): Busca cualquier escala: elige tipo y tónica y verás sus notas con la armadura en el pentagrama, el piano y la guitarra, y escúchala. 15 tipos.
+- [Drone online para afinar, transpositor y gratis](https://www.teoriamusical.com.es/herramientas/drone/): Drone online para afinar de oído: elige tu instrumento y la nota que lees y suena la real. Con quinta, tercera, 26 timbres y comprobación con micrófono.
 - [Metrónomo Online Gratis — 23 Compases, Caja de Ritmos y Modo Ensayo](https://www.teoriamusical.com.es/herramientas/metronomo/): Metrónomo online con 23 compases (incluye 5/8, 7/8 y 6/8), caja de ritmos Rock/Jazz/Bossa, TAP tempo y Modo Ensayo automático. Gratis, sin instalar, funciona en el móvil.
 
 ## Diccionario musical
@@ -529,8 +530,9 @@ Autor: Eduardo Escrig Zomeño. Idioma: español (edición en inglés en /en/, m�
 
 ### Free tools
 
-- [Free Music Tools: Metronome, Tuner, Chord & Scale Finder](https://www.teoriamusical.com.es/en/tools/): Free online music tools that run in your browser: a metronome, a chromatic tuner, and chord and scale finders with staff, piano and guitar. No install, no sign-up.
+- [Free Music Tools: Metronome, Tuner, Chord & Scale Finder](https://www.teoriamusical.com.es/en/tools/): Free online music tools that run in your browser: a metronome, a chromatic tuner, a tuning drone, and chord and scale finders. No install, no sign-up.
 - [Chord Finder: Notes, Piano, Guitar and Chord Symbols](https://www.teoriamusical.com.es/en/tools/chord-finder/): Find any chord: pick the type, root and inversion and see its notes on the staff, the piano and the guitar, with chord symbol, figured bass and audio.
+- [Online Tuning Drone for Transposing Instruments](https://www.teoriamusical.com.es/en/tools/drone/): Free online tuning drone: pick your instrument and the note you read, and it plays the concert pitch. 26 sounds, added fifth or third, and a mic pitch check.
 - [Free Online Metronome — Drum Machine & Speed Trainer](https://www.teoriamusical.com.es/en/tools/metronome/): Free online metronome with simple, compound and custom time signatures (5/8, 7/8, 6/8…), a drum machine, tap tempo and a speed trainer. No install, works on your phone.
 - [Scale Finder: Notes, Key Signature, Piano and Guitar](https://www.teoriamusical.com.es/en/tools/scale-finder/): Find any scale: pick the type and tonic and see its notes with the key signature on the staff, the piano and the guitar, and hear it. 15 scale types.
 - [Free Online Chromatic Tuner — Guitar, Violin, Ukulele & More](https://www.teoriamusical.com.es/en/tools/tuner/): Free online chromatic tuner for guitar, bass, violin, ukulele, winds and more. Uses your microphone, shows cents and handles transposing instruments. No install, no sign-up.

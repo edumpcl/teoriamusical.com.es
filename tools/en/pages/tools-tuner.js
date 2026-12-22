@@ -231,6 +231,7 @@ ${panel}
 
       <h3>About accuracy</h3>
       <p>The real accuracy of any <em>microphone</em> tuner depends on the quality of the microphone, the background noise and how clean the sound is. Tested with exact tones, the detection engine (YIN) finds the frequency with an error of <strong>under about 1 cent across the musical range</strong> in clean-signal conditions; in real use, your microphone sets the limit. That is why there is a <strong>confidence indicator</strong>: if the signal is weak or noisy, the reading is not reliable, so move closer to the microphone and play a clear, sustained note. The <strong>stability history</strong> shows whether you hold the pitch or waver, which is very useful for voice and strings.</p>
+      <p>To learn to play in tune without watching the needle, practice with the <a href="/en/tools/drone/">tuning drone</a>: a sustained note you play over, so you can hear whether you are in tune with it.</p>
     </div>
   </div>
 </section>

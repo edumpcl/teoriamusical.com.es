@@ -198,7 +198,7 @@
       var f = sampleFile(n);
       if (!f) return;
       try { audio.pause(); } catch (e) {}
-      audio.src = AUDIO_BASE + f + '.mp3?v=2';  // v2: samples normalizados a RMS común
+      audio.src = AUDIO_BASE + f + '.mp3?v=3';  // v2: samples normalizados a RMS común; v3 (dic-2026): sin el silencio inicial (0,5-1 s)
       audio.currentTime = 0;
       var pr = audio.play();
       if (pr && pr.catch) pr.catch(function () {});

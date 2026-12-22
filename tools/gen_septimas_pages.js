@@ -279,6 +279,7 @@ ${jsonld}
           <li><a href="/herramientas/afinador/">Afinador</a></li>
           <li><a href="/herramientas/buscador-de-acordes/">Buscador de acordes</a></li>
           <li><a href="/herramientas/buscador-de-escalas/">Buscador de escalas</a></li>
+          <li><a href="/herramientas/drone/">Drone para afinar</a></li>
         </ul>
       </li>
         <li><a href="/blog/" class="">Blog</a></li>
@@ -325,6 +326,7 @@ ${body}
           <li><a href="/herramientas/afinador/">Afinador</a></li>
           <li><a href="/herramientas/buscador-de-acordes/">Buscador de acordes</a></li>
           <li><a href="/herramientas/buscador-de-escalas/">Buscador de escalas</a></li>
+          <li><a href="/herramientas/drone/">Drone para afinar</a></li>
         </ul>
       </li>
         <li><a href="/blog/">Blog</a></li>
