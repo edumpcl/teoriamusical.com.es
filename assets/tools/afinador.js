@@ -11,7 +11,11 @@
   let rafId = null;
   let isActive = false;
   let wakeLock = null;
-  let a4Ref = EN ? 440 : 442;
+  // En banda y orquesta españolas se afina a 442; guitarra, bajo, ukelele, banjo y mandolina, a 440
+  const A4_DEF = EN ? 440 : 442;
+  const POPULAR = /\/afinador\/(guitarra|bajo|ukelele|banjo|mandolina)\//.test(location.pathname);
+  let a4Ref = POPULAR ? 440 : A4_DEF;
+  let a4User = false; // true cuando lo ha elegido la persona
   let smoothFreq = 0;
   let lastNoteData = null;
   let lastSignalTime = 0;
@@ -21,7 +25,7 @@
   let refOsc = null;
   let refGain = null;
   let playingRefBtn = null;
-  const AFIN_STRINGS = window.AFIN_STRINGS || null;
+  let AFIN_STRINGS = window.AFIN_STRINGS || null;
   const strItems = [];
   // Features avanzadas
   let lastClarity = -1;
@@ -80,6 +84,9 @@
   const domNoteFreq    = document.getElementById('note-freq');
   const domNoteWritten = document.getElementById('note-written');
   const domNoteWritOct = document.getElementById('note-written-oct');
+  const domWritFlat    = document.createElement('div'); // enarmónico de la nota escrita
+  domWritFlat.className = 'note-freq';
+  domNoteWritOct.after(domWritFlat);
   const domNoteDisplay = document.getElementById('note-display');
   const domCents       = document.getElementById('cents-display');
   const domNeedle      = document.getElementById('gauge-needle');
@@ -218,7 +225,7 @@
     if (state === 'in-tune') color = 'var(--green)';
     else if (state === 'flat') color = 'var(--red)';
     else if (state === 'sharp') color = 'var(--red)';
-    else color = 'var(--border)';
+    else color = '#b9a98a';
 
     domNeedle.style.stroke = color;
     domDot.style.fill = color;
@@ -261,6 +268,7 @@
       domNoteWritten.className = 'note-name written silent';
       domNoteWritten.textContent = '—';
       domNoteWritOct.textContent = '';
+      domWritFlat.textContent = '';
       domCents.className = 'cents-display';
       domCents.textContent = '— ¢';
       domStatNote.textContent = '—';
@@ -281,7 +289,9 @@
     domNoteName.className = `note-name ${state}`;
     domNoteName.textContent = name;
     domNoteOctave.textContent = octave;
-    domNoteFreq.textContent = freq.toFixed(1) + ' Hz';
+    // El nombre sale con sostenido; debajo, su enarmónico (La♯ = Si♭)
+    const flat = n => ENHARM[n] ? '= ' + ENHARM[n] : '';
+    domNoteFreq.textContent = [flat(name), freq.toFixed(1) + ' Hz'].filter(Boolean).join(' · ');
 
     // Nota escrita (transpositores)
     if (hasTransp) {
@@ -291,7 +301,9 @@
       domNoteWritten.className = `note-name written ${state}`;
       domNoteWritten.textContent = w.name;
       domNoteWritOct.textContent = w.octave;
+      domWritFlat.textContent = flat(w.name);
     } else {
+      domWritFlat.textContent = '';
       domNoteWritten.className = 'note-name written';
       domNoteWritten.textContent = '—';
       domNoteWritOct.textContent = '';
@@ -304,7 +316,7 @@
     const midiH = Math.round(semisH);
     const targetF = a4Ref * Math.pow(2, (midiH - 69) / 12);
     const hzDev = freq - targetF;
-    const hzSign = hzDev >= 0 ? '+' : '−';
+    const hzSign = Math.abs(hzDev) < 0.05 ? '' : hzDev > 0 ? '+' : '−';
     domCents.innerHTML = `${sign}${cents} ¢ <span class="cents-hz">(${hzSign}${Math.abs(hzDev).toFixed(1)} Hz)</span>`;
 
     domStatNote.textContent = name + octave;
@@ -591,10 +603,25 @@
 
   // ── REFERENCIA A4 ─────────────────────────────────────────────────────────────
   const domRefValue = document.getElementById('ref-value');
-  function updateRefDisplay() { domRefValue.textContent = a4Ref + ' Hz'; }
+  const a4Pills = [440, 442].map(v => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'afin-a4-pill'; b.textContent = v;
+    b.setAttribute('aria-label', T('La4 a ', 'A4 at ') + v + ' Hz');
+    b.addEventListener('click', () => changeRef(v - a4Ref));
+    return b;
+  });
+  const domA4Pills = document.createElement('span');
+  domA4Pills.className = 'afin-a4-pills';
+  domA4Pills.append(...a4Pills);
+  domRefValue.parentElement.appendChild(domA4Pills);
+  function updateRefDisplay() {
+    domRefValue.textContent = a4Ref + ' Hz';
+    a4Pills.forEach(b => { const on = +b.textContent === a4Ref; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+  }
 
   function changeRef(delta) {
     a4Ref = Math.max(390, Math.min(480, a4Ref + delta));
+    a4User = true;
     updateRefDisplay();
     saveAfin();
   }
@@ -617,8 +644,12 @@
     btn.addEventListener('touchcancel', stop);
     window.addEventListener('mouseup', stop);
     window.addEventListener('touchend', stop);
+    btn.addEventListener('click', e => { if (e.detail === 0) { start(); stop(); } }); // teclado y lectores de pantalla
   }
 
+  [['ref-minus', T('Bajar el La4', 'Lower A4')], ['ref-plus', T('Subir el La4', 'Raise A4')],
+   ['transp-minus', T('Bajar un semitono', 'Down a half step')], ['transp-plus', T('Subir un semitono', 'Up a half step')]]
+    .forEach(([id, t]) => document.getElementById(id).setAttribute('aria-label', t));
   setupRefBtn(document.getElementById('ref-minus'), -1);
   setupRefBtn(document.getElementById('ref-plus'),  +1);
 
@@ -628,7 +659,8 @@
     grid.innerHTML = '';
     REF_NOTES.forEach(({name, oct}) => {
       const noteIdx = NOTE_NAMES.indexOf(name.replace('♯','#'));
-      const btn = document.createElement('div');
+      const btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = 'ref-note-btn';
       btn.innerHTML = `
         <span class="ref-note-name">${name}</span>
@@ -640,9 +672,10 @@
   }
 
   function playRefNote(noteIdx, octave, btn) {
-    stopRefNote();
     // Si era el mismo botón, solo detener
-    if (btn === playingRefBtn) return;
+    const same = btn === playingRefBtn;
+    stopRefNote();
+    if (same) return;
 
     if (!refCtx) refCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (refCtx.state === 'suspended') refCtx.resume();
@@ -667,9 +700,12 @@
     btn.classList.add('playing');
     playingRefBtn = btn;
 
-    refOsc.onended = () => {
+    // El final de una nota anterior no debe tocar a la que suena ahora
+    const osc = refOsc;
+    osc.onended = () => {
+      if (refOsc !== osc) return;
       btn.classList.remove('playing');
-      if (playingRefBtn === btn) playingRefBtn = null;
+      playingRefBtn = null;
       refOsc = null;
     };
   }
@@ -684,7 +720,7 @@
   }
 
   function setTransp(st) {
-    transpSemitones = Math.max(-12, Math.min(12, st));
+    transpSemitones = Math.max(-24, Math.min(24, st));
     updateTranspDisplay();
     // Deselect all pills if manual
     document.querySelectorAll('.transp-pill').forEach(p => {
@@ -693,14 +729,110 @@
     saveAfin();
   }
 
+  // Al tocar la transposición a mano, el selector vuelve a «Cromático»
+  function manualTransp(st) { if (domInstr && domInstr.value) pickInstr(''); setTransp(st); }
+
+  // ── SELECTOR DE INSTRUMENTO (solo afinador general) ───────────────────────────
+  // st: nota escrita = nota real + st. str: cuerdas al aire (MIDI). pop: arranca en 440.
+  const domInstr = document.getElementById('afin-instr');
+  const CATALOG = [
+    [T('Cuerda', 'Strings'), [
+      ['guitarra', T('Guitarra', 'Guitar'), { str: [40, 45, 50, 55, 59, 64], pop: 1 }],
+      ['bajo', T('Bajo eléctrico', 'Bass guitar'), { str: [28, 33, 38, 43], pop: 1 }],
+      ['ukelele', T('Ukelele', 'Ukulele'), { str: [67, 60, 64, 69], pop: 1 }],
+      ['violin', T('Violín', 'Violin'), { str: [55, 62, 69, 76] }],
+      ['viola', 'Viola', { str: [48, 55, 62, 69] }],
+      ['violonchelo', T('Violonchelo', 'Cello'), { str: [36, 43, 50, 57] }],
+      ['contrabajo', T('Contrabajo', 'Double bass'), { str: [28, 33, 38, 43] }],
+      ['mandolina', T('Mandolina', 'Mandolin'), { str: [55, 62, 69, 76], pop: 1 }],
+      ['banjo', 'Banjo', { str: [67, 50, 55, 59, 62], pop: 1 }]]],
+    [T('Viento madera', 'Woodwinds'), [
+      ['flauta', T('Flauta', 'Flute'), {}],
+      ['flautin', T('Flautín', 'Piccolo'), { st: -12 }],
+      ['oboe', 'Oboe', {}],
+      ['corno-ingles', T('Corno inglés', 'English horn'), { st: 7 }],
+      ['clarinete', T('Clarinete en Si♭', 'B♭ clarinet'), { st: 2 }],
+      ['clarinete-la', T('Clarinete en La', 'A clarinet'), { st: 3 }],
+      ['requinto', T('Requinto (Mi♭)', 'E♭ clarinet'), { st: -3 }],
+      ['clarinete-bajo', T('Clarinete bajo', 'Bass clarinet'), { st: 14 }],
+      ['fagot', T('Fagot', 'Bassoon'), {}],
+      ['contrafagot', T('Contrafagot', 'Contrabassoon'), { st: 12 }],
+      ['saxofon-soprano', T('Saxo soprano (Si♭)', 'Soprano sax (B♭)'), { st: 2 }],
+      ['saxofon-alto', T('Saxo alto (Mi♭)', 'Alto sax (E♭)'), { st: 9 }],
+      ['saxofon-tenor', T('Saxo tenor (Si♭)', 'Tenor sax (B♭)'), { st: 14 }],
+      ['saxofon-baritono', T('Saxo barítono (Mi♭)', 'Baritone sax (E♭)'), { st: 21 }]]],
+    [T('Viento metal', 'Brass'), [
+      ['trompeta', T('Trompeta en Si♭', 'B♭ trumpet'), { st: 2 }],
+      ['fliscorno', T('Fliscorno (Si♭)', 'Flugelhorn (B♭)'), { st: 2 }],
+      ['trompa', T('Trompa en Fa', 'Horn in F'), { st: 7 }],
+      ['trombon', T('Trombón', 'Trombone'), {}],
+      ['bombardino-sol', T('Bombardino (clave de Sol)', 'Euphonium (treble clef)'), { st: 14 }],
+      ['bombardino-fa', T('Bombardino (clave de Fa)', 'Euphonium (bass clef)'), {}],
+      ['tuba', 'Tuba', {}]]],
+    [T('Otros', 'Other'), [
+      ['timbales', T('Timbales', 'Timpani'), {}],
+      ['arpa', T('Arpa', 'Harp'), {}],
+      ['voz', T('Voz', 'Voice'), {}]]]
+  ];
+  let instrId = '';
+  function pickInstr(id) {
+    let cfg = {};
+    CATALOG.forEach(g => g[1].forEach(i => { if (i[0] === id) cfg = i[2]; }));
+    instrId = id;
+    domInstr.value = id;
+    const old = document.getElementById('afin-strings-panel');
+    if (old) old.remove();
+    strItems.length = 0;
+    AFIN_STRINGS = cfg.str ? cfg.str.map(m => ({ name: NOTE_NAMES[m % 12], oct: Math.floor(m / 12) - 1, midi: m })) : null;
+    if (AFIN_STRINGS) initStringPanel();
+    if (!a4User) { a4Ref = cfg.pop ? 440 : A4_DEF; updateRefDisplay(); }
+    setTransp(cfg.st || 0);
+    if (lastNoteData) setDisplay(lastNoteData);
+  }
+  function buildInstrSelect() {
+    if (!domInstr) return;
+    domInstr.innerHTML = '';
+    domInstr.add(new Option(T('Cromático (todos)', 'Chromatic (all)'), ''));
+    CATALOG.forEach(([label, list]) => {
+      const g = document.createElement('optgroup');
+      g.label = label;
+      list.forEach(i => g.appendChild(new Option(i[1], i[0])));
+      domInstr.add(g);
+    });
+    domInstr.addEventListener('change', () => pickInstr(domInstr.value));
+  }
+
+  // ── ESCALA DE LA AGUJA ────────────────────────────────────────────────────────
+  // Marcas donde apunta de verdad la aguja (±50 ¢ = ±90°), zona afinada de ±5 ¢ y cifras junto al arco
+  (function drawScale() {
+    const g = document.querySelector('.tm-afinador-wrap .gauge-svg g');
+    if (!g) return;
+    const at = (c, r) => { const p = polarToXY(centsToAngle(c), r, 150, 150); return p.x.toFixed(1) + ' ' + p.y.toFixed(1); };
+    let h = `<path d="M ${at(-5, 110)} A 110 110 0 0 1 ${at(5, 110)}" class="gauge-ok"/>`;
+    [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50].forEach(c => {
+      h += `<path d="M ${at(c, 103)} L ${at(c, c % 50 ? 97 : 92)}" class="gauge-tick"/>`;
+    });
+    [-50, -20, 0, 20, 50].forEach(c => {
+      const p = polarToXY(centsToAngle(c), 126, 150, 150);
+      h += `<text x="${p.x.toFixed(1)}" y="${(p.y + (Math.abs(c) === 50 ? 14 : 4)).toFixed(1)}" class="gauge-num">${c > 0 ? '+' : c < 0 ? '−' : ''}${Math.abs(c)}</text>`;
+    });
+    g.removeAttribute('stroke'); g.removeAttribute('opacity');
+    g.innerHTML = h;
+  })();
+
   function buildTranspInstruments() {
     const container = document.getElementById('transp-instruments');
+    if (domInstr) { container.remove(); return; } // en el general manda el selector
+    // En la página de un instrumento, el botón de su tonalidad lleva también su octava (saxo tenor: Si♭ = +14)
+    const own = window.AFIN_TRANSP;
+    if (own) INSTRUMENTS.forEach(i => { if (i.st && (i.st - own) % 12 === 0) i.st = own; });
     INSTRUMENTS.forEach(inst => {
-      const pill = document.createElement('span');
+      const pill = document.createElement('button');
+      pill.type = 'button';
       pill.className = 'transp-pill' + (inst.st === 0 ? ' active' : '');
       pill.dataset.st = inst.st;
       pill.textContent = inst.name;
-      pill.addEventListener('click', () => setTransp(inst.st));
+      pill.addEventListener('click', () => manualTransp(inst.st));
       container.appendChild(pill);
     });
   }
@@ -709,9 +841,9 @@
     let interval = null, timeout = null;
     const start = () => {
       stop();
-      setTransp(transpSemitones + delta);
+      manualTransp(transpSemitones + delta);
       timeout = setTimeout(() => {
-        interval = setInterval(() => setTransp(transpSemitones + delta), 120);
+        interval = setInterval(() => manualTransp(transpSemitones + delta), 120);
       }, 400);
     };
     const stop = () => { clearTimeout(timeout); clearInterval(interval); timeout = null; interval = null; };
@@ -723,6 +855,7 @@
     btn.addEventListener('touchcancel', stop);
     window.addEventListener('mouseup', stop);
     window.addEventListener('touchend', stop);
+    btn.addEventListener('click', e => { if (e.detail === 0) { start(); stop(); } }); // teclado y lectores de pantalla
   }
 
   setupTranspBtn(document.getElementById('transp-minus'), -1);
@@ -732,21 +865,27 @@
   // Persistencia: referencia A4 y transposición (esta última solo en el afinador general)
   function saveAfin() {
     try {
-      const data = { a4: a4Ref };
-      if (!window.AFIN_TRANSP) data.transp = transpSemitones;
+      let data = {};
+      try { data = JSON.parse(localStorage.getItem('tm_afin_v1')) || {}; } catch (e) {}
+      if (a4User) { data.a4 = a4Ref; data.a4User = true; }
+      if (domInstr) { data.transp = transpSemitones; data.instr = instrId; }
       localStorage.setItem('tm_afin_v1', JSON.stringify(data));
     } catch (e) {}
   }
   (function loadAfin() {
     let s; try { s = JSON.parse(localStorage.getItem('tm_afin_v1') || '{}'); } catch (e) { return; }
     if (!s || typeof s !== 'object') return;
-    if (typeof s.a4 === 'number' && s.a4 >= 390 && s.a4 <= 480) a4Ref = s.a4;
-    if (!window.AFIN_TRANSP && typeof s.transp === 'number' && s.transp >= -12 && s.transp <= 12) transpSemitones = s.transp;
+    // Antes se guardaba el valor de salida aunque nadie lo tocara: solo cuenta si es distinto o si consta que se eligió
+    if (typeof s.a4 === 'number' && s.a4 >= 390 && s.a4 <= 480 && (s.a4User || s.a4 !== 442)) { a4Ref = s.a4; a4User = true; }
+    if (domInstr && typeof s.transp === 'number' && s.transp >= -24 && s.transp <= 24) transpSemitones = s.transp;
+    if (domInstr && typeof s.instr === 'string') instrId = s.instr;
   })();
 
   buildRefNotes();
   buildTranspInstruments();
-  if (window.AFIN_TRANSP) setTransp(window.AFIN_TRANSP);
+  buildInstrSelect();
+  if (instrId && [...domInstr.options].some(o => o.value === instrId)) pickInstr(instrId);
+  else if (window.AFIN_TRANSP) setTransp(window.AFIN_TRANSP);
   else setTransp(transpSemitones);
   setDisplay(null);
   updateGauge(0, 'silent');
@@ -831,7 +970,7 @@
     });
   }
 
-  if (AFIN_STRINGS) initStringPanel();
+  if (AFIN_STRINGS && !strItems.length) initStringPanel();
 
   // ── FULLSCREEN ────────────────────────────────────────────────────────────────
   const afinWrap = document.querySelector('.tm-afinador-wrap');

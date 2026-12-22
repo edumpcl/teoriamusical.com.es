@@ -3,7 +3,7 @@ const tunerInstrument = require('../tuner-instrument');
 // The Spanish saxophone page has no window.AFIN_TRANSP (the box starts at 0). Errors fixed here: the alto FAQ says to
 // play "written B" but then F♯; the tuner's E♭ button (-3) only gives the right letters for alto/baritone; neck direction.
 // Lowest notes: baritone low A sounds C2 (65.4 Hz), low B♭ D♭2 (69.3 Hz); tenor low B♭ sounds A♭2 (103.8 Hz): all above 40 Hz.
-module.exports = tunerInstrument({
+module.exports = tunerInstrument({ lastmod: '2026-12-22',
   slug: 'saxophone', esSlug: 'saxofon', name: 'Saxophone',
   title: 'Free Online Saxophone Tuner — Alto, Tenor, Soprano, Bari',
   description: 'Tune your saxophone online with your microphone. Written note to play for concert A on soprano, alto, tenor and baritone sax. Free, no install.',
@@ -44,8 +44,8 @@ module.exports = tunerInstrument({
 <ul>
 <li><strong>Soprano:</strong> choose B♭ (+2 st). The written note is exact.</li>
 <li><strong>Alto:</strong> use the + button to set +9 st. The written note is exact. The E♭ button (−3 st) shows the same letter one octave lower.</li>
-<li><strong>Tenor:</strong> choose B♭ (+2 st). The letter is right, but the written octave is shown one octave too low, because the box cannot reach +14 st.</li>
-<li><strong>Baritone:</strong> choose E♭ (−3 st). The letter is right, but the written octave is shown two octaves too low, because the box cannot reach +21 st.</li>
+<li><strong>Tenor:</strong> use the + button to set +14 st. The written note is exact. The B♭ button (+2 st) shows the same letter one octave lower.</li>
+<li><strong>Baritone:</strong> use the + button to set +21 st. The written note is exact. The E♭ button (−3 st) shows the same letter two octaves lower.</li>
 </ul>
 <p>The sounding note is always correct, whatever you choose.</p>`,
     },

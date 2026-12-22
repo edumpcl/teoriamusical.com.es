@@ -882,6 +882,59 @@
   .afin-string-item.s-flat .afin-string-cents,
   .afin-string-item.s-sharp .afin-string-cents { color: var(--red); }
 
+  /* ── AFINADOR: nota y aguja juntas ── */
+  .tm-afinador-wrap .note-col { flex-flow: row wrap; justify-content: center; align-items: flex-end; align-content: flex-start; column-gap: 6px; padding: 8px 6px 2px; }
+  .tm-afinador-wrap .note-col-label { width: 100%; text-align: center; font-size: 11px; letter-spacing: .5px; margin-bottom: 0; }
+  .tm-afinador-wrap .note-octave { min-height: 0; font-size: 20px; padding-bottom: 10px; }
+  .tm-afinador-wrap .note-octave:empty { display: none; }
+  .tm-afinador-wrap .note-freq { width: 100%; text-align: center; margin-top: 0; min-height: 18px; font-size: 13px; }
+  .tm-afinador-wrap .note-display.no-transp .note-col-label { display: none; }
+  .tm-afinador-wrap .gauge-wrap { max-width: 380px; margin: 4px auto 0; }
+  .tm-afinador-wrap .cents-labels { display: none; }
+  .tm-afinador-wrap .gauge-track { stroke: var(--border); }
+  .tm-afinador-wrap .gauge-ok { fill: none; stroke: var(--green); stroke-width: 10; opacity: .45; }
+  .tm-afinador-wrap .gauge-tick { stroke: var(--muted); stroke-width: 1.5; opacity: .7; }
+  .tm-afinador-wrap .gauge-num { fill: var(--muted); font: 11px ui-monospace, monospace; text-anchor: middle; }
+  .tm-afinador-wrap .gauge-needle { stroke-width: 4; }
+  .tm-afinador-wrap .ref-note-btn, .tm-afinador-wrap .transp-pill { font-family: inherit; padding-inline: 0; }
+  .tm-afinador-wrap .transp-pill { padding: 9px 14px; font-size: 13px; }
+  .afin-a4-pills { display: inline-flex; gap: 6px; }
+  .afin-a4-pill { min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid var(--border); background: var(--bg3); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .afin-a4-pill.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+  /* ── AFINADOR GENERAL: instrumento y La arriba ── */
+  .afin-general .afin-toolbar { align-items: center; justify-content: flex-start; gap: 10px; }
+  .afin-instr-lbl { font-size: 14px; font-weight: 600; color: var(--text); }
+  .afin-instr { flex: 1; min-width: 0; height: 44px; padding: 0 10px; border: 2px solid var(--gold); border-radius: 8px; background: var(--bg2); color: var(--text); font-family: inherit; font-size: 16px; font-weight: 600; }
+  .afin-general #afin-box-ref { padding: 6px 12px; margin-bottom: 10px; }
+  .afin-general #afin-box-ref .box-label { display: none; }
+  .afin-general .accent-box { padding: 14px 16px; }
+  @media (max-width: 767px) {
+    .afin-general { margin-top: -22px; }
+    .afin-general .afin-instr-lbl, .afin-general .afin-toolbar .afin-fs-label { display: none; }
+    .afin-general .afin-toolbar { gap: 8px; margin-bottom: 8px; }
+    .afin-general .met-hdr-btn { width: 44px; height: 44px; justify-content: center; padding: 0; }
+    .afin-general #afin-box-ref .ref-row { flex-wrap: nowrap; gap: 6px; }
+    .afin-general #afin-box-ref .ref-value { font-size: 20px; min-width: 70px; }
+    .afin-general #afin-box-ref .ref-label { white-space: nowrap; font-size: 12px; text-transform: none; letter-spacing: 0; }
+    .afin-general .accent-box { padding: 10px 12px; }
+    .afin-general .btn-mic { min-height: 44px; }
+    .tm-afinador-wrap .note-name { font-size: 76px; min-height: 76px; }
+    .tm-afinador-wrap .note-display:not(.no-transp) .note-name { font-size: clamp(38px, 13vw, 54px); min-height: 60px; letter-spacing: -2px; }
+    .tm-afinador-wrap .note-display:not(.no-transp) .note-col { column-gap: 3px; padding-inline: 2px; }
+    .tm-afinador-wrap .note-display:not(.no-transp) .note-octave { font-size: 16px; }
+    .tm-afinador-wrap .ref-row { gap: 6px; }
+    .tm-afinador-wrap .ref-row .ref-value { font-size: 20px; min-width: 66px; }
+    .tm-afinador-wrap .afin-a4-pill { padding: 0 10px; }
+    .tm-afinador-wrap .gauge-wrap { max-width: 290px; }
+    .tm-afinador-wrap .cents-display { min-height: 32px; font-size: 24px; }
+  }
+
+  @media (max-width: 345px) {
+    .afin-general .ref-label { display: none; }
+    .tm-afinador-wrap .note-name { font-size: 64px; }
+  }
+
   /* ── FULLSCREEN: backdrop en escritorio ── */
   body.has-fullscreen { overflow: hidden; }
   body.has-fullscreen::before {
@@ -917,11 +970,13 @@
   .tm-afinador-wrap.is-fullscreen #afin-box-transp,
   .tm-afinador-wrap.is-fullscreen #afin-box-refnotes,
   .tm-afinador-wrap.is-fullscreen #afin-box-stats,
-  .tm-afinador-wrap.is-fullscreen #afin-strings-panel { display: none; }
+  .tm-afinador-wrap.is-fullscreen #afin-box-analisis,
+  .tm-afinador-wrap.is-fullscreen #afin-box-conserv { display: none; }
+  .tm-afinador-wrap.is-fullscreen { margin-top: 0; }
   .tm-afinador-wrap.is-fullscreen .note-name { font-size: 120px; letter-spacing: -4px; }
   /* Con transpositor (2 col): la columna mide ~147 px en 375 px → "Sol♯" a 120 px no cabe */
-  .tm-afinador-wrap.is-fullscreen .note-display:not(.no-transp) .note-name        { font-size: 72px; letter-spacing: -2px; }
-  .tm-afinador-wrap.is-fullscreen .note-display:not(.no-transp) .note-name.written { font-size: 64px; }
+  .tm-afinador-wrap.is-fullscreen .note-display:not(.no-transp) .note-name,
+  .tm-afinador-wrap.is-fullscreen .note-display:not(.no-transp) .note-name.written { font-size: clamp(40px, 13vw, 72px); letter-spacing: -2px; }
   .tm-afinador-wrap.is-fullscreen .cents-display { font-size: 36px; }
 
   /* ── AFINADOR FULLSCREEN — escritorio (modal centrado) ── */

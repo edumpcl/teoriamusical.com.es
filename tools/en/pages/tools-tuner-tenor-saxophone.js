@@ -1,6 +1,6 @@
 const tunerInstrument = require('../tuner-instrument');
 
-module.exports = tunerInstrument({
+module.exports = tunerInstrument({ lastmod: '2026-12-22',
   "slug": "tenor-saxophone",
   "esSlug": "saxofon-tenor",
   "name": "Tenor Saxophone",
@@ -12,11 +12,11 @@ module.exports = tunerInstrument({
     "The tenor saxophone tuner works right in your browser, with no app to install. It listens through your microphone and shows in real time, on a cents meter, how far your note is above or below the pitch.",
     "Because the tenor saxophone is a B♭ transposing instrument, the tuner shows both the <strong>sounding note</strong> and the <strong>written note</strong> you read on the page. The A4 reference is adjustable."
   ],
-  "transp": 2,
+  "transp": 14,
   "sections": [
     {
       "h2": "The tenor saxophone: a B♭ transposing instrument",
-      "html": "<p>The tenor saxophone is pitched in B♭. When the player reads a written C, the sounding note is B♭, a major ninth below the written pitch. The tuner shows the <strong>sounding note</strong> (concert pitch) and, because the transposing box is on, the <strong>written note</strong> too.</p>\n<div class=\"tm-table-wrap\">\n<table class=\"tm-table\">\n  <thead>\n    <tr>\n    <th>Written note (sheet music)</th>\n    <th>Sounding note (what the tuner shows)</th>\n    <th>Frequency</th>\n  </tr></thead>\n  <tbody>\n    <tr><td>B♭3</td><td>A♭2</td><td>103.8 Hz</td></tr>\n    <tr><td>C5</td><td>B♭3</td><td>233.1 Hz</td></tr>\n    <tr><td>B4</td><td>A3</td><td>220.0 Hz</td></tr>\n    <tr><td>B5</td><td>A4</td><td>440.0 Hz</td></tr>\n    <tr><td>F6</td><td>E♭5</td><td>622.3 Hz</td></tr>\n  </tbody>\n</table>\n</div>\n<p>To tune to A = 440 Hz, play the <strong>written B4</strong> (it sounds A3, 220.0 Hz) and center the needle at 0¢. The tuner works in any octave, so the cents meter reads the same for A3 as for the A one octave higher. Concert A is the note most bands and orchestras use as a tuning reference.</p>\n<p>The lowest sounding note of a tenor is about 103.8 Hz (written low B♭), and the highest regular note (written F) is about 622.3 Hz. Everything is inside the tuner’s range of about 40 to 4,200 Hz.</p>\n<p><strong>About the Written note column:</strong> the panel shows the right letter, but its octave number can read one octave lower than sheet music, because the transposition control stops at 12 semitones and your instrument sounds more than an octave below written pitch. Use the table above for the written octave.</p>"
+      "html": "<p>The tenor saxophone is pitched in B♭. When the player reads a written C, the sounding note is B♭, a major ninth below the written pitch. The tuner shows the <strong>sounding note</strong> (concert pitch) and, because the transposing box is on, the <strong>written note</strong> too.</p>\n<div class=\"tm-table-wrap\">\n<table class=\"tm-table\">\n  <thead>\n    <tr>\n    <th>Written note (sheet music)</th>\n    <th>Sounding note (what the tuner shows)</th>\n    <th>Frequency</th>\n  </tr></thead>\n  <tbody>\n    <tr><td>B♭3</td><td>A♭2</td><td>103.8 Hz</td></tr>\n    <tr><td>C5</td><td>B♭3</td><td>233.1 Hz</td></tr>\n    <tr><td>B4</td><td>A3</td><td>220.0 Hz</td></tr>\n    <tr><td>B5</td><td>A4</td><td>440.0 Hz</td></tr>\n    <tr><td>F6</td><td>E♭5</td><td>622.3 Hz</td></tr>\n  </tbody>\n</table>\n</div>\n<p>To tune to A = 440 Hz, play the <strong>written B4</strong> (it sounds A3, 220.0 Hz) and center the needle at 0¢. The tuner works in any octave, so the cents meter reads the same for A3 as for the A one octave higher. Concert A is the note most bands and orchestras use as a tuning reference.</p>\n<p>The lowest sounding note of a tenor is about 103.8 Hz (written low B♭), and the highest regular note (written F) is about 622.3 Hz. Everything is inside the tuner’s range of about 40 to 4,200 Hz.</p>\n<p><strong>About the Written note column:</strong> this page includes the octave (+14 st), so the written note on the screen matches your sheet music.</p>"
     },
     {
       "h2": "Which saxophone is which?",
@@ -39,7 +39,7 @@ module.exports = tunerInstrument({
     ],
     [
       "How is the tenor different from the soprano?",
-      "Both are B♭ instruments and use the same written notes and fingerings. The tenor sounds an octave lower than the soprano and has a larger body and neck. The tuner setting is the same for both."
+      "Both are B♭ instruments and use the same written notes and fingerings. The tenor sounds an octave lower than the soprano and has a larger body and neck. In the tuner, the soprano is set to +2 half steps and the tenor to +14."
     ],
     [
       "Does the tuner read the low notes of the tenor?",

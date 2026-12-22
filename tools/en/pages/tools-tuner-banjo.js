@@ -1,6 +1,6 @@
 const tunerInstrument = require('../tuner-instrument');
 
-module.exports = tunerInstrument({
+module.exports = tunerInstrument({ lastmod: '2026-12-22',
   slug: 'banjo', esSlug: 'banjo', name: 'Banjo',
   title: 'Free Online Banjo Tuner — Open G and Other Tunings',
   description: 'Tune your banjo with your microphone. Open G (gDGBD) for the 5-string banjo, plus 4-string tenor, plectrum and 6-string tunings. Free, no install.',
@@ -11,7 +11,7 @@ module.exports = tunerInstrument({
     'The banjo tuner works right in your browser, with no app to install. It shows whether each string is above or below the pitch, in cents. It works with the 5-string banjo (bluegrass and clawhammer), the 4-string tenor, the 6-string banjo and the banjo ukulele. All you need is the microphone of your device.',
   ],
   strings: [
-    { name: 'D', oct: 3, midi: 50 }, { name: 'G', oct: 3, midi: 55 }, { name: 'B', oct: 3, midi: 59 }, { name: 'D', oct: 4, midi: 62 }, { name: 'G', oct: 4, midi: 67 },
+    { name: 'G', oct: 4, midi: 67 }, { name: 'D', oct: 3, midi: 50 }, { name: 'G', oct: 3, midi: 55 }, { name: 'B', oct: 3, midi: 59 }, { name: 'D', oct: 4, midi: 62 },
   ],
   sections: [
     {

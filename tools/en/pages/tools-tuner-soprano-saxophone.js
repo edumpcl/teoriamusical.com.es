@@ -1,6 +1,6 @@
 const tunerInstrument = require('../tuner-instrument');
 
-module.exports = tunerInstrument({
+module.exports = tunerInstrument({ lastmod: '2026-12-22',
   "slug": "soprano-saxophone",
   "esSlug": "saxofon-soprano",
   "name": "Soprano Saxophone",
@@ -39,7 +39,7 @@ module.exports = tunerInstrument({
     ],
     [
       "How is the soprano different from the tenor?",
-      "Both are B♭ instruments and use the same written notes and fingerings. The soprano sounds an octave higher than the tenor, and it is much smaller. The tuner setting is the same for both."
+      "Both are B♭ instruments and use the same written notes and fingerings. The soprano sounds an octave higher than the tenor, and it is much smaller. In the tuner, the soprano is set to +2 half steps and the tenor to +14."
     ],
     [
       "Is the soprano saxophone harder to play in tune?",

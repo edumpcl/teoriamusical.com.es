@@ -76,7 +76,7 @@ module.exports = function tunerInstrument(inst) {
   return {
     path: url,
     esPath: `/herramientas/afinador/${inst.esSlug}/`,
-    lastmod: '2026-11-05',
+    lastmod: inst.lastmod || '2026-11-05',
     styles: ['/assets/tools/tools.css'],
     title: inst.title,
     description: inst.description,
@@ -85,7 +85,7 @@ module.exports = function tunerInstrument(inst) {
       {
         '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: `Online ${inst.name} Tuner`,
         description: inst.swDescription, url: abs, applicationCategory: 'MusicApplication', operatingSystem: 'Web', inLanguage: 'en',
-        isAccessibleForFree: true, datePublished: '2026-11-05', dateModified: '2026-11-05',
+        isAccessibleForFree: true, datePublished: '2026-11-05', dateModified: inst.lastmod || '2026-11-05',
         author: { '@type': 'Person', name: 'Eduardo Escrig Zomeño', url: 'https://www.teoriamusical.com.es/en/about/' },
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       },

@@ -2,18 +2,17 @@ const tunerInstrument = require('../tuner-instrument');
 
 // Facts checked against the Spanish page (bombardino). B♭ euphonium; in treble clef (British brass band style) it sounds a major
 // ninth below written, in bass clef (US band/orchestral) it is written at concert pitch.
-// transp: 2 copied from the Spanish page, but the real treble-clef offset is +14 (the tuner only allows +-12), so the
-// panel's written note has the right LETTER and is one octave lower than the printed part: the page says to go by the letter.
+// transp: 14 = treble-clef offset (a major ninth), so the panel's written note matches the printed part.
 // Spanish page errors: FAQ says sounding A4 is written B4 in treble clef (it is B5; B4 is A3 = 220 Hz); "select B♭ (-2 semitones)"
 // should be +2 in the panel and a ninth in reality; claimed range "B♭1-B♭4 same as the tenor trombone" is unverified (left out);
 // pushing the tuning slide in does not lower the pitch.
-module.exports = tunerInstrument({
+module.exports = tunerInstrument({ lastmod: '2026-12-22',
   slug: 'euphonium', esSlug: 'bombardino', name: 'Euphonium',
   title: 'Free Online Euphonium Tuner — B♭, Bass or Treble Clef',
   description: 'Tune your euphonium online with your microphone. Shows sounding and written notes for bass clef or treble clef parts, A4 adjustable. Free, no install.',
   swDescription: 'Tune your euphonium online with your device’s microphone. The tuner shows the sounding note and the written note for treble-clef B♭ parts, with an adjustable A4 reference.',
   h1: 'Online Euphonium Tuner',
-  transp: 2,
+  transp: 14,
   intro: [
     'This euphonium tuner works in your browser with your device’s microphone. The euphonium is a B♭ instrument, and its music is written in two different ways. The tuner shows the sounding note and the note for treble-clef B♭ parts, so you can use it with either one.',
     'Play a steady note, hold it, and watch the cents meter. Left of center means flat, and right of center means sharp.',
@@ -37,7 +36,7 @@ module.exports = tunerInstrument({
 </table>
 </div>
 <p>In treble clef, the euphonium part is written a <strong>major ninth</strong> (a major second plus an octave) above the sound. A written C5 sounds B♭3 (233.1 Hz), and a written B4 sounds A3 (220 Hz).</p>
-<p>The transposing box is set to B♭ for treble-clef parts. The tuner shows the correct letter name of the written note, but it may show it one octave lower than your part, so go by the letter name. For bass-clef parts at concert pitch, choose “C (concert)”.</p>`,
+<p>The transposing box is set to B♭ for treble-clef parts. This setting includes the octave (+14 st), so the written note on the screen matches your part. For bass-clef parts at concert pitch, choose “C (concert)”.</p>`,
     },
     {
       h2: 'Euphonium or baritone horn?',

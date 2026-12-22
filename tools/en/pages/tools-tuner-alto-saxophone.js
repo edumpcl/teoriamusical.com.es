@@ -1,6 +1,6 @@
 const tunerInstrument = require('../tuner-instrument');
 
-module.exports = tunerInstrument({
+module.exports = tunerInstrument({ lastmod: '2026-12-22',
   "slug": "alto-saxophone",
   "esSlug": "saxofon-alto",
   "name": "Alto Saxophone",
@@ -10,12 +10,12 @@ module.exports = tunerInstrument({
   "h1": "Online Alto Saxophone Tuner",
   "intro": [
     "The alto saxophone tuner works right in your browser, with no app to install. It listens through your microphone and shows in real time, on a cents meter, how far your note is above or below the pitch.",
-    "Because the alto saxophone is a E♭ transposing instrument, the tuner shows both the <strong>sounding note</strong> and the <strong>written note</strong> you read on the page. The A4 reference is adjustable."
+    "Because the alto saxophone is an E♭ transposing instrument, the tuner shows both the <strong>sounding note</strong> and the <strong>written note</strong> you read on the page. The A4 reference is adjustable."
   ],
   "transp": 9,
   "sections": [
     {
-      "h2": "The alto saxophone: a E♭ transposing instrument",
+      "h2": "The alto saxophone: an E♭ transposing instrument",
       "html": "<p>The alto saxophone is pitched in E♭. When the player reads a written C, the sounding note is E♭, a major sixth below the written pitch. The tuner shows the <strong>sounding note</strong> (concert pitch) and, because the transposing box is on, the <strong>written note</strong> too.</p>\n<div class=\"tm-table-wrap\">\n<table class=\"tm-table\">\n  <thead>\n    <tr>\n    <th>Written note (sheet music)</th>\n    <th>Sounding note (what the tuner shows)</th>\n    <th>Frequency</th>\n  </tr></thead>\n  <tbody>\n    <tr><td>B♭3</td><td>D♭3</td><td>138.6 Hz</td></tr>\n    <tr><td>C5</td><td>E♭4</td><td>311.1 Hz</td></tr>\n    <tr><td>F♯5</td><td>A4</td><td>440.0 Hz</td></tr>\n    <tr><td>G5</td><td>B♭4</td><td>466.2 Hz</td></tr>\n    <tr><td>F6</td><td>A♭5</td><td>830.6 Hz</td></tr>\n  </tbody>\n</table>\n</div>\n<p>To tune to A = 440 Hz, play the <strong>written F♯5</strong> (it sounds A4, 440.0 Hz) and center the needle at 0¢. Concert A is the note most bands and orchestras use as a tuning reference.</p>\n<p>The lowest sounding note of an alto is about 138.6 Hz (written low B♭), and the highest regular note (written F) is about 830.6 Hz. Everything is inside the tuner’s range of about 40 to 4,200 Hz.</p>\n"
     },
     {
@@ -31,7 +31,7 @@ module.exports = tunerInstrument({
   "faq": [
     [
       "Why does the tuner show E♭ when I play a C on the alto saxophone?",
-      "The alto saxophone is a E♭ transposing instrument. A written C sounds E♭, a major sixth lower. The tuner always shows the sounding note (concert pitch) and, with the transposing box on, the written note too."
+      "The alto saxophone is an E♭ transposing instrument. A written C sounds E♭, a major sixth lower. The tuner always shows the sounding note (concert pitch) and, with the transposing box on, the written note too."
     ],
     [
       "Which note do I play to tune the alto saxophone to A = 440 Hz?",
@@ -39,7 +39,7 @@ module.exports = tunerInstrument({
     ],
     [
       "How is the alto different from the baritone?",
-      "Both are E♭ instruments and use the same written notes and fingerings. The baritone sounds an octave lower than the alto and is much larger. The tuner setting is the same for both."
+      "Both are E♭ instruments and use the same written notes and fingerings. The baritone sounds an octave lower than the alto and is much larger. In the tuner, the alto is set to +9 half steps and the baritone to +21."
     ],
     [
       "How does lip pressure change the pitch?",

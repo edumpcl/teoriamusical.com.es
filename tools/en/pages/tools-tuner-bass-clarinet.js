@@ -1,10 +1,9 @@
 const tunerInstrument = require('../tuner-instrument');
 
 // Lowest notes: written E♭3 sounds D♭2 (69.3 Hz); with the low-C extension, written C3 sounds B♭1 (58.3 Hz).
-// Both are above the 40 Hz limit of the tuner. The tuner's transposition box tops out at ±12 st, so it shows the
-// written letter one octave lower than a treble-clef part (+2 instead of +14). The Spanish page does not say this.
-module.exports = tunerInstrument({
-  slug: 'bass-clarinet', esSlug: 'clarinete-bajo', name: 'Bass Clarinet', transp: 2,
+// Both are above the 40 Hz limit of the tuner. The tuner is set to +14 st, so the written note matches a treble-clef part.
+module.exports = tunerInstrument({ lastmod: '2026-12-22',
+  slug: 'bass-clarinet', esSlug: 'clarinete-bajo', name: 'Bass Clarinet', transp: 14,
   title: 'Free Online Bass Clarinet Tuner — B♭, Written Note',
   description: 'Tune your bass clarinet online with your microphone. Shows the sounding note and the written note, with an adjustable A4 reference. Free, no install.',
   swDescription: 'Tune your bass clarinet online with your device’s microphone. Shows the sounding note and the written note for the B♭ bass clarinet.',
@@ -34,7 +33,7 @@ module.exports = tunerInstrument({
 </table>
 </div>
 <p>Many instruments have an extension down to written low C, which sounds B♭1 (58.3 Hz). That is still above the 40 Hz limit of the tuner, so every note of the instrument can be read.</p>
-<p><strong>Reading the written note on the screen:</strong> this page starts with B♭ (+2 st), so the tuner shows the right letter for the written note, but the octave on the screen is one octave lower than in a treble-clef part (the transposition box cannot go as far as 14 semitones). A sounding A3 appears as written B3, and you read it as B4 in your part. The sounding note is always shown correctly.</p>`,
+<p><strong>Reading the written note on the screen:</strong> this page starts on B♭ plus the octave (+14 st), so the written note on the screen matches a treble-clef part. A sounding A3 appears as written B4.</p>`,
     },
     {
       h2: 'How to adjust the tuning of a bass clarinet',
@@ -42,7 +41,7 @@ module.exports = tunerInstrument({
 <li><strong>Neck and barrel:</strong> the bass clarinet has a curved metal neck between the mouthpiece and the body. Many models also have a barrel. Pulling the mouthpiece or the barrel out makes the instrument longer and <strong>lowers</strong> the pitch; pushing it in <strong>raises</strong> it.</li>
 <li><strong>Warm up first:</strong> blow warm air through the whole instrument for a few minutes before you tune. The long tube takes more time than the B♭ clarinet to reach a stable temperature, and a cold bass clarinet plays flat.</li>
 <li><strong>Low register:</strong> the lowest notes are weak on a phone microphone. Hold the device close to the bell. If the tuner does not respond, check the same note an octave higher, which is easier to read.</li>
-<li><strong>Transposing box:</strong> this page starts with B♭ (+2 st). The box shows letters for the written note, as explained above.</li>
+<li><strong>Transposing box:</strong> this page starts with B♭ (+14 st), as explained above.</li>
 </ul>`,
     },
   ],

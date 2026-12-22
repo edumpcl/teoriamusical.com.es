@@ -1,6 +1,6 @@
 const tunerInstrument = require('../tuner-instrument');
 
-module.exports = tunerInstrument({
+module.exports = tunerInstrument({ lastmod: '2026-12-22',
   "slug": "baritone-saxophone",
   "esSlug": "saxofon-baritono",
   "name": "Baritone Saxophone",
@@ -10,13 +10,13 @@ module.exports = tunerInstrument({
   "h1": "Online Baritone Saxophone Tuner",
   "intro": [
     "The baritone saxophone tuner works right in your browser, with no app to install. It listens through your microphone and shows in real time, on a cents meter, how far your note is above or below the pitch.",
-    "Because the baritone saxophone is a E♭ transposing instrument, the tuner shows both the <strong>sounding note</strong> and the <strong>written note</strong> you read on the page. The A4 reference is adjustable."
+    "Because the baritone saxophone is an E♭ transposing instrument, the tuner shows both the <strong>sounding note</strong> and the <strong>written note</strong> you read on the page. The A4 reference is adjustable."
   ],
-  "transp": 9,
+  "transp": 21,
   "sections": [
     {
-      "h2": "The baritone saxophone: a E♭ transposing instrument",
-      "html": "<p>The baritone saxophone is pitched in E♭. When the player reads a written C, the sounding note is E♭, a major thirteenth below the written pitch. The tuner shows the <strong>sounding note</strong> (concert pitch) and, because the transposing box is on, the <strong>written note</strong> too.</p>\n<div class=\"tm-table-wrap\">\n<table class=\"tm-table\">\n  <thead>\n    <tr>\n    <th>Written note (sheet music)</th>\n    <th>Sounding note (what the tuner shows)</th>\n    <th>Frequency</th>\n  </tr></thead>\n  <tbody>\n    <tr><td>A3</td><td>C2</td><td>65.4 Hz</td></tr>\n    <tr><td>B♭3</td><td>D♭2</td><td>69.3 Hz</td></tr>\n    <tr><td>C5</td><td>E♭3</td><td>155.6 Hz</td></tr>\n    <tr><td>F♯5</td><td>A3</td><td>220.0 Hz</td></tr>\n    <tr><td>F6</td><td>A♭4</td><td>415.3 Hz</td></tr>\n  </tbody>\n</table>\n</div>\n<p>To tune to A = 440 Hz, play the <strong>written F♯5</strong> (it sounds A3, 220.0 Hz) and center the needle at 0¢. The tuner works in any octave, so the cents meter reads the same for A3 as for the A one octave higher. Concert A is the note most bands and orchestras use as a tuning reference.</p>\n<p>The lowest sounding note of a baritone is about 69.3 Hz (written low B♭, sounding D♭2). Many baritones go a half step lower with a low A key: written A3 sounds C2, about 65.4 Hz. The highest regular note (written F) sounds about 415.3 Hz. All of this is above the tuner’s limit of about 40 Hz, so no standard baritone note is out of range. Notes this low are still weak on a phone microphone: see the tips below.</p>\n<p><strong>About the Written note column:</strong> the panel shows the right letter, but its octave number can read one octave lower than sheet music, because the transposition control stops at 12 semitones and your instrument sounds more than an octave below written pitch. Use the table above for the written octave.</p>"
+      "h2": "The baritone saxophone: an E♭ transposing instrument",
+      "html": "<p>The baritone saxophone is pitched in E♭. When the player reads a written C, the sounding note is E♭, a major thirteenth below the written pitch. The tuner shows the <strong>sounding note</strong> (concert pitch) and, because the transposing box is on, the <strong>written note</strong> too.</p>\n<div class=\"tm-table-wrap\">\n<table class=\"tm-table\">\n  <thead>\n    <tr>\n    <th>Written note (sheet music)</th>\n    <th>Sounding note (what the tuner shows)</th>\n    <th>Frequency</th>\n  </tr></thead>\n  <tbody>\n    <tr><td>A3</td><td>C2</td><td>65.4 Hz</td></tr>\n    <tr><td>B♭3</td><td>D♭2</td><td>69.3 Hz</td></tr>\n    <tr><td>C5</td><td>E♭3</td><td>155.6 Hz</td></tr>\n    <tr><td>F♯5</td><td>A3</td><td>220.0 Hz</td></tr>\n    <tr><td>F6</td><td>A♭4</td><td>415.3 Hz</td></tr>\n  </tbody>\n</table>\n</div>\n<p>To tune to A = 440 Hz, play the <strong>written F♯5</strong> (it sounds A3, 220.0 Hz) and center the needle at 0¢. The tuner works in any octave, so the cents meter reads the same for A3 as for the A one octave higher. Concert A is the note most bands and orchestras use as a tuning reference.</p>\n<p>The lowest sounding note of a baritone is about 69.3 Hz (written low B♭, sounding D♭2). Many baritones go a half step lower with a low A key: written A3 sounds C2, about 65.4 Hz. The highest regular note (written F) sounds about 415.3 Hz. All of this is above the tuner’s limit of about 40 Hz, so no standard baritone note is out of range. Notes this low are still weak on a phone microphone: see the tips below.</p>\n<p><strong>About the Written note column:</strong> this page includes the octave (+21 st), so the written note on the screen matches your sheet music.</p>"
     },
     {
       "h2": "Which saxophone is which?",
@@ -31,7 +31,7 @@ module.exports = tunerInstrument({
   "faq": [
     [
       "Why does the tuner show E♭ when I play a C on the baritone saxophone?",
-      "The baritone saxophone is a E♭ transposing instrument. A written C sounds E♭, a major thirteenth lower. The tuner always shows the sounding note (concert pitch) and, with the transposing box on, the written note too."
+      "The baritone saxophone is an E♭ transposing instrument. A written C sounds E♭, a major thirteenth lower. The tuner always shows the sounding note (concert pitch) and, with the transposing box on, the written note too."
     ],
     [
       "Which note do I play to tune the baritone saxophone to A = 440 Hz?",
@@ -43,7 +43,7 @@ module.exports = tunerInstrument({
     ],
     [
       "How is the baritone different from the alto?",
-      "Both are E♭ instruments and use the same written notes and fingerings. The baritone sounds an octave lower than the alto and is the largest of the four. The tuner setting is the same for both."
+      "Both are E♭ instruments and use the same written notes and fingerings. The baritone sounds an octave lower than the alto and is the largest of the four. In the tuner, the alto is set to +9 half steps and the baritone to +21."
     ],
     [
       "Does the tuner work with any mouthpiece?",

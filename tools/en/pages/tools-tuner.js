@@ -8,7 +8,7 @@ const path = require('path');
 const ES = fs.readFileSync(path.resolve(__dirname, '..', '..', '..', 'herramientas', 'afinador', 'index.html'), 'utf8');
 const cut = (a, b, from = 0) => { const i = ES.indexOf(a, from), j = ES.indexOf(b, i); if (i < 0 || j < 0) throw new Error('tuner: marker not found ' + a); return ES.slice(i, j); };
 
-let panel = cut('<div class="tm-afinador-wrap">', '</div><!-- /wrap -->') + '</div><!-- /wrap -->';
+let panel = cut('<div class="tm-afinador-wrap afin-general">', '</div><!-- /wrap -->') + '</div><!-- /wrap -->';
 const PANEL = [
   ['<div class="afin-title">Afinador</div>', '<div class="afin-title">Tuner</div>'],
   ['title="Pantalla completa" aria-label="Pantalla completa"', 'title="Fullscreen" aria-label="Fullscreen"'],
@@ -22,7 +22,9 @@ const PANEL = [
   ['<div class="box-label">Referencia A4</div>', '<div class="box-label">A4 reference</div>'],
   ['<span class="ref-label">La4 =</span>', '<span class="ref-label">A4 =</span>'],
   ['id="ref-value">442 Hz</span>', 'id="ref-value">440 Hz</span>'],
-  ['<div class="box-label">Instrumento transpositor</div>', '<div class="box-label">Transposing instrument</div>'],
+  ['<div class="box-label">Transposición a mano</div>', '<div class="box-label">Manual transposition</div>'],
+  ['<label class="afin-instr-lbl" for="afin-instr">Instrumento</label>', '<label class="afin-instr-lbl" for="afin-instr">Instrument</label>'],
+  ['<option value="">Cromático (todos)</option>', '<option value="">Chromatic (all)</option>'],
   ['<div class="box-label">Notas de referencia — pulsa para escuchar</div>', '<div class="box-label">Reference notes — tap to listen</div>'],
   ['<div class="box-label">Información</div>', '<div class="box-label">Info</div>'],
   ['<span class="stat-lbl">Nota</span>', '<span class="stat-lbl">Note</span>'],
@@ -54,11 +56,11 @@ const FAQ = [
   ['Is this tuner free?',
     'Yes, it is 100% free. There are no subscriptions, payments or downloads, and no limit on use. It runs in your browser, on a phone or a computer.'],
   ['Which instruments can I tune?',
-    'Any instrument that produces a tone with a clear fundamental: guitar, bass, violin, viola, cello, ukulele, mandolin, flute, oboe, trumpet, clarinet and more. For transposing instruments (B♭ clarinet, E♭ alto saxophone…) turn on the “Transposing instrument” box to see the written note and the sounding note at the same time.'],
+    'Any instrument that produces a tone with a clear fundamental: guitar, bass, violin, viola, cello, ukulele, mandolin, flute, oboe, trumpet, clarinet and more. For transposing instruments (B♭ clarinet, E♭ alto saxophone…) choose yours from the menu to see the written note and the sounding note at the same time.'],
   ['What are cents, and what are they for?',
     'A cent is one hundredth of a half step (semitone). The tuner shows how many cents the note is from perfect tuning, on a scale from −50¢ to +50¢. A negative value means the note is flat, so tighten the string. A positive value means it is sharp, so loosen it. Perfect tuning is 0¢.'],
   ['Can I change the reference A?',
-    'Yes. In the “A4 reference” box you can set A4 in steps of 1 Hz. Most ensembles use a value between 435 Hz and 450 Hz: the international standard is 440 Hz, but many orchestras use 442 Hz or 443 Hz. The tuner also goes down to 390 Hz and up to 480 Hz, which covers Baroque pitch (about 415 Hz). Change the value before you start tuning.'],
+    'Yes. Above the needle you can tap 440 or 442, or set A4 in steps of 1 Hz. The tuner starts at 440 Hz and remembers your choice. Most ensembles use a value between 435 Hz and 450 Hz: the international standard is 440 Hz, but many orchestras use 442 Hz or 443 Hz. The tuner also goes down to 390 Hz and up to 480 Hz, which covers Baroque pitch (about 415 Hz). Change the value before you start tuning.'],
   ['Does it work on a phone?',
     'Yes. It works in Chrome, Safari, Edge and Firefox on Android, iPhone, Windows and Mac. The browser only needs access to the device’s microphone.'],
 ];
@@ -74,7 +76,7 @@ const DESC = 'Free online chromatic tuner for guitar, bass, violin, ukulele, win
 module.exports = {
   path: '/en/tools/tuner/',
   esPath: '/herramientas/afinador/',
-  lastmod: '2026-11-05',
+  lastmod: '2026-12-22',
   styles: ['/assets/tools/tools.css'],
   title: TITLE,
   description: DESC,
@@ -84,7 +86,7 @@ module.exports = {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication',
       name: 'Online Tuner', description: 'Free online chromatic tuner: tune with your device’s microphone or listen to reference tones. No sign-up and no installation.',
       url: 'https://www.teoriamusical.com.es/en/tools/tuner/', applicationCategory: 'MusicApplication', operatingSystem: 'Web', inLanguage: 'en',
-      isAccessibleForFree: true, datePublished: '2026-11-05', dateModified: '2026-11-05',
+      isAccessibleForFree: true, datePublished: '2026-11-05', dateModified: '2026-12-22',
       featureList: [
         'Real-time automatic note detection with the YIN algorithm', 'Cents meter from −50¢ to +50¢', 'Adjustable A4 reference (usually 435–450 Hz; technically 390–480 Hz)',
         'Transposing instruments (clarinet, trumpet, saxophone…) with written and sounding notes', 'Reference tones for tuning by ear without a microphone',
@@ -120,68 +122,11 @@ ${STYLE}
 ${panel}
 <script src="/assets/tools/afinador.js?v=${A}" defer></script>
 
-<section class="tm-seccion">
-  <div class="tm-seccion-inner">
-    <div class="tm-seccion-cabecera">
-      <h2 class="tm-seccion-titulo">Features of the <span>online tuner</span></h2>
-    </div>
-    <ul class="afin-features">
-      <li><span class="afin-check">✓</span><span><strong>Automatic note detection</strong> — the YIN algorithm analyzes the audio in real time and identifies the note (C, D, E…) and its octave.</span></li>
-      <li><span class="afin-check">✓</span><span><strong>Cents meter</strong> — shows precisely whether you are flat or sharp, on a scale from −50¢ to +50¢.</span></li>
-      <li><span class="afin-check">✓</span><span><strong>Transposing instruments</strong> — support for B♭ clarinet, trumpet, English horn (UK: cor anglais), saxophone and more; it shows the written note and the sounding note at the same time.</span></li>
-      <li><span class="afin-check">✓</span><span><strong>Adjustable A4 reference</strong> — set the reference A, usually between 435 Hz and 450 Hz, to match any orchestra or tuning fork. (The tuner goes wider, from 390 Hz to 480 Hz, in case you need Baroque pitch.)</span></li>
-      <li><span class="afin-check">✓</span><span><strong>Reference notes</strong> — tap any note to hear a pure tone and tune by ear, with no microphone needed.</span></li>
-      <li><span class="afin-check">✓</span><span><strong>Letter note names</strong> — notes are shown as C, D, E, F, G, A, B. (The Spanish edition of the site shows the solfège names Do, Re, Mi, Fa, Sol, La, Si.)</span></li>
-      <li><span class="afin-check">✓</span><span><strong>Free, nothing to install</strong> — it runs in your browser on a phone, tablet or computer; no app needed.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="tm-seccion">
-  <div class="tm-seccion-inner">
-    <div class="tm-seccion-cabecera">
-      <h2 class="tm-seccion-titulo">A tuner for every <span>instrument</span></h2>
-    </div>
-    <div class="afin-instru-list">
-
-      <div>
-        <h3>Tuner for guitar</h3>
-        <p>Standard guitar tuning (E–A–D–G–B–E) is the most common. Turn on the microphone, pluck an open string and adjust until the meter sits in the center. It also works for Drop D (strings 1 to 5 as usual, the 6th lowered to D) and other alternate tunings, as long as the note is within the chromatic range. The tuner detects any note automatically, so you do not need to select the string first.</p>
-      </div>
-
-      <div>
-        <h3>Tuner for bass guitar</h3>
-        <p>A standard 4-string bass is tuned E–A–D–G, one octave below the four lowest strings of the guitar. The tuner detects low frequencies down to 41 Hz (E1), so it covers 4-, 5- and 6-string basses. For the best results with very low notes, play near an external microphone or turn up the volume of the instrument.</p>
-      </div>
-
-      <div>
-        <h3>Tuner for violin</h3>
-        <p>The violin is tuned in fifths: G–D–A–E. The A string (A4 = 440 Hz) is the usual reference at the start of a rehearsal. The A4 reference can be adjusted, so you can match a Baroque ensemble (often 415 Hz) or an orchestra that tunes higher. Play each open string and adjust until the needle is centered.</p>
-      </div>
-
-      <div>
-        <h3>Tuner for ukulele</h3>
-        <p>A standard soprano ukulele is tuned G–C–E–A (re-entrant tuning: the G string is higher than the C string). The tuner covers that range and recognizes every string with no setup. Turn on the microphone, play each string separately and check that the needle settles on the right note.</p>
-      </div>
-
-      <div>
-        <h3>Tuner for viola</h3>
-        <p>The viola is tuned in fifths: C–G–D–A (C3–G3–D4–A4), a fifth below the violin. Play each open string and adjust until the tuner shows the right note centered at 0¢. The lowest string, C3 (about 131 Hz), needs the instrument close to the microphone because the frequency is low.</p>
-      </div>
-
-      <div>
-        <h3>Tuner for cello</h3>
-        <p>The cello is also tuned in fifths, C–G–D–A, but an octave below the viola (C2–G2–D3–A3). The low C2 (about 65 Hz) is hard for a phone’s built-in microphone to pick up. If the tuner does not respond, move the instrument closer or use an external microphone. The usual tuning reference in an orchestra is the A of the oboe.</p>
-      </div>
-
-      <div>
-        <h3>Tuner for wind instruments</h3>
-        <p>Flute, oboe, trumpet and clarinet can be tuned with the microphone in the same way as string instruments. For transposing instruments (B♭ clarinet, B♭ trumpet, English horn in F, E♭ alto saxophone…) turn on the “Transposing instrument” box: you will see the sounding note and the written note, as it appears in the score, at the same time.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
+<h2>A tuner for every instrument</h2>
+<p>Choose your instrument from the menu at the top. For string instruments you see the open strings, and the one you are playing lights up. For transposing instruments you see the note that sounds and the note you read on the page at the same time. Each instrument also has its own page, with its tuning explained:</p>
+<ul>
+${INSTRUMENTS.map(i => `  <li><a href="/en/tools/tuner/${i.slug}/">${i.label}</a> — ${i.desc}</li>`).join('\n')}
+</ul>
 
 <section class="tm-seccion">
   <div class="tm-seccion-inner">
@@ -189,25 +134,11 @@ ${panel}
       <h2 class="tm-seccion-titulo">How does this <span>tuner</span> work?</h2>
     </div>
 
-    <div class="afin-steps">
-      <div class="afin-step">
-        <div class="afin-step-icon">🎙️</div>
-        <h3>1. Turn on the microphone</h3>
-        <p>Press “Start” in the tuner. Your browser will ask for temporary permission to use the microphone.</p>
-      </div>
-
-      <div class="afin-step">
-        <div class="afin-step-icon">🎸</div>
-        <h3>2. Play one note</h3>
-        <p>Play a clear note. The screen shows which note it is (such as C or E) and which way the needle moves.</p>
-      </div>
-
-      <div class="afin-step">
-        <div class="afin-step-icon">🎯</div>
-        <h3>3. Adjust to the center</h3>
-        <p>If the needle is on the left, the string is flat: tighten it. If it is on the right, the string is sharp: loosen it.</p>
-      </div>
-    </div>
+    <ol>
+      <li><strong>Press “Start microphone”</strong> and accept the permission your browser asks for. The sound never leaves your device.</li>
+      <li><strong>Play one long, clear note.</strong> You will see its name, its octave and how many cents off it is.</li>
+      <li><strong>Adjust until you reach the green zone.</strong> Needle to the left: you are flat (tighten the string or shorten the tube). Needle to the right: you are sharp (loosen the string or lengthen the tube).</li>
+    </ol>
   </div>
 </section>
 
@@ -238,37 +169,19 @@ ${panel}
 
 <section class="tm-seccion">
   <div class="tm-seccion-inner">
-    <div class="afin-guitar-box">
-      <h2 class="tm-seccion-titulo">Notes for <span>standard guitar</span></h2>
-      <p style="text-align:center; max-width:600px; margin: 0 auto 2.5rem auto; font-size:1.1rem;">If you tune to 440 Hz (the usual reference), the goal is to get close to these frequencies when you play each open string.</p>
-
-      <div class="afin-guitar-notes">
-        <div class="afin-guitar-note">
-          <strong>1st – E <span class="afin-sub">(high)</span></strong>
-          <span class="afin-hz">329.6 Hz</span>
-        </div>
-        <div class="afin-guitar-note">
-          <strong>2nd – B</strong>
-          <span class="afin-hz">246.9 Hz</span>
-        </div>
-        <div class="afin-guitar-note">
-          <strong>3rd – G</strong>
-          <span class="afin-hz">196.0 Hz</span>
-        </div>
-        <div class="afin-guitar-note">
-          <strong>4th – D</strong>
-          <span class="afin-hz">146.8 Hz</span>
-        </div>
-        <div class="afin-guitar-note">
-          <strong>5th – A</strong>
-          <span class="afin-hz">110.0 Hz</span>
-        </div>
-        <div class="afin-guitar-note">
-          <strong>6th – E <span class="afin-sub">(low)</span></strong>
-          <span class="afin-hz">82.4 Hz</span>
-        </div>
-      </div>
-    </div>
+    <h2>Open-string notes on the guitar</h2>
+    <p>With A4 at 440 Hz, these are the notes and frequencies of the open strings. To find them on the fretboard, see the <a href="/en/music-dictionary/instruments/guitar-notes/">guitar notes</a>.</p>
+    <div class="tm-table-wrap"><table class="tm-table">
+      <thead><tr><th>String</th><th>Note</th><th>Frequency</th></tr></thead>
+      <tbody>
+        <tr><td>6th</td><td>E2</td><td>82.4 Hz</td></tr>
+        <tr><td>5th</td><td>A2</td><td>110.0 Hz</td></tr>
+        <tr><td>4th</td><td>D3</td><td>146.8 Hz</td></tr>
+        <tr><td>3rd</td><td>G3</td><td>196.0 Hz</td></tr>
+        <tr><td>2nd</td><td>B3</td><td>246.9 Hz</td></tr>
+        <tr><td>1st</td><td>E4</td><td>329.6 Hz</td></tr>
+      </tbody>
+    </table></div>
   </div>
 </section>
 
@@ -307,11 +220,6 @@ ${faqHtml}
     </div>
   </div>
 </section>
-
-<h2>Tuners by instrument</h2>
-<ul>
-${INSTRUMENTS.map(i => `  <li><a href="/en/tools/tuner/${i.slug}/">${i.label}</a> — ${i.desc}</li>`).join('\n')}
-</ul>
 
 <p>Once your instrument is in tune, practice with a steady tempo using the <a href="/en/tools/metronome/">online metronome</a>. Good tuning and a firm tempo are the basis of any serious musical practice.</p>
 
