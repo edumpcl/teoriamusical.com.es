@@ -32,9 +32,18 @@ module.exports = dictionaryPage({
   description: 'Euphonium notes and fingerings for the 4-valve B♭ euphonium: valves and harmonics, the 4th valve, bass clef vs treble clef, range and the baritone horn.',
   h1: 'Euphonium Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Instruments', '/diccionario-musical/familias-de-instrumentos/'], ['Brass Instruments', '/diccionario-musical/instrumentos-de-viento-metal/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-bombardino-engine'],
   body: `
 <p>The <strong>euphonium</strong> (in Spanish, <em>bombardino</em>) is the <strong>warm baritone of the brass family</strong>: a conical-bore instrument in <strong>B♭</strong>, related to the <a href="/diccionario-musical/notas-de-la-tuba/">tuba</a> but higher, with a round, singing sound. It is one of the leading voices of the <strong>concert band</strong>, especially in the Valencian tradition. Like the <a href="/diccionario-musical/notas-de-la-trompeta/">trumpet</a>, it picks a note by combining <strong>valves</strong> with the harmonics, but it sounds much lower and usually has <strong>four valves</strong>. In Spanish bands, and in many US bands, it is read at <strong>concert pitch in <a href="/diccionario-musical/claves-musicales/clave-de-fa/">bass clef</a></strong> (it does not transpose). This page gives its notes and fingerings.</p>
+
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument to see its fingering and the note on the staff.</p>
+
+<div id="tmbombardino"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmBombardinoEngine)tmBombardinoEngine("tmbombardino");</script>
+</div>
 
 <figure style="margin:18px auto;max-width:300px;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/bombardino/instrumento.webp"><img src="/assets/img/bombardino/instrumento.jpg" width="680" height="1089" loading="lazy" alt="A B♭ euphonium with the large bell at the top, three valves in the center and a fourth valve at the side" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -111,10 +120,7 @@ ${ROWS}
 
 <p>The diagram shows a euphonium with its <strong>four valves</strong> (three on top and the fourth at the side). When you pick a note, the ones you need to press light up (or none, if it is "open"). As on all brass instruments, one combination serves for several notes: the lips do the rest by adjusting the harmonic.</p>
 
-<p>Pick a note to see its fingering and the note on the staff.</p>
-
-<div id="tmbombardino"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmBombardinoEngine)tmBombardinoEngine("tmbombardino");});</script>
+<p>You can try the fingerings in the <a href="#tmbombardino">diagram at the top of the page</a>.</p>
 
 <p>To tune, use the <a href="/herramientas/afinador/bombardino/">euphonium tuner</a>.</p>
 

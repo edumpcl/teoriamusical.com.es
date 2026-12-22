@@ -180,7 +180,7 @@
     /* Movil: las dos columnas siguen en fila (si se apilan, el diagrama mide mas que la
        pantalla). Ancho por flex-basis. VA AL FINAL: los media queries no suman
        especificidad y una regla base posterior les ganaria en cascada. */
-    '@media(max-width:600px){.tm-ob-cols{gap:8px;}.tm-ob-col{flex:0 1 48%;min-width:0;}.tm-ob-img{width:100%;}.tm-ob-cap{font-size:.62rem;}}'
+    '@media(max-width:600px){.tm-ob-cols{gap:8px;}.tm-ob-col{flex:0 1 48%;min-width:0;}.tm-ob-foto{width:100%;}.tm-ob-img{width:100%;}.tm-ob-cap{font-size:.62rem;}}'
   ].join('');
 
   function injectCSS() {

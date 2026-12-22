@@ -51,9 +51,18 @@ module.exports = dictionaryPage({
   description: 'B♭ flugelhorn notes: same three-valve fingerings as the trumpet, why it sounds a whole step lower, its mellow tone, F♯3–C6 range and a full chart.',
   h1: 'Flugelhorn Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-fliscorno-engine'],
   body: `
 <p>The <strong>flugelhorn</strong> is the mellow cousin of the <a href="/diccionario-musical/notas-de-la-trompeta/">trumpet</a>. You play it <strong>exactly the same way</strong>: the same three valves, the same B♭ pitch, the same transposition. But it sounds much <strong>rounder, darker and more velvety</strong>. It is a beloved voice in the <strong>band</strong> and a favorite of <strong>jazz</strong> soloists. Below you will find its notes, written and sounding, and a complete fingering chart.</p>
+
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument to see its fingering, the note on the staff and its <strong>real flugelhorn sound</strong>.</p>
+
+<div id="tmfliscorno"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmFliscornoEngine)tmFliscornoEngine("tmfliscorno");</script>
+</div>
 
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/fliscorno/instrumento.webp"><img src="/assets/img/fliscorno/instrumento.jpg" width="560" height="274" loading="lazy" alt="A brass flugelhorn, more compact than a trumpet and with a wider bell" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -141,10 +150,7 @@ ${rows}
 
 <p>The diagram shows a flugelhorn with the <strong>mouthpiece on the left</strong>, the <strong>three valves</strong> in the middle and the <strong>wide bell on the right</strong>. When you pick a note, the valves you need to press light up in gold (or none, if it is "open"). As on the trumpet, one valve combination serves for several notes: the lips do the rest by adjusting the harmonic.</p>
 
-<p>Pick a note to see its fingering, the note on the staff and its <strong>real flugelhorn sound</strong>.</p>
-
-<div id="tmfliscorno"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmFliscornoEngine)tmFliscornoEngine("tmfliscorno");});</script>
+<p>You can try the fingerings in the <a href="#tmfliscorno">diagram at the top of the page</a>.</p>
 
 <p>To tune, use the <a href="/herramientas/afinador/fliscorno/">flugelhorn tuner</a>.</p>
 

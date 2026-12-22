@@ -6,9 +6,18 @@ module.exports = dictionaryPage({
   description: 'Tuba notes and fingerings for the 4-valve tuba in C: how valves and harmonics work, the 4th valve, range, and tubas in C, B♭, E♭ and F.',
   h1: 'Tuba Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Instruments', '/diccionario-musical/familias-de-instrumentos/'], ['Brass Instruments', '/diccionario-musical/instrumentos-de-viento-metal/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-tuba-engine'],
   body: `
 <p>The <strong>tuba</strong> is the lowest of the <strong>brass instruments</strong>: the foundation that the harmony of the <strong>concert band</strong> and the <strong>orchestra</strong> rests on. Like the <a href="/diccionario-musical/notas-de-la-trompeta/">trumpet</a>, it picks a note by combining <strong>valves</strong> with the <strong>harmonics</strong> produced by the lips, but it sounds much lower and usually has <strong>four valves</strong>. Tubas are built in <strong>C</strong>, <strong>B♭</strong>, <strong>E♭</strong> and <strong>F</strong>. This page shows the fingerings of the <strong>tuba in C</strong>, which is read at concert pitch in <a href="/diccionario-musical/claves-musicales/clave-de-fa/">bass clef</a> (it does not transpose), so the note you read is the note you hear.</p>
+
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument to see its fingering, the note on the staff and its <strong>real tuba sound</strong>.</p>
+
+<div id="tmtuba"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmTubaEngine)tmTubaEngine("tmtuba");</script>
+</div>
 
 <figure style="margin:18px auto;max-width:300px;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/tuba/instrumento.webp"><img src="/assets/img/tuba/instrumento.jpg" width="760" height="1280" loading="lazy" alt="An upright tuba in C, with the big bell at the top and the valve block in the middle" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -119,10 +128,7 @@ module.exports = dictionaryPage({
 
 <p>The diagram shows a tuba with its <strong>four valves</strong> in the middle. When you pick a note, the valves you need to press light up (or none, if it is "open"). As on the whole brass family, one combination serves for several notes: the lips do the rest by adjusting the harmonic.</p>
 
-<p>Pick a note to see its fingering, the note on the staff and its <strong>real tuba sound</strong>.</p>
-
-<div id="tmtuba"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmTubaEngine)tmTubaEngine("tmtuba");});</script>
+<p>You can try the fingerings in the <a href="#tmtuba">diagram at the top of the page</a>.</p>
 
 <!-- FICHA-DIGITACIONES:inicio -->
 <h2>Printable worksheet (PDF)</h2>

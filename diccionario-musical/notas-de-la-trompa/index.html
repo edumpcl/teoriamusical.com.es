@@ -58,9 +58,10 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+<style>/* el lateral de «Páginas relacionadas» llega después del diagrama: su columna se reserva desde el principio para que el artículo no cambie de ancho */ @media (min-width:901px){.tm-article-wrap{grid-template-columns:minmax(0,1fr) 260px}}</style>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Las notas de la trompa","description":"Las notas de la trompa doble en Fa/Si♭: válvulas rotativas, la del pulgar, transposición (suena una 5ª abajo) y diagrama interactivo con las digitaciones por los dos lados y sonido.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-de-la-trompa/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-de-la-trompa.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-14","dateModified":"2026-07-14","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-de-la-trompa/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
+{"@context":"https://schema.org","@type":"Article","headline":"Las notas de la trompa","description":"Las notas de la trompa doble en Fa/Si♭: válvulas rotativas, la del pulgar, transposición (suena una 5ª abajo) y diagrama interactivo con las digitaciones por los dos lados y sonido.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-de-la-trompa/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-de-la-trompa.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-14","dateModified":"2026-12-21","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-de-la-trompa/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.teoriamusical.com.es/"},{"@type":"ListItem","position":2,"name":"Diccionario Musical","item":"https://www.teoriamusical.com.es/diccionario-musical/"},{"@type":"ListItem","position":3,"name":"Las notas en los instrumentos","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-en-los-instrumentos/"},{"@type":"ListItem","position":4,"name":"Las notas de la trompa","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-de-la-trompa/"}]}
@@ -68,7 +69,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué la trompa tiene dos digitaciones para cada nota (Fa y Si♭)?","acceptedAnswer":{"@type":"Answer","text":"Porque la mayoría son trompas dobles: dos instrumentos en uno, el de Fa (tubo largo) y el de Si♭ (tubo corto), que se cambian con la válvula del pulgar. Cada nota puede tocarse por los dos lados con digitaciones distintas; el intérprete elige la que suene más afinada o más segura en cada pasaje. En general se usa el Fa en el grave y el Si♭ en el agudo."}},{"@type":"Question","name":"¿La trompa es un instrumento transpositor?","acceptedAnswer":{"@type":"Answer","text":"Sí. La trompa en Fa suena una quinta justa por debajo de lo escrito: un Do escrito suena Fa. Es la transposición estándar de la trompa moderna, aunque el instrumento tenga también el lado de Si♭, que solo cambia la digitación, no la nota que suena."}},{"@type":"Question","name":"¿Para qué sirve la válvula del pulgar?","acceptedAnswer":{"@type":"Answer","text":"Es la válvula de cambio: conmuta entre el lado de Fa y el de Si♭ de la trompa doble. Según cómo esté montada la trompa, con el pulgar suelto suena un lado y al pulsarlo el otro. No cambia la nota que suena, solo por qué tubo (y con qué digitación) se produce."}},{"@type":"Question","name":"¿Por qué la trompa se toca con la mano dentro de la campana?","acceptedAnswer":{"@type":"Answer","text":"La mano derecha dentro de la campana ajusta la afinación y el color del sonido, y permite el efecto de trompa tapada. Por eso la trompa se sujeta con la izquierda, que acciona las válvulas rotativas, mientras la derecha va en la campana."}}]}
 </script>
-<style data-tm="digitaciones">.tm-dg-pent img { display: block; margin: 0 auto; max-width: none; }
+<style data-tm="digitaciones">
+/* los textos ocultos de la cabecera van en position:absolute: la tabla, que es la que se desplaza de lado en el movil, tiene que contenerlos o ensanchan la pagina */
+.tm-digitaciones { position: relative; }.tm-dg-pent img { display: block; margin: 0 auto; max-width: none; }
 .tm-digitaciones th, .tm-digitaciones td { text-align: center; white-space: nowrap; padding: 5px 10px; }
 .tm-digitaciones th[scope="row"] { text-align: left; font-weight: 600; }
 .tm-digitaciones small { display: block; font-size: .78em; opacity: .75; font-weight: 400; }
@@ -210,10 +213,16 @@
 
 <p>La <strong>trompa</strong> (o <em>corno francés</em>) es la voz cálida y noble del <strong>viento metal</strong>, con un timbre redondo que la hace imprescindible en la <strong>orquesta</strong> y en la <strong>banda</strong>. Se sujeta con la mano izquierda, que acciona <strong>válvulas rotativas</strong>, mientras la derecha va dentro de la campana. La mayoría son <strong>trompas dobles en Fa/Si♭</strong>: dos instrumentos en uno que se conmutan con la <strong>válvula del pulgar</strong>. Es un instrumento <strong>transpositor</strong> (en Fa suena una <strong>quinta por debajo</strong> de lo escrito). Aquí tienes sus notas y un <strong>diagrama interactivo</strong> con la digitación por los <strong>dos lados</strong> y sonido.</p>
 
-<figure style="margin:18px auto;text-align:center;">
-<picture><source type="image/webp" srcset="/assets/img/trompa/instrumento.webp"><img src="/assets/img/trompa/instrumento.jpg" width="1000" height="642" loading="lazy" alt="Una trompa doble en Fa/Si bemol, con la campana grande a la izquierda y las cuatro válvulas rotativas a la derecha" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
-<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Una trompa doble en Fa/Si♭: campana, tubo enrollado y las cuatro válvulas de rotor (pulgar + tres dedos). Foto de <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Horn_YHR-667V.png" rel="nofollow">Yamaha Corporation</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, vía Wikimedia Commons.</figcaption>
-</figure>
+<div class="tm-instr-top">
+<p><strong>Elige una nota</strong> en los botones de debajo del instrumento y verás sus <strong>dos digitaciones</strong>, la nota en el pentagrama y su <strong>sonido</strong>.</p>
+
+<div id="tmtrompa"></div>
+<script src="/assets/js/tm-pent-nota.js?v=e59a50c5"></script>
+<script src="/assets/js/digitaciones-trompa-engine.js?v=e63eaf2b"></script>
+<script>if(window.tmTrompaEngine)tmTrompaEngine("tmtrompa");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones de trompa doble en Fa/Si♭ (la más común y afinada de cada lado). Sonido: banco de muestras <a href="https://member.keymusician.com/Member/FluidR3_GM/index.html" rel="nofollow">FluidR3 GM</a> de Frank Wen, en su adaptación <em>MuseScore_General</em> de S. Christian Collins —la misma que usa MuseScore— bajo licencia MIT.</p>
+</div>
 
 <div class="tm-table-wrap"><table class="tm-table">
 <caption style="caption-side:top;text-align:left;font-weight:600;padding:0 0 8px">La trompa de un vistazo</caption>
@@ -273,7 +282,7 @@
 <figcaption style="font-size:.85rem;color:#686868;margin-top:6px">La <strong>válvula del pulgar</strong> (la «4») conmuta entre los dos instrumentos de la trompa doble: el <strong>lado de Fa</strong> (tubo más largo) y el <strong>lado de Si♭</strong> (tubo más corto). La nota escrita no cambia; solo por qué tubo se produce.</figcaption>
 </figure>
 
-<p>La consecuencia práctica: <strong>casi cada nota se puede tocar por los dos lados</strong>, con digitaciones distintas. No cambia la nota que suena, solo por qué tubo se produce. El intérprete elige el lado que le resulte más <strong>afinado o más seguro</strong> en cada pasaje —como regla general, <strong>Fa en el grave y Si♭ en el agudo</strong>—. Por eso el diagrama de abajo muestra <strong>las dos digitaciones a la vez</strong>.</p>
+<p>La consecuencia práctica: <strong>casi cada nota se puede tocar por los dos lados</strong>, con digitaciones distintas. No cambia la nota que suena, solo por qué tubo se produce. El intérprete elige el lado que le resulte más <strong>afinado o más seguro</strong> en cada pasaje —como regla general, <strong>Fa en el grave y Si♭ en el agudo</strong>—. Por eso el diagrama del principio de la página muestra <strong>las dos digitaciones a la vez</strong>.</p>
 
 <p><strong>Ojo con el pulgar:</strong> según cómo esté montada cada trompa, con el pulgar <em>suelto</em> suena un lado y al <em>pulsarlo</em> el otro. En esta página se toma la convención <strong>pulgar suelto = Si♭</strong>, <strong>pulgar pulsado = Fa</strong>; comprueba cómo está la tuya.</p>
 
@@ -387,14 +396,12 @@
 
 <p>El diagrama muestra <strong>dos trompas</strong>: la de la izquierda con la <strong>digitación por el lado de Fa</strong> (pulgar pulsado) y la de la derecha por el <strong>lado de Si♭</strong> (pulgar suelto). Al elegir una nota se iluminan las <strong>válvulas rotativas</strong> que hay que pulsar (<strong>4</strong> = pulgar/cambio, <strong>1·2·3</strong> = dedos), o ninguna si es «al aire». Algunas notas graves solo se tocan por un lado: en ese caso, el otro diagrama aparece atenuado.</p>
 
-<p>Elige una nota y verás sus <strong>dos digitaciones</strong>, la nota en el pentagrama y su <strong>sonido</strong>.</p>
+<p>Lo tienes en el <a href="#tmtrompa">diagrama del principio de la página</a>.</p>
 
-<div id="tmtrompa"></div>
-<script src="/assets/js/tm-pent-nota.js?v=e59a50c5" defer></script>
-<script src="/assets/js/digitaciones-trompa-engine.js?v=e63eaf2b" defer></script>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmTrompaEngine)tmTrompaEngine("tmtrompa");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones de trompa doble en Fa/Si♭ (la más común y afinada de cada lado). Sonido: banco de muestras <a href="https://member.keymusician.com/Member/FluidR3_GM/index.html" rel="nofollow">FluidR3 GM</a> de Frank Wen, en su adaptación <em>MuseScore_General</em> de S. Christian Collins —la misma que usa MuseScore— bajo licencia MIT.</p>
+<figure style="margin:18px auto;text-align:center;">
+<picture><source type="image/webp" srcset="/assets/img/trompa/instrumento.webp"><img src="/assets/img/trompa/instrumento.jpg" width="1000" height="642" loading="lazy" alt="Una trompa doble en Fa/Si bemol, con la campana grande a la izquierda y las cuatro válvulas rotativas a la derecha" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
+<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Una trompa doble en Fa/Si♭: campana, tubo enrollado y las cuatro válvulas de rotor (pulgar + tres dedos). Foto de <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Horn_YHR-667V.png" rel="nofollow">Yamaha Corporation</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, vía Wikimedia Commons.</figcaption>
+</figure>
 
 <!-- FICHA-DIGITACIONES:inicio -->
 <h2>Ficha para imprimir (PDF)</h2>
@@ -404,7 +411,7 @@
   <figcaption>Primera hoja de dos: las notas graves de la trompa con sus dos digitaciones.</figcaption>
 </figure>
 <p><a class="tm-btn tm-btn-dorado" href="/assets/img/digitaciones/fichas/ficha-digitaciones-trompa.pdf" target="_blank" rel="noopener">Descargar las digitaciones (PDF, 2 hojas)</a>
-<a class="tm-btn" href="/assets/img/digitaciones/fichas/ficha-digitaciones-trompa-rellenar.pdf" target="_blank" rel="noopener">Descargar las hojas para completar (PDF, 2 hojas)</a></p>
+<a class="tm-btn" style="max-width:100%;box-sizing:border-box;white-space:normal" href="/assets/img/digitaciones/fichas/ficha-digitaciones-trompa-rellenar.pdf" target="_blank" rel="noopener">Descargar las hojas para completar (PDF, 2 hojas)</a></p>
 <!-- FICHA-DIGITACIONES:fin -->
 
 <h2>Errores frecuentes al aprender las notas de la trompa</h2>
@@ -530,6 +537,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=b42b8776" defer></script>
+<script src="/assets/js/main.js?v=91860689" defer></script>
 </body>
 </html>

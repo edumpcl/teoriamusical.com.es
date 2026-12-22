@@ -58,9 +58,10 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+<style>/* el lateral de «Páginas relacionadas» llega después del diagrama: su columna se reserva desde el principio para que el artículo no cambie de ancho */ @media (min-width:901px){.tm-article-wrap{grid-template-columns:minmax(0,1fr) 260px}}</style>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Las notas del requinto","description":"Todas las notas del requinto o clarinete en Mi♭: tesitura escrita Mi3–La6 (suena una tercera menor arriba), sus registros y las digitaciones Boehm del clarinete con diagrama interactivo y sonido.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-requinto/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-requinto.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-09","dateModified":"2026-07-09","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-requinto/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
+{"@context":"https://schema.org","@type":"Article","headline":"Las notas del requinto","description":"Todas las notas del requinto o clarinete en Mi♭: tesitura escrita Mi3–La6 (suena una tercera menor arriba), sus registros y las digitaciones Boehm del clarinete con diagrama interactivo y sonido.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-requinto/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-requinto.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-09","dateModified":"2026-12-21","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-requinto/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.teoriamusical.com.es/"},{"@type":"ListItem","position":2,"name":"Diccionario Musical","item":"https://www.teoriamusical.com.es/diccionario-musical/"},{"@type":"ListItem","position":3,"name":"Las notas en los instrumentos","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-en-los-instrumentos/"},{"@type":"ListItem","position":4,"name":"Las notas del requinto","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-requinto/"}]}
@@ -196,6 +197,17 @@
 
 <p>El <strong>requinto</strong> es el <strong>clarinete en Mi♭</strong>: el más pequeño y agudo de la familia, y una voz emblemática de la <strong>banda de música</strong>. Se toca <strong>exactamente igual</strong> que el clarinete normal —misma digitación del sistema Boehm—, pero es <strong>transpositor</strong>: suena una <strong>tercera menor por encima</strong> de lo escrito, lo que le da ese brillo agudo y penetrante que corona la sección de clarinetes. Aquí tienes sus notas y un <strong>diagrama interactivo de digitaciones</strong> con sonido real.</p>
 
+<div class="tm-instr-top">
+<p><strong>Elige una nota</strong> en los botones de debajo del instrumento y verás su digitación, la nota en el pentagrama y su <strong>sonido</strong> a la altura real del requinto.</p>
+
+<div id="tmrequinto"></div>
+<script src="/assets/js/tm-pent-nota.js?v=e59a50c5"></script>
+<script src="/assets/js/digitaciones-requinto-engine.js?v=945c4b2b"></script>
+<script>if(window.tmRequintoEngine)tmRequintoEngine("tmrequinto");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones del sistema Boehm (las mismas del clarinete, de la carta oficial de Yamaha). El sonido se genera a partir del banco de clarinete ajustado a la altura real del requinto: muestras de la <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). ¿Quieres afinar? Usa el <a href="/herramientas/afinador/requinto/">afinador para requinto</a>.</p>
+</div>
+
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/requinto/instrumento.webp"><img src="/assets/img/requinto/instrumento.jpg" width="51" height="380" loading="lazy" alt="Un requinto o clarinete en Mi bemol, el clarinete pequeño, visto de cuerpo entero" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
 <figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Un requinto (clarinete en Mi♭): igual que el clarinete pero más corto. Foto de <a href="https://commons.wikimedia.org/wiki/File:Requinta.JPG" rel="nofollow">Joseolgon</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>, vía Wikimedia Commons.</figcaption>
@@ -261,14 +273,7 @@
 
 <p>El diagrama es el del clarinete y <strong>en vertical, como se toca</strong> —<strong>boquilla con caña arriba</strong>, cuerpo y <strong>campana abajo</strong>—, con las traseras (registro y pulgar) y las de garganta encima del tubo, los <strong>seis agujeros con anillos</strong>, y los racimos del meñique. El marcador muestra la <strong>nota escrita y la real</strong>, una tercera menor por encima.</p>
 
-<p>Elige una nota y verás su digitación, la nota en el pentagrama y su <strong>sonido</strong> a la altura real del requinto.</p>
-
-<div id="tmrequinto"></div>
-<script src="/assets/js/tm-pent-nota.js?v=e59a50c5" defer></script>
-<script src="/assets/js/digitaciones-requinto-engine.js?v=945c4b2b" defer></script>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmRequintoEngine)tmRequintoEngine("tmrequinto");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones del sistema Boehm (las mismas del clarinete, de la carta oficial de Yamaha). El sonido se genera a partir del banco de clarinete ajustado a la altura real del requinto: muestras de la <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). ¿Quieres afinar? Usa el <a href="/herramientas/afinador/requinto/">afinador para requinto</a>.</p>
+<p>Lo tienes en el <a href="#tmrequinto">diagrama del principio de la página</a>.</p>
 
 <h2>Errores frecuentes al aprender las notas del requinto</h2>
 
@@ -394,6 +399,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=b42b8776" defer></script>
+<script src="/assets/js/main.js?v=91860689" defer></script>
 </body>
 </html>

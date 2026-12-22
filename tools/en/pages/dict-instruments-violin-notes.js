@@ -6,9 +6,18 @@ module.exports = dictionaryPage({
   description: 'Violin notes: the four strings (G3, D4, A4, E5) tuned in perfect 5ths, first-position fingering, positions, and why the violin has no frets.',
   h1: 'Violin Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-violin-engine'],
   body: `
 <p>The <strong>violin</strong> is the high voice of the <strong>bowed strings</strong> and the most numerous instrument in the orchestra. Its notes have a peculiarity that almost no other instrument shares: they are <strong>not marked anywhere</strong>. There are no keys as on the <a href="/diccionario-musical/notas-del-piano/">piano</a>, no frets as on the guitar and no keys as on the <a href="/diccionario-musical/notas-de-la-flauta-travesera/">flute</a>: there are <strong>four strings</strong> and an ear. On this page you will find its notes, how it is tuned and where each note falls in first position.</p>
+
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument and the diagram shows on the violin <strong>where to press the string</strong> and at what point along its length, with its sound and its place on the staff. It runs from each open string up to its <strong>octave</strong> (more than two octaves in all, from G3 to E6), with every sharp and flat, and you can hear the notes <strong>bowed or pizzicato</strong>. Because the violin has no frets, <strong>one note lives in several places</strong>: the diagram lights up <strong>all of them</strong>, and the player chooses.</p>
+
+<div id="tmviolin"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmViolinEngine)tmViolinEngine("tmviolin");</script>
+</div>
 
 <figure style="margin:18px auto;max-width:230px;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/violin/instrumento.webp"><img src="/assets/img/violin/instrumento.jpg" width="569" height="935" loading="lazy" alt="A violin seen from the front and from the side: the sound box, the four strings, the fretless neck and the pegbox" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -92,12 +101,7 @@ module.exports = dictionaryPage({
 </tbody>
 </table></div>
 
-<h3>Try it: the violin diagram</h3>
-
-<p>Pick a note and the diagram shows on the violin <strong>where to press the string</strong> and at what point along its length, with its sound and its place on the staff. It runs from each open string up to its <strong>octave</strong> (more than two octaves in all, from G3 to E6), with every sharp and flat, and you can hear the notes <strong>bowed or pizzicato</strong>. Because the violin has no frets, <strong>one note lives in several places</strong>: the diagram lights up <strong>all of them</strong>, and the player chooses. To tune, use the <a href="/herramientas/afinador/violin/">violin tuner</a>.</p>
-
-<div id="tmviolin"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmViolinEngine)tmViolinEngine("tmviolin");});</script>
+<p>You can find all of these notes in the <a href="#tmviolin">diagram at the top of the page</a>. To tune, use the <a href="/herramientas/afinador/violin/">violin tuner</a>.</p>
 
 <h2>The same note in several places</h2>
 

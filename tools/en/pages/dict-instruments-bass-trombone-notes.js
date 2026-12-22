@@ -36,9 +36,18 @@ module.exports = dictionaryPage({
   description: 'Bass trombone notes: the 7 slide positions, the two thumb valves (F, G♭ and D together), how they fill the low gap, clef and a chart of 37 notes.',
   h1: 'Bass Trombone Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Instruments', '/diccionario-musical/familias-de-instrumentos/'], ['Brass Instruments', '/diccionario-musical/instrumentos-de-viento-metal/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-trombon-bajo-engine'],
   body: `
 <p>The <strong>bass trombone</strong> is the low sibling of the <a href="/diccionario-musical/notas-del-trombon/">tenor trombone</a>. It has the same <strong>slide</strong> and the same <strong>seven positions</strong>, but a wider tube, for a deeper and bigger sound, and it adds <strong>two thumb valves</strong> that open up the low register. It does not transpose: what is written is what sounds, in <a href="/diccionario-musical/claves-musicales/clave-de-fa/">bass clef</a>. This page gives its notes, with the slide position and the valves for each one.</p>
+
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument to see its <strong>position and valves</strong>, the note on the staff and its <strong>real bass trombone sound</strong>.</p>
+
+<div id="tmtrombonbajo"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmTrombonBajoEngine)tmTrombonBajoEngine("tmtrombonbajo");</script>
+</div>
 
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/trombon-bajo/instrumento.webp"><img src="/assets/img/trombon-bajo/instrumento.jpg" width="1400" height="485" loading="lazy" alt="A bass trombone with a wide bell, the slide and, in the middle, the two rotary valves with their thumb levers" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -113,10 +122,7 @@ ${ROWS}
 
 <p>The diagram is a <strong>real photo</strong> of the bass trombone: when you pick a note, the <strong>slide</strong> moves to its position, at the real distance of each one, the number of the <strong>position</strong> (1 to 7) lights up under the tip and, if the note needs them, the <strong>rotary valves</strong> you have to press light up (F, G♭ or both). With valves the tube is longer, so the positions are farther apart: six with the F valve and five with both. The <em>F-valve alternates</em> button also shows the other way to play the notes that can be played with it. Remember that one position serves for several notes: the lips do the rest by adjusting the harmonic.</p>
 
-<p>Pick a note to see its <strong>position and valves</strong>, the note on the staff and its <strong>real bass trombone sound</strong>.</p>
-
-<div id="tmtrombonbajo"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmTrombonBajoEngine)tmTrombonBajoEngine("tmtrombonbajo");});</script>
+<p>You can try the positions in the <a href="#tmtrombonbajo">diagram at the top of the page</a>.</p>
 
 <p>To tune, use the <a href="/herramientas/afinador/trombon/">trombone tuner</a>. Note that it cannot read notes below about 40 Hz, which includes the lowest pedal tones of a bass trombone.</p>
 

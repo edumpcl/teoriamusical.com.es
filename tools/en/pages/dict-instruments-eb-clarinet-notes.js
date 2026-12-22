@@ -6,9 +6,20 @@ module.exports = dictionaryPage({
   description: 'E♭ clarinet notes: pitched in E♭, it sounds a minor third above written. Written range E3–A6, its four registers and the Boehm fingerings it shares.',
   h1: 'E♭ Clarinet Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-requinto-engine'],
   body: `
 <p>The <strong>E♭ clarinet</strong> is the smallest and highest of the common clarinets, and a signature voice of the <strong>wind band</strong>. (In Spanish bands it is called the <strong>requinto</strong>, a name you will see on Spanish scores and pages.) It is played <strong>exactly like the ordinary clarinet</strong>, with the same Boehm-system fingering, but it is a <strong>transposing instrument</strong>: it sounds a <strong>minor 3rd above</strong> the written note, which gives it the bright, piercing top of the clarinet section. This page gives its notes, its registers and what it shares with the B♭ clarinet.</p>
+
+<div class="tm-instr-top">
+<p><strong>Choose a note</strong> using the buttons below the instrument and you will see its fingering, the note on the staff and the <strong>sound</strong> at the real pitch of the E♭ clarinet.</p>
+
+<div id="tmrequinto"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmRequintoEngine)tmRequintoEngine("tmrequinto");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Boehm-system fingerings (the same as the clarinet, from the official Yamaha chart). The sound is generated from the clarinet sample bank adjusted to the real pitch of the E♭ clarinet: samples from the <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). Want to tune up? Use the <a href="/herramientas/afinador/requinto/">E♭ clarinet tuner</a>.</p>
+</div>
 
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/requinto/instrumento.webp"><img src="/assets/img/requinto/instrumento.jpg" width="51" height="380" loading="lazy" alt="An E-flat clarinet, the small clarinet, seen full length" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -69,12 +80,7 @@ module.exports = dictionaryPage({
 
 <h3>E♭ clarinet fingerings</h3>
 
-<p>Choose a note and you will see its fingering, the note on the staff and the <strong>sound</strong> at the real pitch of the E♭ clarinet.</p>
-
-<div id="tmrequinto"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmRequintoEngine)tmRequintoEngine("tmrequinto");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Boehm-system fingerings (the same as the clarinet, from the official Yamaha chart). The sound is generated from the clarinet sample bank adjusted to the real pitch of the E♭ clarinet: samples from the <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). Want to tune up? Use the <a href="/herramientas/afinador/requinto/">E♭ clarinet tuner</a>.</p>
+<p>You can try the fingerings in the <a href="#tmrequinto">diagram at the top of the page</a>.</p>
 
 <p>The fingerings are those of the B♭ clarinet (Boehm system).</p>
 

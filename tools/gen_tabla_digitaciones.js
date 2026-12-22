@@ -331,6 +331,8 @@ function tabla(inst) {
 
 const CSS = `
 .tm-dg-pent img { display: block; margin: 0 auto; max-width: none; }
+/* los textos ocultos de la cabecera van en position:absolute: la tabla, que es la que se desplaza de lado en el movil, tiene que contenerlos o ensanchan la pagina */
+.tm-digitaciones { position: relative; }
 .tm-digitaciones th, .tm-digitaciones td { text-align: center; white-space: nowrap; padding: 5px 10px; }
 .tm-digitaciones th[scope="row"] { text-align: left; font-weight: 600; }
 .tm-digitaciones small { display: block; font-size: .78em; opacity: .75; font-weight: 400; }

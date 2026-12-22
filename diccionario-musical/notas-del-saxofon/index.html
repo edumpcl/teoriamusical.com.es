@@ -58,9 +58,10 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+<style>/* el lateral de «Páginas relacionadas» llega después del diagrama: su columna se reserva desde el principio para que el artículo no cambie de ancho */ @media (min-width:901px){.tm-article-wrap{grid-template-columns:minmax(0,1fr) 260px}}</style>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Las notas del saxofón","description":"Todas las notas del saxofón: una sola digitación para soprano, alto, tenor y barítono, la transposición de cada uno, tesitura Si♭3–Fa♯6 y diagrama interactivo con sonido real.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-saxofon/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-saxofon.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-09","dateModified":"2026-07-09","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-saxofon/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
+{"@context":"https://schema.org","@type":"Article","headline":"Las notas del saxofón","description":"Todas las notas del saxofón: una sola digitación para soprano, alto, tenor y barítono, la transposición de cada uno, tesitura Si♭3–Fa♯6 y diagrama interactivo con sonido real.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-saxofon/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-saxofon.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-09","dateModified":"2026-12-21","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-saxofon/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.teoriamusical.com.es/"},{"@type":"ListItem","position":2,"name":"Diccionario Musical","item":"https://www.teoriamusical.com.es/diccionario-musical/"},{"@type":"ListItem","position":3,"name":"Las notas en los instrumentos","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-en-los-instrumentos/"},{"@type":"ListItem","position":4,"name":"Las notas del saxofón","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-saxofon/"}]}
@@ -196,10 +197,16 @@
 
 <p>El <strong>saxofón</strong> tiene una ventaja única para quien aprende: sus cuatro miembros de banda y orquesta —<strong>soprano, alto, tenor y barítono</strong>— se tocan <strong>exactamente igual</strong>. Misma digitación, misma escritura en <a href="/diccionario-musical/claves-musicales/clave-de-sol/">clave de sol</a>; lo único que cambia es <strong>cuánto transpone</strong> cada uno. Aquí tienes sus notas y un <strong>diagrama interactivo de digitaciones</strong> —decodificado de la carta oficial de Yamaha— con selector de miembro y sonido real de saxo.</p>
 
-<figure style="margin:18px auto;text-align:center;">
-<picture><source type="image/webp" srcset="/assets/img/saxofon/instrumento.webp"><img src="/assets/img/saxofon/instrumento.jpg" width="166" height="380" loading="lazy" alt="Un saxofón alto de latón visto de perfil, con la boquilla arriba y la campana abocinada abajo" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
-<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Un saxofón alto: boquilla de caña simple, cuerpo cónico de latón y campana abocinada. Saxofón alto Yamaha YAS-62, Yamaha Corporation, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YAS-62.tif" rel="nofollow">Wikimedia Commons</a>.</figcaption>
-</figure>
+<div class="tm-instr-top">
+<p><strong>Elige el saxofón</strong> (soprano, alto, tenor o barítono) <strong>y una nota</strong> en los botones de debajo del instrumento: verás su digitación iluminada sobre la foto, la nota en el pentagrama y cómo suena.</p>
+
+<div id="tmsaxofon"></div>
+<script src="/assets/js/tm-pent-nota.js?v=e59a50c5"></script>
+<script src="/assets/js/digitaciones-saxofon-engine.js?v=38ab973a"></script>
+<script>if(window.tmSaxofonEngine)tmSaxofonEngine("tmsaxofon");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones de la carta oficial de Yamaha («Saxophone Fingerings», FC-SX), decodificada celda a celda; son las mismas para soprano, alto, tenor y barítono. El <strong>alto</strong> suena con muestras de la <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>), el <strong>soprano</strong> con las de la <a href="https://theremin.music.uiowa.edu/MIS.html" rel="nofollow">Universidad de Iowa</a> (uso libre) y el <strong>tenor</strong> con las del <a href="https://github.com/sgossner/VCSL" rel="nofollow">Versilian Community Sample Library</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow">CC0</a>). El <strong>barítono</strong> es el único sin muestras propias —no existe ninguna librería libre que lo cubra—: suena con las del tenor bajadas una quinta, así que su timbre es prestado. ¿Quieres afinar? Usa el <a href="/herramientas/afinador/saxofon/">afinador para saxofón</a>.</p>
+</div>
 
 <div class="tm-table-wrap"><table class="tm-table">
 <caption style="caption-side:top;text-align:left;font-weight:600;padding:0 0 8px">El saxofón de un vistazo</caption>
@@ -215,7 +222,7 @@
 
 <h2>Una digitación, cuatro instrumentos</h2>
 
-<p>Esta es la clave de toda la familia: un saxofonista que sabe tocar el alto <strong>ya sabe tocar los cuatro</strong>. Cuando lees un <strong>Do₄ escrito</strong> y pones esa digitación, el saxo que tengas en las manos suena su nota, pero <strong>tú lees y digitas lo mismo</strong>. Por eso es tan normal doblar instrumentos en una big band. Todas las notas de esta página son <strong>notas escritas</strong>; el diagrama de abajo te dice qué suena en cada miembro.</p>
+<p>Esta es la clave de toda la familia: un saxofonista que sabe tocar el alto <strong>ya sabe tocar los cuatro</strong>. Cuando lees un <strong>Do₄ escrito</strong> y pones esa digitación, el saxo que tengas en las manos suena su nota, pero <strong>tú lees y digitas lo mismo</strong>. Por eso es tan normal doblar instrumentos en una big band. Todas las notas de esta página son <strong>notas escritas</strong>; el diagrama del principio de la página te dice qué suena en cada miembro.</p>
 
 <div class="tm-table-wrap"><table class="tm-table">
 <thead><tr><th>Saxofón</th><th>Afinación</th><th>Un Do₄ escrito suena…</th></tr></thead>
@@ -275,14 +282,16 @@
 
 <p>El diagrama es una <strong>foto real</strong> de un saxo alto visto <strong>de frente</strong>: boquilla arriba y campana abajo a la derecha. Hay un detalle que despista al principio: como lo miras de frente, <strong>tu mano izquierda aparece a la derecha de la imagen</strong> —ahí están las tres primeras <strong>perlas</strong>, las <strong>palmas</strong> y el racimo del <strong>meñique izquierdo</strong> (Sol♯ y las graves)— y la derecha, a la izquierda, con las <strong>llaves laterales</strong> y el <strong>Mi♭</strong> y el <strong>Do</strong> del meñique. Las seis perlas de nácar van <strong>numeradas del 1 al 6</strong>, tres por mano. La <strong>llave de octava</strong> no se ve de frente: la acciona el <strong>pulgar izquierdo por detrás</strong>, y por eso va en el diagrama pequeño de al lado. Elige primero el <strong>miembro de la familia</strong> —cambia la foto y la nota real que suena, no los dedos— y luego una nota: verás su digitación iluminada sobre la foto, la nota en el pentagrama y cómo suena. El alto y el tenor tienen su propia fotografía; el soprano y el barítono muestran la del alto, porque los cuatro se digitan exactamente igual.</p>
 
-<div id="tmsaxofon"></div>
-<script src="/assets/js/tm-pent-nota.js?v=e59a50c5" defer></script>
-<script src="/assets/js/digitaciones-saxofon-engine.js?v=38ab973a" defer></script>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmSaxofonEngine)tmSaxofonEngine("tmsaxofon");});</script>
+<p>Lo tienes en el <a href="#tmsaxofon">diagrama del principio de la página</a>.</p>
+
+<figure style="margin:18px auto;text-align:center;">
+<picture><source type="image/webp" srcset="/assets/img/saxofon/instrumento.webp"><img src="/assets/img/saxofon/instrumento.jpg" width="166" height="380" loading="lazy" alt="Un saxofón alto de latón visto de perfil, con la boquilla arriba y la campana abocinada abajo" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
+<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Un saxofón alto: boquilla de caña simple, cuerpo cónico de latón y campana abocinada. Saxofón alto Yamaha YAS-62, Yamaha Corporation, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YAS-62.tif" rel="nofollow">Wikimedia Commons</a>.</figcaption>
+</figure>
 
 <p>Una nota merece comentario aparte: el <strong>Fa♯₆</strong>, la más aguda de la carta. El diagrama te enseña la digitación <strong>habitual</strong> —la del Fa₆ más la <strong>llave de Fa♯ agudo</strong>, esa que acciona el dedo corazón derecho y que casi todos los saxos modernos llevan—, pero existe otra igual de válida: partir del La (perlas 1 y 2), subir el índice izquierdo a la <strong>llave de Fa frontal</strong> y añadir el <strong>lateral Si♭</strong>. Esta segunda se usa en pasajes rápidos y es la puerta de entrada al <strong>sobreagudo</strong>, así que conviene conocer las dos.</p>
 
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones de la carta oficial de Yamaha («Saxophone Fingerings», FC-SX), decodificada celda a celda; son las mismas para soprano, alto, tenor y barítono. El <strong>alto</strong> suena con muestras de la <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>), el <strong>soprano</strong> con las de la <a href="https://theremin.music.uiowa.edu/MIS.html" rel="nofollow">Universidad de Iowa</a> (uso libre) y el <strong>tenor</strong> con las del <a href="https://github.com/sgossner/VCSL" rel="nofollow">Versilian Community Sample Library</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow">CC0</a>). El <strong>barítono</strong> es el único sin muestras propias —no existe ninguna librería libre que lo cubra—: suena con las del tenor bajadas una quinta, así que su timbre es prestado. ¿Quieres afinar? Usa el <a href="/herramientas/afinador/saxofon/">afinador para saxofón</a>.</p>
+
 
 <h2>Errores frecuentes al aprender las notas del saxofón</h2>
 
@@ -411,6 +420,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=b42b8776" defer></script>
+<script src="/assets/js/main.js?v=91860689" defer></script>
 </body>
 </html>

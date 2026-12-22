@@ -58,9 +58,10 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+<style>/* el lateral de «Páginas relacionadas» llega después del diagrama: su columna se reserva desde el principio para que el artículo no cambie de ancho */ @media (min-width:901px){.tm-article-wrap{grid-template-columns:minmax(0,1fr) 260px}}</style>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Las notas del oboe","description":"Las notas del oboe: su tesitura del Si♭3 al Sol6 registro a registro y un diagrama interactivo de digitaciones con sonido real. El oboe está en Do y no transpone.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-oboe/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-oboe.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-06-30","dateModified":"2026-07-03","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-oboe/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
+{"@context":"https://schema.org","@type":"Article","headline":"Las notas del oboe","description":"Las notas del oboe: su tesitura del Si♭3 al Sol6 registro a registro y un diagrama interactivo de digitaciones con sonido real. El oboe está en Do y no transpone.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-oboe/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-oboe.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-06-30","dateModified":"2026-12-21","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-oboe/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.teoriamusical.com.es/"},{"@type":"ListItem","position":2,"name":"Diccionario Musical","item":"https://www.teoriamusical.com.es/diccionario-musical/"},{"@type":"ListItem","position":3,"name":"Las notas en los instrumentos","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-en-los-instrumentos/"},{"@type":"ListItem","position":4,"name":"Las notas del oboe","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-oboe/"}]}
@@ -196,10 +197,16 @@
 
 <p>El <strong>oboe</strong> es el instrumento <strong>soprano de doble caña</strong> de la familia de la madera. Está afinado en <strong>Do</strong> —<strong>no transpone</strong>— y es el encargado de <strong>dar el La de afinación</strong> a toda la orquesta. Aquí tienes sus notas, su tesitura registro por registro y un <strong>diagrama interactivo de digitaciones</strong> con sonido real de oboe.</p>
 
-<figure style="margin:18px auto;text-align:center;">
-<picture><source type="image/webp" srcset="/assets/img/oboe/instrumento.webp"><img src="/assets/img/oboe/instrumento.jpg" width="380" height="380" loading="lazy" alt="Un oboe moderno de sistema Conservatorio con su caña montada" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
-<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Un oboe moderno (sistema Conservatorio). Foto de <a href="https://commons.wikimedia.org/wiki/File:M%C3%B6nnig,_Oboe_Modell_155_Albrecht_Mayer.jpg" rel="nofollow">Gebrüder Mönnig</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, vía Wikimedia Commons.</figcaption>
-</figure>
+<div class="tm-instr-top">
+<p><strong>Elige una nota</strong> en los botones de debajo del instrumento (del Si♭₃ al Sol₆) y verás su digitación, la nota en el pentagrama y su <strong>sonido real de oboe</strong>.</p>
+
+<div id="tmoboe"></div>
+<script src="/assets/js/tm-pent-nota.js?v=e59a50c5"></script>
+<script src="/assets/js/digitaciones-oboe-engine.js?v=48c40834"></script>
+<script>if(window.tmOboeEngine)tmOboeEngine("tmoboe");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868"> Sonido: muestras de la <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). ¿Quieres afinar? Usa el <a href="/herramientas/afinador/oboe/">afinador para oboe</a>.</p>
+</div>
 
 <div class="tm-table-wrap"><table class="tm-table">
 <caption style="caption-side:top;text-align:left;font-weight:600;padding:0 0 8px">El oboe de un vistazo</caption>
@@ -255,16 +262,14 @@
 <h2>Las digitaciones del oboe</h2>
 
 <p>Cada nota se obtiene con una <strong>combinación concreta de llaves y placas</strong> pulsadas. El diagrama son <strong>fotografías reales</strong> de un oboe, en vertical como se toca. El instrumento es tan largo y estrecho que entero no se vería nada, así que aparece en <strong>dos columnas</strong>: a la izquierda la <strong>articulación superior</strong>, la de la mano izquierda, y a la derecha la <strong>inferior</strong>, la de la derecha. Al elegir una nota se <strong>iluminan en naranja</strong> las llaves que hay que pulsar.</p>
-<p>Verás los seis agujeros principales —del 1 al 3 en la columna izquierda y del 4 al 6 en la derecha—, las <strong>llaves de octava</strong>, la <strong>llave de Fa</strong> entre los agujeros 5 y 6, y los racimos del <strong>meñique</strong> de cada mano. Dos casos particulares: la <strong>1.ª llave de octava</strong> la acciona el pulgar izquierdo por detrás, así que no sale en las fotos y va en el diagrama pequeño de debajo; y el <strong>medio agujero</strong> no es una llave aparte, sino el agujero 1 tapado a medias, por eso se pinta como media luna sobre él.</p>
+<p>Verás los seis agujeros principales —del 1 al 3 en la columna izquierda y del 4 al 6 en la derecha—, las <strong>llaves de octava</strong>, la <strong>llave de Fa</strong> entre los agujeros 5 y 6, y los racimos del <strong>meñique</strong> de cada mano. Dos casos particulares: la <strong>1.ª llave de octava</strong> la acciona el pulgar izquierdo por detrás, así que no sale en las fotos y va en el recuadro «Por detrás», debajo de las fotos; y el <strong>medio agujero</strong> no es una llave aparte, sino el agujero 1 tapado a medias, por eso se pinta como media luna sobre él.</p>
 
-<p>El diagrama recoge las <strong>digitaciones del oboe desde el Si♭₃ hasta el Sol₆</strong>: elige una nota y verás su digitación, la nota en el pentagrama y su <strong>sonido real de oboe</strong>.</p>
+<p>Lo tienes en el <a href="#tmoboe">diagrama del principio de la página</a>.</p>
 
-<div id="tmoboe"></div>
-<script src="/assets/js/tm-pent-nota.js?v=e59a50c5" defer></script>
-<script src="/assets/js/digitaciones-oboe-engine.js?v=fff11c14" defer></script>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmOboeEngine)tmOboeEngine("tmoboe");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868"> Sonido: muestras de la <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). ¿Quieres afinar? Usa el <a href="/herramientas/afinador/oboe/">afinador para oboe</a>.</p>
+<figure style="margin:18px auto;text-align:center;">
+<picture><source type="image/webp" srcset="/assets/img/oboe/instrumento.webp"><img src="/assets/img/oboe/instrumento.jpg" width="380" height="380" loading="lazy" alt="Un oboe moderno de sistema Conservatorio con su caña montada" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
+<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Un oboe moderno (sistema Conservatorio). Foto de <a href="https://commons.wikimedia.org/wiki/File:M%C3%B6nnig,_Oboe_Modell_155_Albrecht_Mayer.jpg" rel="nofollow">Gebrüder Mönnig</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, vía Wikimedia Commons.</figcaption>
+</figure>
 
 <h2>Errores frecuentes al aprender las notas del oboe</h2>
 
@@ -391,6 +396,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=b42b8776" defer></script>
+<script src="/assets/js/main.js?v=91860689" defer></script>
 </body>
 </html>

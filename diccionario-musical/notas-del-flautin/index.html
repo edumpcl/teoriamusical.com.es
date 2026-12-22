@@ -58,9 +58,10 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+<style>/* el lateral de «Páginas relacionadas» llega después del diagrama: su columna se reserva desde el principio para que el artículo no cambie de ancho */ @media (min-width:901px){.tm-article-wrap{grid-template-columns:minmax(0,1fr) 260px}}</style>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Las notas del flautín (piccolo)","description":"Todas las notas del flautín o piccolo: tesitura escrita Re4–Do7 (suena una octava arriba), sus registros y las digitaciones Boehm —las de la flauta, sin pata— con diagrama interactivo y sonido.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-flautin/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-flautin.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-07","dateModified":"2026-07-07","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-flautin/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
+{"@context":"https://schema.org","@type":"Article","headline":"Las notas del flautín (piccolo)","description":"Todas las notas del flautín o piccolo: tesitura escrita Re4–Do7 (suena una octava arriba), sus registros y las digitaciones Boehm —las de la flauta, sin pata— con diagrama interactivo y sonido.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-flautin/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-flautin.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-07","dateModified":"2026-12-21","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-flautin/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.teoriamusical.com.es/"},{"@type":"ListItem","position":2,"name":"Diccionario Musical","item":"https://www.teoriamusical.com.es/diccionario-musical/"},{"@type":"ListItem","position":3,"name":"Las notas en los instrumentos","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-en-los-instrumentos/"},{"@type":"ListItem","position":4,"name":"Las notas del flautín (piccolo)","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-flautin/"}]}
@@ -196,6 +197,17 @@
 
 <p>El <strong>flautín</strong> o <strong>piccolo</strong> es la voz más aguda de toda la orquesta: una flauta a la mitad de tamaño que <strong>suena una octava por encima de lo escrito</strong>. Aquí tienes sus notas, su tesitura por registros y un <strong>diagrama interactivo de digitaciones</strong> — que son las mismas de la flauta travesera, con una diferencia importante: el flautín <strong>no tiene pata</strong>.</p>
 
+<div class="tm-instr-top">
+<p><strong>Elige una nota</strong> en los botones de debajo del instrumento y verás su digitación, la nota en el pentagrama y su <strong>sonido real de flautín</strong> (una octava por encima de lo escrito).</p>
+
+<div id="tmflautin"></div>
+<script src="/assets/js/tm-pent-nota.js?v=e59a50c5"></script>
+<script src="/assets/js/digitaciones-flautin-engine.js?v=05fe23b8"></script>
+<script>if(window.tmFlautinEngine)tmFlautinEngine("tmflautin");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones del sistema Boehm (las mismas de la flauta travesera). Sonido: muestras de la <a href="https://github.com/peastman/sso" rel="nofollow">Sonatina Symphonic Orchestra</a> (CC Sampling Plus). ¿Quieres afinar? Usa el <a href="/herramientas/afinador/flautin/">afinador para flautín</a>.</p>
+</div>
+
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/flautin/instrumento.webp"><img src="/assets/img/flautin/instrumento.jpg" width="600" height="88" loading="lazy" alt="Un flautín (piccolo) con cuerpo de madera de granadillo y llaves plateadas" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
 <figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Un flautín con cuerpo de granadillo. Foto de <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Piccolo_YPC-81.png" rel="nofollow">Yamaha Corporation</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, vía Wikimedia Commons.</figcaption>
@@ -268,14 +280,7 @@
 <p>El diagrama es una <strong>fotografía real</strong> de un flautín de granadillo, tumbado con la <strong>embocadura a la izquierda</strong>; fíjate en que el cuerpo <strong>termina sin pata</strong>, por eso no tiene las llaves de Do y Do♯ que sí lleva la flauta. Al elegir una nota se <strong>iluminan en naranja</strong> las llaves que hay que pulsar, y el marcador muestra la <strong>nota escrita y la octava real</strong> que suena.</p>
 <p>Los platillos llevan los mismos nombres que en la flauta: índice, medio y anular de cada mano, la palanca de <strong>Sol♯</strong>, la de <strong>Mi♭</strong> y las dos de <strong>trino</strong>, que son los dos platillos que quedan en el hueco entre las dos manos. Aquí todos los platillos son <strong>cerrados</strong> —a diferencia de la flauta, donde los de dedo tienen agujero—, así que de una foto sola cuesta distinguir unos de otros. Las dos del <strong>pulgar izquierdo</strong> (Si y Si♭) van en la cara oculta del tubo y se muestran en el diagrama pequeño de al lado. En pantalla estrecha el flautín se parte en dos filas para que las llaves se vean.</p>
 
-<p>Elige una nota y verás su digitación, la nota en el pentagrama y su <strong>sonido real de flautín</strong> (una octava por encima de lo escrito).</p>
-
-<div id="tmflautin"></div>
-<script src="/assets/js/tm-pent-nota.js?v=e59a50c5" defer></script>
-<script src="/assets/js/digitaciones-flautin-engine.js?v=05fe23b8" defer></script>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmFlautinEngine)tmFlautinEngine("tmflautin");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones del sistema Boehm (las mismas de la flauta travesera). Sonido: muestras de la <a href="https://github.com/peastman/sso" rel="nofollow">Sonatina Symphonic Orchestra</a> (CC Sampling Plus). ¿Quieres afinar? Usa el <a href="/herramientas/afinador/flautin/">afinador para flautín</a>.</p>
+<p>Lo tienes en el <a href="#tmflautin">diagrama del principio de la página</a>.</p>
 
 <h2>Errores frecuentes al aprender las notas del flautín</h2>
 
@@ -402,6 +407,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=b42b8776" defer></script>
+<script src="/assets/js/main.js?v=91860689" defer></script>
 </body>
 </html>

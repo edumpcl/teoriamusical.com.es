@@ -20,6 +20,7 @@ module.exports = dictionaryPage({
   description: 'Which notes the Spanish corneta (bugle-type brass) can play: the two harmonic series switched by the palometa, its G4–F6 range and the cornet types.',
   h1: 'Cornet Notes: The Spanish Corneta',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-corneta-engine'],
   body: `
 <p>The <strong>corneta</strong> is a <a href="/diccionario-musical/instrumentos-de-viento-metal/">brass instrument</a> with a very Spanish life: <strong>Holy Week</strong> processions and the <strong>military</strong>. It has a trait almost no other instrument has: <strong>it cannot play every note</strong>. It has no holes and none of the three valves of the trumpet, so it plays only the notes of the <a href="/diccionario-musical/serie-armonica/">harmonic series</a>, <em>doubled</em> thanks to a part called the <strong>palometa</strong>. This page shows exactly which notes it plays, why those and no others, and why that explains the sound of Spanish processional marches.</p>
@@ -28,10 +29,13 @@ module.exports = dictionaryPage({
 <p><strong>A note on the name.</strong> The Spanish <em>corneta</em> on this page is a bugle-type instrument (conical bore, military calls, drum-and-bugle bands). It is <strong>not</strong> the English <em>cornet</em>, which Spanish players call <em>cornetín</em>: a three-valve B♭ brass instrument fingered like the trumpet. If you are looking for the three-valve cornet, there is a short summary <a href="#cornet-vs-corneta">below</a>.</p>
 </div>
 
-<figure style="margin:18px auto;max-width:330px;text-align:center;">
-<picture><source type="image/webp" srcset="/assets/img/corneta/instrumento.webp"><img src="/assets/img/corneta/instrumento.jpg" width="651" height="649" loading="lazy" alt="Spanish corneta with a palometa: bell at the lower right, tuning slide above and the palometa with its extra loop (bomba) in the center" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
-<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">A corneta with a palometa. The <strong>palometa</strong> is in the center and, just above it, the loop of tubing called the <strong>bomba</strong>. Photo by <a href="https://commons.wikimedia.org/wiki/File:Corneta_DO-RE.jpg" rel="nofollow">123yo123</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, via Wikimedia Commons.</figcaption>
-</figure>
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument: you will see which <strong>harmonic</strong> it is (you set it with your lips) and whether the <strong>palometa</strong> is vertical (C series) or turned to horizontal (D♭ series). The two series alternate note by note.</p>
+
+<div id="tmcorneta"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmCornetaEngine)tmCornetaEngine("tmcorneta");</script>
+</div>
 
 <div class="tm-table-wrap"><table class="tm-table">
 <caption style="caption-side:top;text-align:left;font-weight:600;padding:0 0 8px">The corneta at a glance</caption>
@@ -105,12 +109,12 @@ ${ROWS}
 
 <p>In total the range is <strong>G4 to F6</strong>, from the G on the second line of the treble staff (UK: stave) to a very high F, in <a href="/diccionario-musical/indice-acustico/">scientific pitch notation</a> (C4 is middle C). The <strong>7th harmonic</strong> is flat by about <strong>31 cents</strong> compared with the B♭ of the piano, almost a third of a half step, so it is unusable against a tempered instrument. That is not the player's fault: it is the <a href="/diccionario-musical/serie-armonica/">physics of the harmonic series</a>, and the same happens on the trumpet and the horn. Below the 3rd harmonic are the <strong>pedal</strong> C and D♭ (the fundamental of the tube, a C3 of about 131 Hz). They exist, but they are poor and hardly used.</p>
 
-<h3>Try it: the corneta diagram</h3>
+<p>You can find all of these notes in the <a href="#tmcorneta">diagram at the top of the page</a>.</p>
 
-<p>On a palometa corneta there are no fingerings: you only choose one of the <strong>two palometa positions</strong> and the <strong>harmonic</strong> you set with your lips. Pick a note to see <strong>which harmonic it is</strong> and <strong>where the palometa goes</strong>: the lever turns to horizontal in the D♭ series. Notice that the two series <strong>alternate</strong> note by note.</p>
-
-<div id="tmcorneta"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmCornetaEngine)tmCornetaEngine("tmcorneta");});</script>
+<figure style="margin:18px auto;max-width:330px;text-align:center;">
+<picture><source type="image/webp" srcset="/assets/img/corneta/instrumento.webp"><img src="/assets/img/corneta/instrumento.jpg" width="651" height="649" loading="lazy" alt="Spanish corneta with a palometa: bell at the lower right, tuning slide above and the palometa with its extra loop (bomba) in the center" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
+<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">A corneta with a palometa. The <strong>palometa</strong> is in the center and, just above it, the loop of tubing called the <strong>bomba</strong>. Photo by <a href="https://commons.wikimedia.org/wiki/File:Corneta_DO-RE.jpg" rel="nofollow">123yo123</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, via Wikimedia Commons.</figcaption>
+</figure>
 
 <!-- FICHA-DIGITACIONES:inicio -->
 <h2>Printable worksheet (PDF)</h2>

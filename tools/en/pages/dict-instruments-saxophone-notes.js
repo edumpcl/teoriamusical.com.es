@@ -6,14 +6,18 @@ module.exports = dictionaryPage({
   description: 'Saxophone notes: one fingering for soprano, alto, tenor and baritone, how much each transposes, the written range B♭3–F♯6 and the octave key.',
   h1: 'Saxophone Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-saxofon-engine'],
   body: `
 <p>The <strong>saxophone</strong> has a unique advantage for the learner: its four members in the band and the orchestra, <strong>soprano, alto, tenor and baritone</strong>, are played <strong>exactly the same way</strong>. Same fingering, same writing in <a href="/diccionario-musical/claves-musicales/clave-de-sol/">treble clef</a>; the only thing that changes is <strong>how much each one transposes</strong>. On this page you will find their notes, the transposition of each one and how the family is organized.</p>
 
-<figure style="margin:18px auto;text-align:center;">
-<picture><source type="image/webp" srcset="/assets/img/saxofon/instrumento.webp"><img src="/assets/img/saxofon/instrumento.jpg" width="166" height="380" loading="lazy" alt="A brass alto saxophone seen from the side, with the mouthpiece at the top and the flared bell at the bottom" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
-<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">An alto saxophone: single-reed mouthpiece, conical brass body and flared bell. Yamaha YAS-62 alto saxophone, Yamaha Corporation, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YAS-62.tif" rel="nofollow">Wikimedia Commons</a>.</figcaption>
-</figure>
+<div class="tm-instr-top">
+<p><strong>Choose the saxophone</strong> (soprano, alto, tenor or baritone) <strong>and a note</strong> using the buttons below the instrument: you will see its fingering lit up on the photo, the note on the staff and how it sounds.</p>
+
+<div id="tmsaxofon"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmSaxofonEngine)tmSaxofonEngine("tmsaxofon");</script>
+</div>
 
 <div class="tm-table-wrap"><table class="tm-table">
 <caption style="caption-side:top;text-align:left;font-weight:600;padding:0 0 8px">The saxophone at a glance</caption>
@@ -85,8 +89,12 @@ module.exports = dictionaryPage({
 
 <p>The diagram is a <strong>real photo</strong> of an alto saxophone seen <strong>from the front</strong>: mouthpiece at the top and bell at the lower right. One detail is confusing at first: because you are looking at it from the front, <strong>your left hand appears on the right of the image</strong>. That is where the first three <strong>pearls</strong> (finger buttons), the <strong>palm keys</strong> and the <strong>left little-finger cluster</strong> (G♯ and the low notes) are. The right hand is on the left of the image, with the <strong>side keys</strong> and the <strong>E♭</strong> and <strong>C</strong> keys of the little finger. The six mother-of-pearl buttons are <strong>numbered 1 to 6</strong>, three per hand. The <strong>octave key</strong> cannot be seen from the front: the <strong>left thumb</strong> presses it <strong>from behind</strong>, which is why it is shown in the small diagram beside the photo. First choose the <strong>member of the family</strong> (it changes the photo and the real note that sounds, not the fingers) and then a note: you will see its fingering lit on the photo, the note on the staff and how it sounds. The alto and the tenor have their own photograph; the soprano and the baritone show the alto, because all four are fingered exactly the same way.</p>
 
-<div id="tmsaxofon"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmSaxofonEngine)tmSaxofonEngine("tmsaxofon");});</script>
+<p>You can try the fingerings in the <a href="#tmsaxofon">diagram at the top of the page</a>.</p>
+
+<figure style="margin:18px auto;text-align:center;">
+<picture><source type="image/webp" srcset="/assets/img/saxofon/instrumento.webp"><img src="/assets/img/saxofon/instrumento.jpg" width="166" height="380" loading="lazy" alt="A brass alto saxophone seen from the side, with the mouthpiece at the top and the flared bell at the bottom" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
+<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">An alto saxophone: single-reed mouthpiece, conical brass body and flared bell. Yamaha YAS-62 alto saxophone, Yamaha Corporation, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Saxophone_YAS-62.tif" rel="nofollow">Wikimedia Commons</a>.</figcaption>
+</figure>
 
 <p>The top note of the standard range, <strong>F♯6</strong>, deserves a comment: it is played with the F6 fingering plus the <strong>high-F♯ key</strong>, but there are other fingerings for it, used in fast passages and as a gateway to the altissimo register, so players learn more than one. To tune, use the <a href="/herramientas/afinador/saxofon/">saxophone tuner</a>.</p>
 

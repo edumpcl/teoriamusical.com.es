@@ -6,9 +6,18 @@ module.exports = dictionaryPage({
   description: 'Double bass notes: four strings E-A-D-G tuned in 4ths, why it sounds an octave lower than written, the five-string bass and the main playing techniques.',
   h1: 'Double Bass Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-contrabajo-engine'],
   body: `
 <p>The <strong>double bass</strong> (also called the contrabass, string bass or upright bass) is the deep giant of the bowed strings: the <strong>largest and lowest</strong> instrument of the family, so tall that it is played <strong>standing or on a high stool</strong>, resting on an <strong>endpin</strong>. It shares with the <a href="/diccionario-musical/notas-del-violonchelo/">cello</a> its upright posture and its lack of frets, but it has two features that set it apart in the orchestral string family: it is tuned in <strong>4ths</strong> (not 5ths), and it is a <strong>transposing instrument</strong>: it sounds an octave lower than written. This page gives its notes, how it is tuned and why one note can be played in several places.</p>
+
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> and the diagram shows on the double bass <strong>where to press the string</strong>, with its <strong>written name</strong>, the note that <strong>sounds</strong> (an octave lower) and its place on the staff, in bass clef. It runs from each open string up to its <strong>octave</strong>, bowed or pizzicato. Because it has no frets, <strong>one note lives in several places</strong>: the diagram lights up <strong>all of them</strong>, and the player chooses.</p>
+
+<div id="tmcontrabajo"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmContrabajoEngine)tmContrabajoEngine("tmcontrabajo");</script>
+</div>
 
 <figure style="margin:18px auto;max-width:240px;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/contrabajo/instrumento.webp"><img src="/assets/img/contrabajo/instrumento.jpg" width="992" height="1531" loading="lazy" alt="A double bass seen from the front and from the side, with the endpin at the bottom" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -66,12 +75,7 @@ module.exports = dictionaryPage({
 
 <p>As on the cello, the bassist's hand covers <strong>little distance per position</strong> (about a whole step with the fingers in the low register), so the player <strong>shifts position</strong> constantly to move up the scale. In the high register the <strong>thumb position</strong> is used: the thumb rests on the strings like a movable nut to reach the highest notes.</p>
 
-<h3>Try it: the double bass diagram</h3>
-
-<p>Pick a note and the diagram shows on the double bass <strong>where to press the string</strong>, with its <strong>written name</strong>, the note that <strong>sounds</strong> (an octave lower) and its place on the staff, in bass clef. It runs from each open string up to its <strong>octave</strong>, bowed or pizzicato. Because it has no frets, <strong>one note lives in several places</strong>: the diagram lights up <strong>all of them</strong>, and the player chooses.</p>
-
-<div id="tmcontrabajo"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmContrabajoEngine)tmContrabajoEngine("tmcontrabajo");});</script>
+<p>You can find all of these notes in the <a href="#tmcontrabajo">diagram at the top of the page</a>.</p>
 
 <h2>The same note in several places</h2>
 

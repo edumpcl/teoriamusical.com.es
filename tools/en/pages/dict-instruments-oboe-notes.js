@@ -6,14 +6,20 @@ module.exports = dictionaryPage({
   description: 'Oboe notes: a C instrument that does not transpose, range B♭3–G6 by register, the double reed, the key system and why it gives the tuning A.',
   h1: 'Oboe Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-oboe-engine'],
   body: `
 <p>The <strong>oboe</strong> is the <strong>soprano of the double-reed family</strong> among the <a href="/diccionario-musical/instrumentos-de-viento-madera/">woodwind instruments</a>. It is pitched in <strong>C</strong> and <strong>does not transpose</strong>, and it is the instrument that gives the <strong>tuning A</strong> to the whole orchestra. Below you will find its range register by register, how the sound is made and how its keywork is organized.</p>
 
-<figure style="margin:18px auto;text-align:center;">
-<picture><source type="image/webp" srcset="/assets/img/oboe/instrumento.webp"><img src="/assets/img/oboe/instrumento.jpg" width="380" height="380" loading="lazy" alt="A modern Conservatoire-system oboe with its reed in place" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
-<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">A modern oboe (Conservatoire system). Photo by <a href="https://commons.wikimedia.org/wiki/File:M%C3%B6nnig,_Oboe_Modell_155_Albrecht_Mayer.jpg" rel="nofollow">Gebrüder Mönnig</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, via Wikimedia Commons.</figcaption>
-</figure>
+<div class="tm-instr-top">
+<p><strong>Choose a note</strong> using the buttons below the instrument (B♭3 to G6) and you will see its fingering, the note on the staff and a <strong>real oboe sound</strong>.</p>
+
+<div id="tmoboe"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmOboeEngine)tmOboeEngine("tmoboe");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Sound: samples from the <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). Want to tune up? Use the <a href="/herramientas/afinador/oboe/">oboe tuner</a>.</p>
+</div>
 
 <div class="tm-table-wrap"><table class="tm-table">
 <caption style="caption-side:top;text-align:left;font-weight:600;padding:0 0 8px">The oboe at a glance</caption>
@@ -66,12 +72,12 @@ module.exports = dictionaryPage({
 
 <p>Each note comes from a <strong>specific combination of keys and plates</strong>. The oboe has six main tone holes (1–3 for the left hand, 4–6 for the right), the <strong>octave keys</strong>, a <strong>fork F key</strong> between holes 5 and 6 and the little-finger clusters of each hand. A "half hole" is not a separate key but the first hole covered only halfway.</p>
 
-<p>The diagram covers the <strong>oboe fingerings from B♭3 to G6</strong>: choose a note and you will see its fingering, the note on the staff and a <strong>real oboe sound</strong>.</p>
+<p>You can try the fingerings in the <a href="#tmoboe">diagram at the top of the page</a>.</p>
 
-<div id="tmoboe"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmOboeEngine)tmOboeEngine("tmoboe");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Sound: samples from the <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). Want to tune up? Use the <a href="/herramientas/afinador/oboe/">oboe tuner</a>.</p>
+<figure style="margin:18px auto;text-align:center;">
+<picture><source type="image/webp" srcset="/assets/img/oboe/instrumento.webp"><img src="/assets/img/oboe/instrumento.jpg" width="380" height="380" loading="lazy" alt="A modern Conservatoire-system oboe with its reed in place" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
+<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">A modern oboe (Conservatoire system). Photo by <a href="https://commons.wikimedia.org/wiki/File:M%C3%B6nnig,_Oboe_Modell_155_Albrecht_Mayer.jpg" rel="nofollow">Gebrüder Mönnig</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, via Wikimedia Commons.</figcaption>
+</figure>
 
 <h2>Common mistakes when learning oboe notes</h2>
 

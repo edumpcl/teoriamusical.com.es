@@ -6,14 +6,18 @@ module.exports = dictionaryPage({
   description: 'French horn notes for the double horn in F/B♭: fingerings for both sides, the thumb valve, transposition (sounds a 5th lower), range and stopped horn.',
   h1: 'Horn Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Instruments', '/diccionario-musical/familias-de-instrumentos/'], ['Brass Instruments', '/diccionario-musical/instrumentos-de-viento-metal/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-trompa-engine'],
   body: `
 <p>The <strong>horn</strong> (also called the <strong>French horn</strong>) is the warm, noble voice of the <strong>brass family</strong>, with a round tone that makes it essential in the <strong>orchestra</strong> and the <strong>concert band</strong>. The left hand works the <strong>rotary valves</strong> while the right hand rests inside the bell. Most players use a <strong>double horn in F/B♭</strong>: two instruments in one, switched with the <strong>thumb valve</strong>. The horn is a <strong>transposing instrument</strong>: the horn in F sounds a <strong>perfect 5th below</strong> the written note. On this page you will find its notes, written and sounding, and a complete fingering table for <strong>both sides</strong> of the double horn.</p>
 
-<figure style="margin:18px auto;text-align:center;">
-<picture><source type="image/webp" srcset="/assets/img/trompa/instrumento.webp"><img src="/assets/img/trompa/instrumento.jpg" width="1000" height="642" loading="lazy" alt="A double horn in F/B-flat, with the large bell on the left and the four rotary valves on the right" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
-<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">A double horn in F/B♭: bell, coiled tubing and the four rotary valves (thumb plus three fingers). Photo by <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Horn_YHR-667V.png" rel="nofollow">Yamaha Corporation</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, via Wikimedia Commons.</figcaption>
-</figure>
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument to see its <strong>two fingerings</strong>, the note on the staff and its <strong>sound</strong>.</p>
+
+<div id="tmtrompa"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmTrompaEngine)tmTrompaEngine("tmtrompa");</script>
+</div>
 
 <div class="tm-table-wrap"><table class="tm-table">
 <caption style="caption-side:top;text-align:left;font-weight:600;padding:0 0 8px">The horn at a glance</caption>
@@ -183,10 +187,12 @@ module.exports = dictionaryPage({
 
 <p>The diagram shows <strong>two horns</strong>: the one on the left with the <strong>fingering for the F side</strong> (thumb pressed) and the one on the right for the <strong>B♭ side</strong> (thumb up). When you pick a note, the <strong>rotary valves</strong> you need to press light up (<strong>T</strong> = thumb/change valve, <strong>1·2·3</strong> = fingers), or none if it is "open". Some low notes can only be played on one side; in that case the other diagram is dimmed.</p>
 
-<p>Pick a note to see its <strong>two fingerings</strong>, the note on the staff and its <strong>sound</strong>.</p>
+<p>You can try the fingerings in the <a href="#tmtrompa">diagram at the top of the page</a>.</p>
 
-<div id="tmtrompa"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmTrompaEngine)tmTrompaEngine("tmtrompa");});</script>
+<figure style="margin:18px auto;text-align:center;">
+<picture><source type="image/webp" srcset="/assets/img/trompa/instrumento.webp"><img src="/assets/img/trompa/instrumento.jpg" width="1000" height="642" loading="lazy" alt="A double horn in F/B-flat, with the large bell on the left and the four rotary valves on the right" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
+<figcaption style="font-size:.85rem;color:#686868;margin-top:6px">A double horn in F/B♭: bell, coiled tubing and the four rotary valves (thumb plus three fingers). Photo by <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Horn_YHR-667V.png" rel="nofollow">Yamaha Corporation</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, via Wikimedia Commons.</figcaption>
+</figure>
 
 <!-- FICHA-DIGITACIONES:inicio -->
 <h2>Printable worksheet (PDF)</h2>

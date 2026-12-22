@@ -58,9 +58,10 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+<style>/* el lateral de «Páginas relacionadas» llega después del diagrama: su columna se reserva desde el principio para que el artículo no cambie de ancho */ @media (min-width:901px){.tm-article-wrap{grid-template-columns:minmax(0,1fr) 260px}}</style>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Las notas de la viola","description":"Las notas de la viola: sus cuatro cuerdas (Do₃, Sol₃, Re₄, La₄) por quintas justas, por qué usa la clave de do, dónde cae cada nota sobre el diapasón y por qué la misma nota está en varios sitios. Diagrama interactivo con sonido real, arco y pizzicato.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-de-la-viola/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-de-la-viola.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-20","dateModified":"2026-07-20","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-de-la-viola/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
+{"@context":"https://schema.org","@type":"Article","headline":"Las notas de la viola","description":"Las notas de la viola: sus cuatro cuerdas (Do₃, Sol₃, Re₄, La₄) por quintas justas, por qué usa la clave de do, dónde cae cada nota sobre el diapasón y por qué la misma nota está en varios sitios. Diagrama interactivo con sonido real, arco y pizzicato.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-de-la-viola/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-de-la-viola.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-20","dateModified":"2026-12-21","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-de-la-viola/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.teoriamusical.com.es/"},{"@type":"ListItem","position":2,"name":"Diccionario Musical","item":"https://www.teoriamusical.com.es/diccionario-musical/"},{"@type":"ListItem","position":3,"name":"Notas en los instrumentos","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-en-los-instrumentos/"},{"@type":"ListItem","position":4,"name":"Las notas de la viola","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-de-la-viola/"}]}
@@ -197,6 +198,17 @@
 <p>La <strong>viola</strong> es la voz <strong>contralto</strong> de la cuerda frotada: como un <a href="/diccionario-musical/notas-del-violin/">violín</a> algo más grande y una <strong>quinta más grave</strong>, con un timbre más oscuro y aterciopelado. Comparte con el violín todo lo esencial —<strong>cuatro cuerdas</strong> lisas, sin trastes, y el arco— pero tiene dos rasgos propios: una <strong>cuerda grave (Do)</strong> que el violín no alcanza y, sobre todo, su <strong>clave de do</strong>, casi la única de la orquesta que la usa a diario. Aquí tienes sus notas, cómo se afina, dónde cae cada una y un <strong>diagrama interactivo</strong> con sonido real.</p>
 
 
+<div class="tm-instr-top">
+<p><strong>Elige una nota</strong> en los botones de debajo del instrumento y el diagrama marca sobre la viola <strong>dónde pisar la cuerda</strong>, y en qué punto de su recorrido —con su sonido y su lugar en el pentagrama (en clave de do)—. Va desde cada cuerda al aire hasta su <strong>octava</strong> (de Do₃ a La₅), con todos los sostenidos y bemoles, y puedes oírla <strong>con arco o en pizzicato</strong>. Como no tiene trastes, <strong>una misma nota vive en varios sitios</strong>: el diagrama enciende <strong>todos</strong>, y el intérprete elige.</p>
+
+<div id="tmviola"></div>
+<script src="/assets/js/tm-pent-nota.js?v=e59a50c5"></script>
+<script src="/assets/js/digitaciones-viola-engine.js?v=a02ea160"></script>
+<script>if(window.tmViolaEngine)tmViolaEngine("tmviola");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">El punto marca la <strong>posición exacta</strong> donde pisar cada nota. <strong>Marcamos hasta la octava</strong> —que cae en la mitad justa de la cuerda, un sitio que sí podemos situar con certeza—. La viola sube <strong>más allá</strong> (posiciones altas), pero ahí las notas se juntan tanto que no podríamos garantizar el punto exacto sobre la foto, así que preferimos no marcarlas. Sonido: viola de <a href="https://musescore.org/" rel="nofollow">MuseScore</a> (Muse Sounds), con arco y en pizzicato.</p>
+</div>
+
 <figure style="margin:18px auto;max-width:240px;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/viola/instrumento.webp"><img src="/assets/img/viola/instrumento.jpg" width="687" height="1094" loading="lazy" alt="Una viola vista de frente y de perfil: caja de resonancia, cuatro cuerdas, mástil sin trastes y clavijero" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
 <figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Una viola, de frente y de perfil. Foto de <a href="https://commons.wikimedia.org/wiki/File:Bratsche.jpg" rel="nofollow">Just plain Bill</a>, dominio público, vía Wikimedia Commons.</figcaption>
@@ -271,16 +283,7 @@
 
 <p>No es una ley: moviendo los dedos salen los <strong>sostenidos y bemoles</strong> que falten, y para subir más agudo se <strong>cambia de posición</strong> (la mano sube hacia el puente).</p>
 
-<h3>Pruébalo: el diagrama de la viola</h3>
-
-<p>Elige una nota y el diagrama marca sobre la viola <strong>dónde pisar la cuerda</strong>, y en qué punto de su recorrido —con su sonido y su lugar en el pentagrama (en clave de do)—. Va desde cada cuerda al aire hasta su <strong>octava</strong> (de Do₃ a La₅), con todos los sostenidos y bemoles, y puedes oírla <strong>con arco o en pizzicato</strong>. Como no tiene trastes, <strong>una misma nota vive en varios sitios</strong>: el diagrama enciende <strong>todos</strong>, y el intérprete elige.</p>
-
-<div id="tmviola"></div>
-<script src="/assets/js/tm-pent-nota.js?v=e59a50c5" defer></script>
-<script src="/assets/js/digitaciones-viola-engine.js?v=a02ea160" defer></script>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmViolaEngine)tmViolaEngine("tmviola");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">El punto marca la <strong>posición exacta</strong> donde pisar cada nota. <strong>Marcamos hasta la octava</strong> —que cae en la mitad justa de la cuerda, un sitio que sí podemos situar con certeza—. La viola sube <strong>más allá</strong> (posiciones altas), pero ahí las notas se juntan tanto que no podríamos garantizar el punto exacto sobre la foto, así que preferimos no marcarlas. Sonido: viola de <a href="https://musescore.org/" rel="nofollow">MuseScore</a> (Muse Sounds), con arco y en pizzicato.</p>
+<p>Todas estas notas están en el <a href="#tmviola">diagrama del principio de la página</a>.</p>
 
 <h2>La misma nota, en varios sitios</h2>
 
@@ -470,6 +473,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=b42b8776" defer></script>
+<script src="/assets/js/main.js?v=91860689" defer></script>
 </body>
 </html>

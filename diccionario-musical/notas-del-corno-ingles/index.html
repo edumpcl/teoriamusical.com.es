@@ -58,9 +58,10 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+<style>/* el lateral de «Páginas relacionadas» llega después del diagrama: su columna se reserva desde el principio para que el artículo no cambie de ancho */ @media (min-width:901px){.tm-article-wrap{grid-template-columns:minmax(0,1fr) 260px}}</style>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Las notas del corno inglés","description":"Todas las notas del corno inglés: tesitura escrita Si3–Sol6 (suena una quinta justa abajo, está en Fa), sus registros y las digitaciones del oboe con diagrama interactivo y sonido real.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-corno-ingles/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-corno-ingles.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-07","dateModified":"2026-07-07","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-corno-ingles/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
+{"@context":"https://schema.org","@type":"Article","headline":"Las notas del corno inglés","description":"Todas las notas del corno inglés: tesitura escrita Si3–Sol6 (suena una quinta justa abajo, está en Fa), sus registros y las digitaciones del oboe con diagrama interactivo y sonido real.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-corno-ingles/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-corno-ingles.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-07","dateModified":"2026-12-21","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-corno-ingles/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.teoriamusical.com.es/"},{"@type":"ListItem","position":2,"name":"Diccionario Musical","item":"https://www.teoriamusical.com.es/diccionario-musical/"},{"@type":"ListItem","position":3,"name":"Las notas en los instrumentos","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-en-los-instrumentos/"},{"@type":"ListItem","position":4,"name":"Las notas del corno inglés","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-corno-ingles/"}]}
@@ -196,6 +197,17 @@
 
 <p>El <strong>corno inglés</strong> es el <strong>contralto de la familia del oboe</strong>: más largo, con <strong>tudel</strong> curvado, campana <strong>periforme</strong> (en forma de pera) y una voz melancólica inconfundible. Está <strong>en Fa</strong> —suena una quinta justa por debajo de lo escrito— y se digita <strong>exactamente igual que el oboe</strong>. Aquí tienes sus notas, su tesitura por registros y un <strong>diagrama interactivo de digitaciones</strong> con sonido real de corno inglés.</p>
 
+<div class="tm-instr-top">
+<p><strong>Elige una nota</strong> en los botones de debajo del instrumento y verás su digitación, la nota en el pentagrama y su <strong>sonido real de corno inglés</strong> (una quinta por debajo de lo escrito).</p>
+
+<div id="tmcorno"></div>
+<script src="/assets/js/tm-pent-nota.js?v=e59a50c5"></script>
+<script src="/assets/js/digitaciones-corno-ingles-engine.js?v=9387149f"></script>
+<script>if(window.tmCornoInglesEngine)tmCornoInglesEngine("tmcorno");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones del sistema Conservatorio (las mismas del oboe, verificadas contra las tablas de Cdang de Wikimedia Commons). Sonido: muestras de la <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). ¿Quieres afinar? Usa el <a href="/herramientas/afinador/corno-ingles/">afinador para corno inglés</a>.</p>
+</div>
+
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/corno-ingles/instrumento.webp"><img src="/assets/img/corno-ingles/instrumento.jpg" width="380" height="378" loading="lazy" alt="Un corno inglés con su tudel curvado y su campana periforme" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
 <figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Un corno inglés: tudel curvado y campana en forma de pera. Foto de <a href="https://commons.wikimedia.org/wiki/File:English_Horn_picture.jpg" rel="nofollow">Hustvedt</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>, vía Wikimedia Commons.</figcaption>
@@ -268,14 +280,7 @@
 <p>El corno inglés es <strong>un oboe en Fa</strong>: lleva la misma mecánica de conservatorio y se digita igual. Por eso el diagrama son las <strong>fotografías de un oboe</strong>, que es lo que verás debajo, con la única diferencia de que el corno inglés no tiene el <strong>Si♭ grave</strong> del meñique izquierdo, así que esa llave no se enciende nunca.</p>
 <p>Aparece en <strong>dos columnas</strong>, la articulación superior (mano izquierda) y la inferior (mano derecha), y al elegir una nota se <strong>iluminan en naranja</strong> las llaves que hay que pulsar. Verás los <strong>seis agujeros</strong> —1 a 3 arriba, 4 a 6 abajo—, las <strong>llaves de octava</strong>, la <strong>llave de Fa</strong> y los racimos del <strong>meñique</strong> de cada mano. La <strong>1.ª llave de octava</strong> va en el pulgar izquierdo por detrás y tiene su propio diagrama, y el <strong>medio agujero</strong> se pinta como media luna sobre el agujero 1. El marcador muestra la <strong>nota escrita y la real</strong>.</p>
 
-<p>Elige una nota y verás su digitación, la nota en el pentagrama y su <strong>sonido real de corno inglés</strong> (una quinta por debajo de lo escrito).</p>
-
-<div id="tmcorno"></div>
-<script src="/assets/js/tm-pent-nota.js?v=e59a50c5" defer></script>
-<script src="/assets/js/digitaciones-corno-ingles-engine.js?v=b65d13d9" defer></script>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmCornoInglesEngine)tmCornoInglesEngine("tmcorno");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones del sistema Conservatorio (las mismas del oboe, verificadas contra las tablas de Cdang de Wikimedia Commons). Sonido: muestras de la <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). ¿Quieres afinar? Usa el <a href="/herramientas/afinador/corno-ingles/">afinador para corno inglés</a>.</p>
+<p>Lo tienes en el <a href="#tmcorno">diagrama del principio de la página</a>.</p>
 
 <h2>Errores frecuentes al aprender las notas del corno inglés</h2>
 
@@ -399,6 +404,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=b42b8776" defer></script>
+<script src="/assets/js/main.js?v=91860689" defer></script>
 </body>
 </html>

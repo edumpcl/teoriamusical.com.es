@@ -36,9 +36,18 @@ module.exports = dictionaryPage({
   description: 'Bass guitar notes: the four open strings (E1 A1 D2 G2), a 4-string by 12-fret chart, how frets work, tab, 5-string bass and why it sounds an octave lower.',
   h1: 'Bass Guitar Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-bajo-engine'],
   body: `
 <p>The <strong>electric bass</strong> holds up almost all modern music: it is the bridge between <strong>rhythm</strong> and <strong>harmony</strong>. And it gives you a head start when you learn its notes, because, like the <a href="/diccionario-musical/notas-de-la-guitarra/">guitar</a>, it <strong>has frets</strong>: each note sits in a definite place. Here are its <strong>four strings</strong>, how frets work, why the same note appears in several places, and how <strong>tablature</strong> works. It helps whether you read standard notation or not.</p>
+
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument and the diagram marks it <strong>on a real photo of the neck</strong> and on a <strong>drawn fingerboard</strong>, writes it in <strong>tablature</strong> and on the <strong>staff</strong>, and <strong>plays</strong> it. It runs from the open 4th string (E1) to fret 12 of the 1st string (G3). Because <strong>one note lives in several places</strong> on the bass, the diagram lights up <strong>all of them</strong> at once.</p>
+
+<div id="tmbajo"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmBajoEngine)tmBajoEngine("tmbajo");</script>
+</div>
 
 <figure style="margin:18px auto;max-width:440px;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/bajo/instrumento.webp"><img src="/assets/img/bajo/instrumento.jpg" width="3532" height="1017" loading="lazy" alt="A four-string electric bass lying horizontally: the headstock on the left, the fretted neck, and the body with the pickups on the right" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -121,12 +130,7 @@ ${TABLE}
 
 <p>There is also the <strong>fretless bass</strong>: the same neck, but smooth, with no bars. It sounds more <strong>singing</strong> (<em>cantabile</em>) and allows <em>glissandos</em> and vibrato like the <a href="/diccionario-musical/notas-del-contrabajo/">double bass</a>, at the price that your ear, not the fret, decides the pitch.</p>
 
-<h3>Try it: the bass diagram</h3>
-
-<p>Pick a note and the diagram marks it <strong>on a real photo of the neck</strong> and on a <strong>drawn fingerboard</strong>, writes it in <strong>tablature</strong> and on the <strong>staff</strong>, and <strong>plays</strong> it. It runs from the open 4th string (E1) to fret 12 of the 1st string (G3). Because <strong>one note lives in several places</strong> on the bass, the diagram lights up <strong>all of them</strong> at once. To tune, use the <a href="/herramientas/afinador/bajo/">bass tuner</a>.</p>
-
-<div id="tmbajo"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmBajoEngine)tmBajoEngine("tmbajo");});</script>
+<p>You can find all of these notes in the <a href="#tmbajo">diagram at the top of the page</a>. To tune, use the <a href="/herramientas/afinador/bajo/">bass tuner</a>.</p>
 
 <h2>Tablature: playing the bass without reading standard notation</h2>
 

@@ -58,9 +58,10 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+<style>/* el lateral de «Páginas relacionadas» llega después del diagrama: su columna se reserva desde el principio para que el artículo no cambie de ancho */ @media (min-width:901px){.tm-article-wrap{grid-template-columns:minmax(0,1fr) 260px}}</style>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Las notas del clarinete alto","description":"Todas las notas del clarinete alto (en Mi♭, suena una 6ª mayor por debajo de lo escrito): su tesitura, sus registros y las digitaciones Boehm del clarinete con diagrama interactivo y sonido real.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-clarinete-alto/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-clarinete-alto.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-22","dateModified":"2026-07-22","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-clarinete-alto/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
+{"@context":"https://schema.org","@type":"Article","headline":"Las notas del clarinete alto","description":"Todas las notas del clarinete alto (en Mi♭, suena una 6ª mayor por debajo de lo escrito): su tesitura, sus registros y las digitaciones Boehm del clarinete con diagrama interactivo y sonido real.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-clarinete-alto/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-clarinete-alto.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-22","dateModified":"2026-12-21","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-clarinete-alto/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.teoriamusical.com.es/"},{"@type":"ListItem","position":2,"name":"Diccionario Musical","item":"https://www.teoriamusical.com.es/diccionario-musical/"},{"@type":"ListItem","position":3,"name":"Las notas en los instrumentos","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-en-los-instrumentos/"},{"@type":"ListItem","position":4,"name":"Las notas del clarinete alto","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-clarinete-alto/"}]}
@@ -195,6 +196,17 @@
   <article class="tm-article">
 <p>El <strong>clarinete alto</strong> es la voz de <strong>contralto</strong> de la familia del clarinete: el eslabón entre los clarinetes <strong>soprano</strong> —el <a href="/diccionario-musical/notas-del-requinto/">requinto</a> y el <a href="/diccionario-musical/notas-del-clarinete/">clarinete en Si♭</a>— y el <a href="/diccionario-musical/notas-del-clarinete-bajo/">clarinete bajo</a>. Está <strong>en Mi♭</strong> y suena una <strong>sexta mayor por debajo</strong> de lo escrito. Con su <strong>cuello curvado</strong> y su <strong>campana metálica</strong> vuelta hacia arriba parece un clarinete bajo en pequeño. Es sobre todo un instrumento de <strong>banda</strong> —muy poco frecuente en la orquesta—, habitual en las grandes bandas sinfónicas y en certámenes como el de Valencia. Aquí tienes sus notas y un <strong>diagrama interactivo de digitaciones</strong> —las mismas del clarinete— con sonido real.</p>
 
+<div class="tm-instr-top">
+<p><strong>Elige una nota</strong> en los botones de debajo del instrumento y verás su digitación, la nota en el pentagrama y su <strong>sonido real de clarinete alto</strong>.</p>
+
+<div id="tmcalto"></div>
+<script src="/assets/js/tm-pent-nota.js?v=e59a50c5"></script>
+<script src="/assets/js/digitaciones-clarinete-alto-engine.js?v=4ce50afb"></script>
+<script>if(window.tmClarineteAltoEngine)tmClarineteAltoEngine("tmcalto");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones del sistema Boehm (las mismas del clarinete, de la carta oficial de Yamaha) más la llave de Mi♭ grave. Sonido generado con <a href="https://musescore.org/" rel="nofollow">Muse Sounds (MuseScore&nbsp;4)</a>.</p>
+</div>
+
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/clarinete-alto/instrumento.webp"><img src="/assets/img/clarinete-alto/instrumento.jpg" width="65" height="380" loading="lazy" alt="Un clarinete alto en Mi♭ con cuello curvado y campana metálica hacia arriba" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
 <figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Un clarinete alto: cuello curvado y campana metálica hacia arriba. Foto de <a href="https://commons.wikimedia.org/wiki/File:Yamaha_Alto_Clarinet_YCL-631_II.jpg" rel="nofollow">Yamaha Corporation</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, vía Wikimedia Commons.</figcaption>
@@ -260,14 +272,7 @@
 
 <p>El diagrama es el del clarinete con la silueta propia del alto y <strong>en vertical, como se toca</strong>: el <strong>cuello curvado con la boquilla arriba</strong> y la <strong>campana metálica abajo</strong>. Aparecen las llaves traseras (registro y pulgar), las de garganta, los <strong>seis agujeros con anillos</strong>, los racimos del meñique —con la llave extra de <strong>Mi♭ grave</strong>— y el marcador muestra la <strong>nota escrita y la real</strong>, una sexta mayor por debajo.</p>
 
-<p>Elige una nota y verás su digitación, la nota en el pentagrama y su <strong>sonido real de clarinete alto</strong>.</p>
-
-<div id="tmcalto"></div>
-<script src="/assets/js/tm-pent-nota.js?v=e59a50c5" defer></script>
-<script src="/assets/js/digitaciones-clarinete-alto-engine.js?v=4ce50afb" defer></script>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmClarineteAltoEngine)tmClarineteAltoEngine("tmcalto");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones del sistema Boehm (las mismas del clarinete, de la carta oficial de Yamaha) más la llave de Mi♭ grave. Sonido generado con <a href="https://musescore.org/" rel="nofollow">Muse Sounds (MuseScore&nbsp;4)</a>.</p>
+<p>Lo tienes en el <a href="#tmcalto">diagrama del principio de la página</a>.</p>
 
 <h2>Errores frecuentes al aprender las notas del clarinete alto</h2>
 
@@ -391,6 +396,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=b42b8776" defer></script>
+<script src="/assets/js/main.js?v=91860689" defer></script>
 </body>
 </html>

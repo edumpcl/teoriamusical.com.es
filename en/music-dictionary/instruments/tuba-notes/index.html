@@ -60,7 +60,7 @@
 <link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Tuba Notes","description":"Tuba notes and fingerings for the 4-valve tuba in C: how valves and harmonics work, the 4th valve, range, and tubas in C, B♭, E♭ and F.","inLanguage":"en","mainEntityOfPage":"https://www.teoriamusical.com.es/en/music-dictionary/instruments/tuba-notes/","image":"https://www.teoriamusical.com.es/assets/img/og-pages/og-en-music-dictionary-instruments-tuba-notes.png","datePublished":"2026-11-05","dateModified":"2026-11-05","author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/en/about/"},"publisher":{"@type":"Organization","name":"Music Theory","url":"https://www.teoriamusical.com.es/en/"}}
+{"@context":"https://schema.org","@type":"Article","headline":"Tuba Notes","description":"Tuba notes and fingerings for the 4-valve tuba in C: how valves and harmonics work, the 4th valve, range, and tubas in C, B♭, E♭ and F.","inLanguage":"en","mainEntityOfPage":"https://www.teoriamusical.com.es/en/music-dictionary/instruments/tuba-notes/","image":"https://www.teoriamusical.com.es/assets/img/og-pages/og-en-music-dictionary-instruments-tuba-notes.png","datePublished":"2026-11-05","dateModified":"2026-12-22","author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/en/about/"},"publisher":{"@type":"Organization","name":"Music Theory","url":"https://www.teoriamusical.com.es/en/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.teoriamusical.com.es/en/"},{"@type":"ListItem","position":2,"name":"Music Dictionary","item":"https://www.teoriamusical.com.es/en/music-dictionary/"},{"@type":"ListItem","position":3,"name":"Instruments","item":"https://www.teoriamusical.com.es/en/music-dictionary/instruments/"},{"@type":"ListItem","position":4,"name":"Brass Instruments","item":"https://www.teoriamusical.com.es/en/music-dictionary/instruments/brass/"},{"@type":"ListItem","position":5,"name":"Tuba Notes","item":"https://www.teoriamusical.com.es/en/music-dictionary/instruments/tuba-notes/"}]}
@@ -189,6 +189,15 @@
 
 <p>The <strong>tuba</strong> is the lowest of the <strong>brass instruments</strong>: the foundation that the harmony of the <strong>concert band</strong> and the <strong>orchestra</strong> rests on. Like the <a href="/en/music-dictionary/instruments/trumpet-notes/">trumpet</a>, it picks a note by combining <strong>valves</strong> with the <strong>harmonics</strong> produced by the lips, but it sounds much lower and usually has <strong>four valves</strong>. Tubas are built in <strong>C</strong>, <strong>B♭</strong>, <strong>E♭</strong> and <strong>F</strong>. This page shows the fingerings of the <strong>tuba in C</strong>, which is read at concert pitch in <a href="/en/music-dictionary/clefs/bass-clef/">bass clef</a> (it does not transpose), so the note you read is the note you hear.</p>
 
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument to see its fingering, the note on the staff and its <strong>real tuba sound</strong>.</p>
+
+<div id="tmtuba"></div>
+<script src="/assets/js/tm-pent-nota.js?v=e59a50c5"></script>
+<script src="/assets/js/digitaciones-tuba-engine.js?v=c8a64e24"></script>
+<script>if(window.tmTubaEngine)tmTubaEngine("tmtuba");</script>
+</div>
+
 <figure style="margin:18px auto;max-width:300px;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/tuba/instrumento.webp"><img src="/assets/img/tuba/instrumento.jpg" width="760" height="1280" loading="lazy" alt="An upright tuba in C, with the big bell at the top and the valve block in the middle" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
 <figcaption style="font-size:.85rem;color:#686868;margin-top:6px">A tuba in C. Photo by <a href="https://commons.wikimedia.org/wiki/File:Tuba_Melton_Meinl_Weston.png" rel="nofollow">Buffet Crampon</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, via Wikimedia Commons.</figcaption>
@@ -302,10 +311,7 @@
 
 <p>The diagram shows a tuba with its <strong>four valves</strong> in the middle. When you pick a note, the valves you need to press light up (or none, if it is "open"). As on the whole brass family, one combination serves for several notes: the lips do the rest by adjusting the harmonic.</p>
 
-<p>Pick a note to see its fingering, the note on the staff and its <strong>real tuba sound</strong>.</p>
-
-<div id="tmtuba"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmTubaEngine)tmTubaEngine("tmtuba");});</script>
+<p>You can try the fingerings in the <a href="#tmtuba">diagram at the top of the page</a>.</p>
 
 <!-- FICHA-DIGITACIONES:inicio -->
 <h2>Printable worksheet (PDF)</h2>
@@ -383,8 +389,7 @@
 
   </article>
 </div>
-<script src="/assets/js/tm-pent-nota.js?v=e59a50c5" defer></script>
-<script src="/assets/js/digitaciones-tuba-engine.js?v=c8a64e24" defer></script>
+
 </main>
 
 <footer class="tm-site-footer">

@@ -58,9 +58,10 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=d905b211">
+<style>/* el lateral de «Páginas relacionadas» llega después del diagrama: su columna se reserva desde el principio para que el artículo no cambie de ancho */ @media (min-width:901px){.tm-article-wrap{grid-template-columns:minmax(0,1fr) 260px}}</style>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Las notas del bombardino","description":"Las notas del bombardino (eufonio) en Si♭, 4 pistones: cómo funcionan los pistones y los armónicos, la 4ª válvula que extiende el grave, la lectura a sonido real en clave de fa y un diagrama interactivo.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-bombardino/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-bombardino.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-16","dateModified":"2026-07-16","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-bombardino/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
+{"@context":"https://schema.org","@type":"Article","headline":"Las notas del bombardino","description":"Las notas del bombardino (eufonio) en Si♭, 4 pistones: cómo funcionan los pistones y los armónicos, la 4ª válvula que extiende el grave, la lectura a sonido real en clave de fa y un diagrama interactivo.","url":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-bombardino/","inLanguage":"es","isAccessibleForFree":true,"image":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-pages/og-diccionario-musical-notas-del-bombardino.png"},"author":{"@type":"Person","name":"Eduardo Escrig Zomeño","url":"https://www.teoriamusical.com.es/sobre-mi/"},"datePublished":"2026-07-16","dateModified":"2026-12-21","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-bombardino/"},"publisher":{"@type":"Organization","name":"Teoría Musical","url":"https://www.teoriamusical.com.es","logo":{"@type":"ImageObject","url":"https://www.teoriamusical.com.es/assets/img/og-diccionario.png"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.teoriamusical.com.es/"},{"@type":"ListItem","position":2,"name":"Diccionario Musical","item":"https://www.teoriamusical.com.es/diccionario-musical/"},{"@type":"ListItem","position":3,"name":"Las notas en los instrumentos","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-en-los-instrumentos/"},{"@type":"ListItem","position":4,"name":"Las notas del bombardino","item":"https://www.teoriamusical.com.es/diccionario-musical/notas-del-bombardino/"}]}
@@ -68,7 +69,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Bombardino y eufonio son lo mismo?","acceptedAnswer":{"@type":"Answer","text":"En la práctica, sí: en España se llama bombardino al instrumento que en otros países se conoce como eufonio (euphonium). Es un metal de tubo cónico en Si♭, de la familia de la tuba pero más agudo. Algunos reservan «bombardino» para modelos más sencillos de tres pistones y «eufonio» para los de cuatro, pero hoy se usan como sinónimos."}},{"@type":"Question","name":"¿El bombardino transpone?","acceptedAnswer":{"@type":"Answer","text":"Depende de la tradición. En la banda española (y en la orquesta) el bombardino se lee a sonido real en clave de fa: no transpone. En la tradición de banda británica, en cambio, se escribe en clave de sol como instrumento transpositor en Si♭ (suena una novena mayor por debajo). Esta página usa la lectura a sonido real en clave de fa."}},{"@type":"Question","name":"¿Para qué sirve la cuarta válvula del bombardino?","acceptedAnswer":{"@type":"Answer","text":"La 4ª válvula baja el sonido una cuarta justa (equivale a 1+3 pero mejor afinado). Sirve para alcanzar las notas graves por debajo del Mi grave —completando el registro hasta el Si grave y el pedal— y para dar digitaciones alternativas más afinadas. Los bombardinos de tres pistones no llegan tan abajo."}},{"@type":"Question","name":"¿Cuántos pistones tiene el bombardino?","acceptedAnswer":{"@type":"Answer","text":"Los hay de tres y de cuatro pistones. El de cuatro (a menudo compensado, con la 4ª válvula lateral que acciona la mano izquierda) es el estándar profesional y el que abre todo el registro grave. El sistema de digitación es el mismo que el de la trompeta, pero en Si♭ y con esa cuarta válvula."}}]}
 </script>
-<style data-tm="digitaciones">.tm-dg-pent img { display: block; margin: 0 auto; max-width: none; }
+<style data-tm="digitaciones">
+/* los textos ocultos de la cabecera van en position:absolute: la tabla, que es la que se desplaza de lado en el movil, tiene que contenerlos o ensanchan la pagina */
+.tm-digitaciones { position: relative; }.tm-dg-pent img { display: block; margin: 0 auto; max-width: none; }
 .tm-digitaciones th, .tm-digitaciones td { text-align: center; white-space: nowrap; padding: 5px 10px; }
 .tm-digitaciones th[scope="row"] { text-align: left; font-weight: 600; }
 .tm-digitaciones small { display: block; font-size: .78em; opacity: .75; font-weight: 400; }
@@ -209,6 +212,17 @@
 
 <p>El <strong>bombardino</strong> (o <em>eufonio</em>) es el <strong>barítono cálido del viento metal</strong>: un instrumento de tubo cónico en <strong>Si♭</strong>, de la familia de la <a href="/diccionario-musical/notas-de-la-tuba/">tuba</a> pero más agudo, con un sonido redondo y cantabile. Es una de las voces protagonistas de la <strong>banda</strong>, sobre todo en la tradición valenciana. Como la <a href="/diccionario-musical/notas-de-la-trompeta/">trompeta</a>, elige la nota combinando <strong>pistones</strong> con los armónicos, pero suena mucho más grave y suele llevar <strong>cuatro</strong>. En la banda española se lee a sonido real en <a href="/diccionario-musical/claves-musicales/clave-de-fa/">clave de fa</a> (no transpone). Aquí tienes sus notas y un <strong>diagrama interactivo</strong>.</p>
 
+<div class="tm-instr-top">
+<p><strong>Elige una nota</strong> en los botones de debajo del instrumento y verás su digitación y la nota en el pentagrama.</p>
+
+<div id="tmbombardino"></div>
+<script src="/assets/js/tm-pent-nota.js?v=e59a50c5"></script>
+<script src="/assets/js/digitaciones-bombardino-engine.js?v=decbad72"></script>
+<script>if(window.tmBombardinoEngine)tmBombardinoEngine("tmbombardino");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones del bombardino en Si♭ (4 pistones), sistema estándar de válvulas. El sonido es de euphonium (biblioteca Muse Sounds de MuseScore). ¿Quieres afinar? Usa el <a href="/herramientas/afinador/bombardino/">afinador para bombardino</a>.</p>
+</div>
+
 <figure style="margin:18px auto;max-width:300px;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/bombardino/instrumento.webp"><img src="/assets/img/bombardino/instrumento.jpg" width="680" height="1089" loading="lazy" alt="Un bombardino (eufonio) en Si bemol, con la campana grande arriba, tres pistones en el centro y un cuarto pistón lateral" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
 <figcaption style="font-size:.85rem;color:#686868;margin-top:6px">Un bombardino de cuatro pistones (tres arriba y uno lateral). Foto de <a href="https://commons.wikimedia.org/wiki/File:BC_Euphonium_ed1.jpg" rel="nofollow">Buffet Crampon / Besson</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow">CC BY-SA 4.0</a>, vía Wikimedia Commons.</figcaption>
@@ -308,14 +322,7 @@
 
 <p>El diagrama muestra un bombardino con sus <strong>cuatro pistones</strong> (tres arriba y el cuarto lateral). Al elegir una nota se iluminan los que hay que pulsar (o ninguno, si es «al aire»). Como en todo el metal, una misma combinación sirve para varias notas: el resto lo hacen los labios ajustando el armónico.</p>
 
-<p>Elige una nota y verás su digitación y la nota en el pentagrama.</p>
-
-<div id="tmbombardino"></div>
-<script src="/assets/js/tm-pent-nota.js?v=e59a50c5" defer></script>
-<script src="/assets/js/digitaciones-bombardino-engine.js?v=decbad72" defer></script>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmBombardinoEngine)tmBombardinoEngine("tmbombardino");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Digitaciones del bombardino en Si♭ (4 pistones), sistema estándar de válvulas. El sonido es de euphonium (biblioteca Muse Sounds de MuseScore). ¿Quieres afinar? Usa el <a href="/herramientas/afinador/bombardino/">afinador para bombardino</a>.</p>
+<p>Lo tienes en el <a href="#tmbombardino">diagrama del principio de la página</a>.</p>
 
 <!-- FICHA-DIGITACIONES:inicio -->
 <h2>Ficha para imprimir (PDF)</h2>
@@ -449,6 +456,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=b42b8776" defer></script>
+<script src="/assets/js/main.js?v=91860689" defer></script>
 </body>
 </html>

@@ -6,9 +6,20 @@ module.exports = dictionaryPage({
   description: 'Bass clarinet notes: pitched in B♭, it sounds a major 9th below written. Range (written E♭3–A6), the four registers and the Boehm fingerings it shares.',
   h1: 'Bass Clarinet Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-clarinete-bajo-engine'],
   body: `
 <p>The <strong>bass clarinet</strong> is the low voice of the clarinet family: a tube twice as long as the clarinet's, with a metal <strong>curved neck</strong> and an <strong>upturned metal bell</strong> that give it its unmistakable "wooden saxophone" silhouette. It is still an instrument <strong>in B♭</strong>, but it sounds a <strong>major 9th below</strong> the written note (an octave plus a whole step; UK: tone). This page gives its notes, its registers and what it shares with the clarinet. Its fingerings are the clarinet's.</p>
+
+<div class="tm-instr-top">
+<p><strong>Choose a note</strong> using the buttons below the instrument and you will see its fingering, the note on the staff and a <strong>real bass clarinet sound</strong>.</p>
+
+<div id="tmcbajo"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmClarineteBajoEngine)tmClarineteBajoEngine("tmcbajo");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Boehm-system fingerings (the same as the clarinet, from the official Yamaha chart) plus the low E♭ key. Sound: samples from the <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). Want to tune up? Use the <a href="/herramientas/afinador/clarinete-bajo/">bass clarinet tuner</a>.</p>
+</div>
 
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/clarinete-bajo/instrumento.webp"><img src="/assets/img/clarinete-bajo/instrumento.jpg" width="93" height="380" loading="lazy" alt="A bass clarinet with a curved neck and an upturned metal bell" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -61,12 +72,7 @@ module.exports = dictionaryPage({
 
 <h3>Bass clarinet fingerings</h3>
 
-<p>Choose a note and you will see its fingering, the note on the staff and a <strong>real bass clarinet sound</strong>.</p>
-
-<div id="tmcbajo"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmClarineteBajoEngine)tmClarineteBajoEngine("tmcbajo");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Boehm-system fingerings (the same as the clarinet, from the official Yamaha chart) plus the low E♭ key. Sound: samples from the <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>). Want to tune up? Use the <a href="/herramientas/afinador/clarinete-bajo/">bass clarinet tuner</a>.</p>
+<p>You can try the fingerings in the <a href="#tmcbajo">diagram at the top of the page</a>.</p>
 
 <p>The fingerings are those of the B♭ clarinet (Boehm system) plus the key for the low E♭.</p>
 

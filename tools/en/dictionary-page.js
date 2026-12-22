@@ -35,7 +35,13 @@ module.exports = function dictionaryPage(p) {
     .concat([`<span aria-current="page">${esc(p.crumbLabel || p.h1)}</span>`])
     .join('<span class="tm-crumb-sep">›</span>');
   const faq = faqFrom(p.body);
-  const scripts = (p.scripts || []).map(n => `<script src="/assets/js/${n}.js?v=${assetV('assets/js/' + n + '.js')}" defer></script>`).join('\n');
+  let scripts = (p.scripts || []).map(n => `<script src="/assets/js/${n}.js?v=${assetV('assets/js/' + n + '.js')}" defer></script>`).join('\n');
+  // A widget at the top of the article (the instrument diagrams) needs its scripts right there, loaded
+  // synchronously, so it is drawn before the text below it: the body marks the spot with <!--TM-SCRIPTS-->.
+  if (p.body.includes('<!--TM-SCRIPTS-->')) {
+    p = { ...p, body: p.body.replace('<!--TM-SCRIPTS-->', scripts.replace(/ defer><\/script>/g, '></script>')) };
+    scripts = '';
+  }
   return {
     path: p.path,
     esPath: p.esPath,

@@ -51,9 +51,18 @@ module.exports = dictionaryPage({
   description: 'B♭ trumpet notes: how the three valves and harmonics work, why it sounds a whole step lower than written, the F♯3–C6 range and a full fingering chart.',
   h1: 'Trumpet Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-trompeta-engine'],
   body: `
 <p>The <strong>trumpet</strong> is the bright, high voice of the <strong><a href="/diccionario-musical/instrumentos-de-viento-metal/">brass family</a></strong>, a leading instrument in the band, the orchestra and jazz alike. Unlike the woodwinds it has no holes: each note is chosen by combining <strong>three valves</strong> with the harmonic the player sets with the lips. The most common trumpet is the <strong>B♭ trumpet</strong>, a transposing instrument that sounds a <strong>whole step (UK: tone) lower</strong> than written. Below you will find its notes, written and sounding, and a complete fingering chart.</p>
+
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument to see its fingering, the note on the staff and <strong>how it sounds</strong>.</p>
+
+<div id="tmtrompeta"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmTrompetaEngine)tmTrompetaEngine("tmtrompeta");</script>
+</div>
 
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/trompeta/pistones.webp"><img src="/assets/img/trompeta/pistones.jpg" width="1200" height="655" loading="lazy" alt="A B-flat trumpet, with the mouthpiece on the left, the three valves in the center and the bell on the right" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -140,10 +149,7 @@ ${rows}
 
 <p>The diagram shows a trumpet with the <strong>mouthpiece on the left</strong>, the <strong>three valves</strong> in the middle and the <strong>bell on the right</strong>. When you pick a note, the valves you need to press light up in gold (or none, if it is "open"). Remember that one valve combination serves for several notes: the lips adjust the harmonic for the rest.</p>
 
-<p>Pick a note to see its fingering, the note on the staff and <strong>how it sounds</strong>.</p>
-
-<div id="tmtrompeta"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmTrompetaEngine)tmTrompetaEngine("tmtrompeta");});</script>
+<p>You can try the fingerings in the <a href="#tmtrompeta">diagram at the top of the page</a>.</p>
 
 <p>To tune, use the <a href="/herramientas/afinador/trompeta/">trumpet tuner</a>.</p>
 

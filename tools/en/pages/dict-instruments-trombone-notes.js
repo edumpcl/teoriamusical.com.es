@@ -29,9 +29,20 @@ module.exports = dictionaryPage({
   description: 'Trombone notes and the 7 slide positions, with a chart of all 31 notes from E2 to B♭4, the F-attachment (trigger), bass clef and why it does not transpose.',
   h1: 'Trombone Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Instruments', '/diccionario-musical/familias-de-instrumentos/'], ['Brass Instruments', '/diccionario-musical/instrumentos-de-viento-metal/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-trombon-engine'],
   body: `
 <p>The <strong>trombone</strong> is the one common brass instrument that changes notes mainly with a <strong>slide</strong> instead of valves. It is also one of the few brass instruments that <strong>does not transpose</strong> in most traditions: the note on the page is the note that sounds, and the part is usually written in <a href="/diccionario-musical/claves-musicales/clave-de-fa/">bass clef</a>. This page gives the slide positions, the range, the role of the F-attachment (the trigger) and a chart of all the notes from E2 to B♭4.</p>
+
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument to see its slide position, the note on the staff and its <strong>real trombone sound</strong>. The <em>With F attachment</em> button also shows the positions with the F attachment engaged, the thumb-operated valve (trigger).</p>
+
+<div id="tmtrombon"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmTrombonEngine)tmTrombonEngine("tmtrombon");</script>
+
+<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Sound: samples from the <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>); the four low F-attachment notes (C2 to E♭2), from the <a href="https://github.com/peastman/sso" rel="nofollow">Sonatina Symphonic Orchestra</a> (CC Sampling Plus). To tune, use the <a href="/herramientas/afinador/trombon/">trombone tuner</a>.</p>
+</div>
 
 <figure style="margin:18px auto;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/trombon/instrumento.webp"><img src="/assets/img/trombon/instrumento.jpg" width="560" height="126" loading="lazy" alt="A brass tenor trombone with the slide closed: the mouthpiece in the middle, the bell toward the right and, left of the mouthpiece, the F-attachment (the silver rotary valve with its extra loop of tubing)" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -132,12 +143,7 @@ ${ROWS}
 
 <p>The diagram is a <strong>real photo</strong> of the trombone: when you choose a note, the <strong>slide</strong> moves to its position, at the real distance of each one, and the number of the <strong>position</strong> (1 to 7) lights up under the tip. With the <em>With F attachment</em> button, the rotary valve lights up too and you get the trigger positions. Remember that, as on the trumpet, one position can give several notes: the lips do the rest by adjusting the harmonic.</p>
 
-<p>Pick a note to see its slide position, the note on the staff and its <strong>real trombone sound</strong>.</p>
-
-<div id="tmtrombon"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmTrombonEngine)tmTrombonEngine("tmtrombon");});</script>
-
-<p class="tm-embed-cap" style="font-size:.9rem;color:#686868">Sound: samples from the <a href="https://philharmonia.co.uk/resources/sound-samples/" rel="nofollow">Philharmonia Orchestra</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="nofollow">CC BY-SA 3.0</a>); the four low F-attachment notes (C2 to E♭2), from the <a href="https://github.com/peastman/sso" rel="nofollow">Sonatina Symphonic Orchestra</a> (CC Sampling Plus). To tune, use the <a href="/herramientas/afinador/trombon/">trombone tuner</a>.</p>
+<p>You can try the positions in the <a href="#tmtrombon">diagram at the top of the page</a>.</p>
 
 <!-- FICHA-DIGITACIONES:inicio -->
 <h2>Printable worksheet (PDF)</h2>

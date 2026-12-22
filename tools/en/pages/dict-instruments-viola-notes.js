@@ -6,9 +6,18 @@ module.exports = dictionaryPage({
   description: 'Viola notes: the four strings (C3, G3, D4, A4) tuned in 5ths, why it reads alto clef, first-position notes and why one note has several places.',
   h1: 'Viola Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
+  dateModified: '2026-12-22',
   scripts: ['tm-pent-nota', 'digitaciones-viola-engine'],
   body: `
 <p>The <strong>viola</strong> is the alto voice of the bowed strings: like a slightly larger <a href="/diccionario-musical/notas-del-violin/">violin</a> pitched a <strong>perfect 5th lower</strong>, with a darker, more velvety tone. It shares the essentials with the violin (<strong>four strings</strong>, no frets, played with a bow) but has two features of its own: a <strong>low C string</strong> that the violin does not have and, above all, its <strong>alto clef</strong>, which hardly any other orchestral instrument reads every day. On this page you will find its notes, how it is tuned and where each note falls on the fingerboard.</p>
+
+<div class="tm-instr-top">
+<p><strong>Pick a note</strong> using the buttons below the instrument and the diagram shows on the viola <strong>where to press the string</strong> and at what point along its length, with its sound and its place on the staff (in alto clef). It runs from each open string up to its <strong>octave</strong> (from C3 to A5), with every sharp and flat, and you can hear it <strong>bowed or pizzicato</strong>. Because it has no frets, <strong>one note lives in several places</strong>: the diagram lights up <strong>all of them</strong>, and the player chooses.</p>
+
+<div id="tmviola"></div>
+<!--TM-SCRIPTS-->
+<script>if(window.tmViolaEngine)tmViolaEngine("tmviola");</script>
+</div>
 
 <figure style="margin:18px auto;max-width:240px;text-align:center;">
 <picture><source type="image/webp" srcset="/assets/img/viola/instrumento.webp"><img src="/assets/img/viola/instrumento.jpg" width="687" height="1094" loading="lazy" alt="A viola seen from the front and from the side: body, four strings, fretless neck and pegbox" style="max-width:100%;height:auto;border:1px solid #e8e0cc;border-radius:8px;background:#fff;padding:8px"></picture>
@@ -80,12 +89,7 @@ module.exports = dictionaryPage({
 
 <p>This is not a law: by moving the fingers you get whatever sharps and flats are missing, and to go higher you <strong>change position</strong> (the hand moves up toward the bridge). The octave of each open string falls exactly at the <strong>middle of the vibrating string</strong>, a point that can be located with certainty (the octave of A4 is A5). Above that, in the upper positions, the notes get so close together that the hand must be very precise.</p>
 
-<h3>Try it: the viola diagram</h3>
-
-<p>Pick a note and the diagram shows on the viola <strong>where to press the string</strong> and at what point along its length, with its sound and its place on the staff (in alto clef). It runs from each open string up to its <strong>octave</strong> (from C3 to A5), with every sharp and flat, and you can hear it <strong>bowed or pizzicato</strong>. Because it has no frets, <strong>one note lives in several places</strong>: the diagram lights up <strong>all of them</strong>, and the player chooses.</p>
-
-<div id="tmviola"></div>
-<script>document.addEventListener("DOMContentLoaded",function(){if(window.tmViolaEngine)tmViolaEngine("tmviola");});</script>
+<p>You can find all of these notes in the <a href="#tmviola">diagram at the top of the page</a>.</p>
 
 <h2>The same note in several places</h2>
 
