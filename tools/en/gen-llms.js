@@ -35,8 +35,11 @@ if (rest.length) out += `\n### Site information\n\n${rest.map(line).join('\n')}\
 const f = path.join(ROOT, 'llms.txt');
 let s = fs.readFileSync(f, 'utf8');
 const i = s.indexOf('\n## English edition');
-if (i >= 0) s = s.slice(0, i + 1);
-if (!s.endsWith('\n')) s += '\n';
+// Spanish entries appended by mistake after the English section are moved to the end of the Spanish part, never dropped.
+const strays = i >= 0 ? s.slice(i).split(/\r?\n/).filter(l => l.startsWith('- [') && l.includes(`](${SITE}/`) && !l.includes(`](${SITE}/en/`)) : [];
+if (i >= 0) s = s.slice(0, i);
+s = s.trimEnd() + '\n';
+for (const l of strays) if (!s.includes(l)) s += l + '\n';
 s = s.replace('Idioma: español. URL: https://www.teoriamusical.com.es/', 'Idioma: español (edición en inglés en /en/, más abajo). URL: https://www.teoriamusical.com.es/');
 fs.writeFileSync(f, s + '\n' + out);
-console.log('llms.txt: English edition,', pages.length, 'pages');
+console.log('llms.txt: English edition,', pages.length, 'pages', strays.length ? `· ${strays.length} Spanish line(s) moved up` : '');

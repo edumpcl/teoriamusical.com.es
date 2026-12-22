@@ -2,8 +2,9 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/performance-effects/glissando/',
   esPath: '/diccionario-musical/efectos-de-ejecucion/glissando/',
-  title: 'Glissando: Meaning, Notation and Examples',
-  description: 'What a glissando is: a slide between two notes. How it is written, continuous vs. stepped types, glissando vs. portamento, famous examples and audio.',
+  title: 'Glissando in Music: Meaning, Notation and Examples',
+  description: 'A glissando is a slide from one note to another. Hear it, see how it is written, and learn the difference between a glissando and a portamento.',
+  dateModified: '2026-12-22',
   h1: 'Glissando',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Performance Effects', '/diccionario-musical/efectos-de-ejecucion/']],
   articleClass: 'tm-article tm-article--wide',
