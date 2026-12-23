@@ -47,7 +47,7 @@
         [1.5, 0.5, 1, 3, 3, 3], [0.5, 0.5, 1, 1, 3, 2, 1, 3], [3, 3, 1.5, 0.5, 1, 3], [3, 1.5, 0.5, 1, 3, 3]],
       semi: [[3, 3, 6]], fin: [[12]] }
   ];
-  var ACENTO = 1, NORMAL = 0.42, MAX_ESCUCHAS = 3, TOTAL = 10;
+  var ACENTO = 1, NORMAL = 0.36, MAX_ESCUCHAS = 3, TOTAL = 10;
   var nombre = function (c) { return c.num + '/' + c.den; };
   var rnd = function (n) { return Math.floor(Math.random() * n); };
   function barajar(a) {   // Fisher-Yates
@@ -85,6 +85,14 @@
     }
     return true;
   }
+  /* Las muestras del piano no están grabadas al mismo volumen (en un altavoz mono el Do5 suena 9 dB más flojo que el Do4; en estéreo, 2):
+     sin igualarlas, un primer tiempo en Do5 puede sonar menos que las notas sin acento de alrededor. dB de los primeros 0,4 s de cada muestra,
+     media de mono y estéreo para que el acento se note igual en el móvil y con auriculares; se llevan todas a -26. */
+  var DB = { A3: -26.1, C4: -20.4, Ds4: -22.75, Fs4: -22.5, A4: -23.25, C5: -26.2, Ds5: -25.65, Fs5: -23.3, A5: -27.05 };
+  function igualar(midi) {
+    var pc = midi % 12, o = Math.floor(midi / 12) - 1, m = pc === 11 ? 'C' + (o + 1) : ['C', 'C', 'Ds', 'Ds', 'Ds', 'Fs', 'Fs', 'Fs', 'A', 'A', 'A'][pc] + o;
+    return m in DB ? Math.pow(10, (-26 - DB[m]) / 20) : 1;
+  }
   /* modo y tono son opcionales: el ejercicio de compás y tonalidad (auditivo-tonalidad-engine.js, opción
      compas) los fija; si no, al azar. */
   function generar(compas, modoFijo, tonoFijo) {
@@ -101,7 +109,7 @@
       var con16 = {}; mel.notas.forEach(function (x) { if (x.dur === 0.5) con16[x.c] = 1; });
       if (Object.keys(con16).length < 2) continue;
       // acento en el 1.er tiempo de cada compás
-      mel.notas.forEach(function (x) { if (x.ev) x.ev.vel = x.ini === 0 ? ACENTO : NORMAL; });
+      mel.notas.forEach(function (x) { if (x.ev) x.ev.vel = (x.ini === 0 ? ACENTO : NORMAL) * igualar(x.ev.midi); });
       return mel;
     }
     throw new Error('no se ha podido generar la melodía');

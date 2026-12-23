@@ -291,7 +291,7 @@
     /* La4, una pausa y la melodía */
     function tocar() {
       parar();
-      var g = gen, ev = [{ midi: LA4, when: 0, dur: 1.1 }].concat(mel.ev.map(function (e) { return { midi: e.midi, when: e.when + PAUSA, dur: e.dur }; }));
+      var g = gen, ev = [{ midi: LA4, when: 0, dur: 1.1 }].concat(mel.ev.map(function (e) { return { midi: e.midi, when: e.when + PAUSA, dur: e.dur, vel: e.vel }; }));   // vel: el acento del 1.er tiempo, en compás y tonalidad
       sonando = 1; actualizarPlay(); refrescar();
       $('_estado').textContent = respondido ? '' : T('Suena el La4…', 'The A4 is playing…');
       window.tmPiano.playEvents(ev).then(function (d) {
