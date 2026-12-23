@@ -211,7 +211,7 @@
     + '.tm-dr-aguja i{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#1a1208;border-radius:2px;transition:left .1s linear}.tm-dr-aguja[data-v="0"] i{opacity:.2}'
     + '.tm-dr-esc{display:flex;justify-content:space-between;font-size:.85rem;color:var(--text-muted)}'
     + '.tm-dr-lee{min-height:3.4rem;margin:.6rem 0 0!important;font-size:1.05rem!important}'
-    + '.tm-dr-err{color:#a93226}'
+    + '.tm-dr-err{color:#a93226}.tm-dr-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}'
     + '.tm-dr-pie{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;padding:.75rem 1.1rem;border-top:1px solid var(--border);background:var(--bg-alt);font-size:.9rem;color:var(--text-muted)}'
     + '.tm-dr kbd{font:inherit;font-size:.85em;border:1px solid var(--border-strong);border-radius:4px;padding:0 .35em;background:#fff}'
     + '.tm-dr-bat{border:1px solid var(--border-strong);border-radius:var(--radius);padding:1.1rem;background:var(--surface)}'
@@ -262,9 +262,9 @@
       + '<button type="button" class="tm-dr-b" data-k="oc-">' + T('8.ª abajo', 'Octave ↓') + '</button><button type="button" class="tm-dr-b" data-k="oc+">' + T('8.ª arriba', 'Octave ↑') + '</button></div>'
       + '</div><div class="tm-dr-der">'
       + '<div class="tm-dr-t"><span data-o="tnota"></span><button type="button" data-k="enh" hidden></button></div><div class="tm-dr-tec" role="group" aria-label="' + T('Nota del drone', 'Drone note') + '">' + tec + '</div>'
-      + '<details class="tm-dr-mic" data-d="mic"><summary>' + T('Comprobar mi afinación', 'Check my intonation') + ' <span>' + T('con micrófono y auriculares', 'with a microphone and headphones') + '</span></summary><div class="tm-dr-cu">'
-      + '<p class="tm-dr-exp">' + T('Toca o canta sobre el drone: verás qué intervalo haces y cuántos cents te desvías. <strong>Ponte auriculares</strong>; si el drone sale por el altavoz, el micrófono lo oye a él y no a ti. El sonido no se graba ni sale de tu dispositivo.', 'Play or sing over the drone to see which interval you are playing or singing and how many cents off you are. <strong>Use headphones</strong>: if the drone comes out of a speaker, the microphone hears it instead of you. The sound is not recorded and never leaves your device.') + '</p>'
-      + '<div class="tm-dr-fila tm-dr-mb"><button type="button" class="tm-dr-b" data-k="mic"></button><button type="button" class="tm-dr-b" data-k="play" data-o="play2" hidden></button></div><div class="tm-dr-aguja" data-v="0" aria-hidden="true"><i></i></div><div class="tm-dr-esc" aria-hidden="true"><span>−50</span><span>' + T('baja', 'flat') + '</span><span>0</span><span>' + T('alta', 'sharp') + '</span><span>+50</span></div><p class="tm-dr-lee" data-o="mic"></p></div></details>'
+      + '<details class="tm-dr-mic" data-d="mic"><summary>' + T('Comprobar mi afinación', 'Check my intonation') + ' <span>' + T('con el micrófono, sin auriculares', 'with the microphone, no headphones needed') + '</span></summary><div class="tm-dr-cu">'
+      + '<p class="tm-dr-exp">' + T('Toca o canta sobre el drone: verás qué intervalo haces y cuántos cents te desvías. <strong>No hacen falta auriculares:</strong> al empezar, y cada vez que cambies la nota del drone, espera unos 2 segundos sin tocar, hasta que ponga «Ya puedes tocar». Si tocas o cantas flojo, baja el volumen del drone. El sonido no se graba ni sale de tu dispositivo.', 'Play or sing over the drone to see which interval you are playing or singing and how many cents off you are. <strong>You don’t need headphones:</strong> at the start, and each time you change the drone note, wait about 2 seconds without playing until you see “You can play now.” If you play or sing softly, turn the drone down. The sound is not recorded and never leaves your device.') + '</p>'
+      + '<div class="tm-dr-fila tm-dr-mb"><button type="button" class="tm-dr-b" data-k="mic"></button><button type="button" class="tm-dr-b" data-k="play" data-o="play2" hidden></button><button type="button" class="tm-dr-b" data-k="otra" data-o="otra" hidden>' + T('Volver a aprender', 'Relearn drone') + '</button></div><div class="tm-dr-aguja" data-v="0" aria-hidden="true"><i></i></div><div class="tm-dr-esc" aria-hidden="true"><span>−50</span><span>' + T('baja', 'flat') + '</span><span>0</span><span>' + T('alta', 'sharp') + '</span><span>+50</span></div><p class="tm-dr-lee" data-o="mic"></p><span class="tm-dr-voz" role="status" data-o="micav"></span></div></details>'
       + '<div class="tm-dr-t"><span>' + T('Añadir al drone', 'Add to the drone') + '</span></div><div class="tm-dr-cinco">'
       + [['g', T('8.ª grave', 'Octave below')], ['q', T('Quinta', 'Fifth')], ['tM', T('3.ª mayor', 'Major 3rd')], ['tm', T('3.ª menor', 'Minor 3rd')], ['a', T('8.ª aguda', 'Octave above')]].map(function (x) { return '<button type="button" class="tm-dr-b" data-capa="' + x[0] + '">' + x[1] + '<small></small></button>'; }).join('') + '</div>'
       + '<div class="tm-dr-t"><label for="tm-dr-ti">' + T('Timbre', 'Sound') + '</label></div><select id="tm-dr-ti" style="width:100%"><optgroup label="' + T('Sintéticos', 'Synthetic') + '"><option value="puro">' + TIM.puro + '</option><option value="organo">' + TIM.organo + '</option></optgroup>' + FAMILIAS.map(function (f) { return '<optgroup label="' + f[0] + '">' + f[1].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</optgroup>'; }).join('') + '</select>'
@@ -337,7 +337,7 @@
       o.lees.textContent = transp ? T('Tú lees', 'You read') : '';
       o.nota.textContent = txt(w);
       o.acc.textContent = sonando ? T('■ Parar', '■ Stop') : T('▶ Sonar', '▶ Play');
-      o.play2.hidden = !mic; o.play2.textContent = sonando ? T('Parar drone', 'Stop drone') : T('Sonar drone', 'Play drone'); $('.tm-dr-mic').classList.toggle('on', !!mic); /* con el micrófono encendido sobra la explicación */
+      o.play2.hidden = !mic; o.otra.hidden = !(mic && sonando); o.play2.textContent = sonando ? T('Parar drone', 'Stop drone') : T('Sonar drone', 'Play drone'); $('.tm-dr-mic').classList.toggle('on', !!mic); /* con el micrófono encendido sobra la explicación */
       var d = $('[data-k=play]'); d.classList.toggle('on', sonando);
       d.setAttribute('aria-label', (sonando ? T('Parar el drone', 'Stop the drone') : T('Hacer sonar el drone', 'Play the drone')) + ', ' + txt(w));
       o.real.innerHTML = (transp ? T('Suena', 'Sounds') + ' <strong>' + txt(r) + oct + '</strong>' + T(' (sonido real)', ' (concert pitch)') : T('Suena', 'Sounds') + ' <strong>' + txt(r) + oct + '</strong>') + '<br>' + num(f, 1) + ' Hz';
@@ -388,10 +388,15 @@
       if (o.rec.innerHTML !== t) o.rec.innerHTML = t;
     }
 
-    /* Micrófono */
+    /* Micrófono: un AudioWorklet entrega a la vez lo que entra por él y lo que suena, muestra a muestra */
+    var DOS = 'registerProcessor("tm-dos",class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0;this.v=true;this.port.onmessage=()=>{this.v=false}}process(i){var y=i[0][0],x=i[1][0];for(var k=0;k<128;k++){this.b[this.n]=y?y[k]:0;this.b[1024+this.n]=x?x[k]:0;if(++this.n===1024){this.port.postMessage(this.b);this.n=0}}return this.v}})';
+    var dosListo = null;
     var mic = null, hist = [];
     function micBoton() { var b = $('[data-k=mic]'); b.textContent = mic ? T('Apagar micrófono', 'Turn off mic') : T('Encender el micrófono', 'Turn on the microphone'); b.setAttribute('aria-pressed', !!mic); }
     function micTexto(h, err) { o.mic.classList.toggle('tm-dr-err', !!err); if (err) o.mic.setAttribute('role', 'alert'); else o.mic.removeAttribute('role'); if (o.mic.innerHTML !== h) o.mic.innerHTML = h; }
+    var ESPERA = T('<strong>Espera sin tocar…</strong> Estoy aprendiendo cómo suena aquí el drone.', '<strong>Wait, don’t play yet…</strong> Learning how the drone sounds in this room.');
+    /* los avisos se leen también en voz alta; las medidas no, que cambian sin parar */
+    function micAviso(h) { micTexto(h); var t = o.mic.textContent; if (o.micav.textContent !== t) o.micav.textContent = t; }
     var micPide = false;
     function micOn() {
       if (micPide) return;
@@ -399,10 +404,21 @@
       micPide = micActivo = true; sesion('play-and-record');
       navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (st) {
         micPide = false; clearTimeout(suspender); audio();
-        var an = ctx.createAnalyser(); an.fftSize = 4096 * diezmo(ctx.sampleRate); var src = ctx.createMediaStreamSource(st); src.connect(an);
-        mic = { st: st, an: an, src: src, buf: new Float32Array(an.fftSize), ult: 0 }; hist = [];
-        mic.id = setInterval(escucha, 70); pantalla(true); pinta();
-        micTexto(sonando ? T('Te escucho: toca una nota larga.', 'Listening: play a long note.') : T('Te escucho. Haz sonar el drone y toca una nota larga.', 'Listening. Start the drone and play a long note.'));
+        var N = 16384 * diezmo(ctx.sampleRate), src = ctx.createMediaStreamSource(st), yo;
+        mic = yo = { st: st, src: src, x: new Float32Array(N), y: new Float32Array(N), R: new Resta(N, ctx.sampleRate), ult: 0, n: 0 }; hist = [];
+        if (!dosListo) dosListo = ctx.audioWorklet ? ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([DOS], { type: 'text/javascript' }))) : Promise.reject(new Error('AudioWorklet'));
+        dosListo.then(function () {
+          if (mic !== yo) return;
+          var nd = yo.nd = new AudioWorkletNode(ctx, 'tm-dos', { numberOfInputs: 2, numberOfOutputs: 1, channelCount: 1, channelCountMode: 'explicit' }), mudo = ctx.createGain();
+          mudo.gain.value = 0; src.connect(nd, 0, 0); master.connect(nd, 0, 1); nd.connect(mudo); mudo.connect(ctx.destination); yo.mudo = mudo;
+          nd.port.onmessage = function (m) { [yo.y, yo.x].forEach(function (b, i) { b.copyWithin(0, 1024); b.set(m.data.subarray(i * 1024, i * 1024 + 1024), N - 1024); }); yo.n++; };
+          (function sigue() { /* en un móvil lento se mide menos veces, para no atascar la pantalla */
+            var t = performance.now(); escucha(); t = performance.now() - t;
+            if (mic === yo) yo.id = setTimeout(sigue, Math.max(70 - t, t));
+          })();
+        }).catch(function () { dosListo = null; if (mic !== yo) return; micOff(); micTexto(T('Este navegador es antiguo y no permite medir la afinación. Actualízalo y vuelve a probar.', 'This browser is too old to measure your pitch. Update it and try again.'), 1); });
+        pantalla(true); pinta();
+        micAviso(sonando ? ESPERA : T('Te escucho. Haz sonar el drone y toca una nota larga.', 'Listening. Start the drone and play a long note.'));
       }).catch(function (e) {
         micPide = micActivo = false; sesion('playback');
         micTexto(e.name === 'NotAllowedError' ? T('No hay permiso para usar el micrófono. Actívalo en el icono que hay junto a la dirección de la página.', 'Microphone permission was denied. Turn it on from the icon next to the page address.') : e.name === 'NotFoundError' ? T('No se ha encontrado ningún micrófono.', 'No microphone was found.') : T('No se ha podido abrir el micrófono. Comprueba que no lo esté usando otra aplicación.', 'The microphone could not be opened. Check that no other app is using it.'), 1);
@@ -410,14 +426,27 @@
     }
     function micOff() {
       if (!mic) return;
-      clearInterval(mic.id); mic.src.disconnect(); mic.st.getTracks().forEach(function (t) { t.stop(); }); mic = null; micActivo = false;
-      sesion('playback'); $('.tm-dr-aguja').setAttribute('data-v', 0); micTexto('');
+      clearTimeout(mic.id); mic.src.disconnect(); if (mic.nd) { mic.nd.port.onmessage = null; mic.nd.port.postMessage(0); master.disconnect(mic.nd); mic.nd.disconnect(); mic.mudo.disconnect(); } mic.st.getTracks().forEach(function (t) { t.stop(); }); mic = null; micActivo = false;
+      sesion('playback'); $('.tm-dr-aguja').setAttribute('data-v', 0); micAviso('');
       if (!sonando) { pantalla(false); if (ctx && !otro) ctx.suspend(); }
       pinta();
     }
     function escucha() {
-      mic.an.getFloatTimeDomainData(mic.buf);
-      var f = altura(mic.buf, ctx.sampleRate), ah = performance.now(), ag = $('.tm-dr-aguja');
+      if (mic.n * 1024 < mic.y.length) return; /* aún no hay una ventana entera */
+      var ah = performance.now(), ag = $('.tm-dr-aguja'), sr = ctx.sampleRate, cl = [S.m, S.g, S.q, S.t, S.a, S.justa, S.tim, S.a4, S.ct].join();
+      if (mic.R.clave !== cl) { mic.R.pon(cl); hist = []; }
+      var p = mic.R.pasa(mic.x, mic.y, ah, !sonando);
+      if (p.estado === 'cola') { hist = []; return; }
+      if (!p.b) {
+        hist = []; ag.setAttribute('data-v', 0); mic.av = 1;
+        return micAviso(p.estado === 'ruido' ? T('<strong>Oigo algo más que el drone.</strong> Quédate un momento en silencio.', '<strong>I hear something besides the drone.</strong> Stay quiet for a moment.') : ESPERA);
+      }
+      if (mic.av) { mic.av = 0; micAviso(T('<strong>Ya puedes tocar.</strong> Haz una nota larga.', '<strong>You can play now.</strong> Hold a long note.')); }
+      var f = altura(p.b, sr, p.estado === 'listo' ? 0.001 : 0);
+      if (p.estado === 'listo') {
+        f = mic.R.limpia(f, function (b) { return altura(b, sr, 0.001); });
+        if (!mic.R.sigue(f, capas().map(function (c) { return f0() * c[1]; }))) f = 0;
+      }
       if (!f) { if (ah - mic.ult > 900) { hist = []; ag.setAttribute('data-v', 0); } return; }
       if (hist.length && Math.abs(Math.log(f / hist[hist.length - 1]) / Math.LN2) > 0.04) hist = [];
       hist.push(f); if (hist.length > 7) hist.shift();
@@ -445,6 +474,7 @@
       else if (k === 'enh') { S.enh = S.enh ? 0 : 1; cambio(); }
       else if (k === 'ct0') { S.ct = 0; cambio(); }
       else if (k === 'mic') mic ? micOff() : micOn();
+      else if (k === 'otra') { if (mic) mic.R.olvida(); }
       else if (k === 'rec') { if (rec) { recPara(); pinta(); } else { if (!sonando) arranca(); recPon(); pinta(); } }
       else if (k === 'link') enlace(b);
       else if ((v = b.getAttribute('data-pc')) !== null) { var tr = INS[S.ins].s; nota(12 * Math.floor((S.m - tr) / 12) + +v + tr, 1); /* octava contada en lo escrito */ }
@@ -480,10 +510,123 @@
     if (!window.tmDroneEspectros) window.addEventListener('load', function () { sonido(); }); /* los espectros llegan con defer */
   }
 
+  /* ── Resta del drone, para medir sin auriculares ───────────
+     x = lo que sale por el altavoz, y = lo que entra por el micrófono. Aprende H = Y/X en cada frecuencia y resta H·X;
+     no se decide por armónicos porque en el unísono y la octava los del drone y los del músico coinciden. */
+  function fft(re, im, inv) {
+    var n = re.length, i, j = 0, k, L; 
+    for (i = 1; i < n; i++) { k = n >> 1; for (; j & k; k >>= 1) j ^= k; j ^= k; if (i < j) { var t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    if (!fft.c || fft.n !== n) { fft.n = n; fft.c = new Float64Array(n / 2); fft.s = new Float64Array(n / 2); for (i = 0; i < n / 2; i++) { fft.c[i] = Math.cos(2 * Math.PI * i / n); fft.s[i] = -Math.sin(2 * Math.PI * i / n); } }
+    for (L = 2; L <= n; L <<= 1) { var h = L >> 1, p = n / L; for (i = 0; i < n; i += L) for (k = 0; k < h; k++) { var c = fft.c[k * p], s = inv ? -fft.s[k * p] : fft.s[k * p], a = i + k, b = a + h, xr = re[b] * c - im[b] * s, xi = re[b] * s + im[b] * c; re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi; } }
+  }
+  function Resta(N, sr) {
+    this.N = N; this.sr = sr; this.M = N / 2; this.w = new Float64Array(N);
+    for (var i = 0; i < N; i++) this.w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
+    this.ini = Math.floor(N * 0.63); this.sal = N / 4; this.memo = {}; this.G = null; this.pon('');
+  }
+  Resta.prototype.nuevo = function () { var M = this.M; return { yr: new Float64Array(M), yi: new Float64Array(M), xx: new Float64Array(M), hr: new Float64Array(M), hi: new Float64Array(M), n: 0, listo: false, suelo: 0, malos: 0 }; };
+  Resta.prototype.pon = function (clave) { if (Object.keys(this.memo).length > 14) this.memo = {}; this.clave = clave; this.e = this.memo[clave] || (this.memo[clave] = this.nuevo()); this.espera = null; };
+  Resta.prototype.olvida = function () { this.memo = {}; this.G = null; this.pon(this.clave); };
+  /* x, y: últimas N muestras; ms: hora; parado: el drone no suena. → {estado: 'solo' (sin drone) | 'cola' | 'espera' | 'aprende' | 'ruido' | 'listo', b: trozo limpio, resto (rms)} */
+  Resta.prototype.pasa = function (x, y, ms, parado) {
+    var N = this.N, M = this.M, w = this.w, re = new Float64Array(N), im = new Float64Array(N), i, sx = 0, sy = 0, e = this.e, out = new Float32Array(this.sal);
+    for (i = 0; i < N; i++) { re[i] = y[i] * w[i]; im[i] = x[i] * w[i]; sx += x[i] * x[i]; sy += y[i] * y[i]; }
+    var ry = Math.sqrt(sy / N), rx = Math.sqrt(sx / N);
+    if (parado && rx > 0.002) { this.espera = null; return { estado: 'cola' }; } /* el drone se está apagando: ni medir ni aprender */
+    if (parado || rx < 1e-4) { this.espera = null; for (i = 0; i < this.sal; i++) out[i] = y[N - this.sal + i]; return { estado: 'solo', b: out, eco: 0, resto: ry, db: 0 }; }
+    /* G = cuánto del drone llega al micro. Con auriculares no llega nada: no hay que aprender */
+    if (!e.listo && this.G !== null && this.G * rx < 0.0008) { e.listo = true; e.suelo = 0.0008; this.espera = -1e9; }
+    if (this.espera === null) this.espera = ms;
+    if (ms - this.espera < 650) return { estado: 'espera', eco: ry, resto: ry, db: 0 }; /* el drone aún está entrando en la ventana */
+    fft(re, im);
+    var Yr = new Float64Array(M), Yi = new Float64Array(M), Xr = new Float64Array(M), Xi = new Float64Array(M), mx = 0;
+    for (i = 1; i < M; i++) { var j = N - i; Yr[i] = (re[i] + re[j]) / 2; Yi[i] = (im[i] - im[j]) / 2; Xr[i] = (im[i] + im[j]) / 2; Xi[i] = (re[j] - re[i]) / 2; mx = Math.max(mx, Xr[i] * Xr[i] + Xi[i] * Xi[i]); }
+    var eps = mx * 1e-9, rs = 0, yy = 0, hz = this.sr / N, b0 = Math.ceil(30 / hz);
+    if (!e.listo) {
+      for (i = 1; i < M; i++) { e.yr[i] += Yr[i] * Xr[i] + Yi[i] * Xi[i]; e.yi[i] += Yi[i] * Xr[i] - Yr[i] * Xi[i]; e.xx[i] += Xr[i] * Xr[i] + Xi[i] * Xi[i]; }
+      e.n++; if (e.t0 === undefined) e.t0 = ms;
+      for (i = 1; i < M; i++) { e.hr[i] = e.yr[i] / (e.xx[i] + eps * e.n); e.hi[i] = e.yi[i] / (e.xx[i] + eps * e.n); }
+    }
+    var Rr = new Float64Array(N), Ri = new Float64Array(N), Dr = new Float64Array(M), Di = new Float64Array(M);
+    for (i = b0; i < M; i++) {
+      Dr[i] = Yr[i] - (e.hr[i] * Xr[i] - e.hi[i] * Xi[i]); Di[i] = Yi[i] - (e.hr[i] * Xi[i] + e.hi[i] * Xr[i]);
+      rs += Dr[i] * Dr[i] + Di[i] * Di[i]; yy += Yr[i] * Yr[i] + Yi[i] * Yi[i];
+      Rr[i] = Dr[i]; Ri[i] = Di[i]; Rr[N - i] = Dr[i]; Ri[N - i] = -Di[i];
+    }
+    var k = Math.sqrt(2 / (N * N * 0.375)), resto = Math.sqrt(rs) * k, eco = Math.sqrt(yy) * k, r = { eco: eco, resto: resto, db: 10 * Math.log10(yy / (rs + 1e-20)) };
+    if (!e.listo) {
+      e.max = Math.max(e.max || 0, resto);
+      if (ms - e.t0 < 1300) { r.estado = 'aprende'; return r; }
+      if (resto > 0.004 && resto > eco * 0.3) {
+        if (this.G === null) { this.memo[this.clave] = this.e = this.nuevo(); r.estado = 'ruido'; return r; }
+        /* Ha cambiado la nota con el músico tocando: lo aprendido vale salvo donde coinciden sus armónicos y los del drone. Ahí se le
+           pone un tope, lo que suele llegar del drone, y se corrige sobre la marcha */
+        e.prov = true; e.suelo = this.G * rx * 0.1; rs = 0;
+        for (i = b0; i < M; i++) {
+          var c = 2 * this.G / (Math.sqrt(e.hr[i] * e.hr[i] + e.hi[i] * e.hi[i]) + 1e-12); if (c < 1) { e.hr[i] *= c; e.hi[i] *= c; }
+          Dr[i] = Yr[i] - (e.hr[i] * Xr[i] - e.hi[i] * Xi[i]); Di[i] = Yi[i] - (e.hr[i] * Xi[i] + e.hi[i] * Xr[i]); rs += Dr[i] * Dr[i] + Di[i] * Di[i];
+          Rr[i] = Rr[N - i] = Dr[i]; Ri[i] = Di[i]; Ri[N - i] = -Di[i];
+        }
+        r.resto = resto = Math.sqrt(rs) * k;
+      }
+      e.listo = true; if (!e.prov) e.suelo = Math.max(resto, 0.0005);
+    }
+    fft(Rr, Ri, true);
+    for (i = 0; i < this.sal; i++) { var q = this.ini + i; out[i] = Rr[q] / N / w[q]; }
+    r.estado = 'listo'; r.b = out; r.toca = resto > Math.max(0.0012, e.suelo * 2.2);
+    var hx = 0; for (i = b0; i < M; i++) { var hh = (e.hr[i] * e.hr[i] + e.hi[i] * e.hi[i]) * (Xr[i] * Xr[i] + Xi[i] * Xi[i]); hx += hh; }
+    r.previsto = Math.sqrt(hx) * k;
+    if (e.prov) { r.previsto = this.G * rx; if (resto < r.previsto * 0.3) e.prov = false; }
+    else if (e.n && !r.toca) this.G = r.previsto / rx; this.u = { Xr: Xr, Xi: Xi, Dr: Dr, Di: Di, mx: mx, b0: b0, r: r };
+    return r;
+  };
+  /* Una octava o una quinta sobre un resto del drone dan un período común más grave (8.ª → «unísono»). Si los armónicos que sobran
+     no pasan de lo que dejaría el drone, se quitan y se vuelve a medir. mide(b) → altura */
+  Resta.prototype.limpia = function (f, mide) {
+    if (!f || !this.u.r.toca) return f;
+    var u = this.u, e = this.e, N = this.N, hz = this.sr / N, i, z, V = [2, 3];
+    for (z = 0; z < 2; z++) {
+      var n = V[z], En = 0, Pn = 0, Em = 0, quita = [];
+      for (i = u.b0; i < this.M; i++) {
+        var h = Math.round(i * hz / f), E = u.Dr[i] * u.Dr[i] + u.Di[i] * u.Di[i], cerca = Math.abs(i * hz - h * f) < 3 * hz + 0.004 * h * f;
+        if (h && h % n === 0 && cerca) Em += E;
+        else { quita.push(i); if (h && cerca) { En += E; Pn += (e.hr[i] * e.hr[i] + e.hi[i] * e.hi[i]) * (u.Xr[i] * u.Xr[i] + u.Xi[i] * u.Xi[i]); } }
+      }
+      if (En < (e.prov ? 0.05 : u.r.resto > 1.2 * u.r.previsto ? 0.5 : 0.15) * Pn && Em > 3 * En) {
+        var re = new Float64Array(N), im = new Float64Array(N), out = new Float32Array(this.sal), q;
+        for (i = u.b0; i < this.M; i++) { re[i] = re[N - i] = u.Dr[i]; im[i] = u.Di[i]; im[N - i] = -u.Di[i]; }
+        quita.forEach(function (i) { re[i] = im[i] = re[N - i] = im[N - i] = 0; });
+        fft(re, im, true);
+        for (i = 0; i < this.sal; i++) { q = this.ini + i; out[i] = re[q] / N / this.w[q]; }
+        q = mide(out); return q > f * 1.5 ? q : f;
+      }
+    }
+    return f;
+  };
+  /* Después de medir la altura f (0 si no hay): decide si es el músico y sigue aprendiendo donde él no suena, porque al moverse cambian los rebotes de la sala.
+     vs = frecuencias de las voces del drone. → true si lo medido es el músico */
+  Resta.prototype.sigue = function (f, vs) {
+    var u = this.u, e = this.e, r = u.r, hz = this.sr / this.N, i, es = r.toca && f > 0;
+    if (es && r.resto < r.previsto * (e.prov ? 1.5 : 0.55)) for (i = 0; i < vs.length; i++) { /* flojo y clavado en un armónico (o submúltiplo) del drone: es un resto del drone */
+      var q = f / vs[i], n = q >= 1 ? q / Math.round(q) : Math.round(1 / q) * q;
+      if (Math.abs(1200 * Math.log(n) / Math.LN2) < 4) es = false;
+    }
+    if (r.toca && !es) { if (!this.dudas) this.dudas = 0; this.dudas++; } else this.dudas = 0;
+    if (r.toca && !es && !f && this.dudas < 8) return false; /* un ataque o un ruido suelto: ni caso */
+    var mu = es ? 0.06 : 0.1;
+    for (i = u.b0; i < this.M; i++) {
+      if (es) { var h = Math.round(i * hz / f); if (h && Math.abs(i * hz - h * f) < 4 * hz + 0.004 * h * f) continue; }
+      var d = u.Xr[i] * u.Xr[i] + u.Xi[i] * u.Xi[i] + u.mx * 1e-6;
+      e.hr[i] += mu * (u.Dr[i] * u.Xr[i] + u.Di[i] * u.Xi[i]) / d; e.hi[i] += mu * (u.Di[i] * u.Xr[i] - u.Dr[i] * u.Xi[i]) / d;
+    }
+    if (!r.toca) e.suelo += 0.03 * (Math.max(r.resto, 0.0004) - e.suelo);
+    return es;
+  };
+
   /* ── Altura (YIN) e intervalo respecto al drone ────────── */
   /* Las interfaces de audio a 88-192 kHz se reducen a 44-48: si no, en la ventana no caben las notas graves */
   function diezmo(sr) { for (var q = 1; sr / q > 50000;) q *= 2; return q; }
-  function altura(b, sr) {
+  function altura(b, sr, umbral) { /* umbral: rms por debajo del cual no hay nota */
     var q = diezmo(sr);
     if (q > 1) {
       var r = new Float32Array(Math.floor(b.length / q));
@@ -492,7 +635,7 @@
     }
     var W = 2048, tmin = Math.floor(sr / 4700), tmax = Math.min(W - 1, Math.floor(sr / 38)), i, t, s = 0;
     for (i = 0; i < b.length; i++) s += b[i] * b[i];
-    if (Math.sqrt(s / b.length) < 0.005) return 0;
+    if (Math.sqrt(s / b.length) < (umbral || 0.005)) return 0;
     var d = new Float32Array(tmax + 1), e = new Float32Array(tmax + 1), ac = 0; d[0] = 1;
     for (t = 1; t <= tmax; t++) { s = 0; for (i = 0; i < W; i++) { var x = b[i] - b[i + t]; s += x * x; } ac += s; e[t] = s; d[t] = ac ? s * t / ac : 1; }
     /* Un umbral fijo toma por buena la mitad del período si la nota tiene mucho 2.º armónico (tuba, fagot…) y la lee
@@ -576,7 +719,7 @@
     pinta();
   }
 
-  window.tmDrone = { altura: altura, analiza: analiza, suma: suma, escribe: escribe, txt: txt, INS: INS, USUAL: USUAL, ctx: function () { return ctx; }, salida: function () { return master; } };
+  window.tmDrone = { altura: altura, Resta: Resta, analiza: analiza, suma: suma, escribe: escribe, txt: txt, INS: INS, USUAL: USUAL, ctx: function () { return ctx; }, salida: function () { return master; } };
   estilos();
   [].forEach.call(document.querySelectorAll('.tm-dr'), monta);
   function resto() { [].forEach.call(document.querySelectorAll('.tm-dr-bat'), montaBat); }

@@ -27,7 +27,7 @@ module.exports = dictionaryPage({
 <li><strong>Move on to the octave and the fifth.</strong> These are the intervals you can hear lock in most clearly. Find them yourself first, then add the <em>Fifth</em> to check. To hear beats in fifths and thirds, choose a sound with harmonics, such as Organ or Cello; with Pure you can barely hear them.</li>
 <li><strong>Play the scale slowly</strong>, with the drone on the tonic and two or three seconds per note. Listen closely to the third, the sixth and the leading tone (UK: leading note), which tend to drift the most.</li>
 <li><strong>Change key without putting your instrument down.</strong> With <em>Cycle through all twelve notes</em>, the drone moves on by itself every 15 seconds, 30 seconds, one or two minutes: by fourths, by fifths, by half steps (UK: semitones) or at random.</li>
-<li><strong>Check at the end, not at the beginning.</strong> Tune by ear first, then turn on the microphone, with headphones on: it tells you which interval you are playing and how many cents sharp or flat you are.</li>
+<li><strong>Check at the end, not at the beginning.</strong> Tune by ear first, then turn on the microphone: it tells you which interval you are playing and how many cents sharp or flat you are.</li>
 </ol>
 <p>For a difficult passage, set the drone to its tonic, or to the dominant if the music leans on it, and play it slowly, stopping on the notes you are unsure of.</p>
 <p>Under <em>Sound</em> you can choose your own instrument, to blend with it, or a different one, to hear yourself better. There are 24 bowed string and wind instruments, plus Pure and Organ. Guitar, piano and percussion are not included because their sound dies away, so it does not work as a sustained note.</p>
@@ -86,7 +86,7 @@ module.exports = dictionaryPage({
 ${faq('What is a drone in music?', 'A note that is held while you play or sing over it, like the drone of the bagpipes. It gives you a fixed reference: if what you play does not fit with it, you hear beats, a wavering in the volume.')}
 ${faq('What is the difference between a drone and a tuner?', 'A tuner shows you on a screen how far off you are; a drone lets you hear it. With a tuner you check a single note; with a drone you learn to place every note in relation to a tonic, which is what happens when you play with other people.')}
 ${faq('Which note do I choose if I play a transposing instrument?', 'Choose your instrument and press the note you read in your part. If you play the B♭ clarinet and choose C, the drone plays B♭, which is what your instrument sounds when you read C.')}
-${faq('Do I need headphones?', 'Not to listen to the drone, although a phone speaker can barely reproduce the lowest notes. To check your pitch with the microphone, yes: without headphones, the microphone would pick up the drone itself.')}
+${faq('Do I need headphones?', 'No. To check your pitch, the page takes a couple of seconds to learn how the drone sounds in your room and subtracts it from what the microphone hears. Wait without playing until it tells you to start. If you play or sing softly, turn the drone down or use headphones. They also help with very low notes, which a phone speaker can barely reproduce.')}
 ${faq('What frequency is the A tuned to?', 'It starts at 440 Hz, or at the reference you have set in the tuner. You can change it from 415 Hz, the Baroque pitch most used today, to 466 Hz.')}
 </div>
 </div>
