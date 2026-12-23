@@ -277,6 +277,10 @@
       L = Math.max(ALTA, Math.min(BAJA, L)); var d = 38 - 2 * L;
       return { L: L, x: { d: d, a: altArm(TON[p.ton].arm, letra(d)) } };
     }
+    /* Deslizar rápido con el dedo mueve la página, aunque se empiece sobre el pentagrama; mantener y arrastrar coloca la nota. */
+    var LENTO = 180, TIRON = 24, FUERA = 30, inercia = 0, freno = false;
+    document.addEventListener('pointerdown', function () { freno = !!inercia; cancelAnimationFrame(inercia); inercia = 0; }, true);   // tocar mientras la página se desliza solo la frena
+    function impulso(v) { cancelAnimationFrame(inercia); var t = performance.now(); (function paso(a) { var dt = Math.min(40, Math.max(0, a - t)); t = a; window.scrollBy({ top: v * dt, behavior: 'instant' }); v *= Math.pow(0.997, dt); inercia = Math.abs(v) > 0.06 ? requestAnimationFrame(paso) : 0; })(t); }
     function conectar() {
       var pent = q('.pent'), raya = q('.raya'), lupa = q('.lupa'), dib = lupa.firstChild, arr = null, ult = null;
       function ver(e) {
@@ -296,10 +300,25 @@
         return h;
       }
       function quitar() { raya.style.display = lupa.style.display = 'none'; ult = null; }
-      pent.addEventListener('pointerdown', function (e) { if (p.hecho || !p.geo || e.button) return; e.preventDefault(); pent.focus({ preventScroll: true }); var i0 = huecoEn(e.clientX); if (i0 < 0) return; arr = { i: i0 }; try { pent.setPointerCapture(e.pointerId); } catch (x) {} arr.h = ver(e); });
-      pent.addEventListener('pointermove', function (e) { if (p.hecho || !p.geo) return; if (arr) arr.h = ver(e); else if (e.pointerType === 'mouse') ver(e); });
-      pent.addEventListener('pointerup', function () { if (!arr) return; var a = arr; arr = null; quitar(); poner(a.i, a.h.x); });
-      pent.addEventListener('pointercancel', function () { arr = null; quitar(); });
+      pent.addEventListener('pointerdown', function (e) {
+        if (p.hecho || arr || !p.geo || e.button || !e.isPrimary) return; e.preventDefault(); pent.focus({ preventScroll: true });
+        arr = { id: e.pointerId, i: freno ? -1 : huecoEn(e.clientX), x: e.clientX, y: e.clientY, t: performance.now(), dedo: e.pointerType !== 'mouse' }; try { pent.setPointerCapture(e.pointerId); } catch (x) {} if (arr.i > -1) arr.h = ver(e);
+      });
+      pent.addEventListener('pointermove', function (e) {
+        if (p.hecho || !p.geo || !e.isPrimary || arr && e.pointerId !== arr.id) return;
+        if (!arr) { if (e.pointerType === 'mouse') ver(e); return; }
+        var ahora = performance.now(), dy = e.clientY - arr.y;
+        if (!arr.pag && arr.dedo && (arr.i < 0 || ahora - arr.t < LENTO) && Math.abs(dy) > TIRON && Math.abs(dy) > Math.abs(e.clientX - arr.x)) { arr.pag = { y: arr.y, t: arr.t, v: 0 }; quitar(); }
+        if (arr.pag) { var P = arr.pag, d = P.y - e.clientY, dt = ahora - P.t; if (dt > 0) P.v = 0.6 * d / dt + 0.4 * P.v; P.y = e.clientY; P.t = ahora; window.scrollBy({ top: d, behavior: 'instant' }); return; }
+        if (arr.i < 0) return;
+        var r = pent.getBoundingClientRect(); arr.fuera = e.clientY < r.top - FUERA || e.clientY > r.bottom + FUERA; if (arr.fuera) quitar(); else arr.h = ver(e);
+      });
+      pent.addEventListener('pointerup', function (e) {
+        if (!arr || e.pointerId !== arr.id) return; var a = arr; arr = null; quitar();
+        if (a.pag) { if (performance.now() - a.pag.t < 60 && Math.abs(a.pag.v) > 0.15) impulso(Math.max(-4, Math.min(4, a.pag.v))); return; }
+        if (a.i > -1 && !a.fuera) poner(a.i, a.h.x);
+      });
+      pent.addEventListener('pointercancel', function (e) { if (arr && e.pointerId !== arr.id) return; arr = null; quitar(); });
       pent.addEventListener('pointerleave', function () { if (!arr) quitar(); });
       pent.addEventListener('keydown', function (e) {
         if (p.hecho) return;
