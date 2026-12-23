@@ -3,11 +3,11 @@ module.exports = dictionaryPage({
   path: '/en/exercises/ear-training/',
   esPath: '/ejercicios/auditivos/',
   title: 'Ear Training Exercises Online: Major or Minor, Key, Meter',
-  description: 'Free ear training exercises: recognize intervals, tell major from minor, and find the time signature and key of a melody. Instant answers, no sign-up.',
+  description: 'Free ear training exercises: intervals, major or minor, time signature and key, plus melodic and rhythmic dictation. Instant answers, no sign-up.',
   h1: 'Ear Training Exercises',
   crumbs: [['Music Exercises', '/ejercicios/']],
   dateModified: '2026-12-23',
-  body: `<p>Exercises to train your <strong>musical ear</strong>: you listen to an interval, a melody or a rhythm and answer or write it down. In the mode and key exercises, a reference <strong>A4</strong> sounds before each melody, as in classroom dictation. Answers are checked right away, and once you answer you see what you heard written on the staff.</p>
+  body: `<p>Exercises to train your <strong>musical ear</strong>: you listen to an interval, a melody or a rhythm and answer or write it down. In the mode and key exercises and in melodic dictation, a reference <strong>A4</strong> sounds first, as in classroom dictation. Answers are checked right away, and once you answer you see what you heard written on the staff.</p>
 
 <h2>The exercises</h2>
 
@@ -80,6 +80,12 @@ module.exports = dictionaryPage({
     <h3><a href="/ejercicios/auditivos/dictado-ritmico/" style="color:inherit;text-decoration:none">Rhythm Dictation</a></h3>
     <p>Rhythm dictations organized by note values: recognize the rhythm you hear, read a rhythm and pick its audio, or write the dictation with cards.</p>
     <a href="/ejercicios/auditivos/dictado-ritmico/" class="ej-btn" style="background:#6d4c41">Start<span class="sr-only"> Rhythm Dictation</span></a>
+  </div>
+  <div class="ej-card">
+    <div class="ej-card-icon" style="background:#1565a0" aria-hidden="true">C?</div>
+    <h3><a href="/ejercicios/auditivos/dictado-melodico/" style="color:inherit;text-decoration:none">Melodic Dictation</a></h3>
+    <p>You hear an A and a series of 4 to 8 notes, and place the missing ones on the staff. Then you compare your version with the correct one by ear.</p>
+    <a href="/ejercicios/auditivos/dictado-melodico/" class="ej-btn" style="background:#1565a0">Start<span class="sr-only"> Melodic Dictation</span></a>
   </div>
 </section>
 

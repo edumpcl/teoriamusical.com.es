@@ -21,7 +21,7 @@ module.exports = dictionaryPage({
   title: 'Rhythmic Dictation Online: Free Rhythm Ear Training',
   description: 'Free rhythmic dictation: choose the notes (quarter notes, eighths, syncopation, triplets, 6/8…) and recognize the rhythm, read its audio or write it.',
   h1: 'Rhythmic Dictation',
-  datePublished: '2026-11-05', dateModified: '2026-11-10',
+  datePublished: '2026-11-05', dateModified: '2026-12-23',
   crumbs: [['Music Exercises', '/ejercicios/'], ['Ear Training Exercises', '/ejercicios/auditivos/']],
   body: `<p><strong>Rhythmic dictation</strong> means listening to a rhythm and writing it down: which notes sound, where the rests are, and in which measure (UK: bar). Here are three exercises in which <strong>you choose what can appear</strong>: notes and rests, eighth notes (UK: quavers), sixteenth notes (UK: semiquavers), off-beat notes, syncopation and quarter-, eighth- and sixteenth-note triplets in 2/4, 3/4 and 4/4; and in compound meters (6/8, 9/8 and 12/8), their dotted notes, eighth and sixteenth rhythms, the duplet and the quadruplet.</p>
 
@@ -86,6 +86,6 @@ ${R.faqHtml([
   ])}
 </div>
 
-<p>To keep working on written rhythm, try the <a href="/ejercicios/figuras/">note value exercises</a> and <a href="/ejercicios/compases/completar-compas/">completing measures</a>; and for your ear, the rest of the <a href="/ejercicios/auditivos/">ear training exercises</a>.</p>
+<p>To keep working on written rhythm, try the <a href="/ejercicios/figuras/">note value exercises</a> and <a href="/ejercicios/compases/completar-compas/">completing measures</a>; and for your ear, <a href="/ejercicios/auditivos/dictado-melodico/">melodic dictation</a> and the rest of the <a href="/ejercicios/auditivos/">ear training exercises</a>.</p>
 `,
 });
