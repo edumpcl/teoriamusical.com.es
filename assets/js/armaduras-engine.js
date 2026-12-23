@@ -459,7 +459,7 @@
       libres.push(aLibre(pitch + '/' + accType));
       /* la lupa AUMENTA (~1,8 veces el pentagrama); con muchas alteraciones que no caben en pantalla, baja la escala hasta que quepa */
       var filaL = { clave: 'sol', armaduraLibre: libres, compases: [[]] };
-      var LG = window.tmNotacion.lupaAjustada(filaL, 1.25, LANES[0].line, LANES[LANES.length - 1].line, { separacion: 0.2, noLineal: 0.25, margenIzq: 10 });
+      var LG = window.tmNotacion.lupaAjustada(filaL, window.innerWidth < 360 ? 1.1 : 1.25, LANES[0].line - 0.9, LANES[LANES.length - 1].line + 0.5, { separacion: 0.2, noLineal: 0.25, margenIzq: 10 });
       elLstaff.style.width = 'auto'; elLstaff.style.height = LG.alto + 'px';
       var rl = window.tmNotacion.dibujarAlineado(elLstaff, filaL, { escala: LG.escala, separacion: 0.2, noLineal: 0.25, margenIzq: 10, top: LG.top, id: 'arl', alt: '' });
       rl.elemento.style.maxWidth = 'none';

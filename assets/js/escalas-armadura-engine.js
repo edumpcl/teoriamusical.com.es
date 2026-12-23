@@ -438,7 +438,7 @@
       lastLoupeKey = k;
       /* la lupa AUMENTA (~1,8 veces); con muchas notas que no caben en pantalla, baja la escala hasta que quepa */
       function lupaDe(fila) {
-        var LG = window.tmNotacion.lupaAjustada(fila, 1.0, ROWS[0].line, ROWS[ROWS.length - 1].line, { separacion: 0.2, noLineal: 0.25, margenIzq: 10 });
+        var LG = window.tmNotacion.lupaAjustada(fila, 1.0, ROWS[0].line - 0.9, ROWS[ROWS.length - 1].line + 0.5, { separacion: 0.2, noLineal: 0.25, margenIzq: 10 });
         elL.style.width = 'auto'; elL.style.height = LG.alto + 'px';
         var r = window.tmNotacion.dibujarAlineado(elL, fila, { escala: LG.escala, separacion: 0.2, noLineal: 0.25, margenIzq: 10, top: LG.top, id: uid + 'l', alt: '' });
         r.elemento.style.maxWidth = 'none';
@@ -461,7 +461,14 @@
         if (seqMode() && all.length > 8) all = all.slice(all.length - 8);
         var ev = eventos(all);
         all.forEach(function (p, i) { if (p._h) ev[i].color = '#8b6914'; });
-        lupaDe({ clave: 'sol', armadura: arm.acc === '#' ? arm.n : -arm.n, compases: [ev] });
+        /* si con todas las notas la lupa casi no aumentaría o no cabría, enseña solo las de alrededor de la que se coloca */
+        var filaV = function (n) {
+          var k = all.indexOf(preview), ini = Math.max(0, Math.min(k - Math.floor(n / 2), ev.length - n));
+          return { clave: 'sol', armadura: arm.acc === '#' ? arm.n : -arm.n, compases: [ev.slice(ini, ini + n)] };
+        };
+        var n = ev.length, tope = Math.min(560, window.innerWidth - 48);
+        while (n > 2 && window.tmNotacion.svgSync(filaV(n), { escala: 1.3, separacion: 0.2, noLineal: 0.25, margenIzq: 10, id: 'lupa-medida' }).ancho > tope) n--;
+        lupaDe(filaV(n));
       }
     }
 

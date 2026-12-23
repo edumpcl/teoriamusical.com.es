@@ -549,12 +549,14 @@
       all.sort(function(a,b){
         return (a.oct*12+NS[VF_NAMES.indexOf(a.vfn)]+a.acc)-(b.oct*12+NS[VF_NAMES.indexOf(b.vfn)]+b.acc);
       });
-      var LG = tmNotacion.lupaGeom(1.5, ROWS[0].line, ROWS[ROWS.length - 1].line);   /* la lupa AUMENTA: ~1,8 veces el pentagrama */
-      elLstaff.style.width = 'auto'; elLstaff.style.height = LG.alto + 'px';
-      var rl = tmNotacion.dibujarAlineado(elLstaff, filaAcorde(all.map(function(n){
+      var filaL = filaAcorde(all.map(function(n){
         var k = claveMEI(n.vfn, n.acc, n.oct);
         return n.pre ? { key: k, color: '#8b6914' } : k;
-      })), { escala: LG.escala, separacion: 0.15, noLineal: 0.25, top: LG.top, margenIzq: 10, id: uid + 'l', alt: '' });
+      }));
+      /* la lupa AUMENTA (~1,8 veces el pentagrama); si no cabe en pantalla baja la escala; 0,9 líneas más arriba y 0,5 más abajo para que quepan las alteraciones de los extremos */
+      var LG = tmNotacion.lupaAjustada(filaL, 1.5, ROWS[0].line - 0.9, ROWS[ROWS.length - 1].line + 0.5, { separacion: 0.15, noLineal: 0.25, margenIzq: 10 });
+      elLstaff.style.width = 'auto'; elLstaff.style.height = LG.alto + 'px';
+      var rl = tmNotacion.dibujarAlineado(elLstaff, filaL, { escala: LG.escala, separacion: 0.15, noLineal: 0.25, top: LG.top, margenIzq: 10, id: uid + 'l', alt: '' });
       rl.elemento.style.maxWidth = 'none';
     }
 

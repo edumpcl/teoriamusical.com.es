@@ -619,9 +619,10 @@
         todas.push({ letra: l, alt: alturaAbs(tonal, { letra: l }, herramienta), oct: Math.floor(p / 7), paso: p, pre: true });
         todas.sort(function (a, b) { return a.paso - b.paso; });
         var keys = todas.map(function (n) { return n.pre ? { key: notaClave(n), color: '#8b6914' } : notaClave(n); });
-        var LG = window.tmNotacion.lupaGeom(1.5, lineaDePaso(PASO_ALTO), lineaDePaso(PASO_BAJO));
+        var filaL = filaDe(tonal, keys);   // si no cabe en pantalla baja la escala; 0,9 líneas más arriba y 0,5 más abajo para que quepan las alteraciones de los extremos
+        var LG = window.tmNotacion.lupaAjustada(filaL, 1.5, lineaDePaso(PASO_ALTO) - 0.9, lineaDePaso(PASO_BAJO) + 0.5, { separacion: 0.15, noLineal: 0.25, margenIzq: 10 });
         lpent.style.width = 'auto'; lpent.style.height = LG.alto + 'px';   // ~1,8 veces el tamaño del pentagrama: de verdad aumenta
-        var rl = window.tmNotacion.dibujarAlineado(lpent, filaDe(tonal, keys), { escala: LG.escala, separacion: 0.15, noLineal: 0.25, top: LG.top, margenIzq: 10, id: 'crl', alt: '' });
+        var rl = window.tmNotacion.dibujarAlineado(lpent, filaL, { escala: LG.escala, separacion: 0.15, noLineal: 0.25, top: LG.top, margenIzq: 10, id: 'crl', alt: '' });
         rl.elemento.style.maxWidth = 'none';   // sin encoger: así es de verdad una lupa
       }
       function mostrarGuia(p) {

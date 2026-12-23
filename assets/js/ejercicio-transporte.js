@@ -344,7 +344,7 @@
           etq2.textContent = T('Lo que lee ' + ins + ', en ', 'What ' + ins + ' reads, in ') + nombreTon(it.t2);
         } else {
           preg.textContent = T('Esto lee ' + ins + '. Escribe cómo suena (el sonido real).', 'This is what ' + ins + ' reads. Write how it sounds (concert pitch).');
-          etq1.textContent = T('La parte de ' + ins + ', en ', 'The part for ' + ins + ', in ') + nombreTon(it.t);
+          etq1.textContent = T(('La parte de ' + ins).replace(' de el ', ' del ') + ', en ', 'The part for ' + ins + ', in ') + nombreTon(it.t);
           etq2.textContent = T('Sonido real, en ', 'Concert pitch, in ') + nombreTon(it.t2);
         }
         pistaBox.textContent = T(it.ins.es.charAt(0).toUpperCase() + it.ins.es.slice(1), it.ins.en.charAt(0).toUpperCase() + it.ins.en.slice(1)) + ' ' + suenaTxt(it.ins) + '. ' +
@@ -389,7 +389,9 @@
       var c = 0, acum = 0; for (var k = 0; k < ini; k++) { acum += it.ritmo[k].v; if (acum >= +it.num - 1e-9) { c++; acum = 0; } }
       fila.compases = fila.compases.slice(c); fila.barraFinal = null; fila.sinBarraFinal = true;
       var op = { separacion: 0.3, noLineal: 0.35, margenIzq: 10 };
-      var LG = window.tmNotacion.lupaAjustada(fila, 1, -2, 6.5, op, lupaDib.clientWidth || 0);
+      var N = window.tmNotacion, tope = lupaDib.clientWidth || 280, mide = function () { return N.svgSync(fila, Object.assign({ id: 'lupa-medida' }, op, { escala: 1 })).ancho; }, an = mide();
+      while (an > tope && fila.compases.length > 1) { fila.compases = fila.compases.slice(1); an = mide(); }
+      var LG = an > tope ? N.lupaDe(Math.floor(tope / an * 100) / 100, -2.9, 7) : N.lupaAjustada(fila, 1, -2.9, 7, op, tope);
       lupaDib.style.height = LG.alto + 'px';
       window.tmNotacion.dibujarAlineado(lupaDib, fila, Object.assign({ escala: LG.escala, top: LG.top, id: uid + 'l', alt: '' }, op)).elemento.style.maxWidth = 'none';
     }
