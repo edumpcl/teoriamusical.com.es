@@ -101,6 +101,7 @@ const LOW = [6]; // 7th degree lowered
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/keys-and-scales/major-scales/mixolydian-scales/',
   esPath: '/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixolidias/',
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: "2026-12-15",
   title: "Mixolydian Scale in Every Key: Piano and Guitar",
   description: "The Mixolydian scale is a major scale with a lowered 7th: C, D, E, F, G, A, B♭. All 15 Mixolydian scales on the staff, piano and guitar, with audio.",

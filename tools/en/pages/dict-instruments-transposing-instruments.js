@@ -87,7 +87,7 @@ module.exports = dictionaryPage({
   </tbody>
 </table>
 </div>
-<p>To review key signatures, see <a href="/diccionario-musical/tonalidades/tonalidades-y-armaduras/">keys and key signatures</a> and the <a href="/diccionario-musical/tonalidades/circulo-de-quintas/">circle of fifths</a>: transposing by a perfect 5th or a major 2nd is moving around it.</p>
+<p>To review key signatures, see <a href="/diccionario-musical/tonalidades/tonalidades-y-armaduras/">keys and key signatures</a> and the <a href="/diccionario-musical/tonalidades/circulo-de-quintas/">circle of fifths</a>: transposing by a perfect 5th or a major 2nd is moving around it. In its <a href="/diccionario-musical/tonalidades/circulo-de-quintas/#transpose">Transpose</a> mode you pick the key that should sound and see which key each band instrument reads.</p>
 
 <h2>And the trombone's "transposer"?</h2>
 <p>If you are searching for the trombone "transposer", what you usually want to know is something else: the <strong>trombone is not a transposing instrument</strong>. It sounds what is written and reads in bass clef. The trombone's "transposer" is a <strong>rotary valve</strong> (the F attachment) that adds tubing and lowers the fundamental of each position; it extends the low register and has nothing to do with transposing the score. We explain it in the <a href="/diccionario-musical/notas-del-trombon/">trombone notes</a> page.</p>

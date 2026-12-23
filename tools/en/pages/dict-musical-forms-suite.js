@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/formas-musicales/suite/',
   title: 'The Baroque Suite: Dances, Order and Example',
   description: 'What a suite is: allemande, courante, sarabande and gigue plus the galanteries, their origin and meter, and Bach’s French Suite No. 5 to see and hear.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'The Suite',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Musical Forms', '/diccionario-musical/formas-musicales/']],
   datePublished: '2026-11-30', dateModified: '2026-11-30',

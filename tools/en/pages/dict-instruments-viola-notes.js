@@ -4,6 +4,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/notas-de-la-viola/',
   title: 'Viola Notes: Open Strings, Alto Clef and First Position',
   description: 'Viola notes: the four strings (C3, G3, D4, A4) tuned in 5ths, why it reads alto clef, first-position notes and why one note has several places.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Viola Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
   dateModified: '2026-12-22',

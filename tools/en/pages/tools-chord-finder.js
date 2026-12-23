@@ -9,7 +9,7 @@ module.exports = dictionaryPage({
   description: 'Find any chord: pick the type, root and inversion and see its notes on the staff, the piano and the guitar, with chord symbol, figured bass and audio.',
   h1: 'Chord Finder',
   crumbs: [['Tools', '/herramientas/']],
-  articleClass: 'tm-article tm-article--wide',
+  articleClass: 'tm-article tm-article--herramienta',
   datePublished: '2026-12-18',
   dateModified: '2026-12-18',
   scripts: ['tm-piano-audio', 'tm-mei', 'tm-notacion', 'acorde-instrumentos', 'buscador-acordes'],

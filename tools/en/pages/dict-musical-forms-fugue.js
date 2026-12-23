@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/formas-musicales/fuga/',
   title: 'The Fugue: Meaning, Parts and Analyzed Example (Bach)',
   description: 'The fugue: subject, answer, exposition, episodes and stretto explained with Bach’s Fugue in C minor BWV 847, to see in the score and listen to.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'The Fugue',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Musical Forms', '/diccionario-musical/formas-musicales/']],
   datePublished: '2026-12-01', dateModified: '2026-12-01',

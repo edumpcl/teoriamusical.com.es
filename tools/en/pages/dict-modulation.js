@@ -7,6 +7,7 @@ module.exports = dictionaryPage({
   h1: 'Modulation: What It Is and Its Types',
   crumbs: [['Music Dictionary', '/diccionario-musical/']],
   articleClass: 'tm-article tm-article--wide',
+  dateModified: '2026-12-23',
   scripts: ['tm-piano-audio', 'progresion-audio'],
   body: `<p><strong>Modulation</strong> is a change from one key to another within the same piece, so that the new key settles in as the tonal center. It is not enough for a few notes outside the key to appear: the music “moves house” to a new tonic and stays there for a while, normally confirmed by a <a href="/diccionario-musical/cadencias/">cadence</a>. The three main types are <strong>diatonic</strong> (through a common chord), <strong>chromatic</strong> and <strong>enharmonic</strong>.</p>
 
@@ -39,6 +40,8 @@ module.exports = dictionaryPage({
 <figure class="tm-staff" data-tm-prog="c/4 e/4 g/4, a/4 c/5 e/5, d/4 f#/4 a/4 c/5, g/4 b/4 d/5"><img src="/assets/img/notacion/modulacion/mod-diatonica.svg" width="892" height="130" alt="Modulation from C major to G major through a common chord: C, E, G (I of C major); A, C, E (vi of C major and ii of G major, the pivot chord); D, F sharp, A, C (V7 of G major); and G, B, D (I of G major)." decoding="async"><figcaption>From C major to G major through a common chord: the A minor chord is vi in C major and, at the same time, ii in G major; then come the dominant seventh (D–F♯–A–C) and the G tonic. Press ▶ to hear it.</figcaption></figure>
 
 <p>In the example, the A minor chord (A–C–E) belongs to both keys: in C major it is <strong>vi</strong> and in G major it is <strong>ii</strong>. The F♯ in the next chord is the leading tone of G and signals the change of key.</p>
+
+<p>You can try it with any two keys on the <a href="/diccionario-musical/tonalidades/circulo-de-quintas/#modulate">interactive circle of fifths</a>: you see the common chords (or, if there are none, the path through closely related keys), hear the modulation and get the score in four voices.</p>
 
 <h3>Chromatic modulation</h3>
 
@@ -77,7 +80,7 @@ module.exports = dictionaryPage({
 </table>
 </div>
 
-<p>In major, the most frequent are the dominant and the relative minor; in minor, the relative major and the dominant. The <a href="/diccionario-musical/tonalidades/circulo-de-quintas/">circle of fifths</a> helps you see which keys are close.</p>
+<p>In major, the most frequent are the dominant and the relative minor; in minor, the relative major and the dominant. The <a href="/diccionario-musical/tonalidades/circulo-de-quintas/">circle of fifths</a> helps you see which keys are close: the closely related ones sit side by side.</p>
 
 <h2>How to recognize a modulation in a score</h2>
 

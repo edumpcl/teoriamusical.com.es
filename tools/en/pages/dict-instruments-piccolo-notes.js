@@ -4,6 +4,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/notas-del-flautin/',
   title: 'Piccolo Notes: Range, Octave Transposition, Fingerings',
   description: 'Piccolo notes: it sounds an octave higher than written (D4–C7 written, D5–C8 sounding), its registers and the flute fingerings it shares, no foot joint.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Piccolo Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
   dateModified: '2026-12-22',

@@ -4,6 +4,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/notas-del-violin/',
   title: 'Violin Notes: Open Strings, Positions and Fingering',
   description: 'Violin notes: the four strings (G3, D4, A4, E5) tuned in perfect 5ths, first-position fingering, positions, and why the violin has no frets.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Violin Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
   dateModified: '2026-12-22',

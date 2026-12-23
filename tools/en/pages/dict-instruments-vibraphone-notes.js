@@ -4,6 +4,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/notas-del-vibrafono/',
   title: 'Vibraphone Notes: Range (F3–F6), Pedal and Motor',
   description: 'Vibraphone notes: its three-octave range (F3–F6), why it does not transpose, how the damper pedal and the motor (tremolo) work, mallets and uses.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Vibraphone Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
   scripts: ['laminas-engine'],

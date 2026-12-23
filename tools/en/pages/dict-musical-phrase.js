@@ -6,7 +6,7 @@ module.exports = dictionaryPage({
   description: 'What a musical phrase is and how music is organized: motive, sub-phrase, phrase and period, with a language analogy and a diagram of an 8-measure period.',
   h1: 'The Musical Phrase',
   crumbs: [['Music Dictionary', '/diccionario-musical/']],
-  articleClass: 'tm-article tm-article--wide',
+  articleClass: 'tm-article tm-article--herramienta',
   scripts: ['tm-piano-audio', 'tm-mei', 'tm-notacion', 'formas/himno-alegria', 'mapa-formal'],
   body: `<p><strong>Music is a language</strong> and, like any language, it organizes its discourse into larger and larger units. Just as letters form words, words form sentences and sentences form paragraphs, in music sounds are grouped into <strong>motives</strong>, <strong>sub-phrases</strong>, <strong>phrases</strong> and <strong>periods</strong>. Understanding this hierarchy, the <em>syntax of music</em>, is the basis for analyzing any piece.</p>
 

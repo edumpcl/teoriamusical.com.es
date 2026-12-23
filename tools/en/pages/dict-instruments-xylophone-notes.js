@@ -4,6 +4,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/notas-del-xilofono/',
   title: 'Xylophone Notes: Range, Transposition and Mallets',
   description: 'Xylophone notes: its range (F3–C7 written, F4–C8 sounding), why it sounds an octave higher than written, how it differs from the marimba, mallets and uses.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Xylophone Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
   scripts: ['laminas-engine'],

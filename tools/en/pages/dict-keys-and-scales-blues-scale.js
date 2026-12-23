@@ -25,6 +25,7 @@ module.exports = dictionaryPage({
   path: '/en/music-dictionary/keys-and-scales/blues-scale/',
   esPath: '/diccionario-musical/tonalidades/escala-de-blues/',
   title: "Blues Scale: Notes, the Blue Note, Piano and Guitar",
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: '2026-12-15',
   description: 'The blues scale: the minor pentatonic plus the blue note (♭5). Notes in A and C, minor and major versions, and how to use it to improvise.',
   h1: 'Blues Scale',

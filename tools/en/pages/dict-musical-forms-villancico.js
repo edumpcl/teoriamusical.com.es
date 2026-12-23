@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/formas-musicales/villancico/',
   title: 'The Villancico: Musical Form, Refrain and Coplas',
   description: 'The villancico as a musical form: refrain and coplas, its secular origins with Juan del Encina, and a form map of “Los peces en el río.”',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'The Villancico: Refrain and Coplas',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Musical Forms', '/diccionario-musical/formas-musicales/']],
   datePublished: '2026-12-21', dateModified: '2026-12-21',

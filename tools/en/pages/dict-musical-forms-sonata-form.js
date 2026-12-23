@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/formas-musicales/forma-sonata/',
   title: 'Sonata Form: Exposition, Development, Recapitulation',
   description: 'Sonata form: an exposition with two themes, the development and the recapitulation in the tonic, with Clementi’s Sonatina Op. 36 No. 1 to listen to.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Sonata Form',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Musical Forms', '/diccionario-musical/formas-musicales/']],
   datePublished: '2026-11-30', dateModified: '2026-11-30',

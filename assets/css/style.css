@@ -365,6 +365,20 @@ figure.tm-staff img { display: inline-block; }
 .is-home .tm-article,
 .tm-article--wide { max-width: 100%; }
 
+/* Páginas cuya protagonista es una herramienta grande: sin lateral, la herramienta a todo el contenedor y el texto con su medida de lectura,
+   todo desde el mismo borde izquierdo. «Páginas relacionadas» va al final, en fila */
+.tm-article-wrap:has(.tm-article--herramienta) { grid-template-columns: minmax(0, 1fr); }
+.tm-article--herramienta { max-width: 100%; }
+.tm-article--herramienta > *:not(.tm-seccion, .tm-cq, .tm-ba, .tm-be, .tm-ei, .tm-ai, .tm-mf, .tm-instr-top, [id="tmteclado"], [id="tmmarimba"], [id="tmvibra"], [id="tmxilo"], [id="tmcrot"]),
+.tm-article--herramienta .tm-instr-top > :is(p, ul, ol) { max-width: 52rem; }
+.tm-article--herramienta > :is(figure, .tm-ad) { margin-left: 0 !important; margin-right: 0 !important; }  /* algunas fotos van centradas con style= */
+/* hueco reservado mientras se dibuja cada herramienta: sin esto, lo de abajo da un salto al cargar */
+.tm-ba:empty { min-height: 1200px; } .tm-be:empty { min-height: 1090px; }
+[id="tmmarimba"]:empty { min-height: 545px; } [id="tmvibra"]:empty { min-height: 590px; } [id="tmxilo"]:empty { min-height: 625px; } [id="tmcrot"]:empty { min-height: 385px; } [id="tmteclado"]:empty { min-height: 280px; }
+@media (scripting: none) { :is(.tm-ba, .tm-be, [id="tmmarimba"], [id="tmvibra"], [id="tmxilo"], [id="tmcrot"], [id="tmteclado"]):empty { min-height: 0; } }
+.tm-article-wrap:has(.tm-article--herramienta) .tm-related { position: static; }
+.tm-article-wrap:has(.tm-article--herramienta) .tm-related ul { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+
 @media (max-width: 900px) {
   .tm-article-wrap:has(.tm-related) { grid-template-columns: 1fr; }
   .tm-related { order: 2; }

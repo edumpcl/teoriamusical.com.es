@@ -36,6 +36,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/notas-del-piano/',
   title: 'Piano Notes: Where They Are on the Keyboard',
   description: 'Where the notes are on the piano keyboard: the white and black key pattern, the trick of the 2 and 3 black-key groups, middle C, octaves and the 88 keys.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Piano Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
   scripts: ['teclado-engine'],

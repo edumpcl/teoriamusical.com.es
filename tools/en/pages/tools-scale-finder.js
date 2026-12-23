@@ -11,7 +11,7 @@ module.exports = dictionaryPage({
   description: 'Find any scale: pick the type and tonic and see its notes with the key signature on the staff, the piano and the guitar, and hear it. 15 scale types.',
   h1: 'Scale Finder',
   crumbs: [['Tools', '/herramientas/']],
-  articleClass: 'tm-article tm-article--wide',
+  articleClass: 'tm-article tm-article--herramienta',
   datePublished: '2026-12-18',
   dateModified: '2026-12-18',
   scripts: ['tm-piano-audio', 'escala-instrumentos', 'buscador-escalas'],

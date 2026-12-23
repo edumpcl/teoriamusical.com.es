@@ -8,7 +8,7 @@ module.exports = dictionaryPage({
   h1: "Hungarian Minor Scale",
   crumbs: [["Music Dictionary","/diccionario-musical/"],["Keys and Scales","/diccionario-musical/tonalidades/"]],
   crumbLabel: "Hungarian Minor Scale (Oriental)",
-  articleClass: "tm-article tm-article--wide",
+  articleClass: 'tm-article tm-article--herramienta',
   scripts: ['tm-piano-audio', 'escala-instrumentos'],
   body: `<p>The <strong>Hungarian minor scale</strong> is also called the <strong>Gypsy minor scale</strong> or the <strong>double harmonic minor scale</strong>. Spanish-language conservatory courses call it the <em>escala oriental</em> ("oriental scale"). It sounds like the music of the Middle East and the Balkans. Its most striking feature is the <strong>two augmented 2nds</strong> it contains.</p>
 

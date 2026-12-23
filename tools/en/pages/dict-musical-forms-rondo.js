@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/formas-musicales/rondo/',
   title: 'Rondo Form (ABACA): Definition and Example',
   description: 'Rondo form: a refrain that returns between different episodes (A B A C A). Types of rondo, sonata-rondo and Beethoven’s Für Elise to listen to.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Rondo Form',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Musical Forms', '/diccionario-musical/formas-musicales/']],
   datePublished: '2026-11-30', dateModified: '2026-11-30',

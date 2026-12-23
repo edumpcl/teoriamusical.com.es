@@ -2,6 +2,7 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: "/en/music-dictionary/keys-and-scales/major-scales/natural-major-scales/",
   esPath: "/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-naturales/",
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: "2026-12-15",
   title: "Major Scale in Every Key: Piano and Guitar",
   description: "The major scale follows W–W–H–W–W–W–H: C, D, E, F, G, A, B. All 15 major scales on the staff, piano and guitar, with audio and their chords.",

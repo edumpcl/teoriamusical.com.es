@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/formas-musicales/forma-ternaria/',
   title: 'Ternary Form (ABA): Definition, Plan and Example',
   description: 'Ternary form A B A: statement, contrast and return. How it differs from rounded binary, its varieties (minuet and trio, da capo aria) and an example.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Ternary Form',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Musical Forms', '/diccionario-musical/formas-musicales/']],
   datePublished: '2026-11-30', dateModified: '2026-11-30',

@@ -4,6 +4,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/acordes/acorde-de-septima-mayor/',
   title: 'Major Seventh Chord (Cmaj7, Fmaj7…) on Every Note',
   description: 'Cmaj7 = C–E–G–B: a major triad plus a major 7th. The major seventh chord on all 14 roots, how to play it on piano and guitar, its symbols and inversions.',
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: '2026-12-14',
   h1: 'Major Seventh Chord',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Chords', '/diccionario-musical/acordes/']],

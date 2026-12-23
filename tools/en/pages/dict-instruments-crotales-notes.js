@@ -4,6 +4,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/notas-de-los-crotalos/',
   title: 'Crotales Notes: Range and Transposition',
   description: 'Notes of the tuned crotales (antique cymbals): 13 discs per octave, sounding two octaves above written (C4–C6 written, C6–C8 sounding).',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Crotales Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
   scripts: ['laminas-engine'],

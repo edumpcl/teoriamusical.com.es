@@ -6,6 +6,7 @@
  *   mod-enarmonica  el mismo acorde de séptima disminuida escrito de dos maneras: vii°7 de Do menor y vii°7 de La menor
  *
  *   node tools/gen-modulacion-figuras.js              # genera y verifica
+ *   node tools/gen-modulacion-figuras.js --lang=en    # las inglesas, en assets/img/en/ (grados menores en minúscula)
  *   node tools/gen-modulacion-figuras.js --sabotaje   # comprueba que la verificación SABE fallar
  *
  * VERIFICACIÓN (vías que no salen del mismo sitio):
@@ -22,19 +23,22 @@ const path = require('path');
 const G = require('./gen-escalas-verovio.js');
 const { RAIZ, OPCIONES, hash, preparar, ESPACIO } = G;
 
-const SALIDA = 'assets/img/notacion/modulacion';
+/* En español los grados van en mayúscula (VI, II, VII°7), como en el resto del sitio; en inglés, menores y disminuidos en minúscula. */
+const EN = process.argv.includes('--lang=en');
+const SALIDA = EN ? 'assets/img/en/notacion/modulacion' : 'assets/img/notacion/modulacion';
 const LETRAS = ['c', 'd', 'e', 'f', 'g', 'a', 'b'];
 const SEMI = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
-const NOMBRE = { c: 'Do', d: 'Re', e: 'Mi', f: 'Fa', g: 'Sol', a: 'La', b: 'Si' };
+const NOMBRE = EN ? { c: 'C', d: 'D', e: 'E', f: 'F', g: 'G', a: 'A', b: 'B' } : { c: 'Do', d: 'Re', e: 'Mi', f: 'Fa', g: 'Sol', a: 'La', b: 'Si' };
 const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 const paso = (k) => { const m = /^([a-g])[#b]?\/(\d)$/.exec(k); return Number(m[2]) * 7 + LETRAS.indexOf(m[1]); };
 const semi = (k) => { const m = /^([a-g])([#b]?)\/(\d)$/.exec(k); return (Number(m[3]) + 1) * 12 + SEMI[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0); };
-const nombreNota = (k) => NOMBRE[k[0]] + (k[1] === '#' ? ' sostenido' : k[1] === 'b' && k[2] === '/' ? ' bemol' : '');
+const nombreNota = (k) => NOMBRE[k[0]] + (k[1] === '#' ? (EN ? ' sharp' : ' sostenido') : k[1] === 'b' && k[2] === '/' ? (EN ? ' flat' : ' bemol') : '');
 
 const TON = {
   do: { nombre: 'Do mayor', pc: 0, modo: 'mayor' }, sol: { nombre: 'Sol mayor', pc: 7, modo: 'mayor' }, re: { nombre: 'Re mayor', pc: 2, modo: 'mayor' },
   dom: { nombre: 'Do menor', pc: 0, modo: 'menor' }, lam: { nombre: 'La menor', pc: 9, modo: 'menor' },
 };
+if (EN) Object.entries({ do: 'C major', sol: 'G major', re: 'D major', dom: 'C minor', lam: 'A minor' }).forEach(([k, n]) => { TON[k].nombre = n; });
 const ESCALA = { mayor: [0, 2, 4, 5, 7, 9, 11], menor: [0, 2, 3, 5, 7, 8, 11] }; // el menor, en su forma armónica (con sensible)
 
 const FIGURAS = [
@@ -68,6 +72,17 @@ const FIGURAS = [
     alt: 'El mismo acorde de séptima disminuida escrito de dos maneras: Si, Re, Fa, La bemol (vii°7 de Do menor) y Si, Re, Fa, Sol sostenido (vii°7 de La menor). Suenan igual, pero se escriben distinto y conducen a tonalidades distintas.',
   },
 ];
+
+const ALT_EN = {
+  'mod-diatonica': 'Modulation from C major to G major through a common chord: C, E, G (I of C major); A, C, E (vi of C major and ii of G major, the pivot chord); D, F sharp, A, C (V7 of G major); and G, B, D (I of G major).',
+  'mod-cromatica': 'Modulation from C major to D major by chromatic alteration: C, E, G (I of C major); A, C, E (vi of C major); A, C sharp, E, G (V7 of D major, with the C altered chromatically); and D, F sharp, A (I of D major).',
+  'mod-enarmonica': 'The same diminished seventh chord written in two ways: B, D, F, A flat (vii°7 of C minor) and B, D, F, G sharp (vii°7 of A minor). They sound the same but are written differently and lead to different keys.',
+};
+FIGURAS.forEach((f) => {
+  if (EN) { f.alt = ALT_EN[f.id]; f.acordes.forEach((a) => { if (a.etq) a.etq = ' (pivot)'; }); return; }
+  f.alt = f.alt.replace(/\b(vii°7|vi|ii) de /g, (m) => m.replace(/^\S+/, (r) => r.toUpperCase()));
+  f.acordes.forEach((a) => { a.num = a.num.map(([t, r]) => [t, r.toUpperCase()]); });
+});
 
 // Número romano de un acorde en una tonalidad, desde las alturas reales.
 function romanoEn(notas, tonKey) {
@@ -112,7 +127,7 @@ function verificar(fig, mei, svg, alt) {
   const err = [];
   // 1. números romanos recalculados
   fig.acordes.forEach((ac, i) => ac.num.forEach(([t, r]) => {
-    const real = romanoEn(ac.n, t);
+    const real = EN ? romanoEn(ac.n, t) : romanoEn(ac.n, t).toUpperCase();
     if (real !== r) err.push(`acorde ${i + 1}: escrito ${r} en ${TON[t].nombre} y por las notas es ${real}`);
   }));
   // 2. enarmonía: suenan igual, se escriben distinto
@@ -156,7 +171,7 @@ function verificar(fig, mei, svg, alt) {
   fig.acordes.forEach((a, i) => {
     const nombres = a.n.map(nombreNota).join(', ');
     if (!alt.includes(nombres)) err.push(`el alt no nombra las notas «${nombres}» del acorde ${i + 1}`);
-    a.num.forEach(([t, r]) => { if (!alt.includes(`${r} de ${TON[t].nombre}`)) err.push(`el alt no dice «${r} de ${TON[t].nombre}»`); });
+    a.num.forEach(([t, r]) => { if (!alt.includes(`${r} ${EN ? 'of' : 'de'} ${TON[t].nombre}`)) err.push(`el alt no dice «${r} de ${TON[t].nombre}»`); });
   });
   return err;
 }

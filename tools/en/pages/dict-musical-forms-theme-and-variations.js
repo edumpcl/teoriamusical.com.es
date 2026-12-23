@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/formas-musicales/tema-con-variaciones/',
   title: 'Theme and Variations: Form and Types of Variation',
   description: 'Theme and variations: what stays and what changes, the types of variation (melodic, rhythmic, harmonic, mode) and Mozart’s Sonata K. 331 to listen to.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Theme and Variations',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Musical Forms', '/diccionario-musical/formas-musicales/']],
   datePublished: '2026-11-30', dateModified: '2026-11-30',

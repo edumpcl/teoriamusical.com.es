@@ -2,6 +2,7 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: "/en/music-dictionary/keys-and-scales/minor-scales/dorian-scales/",
   esPath: "/diccionario-musical/tonalidades/escalas-menores/escalas-menores-doricas/",
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: "2026-12-15",
   title: "Dorian Scale in Every Key: Piano and Guitar",
   description: "The Dorian scale is natural minor with a raised 6th: A, B, C, D, E, F♯, G. All 15 Dorian scales on the staff, piano and guitar, with audio.",

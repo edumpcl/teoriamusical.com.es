@@ -3,6 +3,7 @@ module.exports = dictionaryPage({
   path: "/en/music-dictionary/keys-and-scales/minor-scales/harmonic-minor-scales/",
   esPath: "/diccionario-musical/tonalidades/escalas-menores/escalas-menores-armonicas/",
   title: "Harmonic Minor Scale in Every Key: Piano and Guitar",
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: '2026-12-15',
   description: "The harmonic minor scale is natural minor with a raised 7th: A, B, C, D, E, F, G♯. All 15 scales on the staff, piano and guitar, with audio.",
   h1: "Harmonic Minor Scale",

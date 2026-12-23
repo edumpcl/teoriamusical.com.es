@@ -8,7 +8,7 @@ module.exports = dictionaryPage({
   h1: "Phrygian Dominant Scale",
   crumbs: [["Music Dictionary","/diccionario-musical/"],["Keys and Scales","/diccionario-musical/tonalidades/"]],
   crumbLabel: "Phrygian Dominant Scale (Spanish-Arabic)",
-  articleClass: "tm-article tm-article--wide",
+  articleClass: 'tm-article tm-article--herramienta',
   scripts: ['tm-piano-audio', 'escala-instrumentos'],
   body: `<p>The <strong>Phrygian dominant scale</strong> is also called the <strong>Spanish Phrygian scale</strong>, the <strong>Spanish-Arabic scale</strong> (in Spanish, <em>escala hispano-árabe</em> or <em>andaluza</em>), the <strong>flamenco scale</strong> or the <strong>Freygish</strong> scale (in klezmer music). It gives flamenco its typical color, and it is also heard in much of the music of southern Spain and North Africa. In modern theory it is the <strong>Phrygian dominant mode</strong> (also called <em>Phrygian major</em>).</p>
 

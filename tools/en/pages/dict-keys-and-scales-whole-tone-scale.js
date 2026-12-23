@@ -31,6 +31,7 @@ module.exports = dictionaryPage({
   path: '/en/music-dictionary/keys-and-scales/whole-tone-scale/',
   esPath: '/diccionario-musical/tonalidades/escala-de-tonos-enteros/',
   title: "Whole-Tone Scale: Notes, Sound, Piano and Guitar",
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: '2026-12-15',
   description: 'The whole-tone scale: 6 notes a whole step apart. Why only two exist, its ambiguous floating sound and its use by Debussy and the Impressionists.',
   h1: 'Whole-Tone Scale',

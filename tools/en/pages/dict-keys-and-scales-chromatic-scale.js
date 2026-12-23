@@ -22,6 +22,7 @@ module.exports = dictionaryPage({
   path: '/en/music-dictionary/keys-and-scales/chromatic-scale/',
   esPath: '/diccionario-musical/tonalidades/escala-cromatica/',
   title: "Chromatic Scale: What It Is, Notes, Piano and Guitar",
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: '2026-12-15',
   description: 'The chromatic scale: the 12 notes a half step apart. How to write it going up and down, an example on C, the scale in every key and what it is used for.',
   h1: 'Chromatic Scale',

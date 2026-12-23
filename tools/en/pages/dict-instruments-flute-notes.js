@@ -4,6 +4,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/notas-de-la-flauta-travesera/',
   title: 'Flute Notes: Range, Registers and Fingerings',
   description: 'The concert flute is a C instrument that does not transpose. Its range (C4–C7), the four registers, how the sound is made, the Boehm system and fingerings.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Flute Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
   dateModified: '2026-12-22',

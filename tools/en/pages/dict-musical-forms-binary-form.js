@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/formas-musicales/forma-binaria/',
   title: 'Binary Form (AB): Definition, Types and Example',
   description: 'Binary form explained: two repeated parts A and B, the key plan (tonic to dominant and back), rounded and balanced binary, and a minuet to listen to.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Binary Form',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Musical Forms', '/diccionario-musical/formas-musicales/']],
   datePublished: '2026-11-30', dateModified: '2026-11-30',

@@ -4,6 +4,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/acordes/acorde-de-septima-menor/',
   title: 'Minor Seventh Chord (Cm7, Am7, Dm7…) on Every Note',
   description: 'Cm7 = C–E♭–G–B♭: a minor triad plus a minor 7th. The minor seventh chord on all 14 roots, how to play it on piano and guitar, its symbols and inversions.',
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: '2026-12-14',
   h1: 'Minor Seventh Chord',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Chords', '/diccionario-musical/acordes/']],

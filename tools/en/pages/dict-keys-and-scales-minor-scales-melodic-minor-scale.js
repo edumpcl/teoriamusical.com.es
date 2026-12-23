@@ -59,6 +59,7 @@ module.exports = dictionaryPage({
   path: '/en/music-dictionary/keys-and-scales/minor-scales/melodic-minor-scale/',
   esPath: '/diccionario-musical/tonalidades/escalas-menores/escalas-menores-melodicas/',
   title: 'Melodic Minor Scale in Every Key: Piano and Guitar',
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: '2026-12-15',
   description: "The melodic minor scale raises the 6th and 7th going up and comes down as natural minor: A, B, C, D, E, F♯, G♯. All 15 on the staff, piano and guitar.",
   h1: 'Melodic Minor Scale',

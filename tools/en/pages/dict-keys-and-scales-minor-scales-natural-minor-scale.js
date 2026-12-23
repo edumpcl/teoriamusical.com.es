@@ -52,6 +52,7 @@ const order = (list, word) => list.map(s => `  <li>${s[0]} minor has ${s[2].slic
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/keys-and-scales/minor-scales/natural-minor-scale/',
   esPath: '/diccionario-musical/tonalidades/escalas-menores/escalas-menores-naturales/',
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: "2026-12-15",
   title: "Natural Minor Scale in Every Key: Piano and Guitar",
   description: "The natural minor scale follows W–H–W–W–H–W–W: A, B, C, D, E, F, G. All 15 scales on the staff, piano and guitar, with audio.",

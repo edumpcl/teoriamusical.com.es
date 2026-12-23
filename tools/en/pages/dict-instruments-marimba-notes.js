@@ -4,6 +4,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/notas-de-la-marimba/',
   title: 'Marimba Notes: Range, Sizes and How It Is Written',
   description: 'Marimba notes: sizes from 4 to 5 octaves and their ranges, why it does not transpose, writing on two staves and four-mallet technique.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Marimba Notes',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
   dateModified: '2026-12-22',

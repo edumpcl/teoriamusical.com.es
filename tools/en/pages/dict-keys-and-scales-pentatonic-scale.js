@@ -7,7 +7,7 @@ module.exports = dictionaryPage({
   description: "The five-note pentatonic scale: major and minor pentatonic, how to build them from the major scale, examples in C and A, and why they sound good.",
   h1: "Pentatonic Scale",
   crumbs: [["Music Dictionary","/diccionario-musical/"],["Keys and Scales","/diccionario-musical/tonalidades/"]],
-  articleClass: "tm-article tm-article--wide",
+  articleClass: 'tm-article tm-article--herramienta',
   scripts: ['tm-piano-audio', 'escala-instrumentos'],
   body: `<p>The <strong>pentatonic scale</strong> has <strong>five notes</strong> per octave. It is one of the most universal scales in music: it appears in the folk music of almost every culture and is the basis of melody in blues, rock, pop and jazz. It has two main forms: the <strong>major pentatonic</strong> and the <strong>minor pentatonic</strong>.</p>
 

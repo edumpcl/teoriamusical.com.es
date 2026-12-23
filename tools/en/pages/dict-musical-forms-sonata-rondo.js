@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/formas-musicales/rondo-sonata/',
   title: 'Sonata-Rondo Form: Definition and Example (Beethoven)',
   description: 'Sonata-rondo (A B A C A B A) combines rondo and sonata form. Discover its parts with the finale of Beethoven’s “Pathétique” Sonata, to see and listen to.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'Sonata-Rondo Form',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Musical Forms', '/diccionario-musical/formas-musicales/']],
   datePublished: '2026-12-01', dateModified: '2026-12-01',

@@ -101,6 +101,7 @@ const LOW = [5]; // 6th degree lowered
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/keys-and-scales/major-scales/harmonic-major-scales/',
   esPath: '/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixtas-principales/',
+  articleClass: 'tm-article tm-article--herramienta',
   dateModified: "2026-12-15",
   title: "Harmonic Major Scale in Every Key: Piano and Guitar",
   description: "The harmonic major scale is a major scale with a lowered 6th: C, D, E, F, G, A♭, B. All 15 on the staff, piano and guitar, with audio.",

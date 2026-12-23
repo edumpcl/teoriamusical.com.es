@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   esPath: '/diccionario-musical/formas-musicales/invencion/',
   title: 'The Invention: Meaning and Example (Bach Invention No. 1)',
   description: 'The two-part invention: subject, imitation, episodes and inversion explained with Bach’s Invention No. 1, BWV 772, to see and listen to.',
+  articleClass: 'tm-article tm-article--herramienta',
   h1: 'The Invention',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Musical Forms', '/diccionario-musical/formas-musicales/']],
   datePublished: '2026-12-01', dateModified: '2026-12-01',
