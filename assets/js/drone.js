@@ -37,7 +37,7 @@
       ['violin', T('Violín', 'Violin'), 0, 0], ['viola', 'Viola', 0, 0], ['violonchelo', T('Violonchelo', 'Cello'), 0, 0], ['contrabajo', T('Contrabajo', 'Double bass'), 0, 0],
       ['guitarra', T('Guitarra, bajo, ukelele', 'Guitar, bass, ukulele'), 0, 0],
       ['trompeta-do', T('Trompeta en Do', 'C trumpet'), 0, 0, 'trompeta'], ['trombon', T('Trombón', 'Trombone'), 0, 0], ['trombon-bajo', T('Trombón bajo', 'Bass trombone'), 0, 0],
-      ['bombardino-do', T('Bombardino (partitura en Do)', 'Euphonium (bass clef part)'), 0, 0, 'bombardino'], ['tuba', T('Tuba (sonido real)', 'Tuba (concert pitch)'), 0, 0]]],
+      ['bombardino-do', T('Bombardino (partitura en Do)', 'Euphonium (part in C)'), 0, 0, 'bombardino'], ['tuba', T('Tuba (sonido real)', 'Tuba (concert pitch)'), 0, 0]]],
     [T('En Si♭', 'In B♭'), [
       ['clarinete', T('Clarinete en Si♭', 'B♭ clarinet'), -1, -2],
       ['clarinete-bajo', T('Clarinete bajo', 'Bass clarinet'), -1, -2],
@@ -46,7 +46,7 @@
       ['saxo-tenor', T('Saxofón tenor', 'Tenor saxophone'), -1, -2, 'saxofon-tenor'],
       ['trompeta', T('Trompeta en Si♭, corneta', 'B♭ trumpet, cornet'), -1, -2],
       ['fliscorno', T('Fliscorno', 'Flugelhorn'), -1, -2],
-      ['bombardino', T('Bombardino (partitura en Si♭)', 'Euphonium (treble clef part)'), -1, -2]]],
+      ['bombardino', T('Bombardino (partitura en Si♭)', 'Euphonium (part in B♭)'), -1, -2]]],
     [T('En Mi♭', 'In E♭'), [
       ['saxo-alto', T('Saxofón alto', 'Alto saxophone'), 2, 3, 'saxofon'],
       ['saxo-baritono', T('Saxofón barítono', 'Baritone saxophone'), 2, 3, 'saxofon-tenor'],

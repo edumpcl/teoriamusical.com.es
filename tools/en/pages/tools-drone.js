@@ -12,7 +12,7 @@ module.exports = dictionaryPage({
   crumbs: [['Tools', '/herramientas/']],
   articleClass: 'tm-article tm-article--wide',
   datePublished: '2026-12-22',
-  dateModified: '2026-12-22',
+  dateModified: '2026-12-23',
   scripts: ['drone'],
   body: `
 <p class="tm-lead">A note that never ends, for tuning by ear as you play over it. Pick your instrument and the note you read, and it plays the concert pitch.</p>
@@ -69,7 +69,7 @@ module.exports = dictionaryPage({
 </tbody>
 </table>
 </div>
-<p>The table leaves out octaves: the piccolo sounds an octave higher than written; the double bass and the guitar, an octave lower. The euphonium depends on the part: bass clef parts are in C (concert pitch) and treble clef parts are in B♭. Choose the one in front of you. There is more on this in <a href="/diccionario-musical/instrumentos-transpositores/">transposing instruments</a>.</p>
+<p>The table leaves out octaves: the piccolo sounds an octave higher than written; the double bass and the guitar, an octave lower. The euphonium depends on the part: there are parts in C (concert pitch), in bass clef, and parts in B♭, in bass or treble clef. Choose the one in front of you. There is more on this in <a href="/diccionario-musical/instrumentos-transpositores/">transposing instruments</a>.</p>
 
 <h2 id="drone-y-nota-pedal">Drone or pedal point?</h2>
 <p>A <strong>drone</strong> is the fixed sound that accompanies the melody on instruments such as the bagpipes or the hurdy-gurdy. A <a href="/diccionario-musical/notas-extranas/nota-pedal/">pedal point</a> is related, but not the same: it is a note held within a piece while the chords change around it.</p>

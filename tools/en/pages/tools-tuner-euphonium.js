@@ -6,7 +6,7 @@ const tunerInstrument = require('../tuner-instrument');
 // Spanish page errors: FAQ says sounding A4 is written B4 in treble clef (it is B5; B4 is A3 = 220 Hz); "select B♭ (-2 semitones)"
 // should be +2 in the panel and a ninth in reality; claimed range "B♭1-B♭4 same as the tenor trombone" is unverified (left out);
 // pushing the tuning slide in does not lower the pitch.
-module.exports = tunerInstrument({ lastmod: '2026-12-22',
+module.exports = tunerInstrument({ lastmod: '2026-12-23',
   slug: 'euphonium', esSlug: 'bombardino', name: 'Euphonium',
   title: 'Free Online Euphonium Tuner — B♭, Bass or Treble Clef',
   description: 'Tune your euphonium online with your microphone. Shows sounding and written notes for bass clef or treble clef parts, A4 adjustable. Free, no install.',
@@ -36,7 +36,7 @@ module.exports = tunerInstrument({ lastmod: '2026-12-22',
 </table>
 </div>
 <p>In treble clef, the euphonium part is written a <strong>major ninth</strong> (a major second plus an octave) above the sound. A written C5 sounds B♭3 (233.1 Hz), and a written B4 sounds A3 (220 Hz).</p>
-<p>The transposing box is set to B♭ for treble-clef parts. This setting includes the octave (+14 st), so the written note on the screen matches your part. For bass-clef parts at concert pitch, choose “C (concert)”.</p>`,
+<p>The transposing box is set to B♭ for treble-clef parts. This setting includes the octave (+14 st), so the written note on the screen matches your part. For bass-clef parts at concert pitch, choose “C (concert)”. Some bands, for example in Spain, also use B♭ parts in bass clef, written a major second above the sound. For those, keep the B♭ setting and read the written note an octave lower.</p>`,
     },
     {
       h2: 'Euphonium or baritone horn?',
@@ -63,7 +63,7 @@ module.exports = tunerInstrument({ lastmod: '2026-12-22',
     ['Is a euphonium the same as a baritone horn?',
       'No, but they are close. Both are B♭ instruments. The euphonium has a wider, more conical bore and a fuller sound, and it often has a fourth valve. The baritone horn has a narrower bore and a brighter sound, and normally three valves. In US school bands the terms are often used for either one.'],
     ['Is the euphonium a transposing instrument?',
-      'It depends on the notation. In bass clef at concert pitch, as in US bands, it is not transposing. In treble clef, as in British brass bands, it is a B♭ instrument and sounds a major ninth lower than written. The large note on the tuner is always the sounding note.'],
+      'It depends on the notation. In bass clef at concert pitch, as in US bands, it is not transposing. In a B♭ part in bass clef, as in some Spanish bands, it sounds a major second lower than written. In treble clef, as in British brass bands, it is a B♭ instrument and sounds a major ninth lower than written. The large note on the tuner is always the sounding note.'],
     ['Which note should I use to tune my euphonium to 440 Hz?',
       'Players usually tune to a concert B♭ or a concert A. A3 (220 Hz) is a written B4 in treble clef, and A4 (440 Hz) is a written B5. In bass clef at concert pitch, simply play the A that your part shows.'],
     ['What does a compensating euphonium do?',

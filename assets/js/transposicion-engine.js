@@ -30,7 +30,8 @@
   var GRUPOS = [
     { g: T('En Si♭ (suena una 2ª mayor más grave)', 'In B♭ (sounds a major 2nd lower)'), items: [
       ['trompeta', T('Trompeta en Si♭', 'B♭ trumpet'), 'M2a'], ['clarinete', T('Clarinete en Si♭', 'B♭ clarinet'), 'M2a'],
-      ['fliscorno', T('Fliscorno en Si♭', 'B♭ flugelhorn'), 'M2a'], ['saxo-soprano', T('Saxofón soprano (Si♭)', 'Soprano saxophone (B♭)'), 'M2a']] },
+      ['fliscorno', T('Fliscorno en Si♭', 'B♭ flugelhorn'), 'M2a'], ['saxo-soprano', T('Saxofón soprano (Si♭)', 'Soprano saxophone (B♭)'), 'M2a'],
+      ['bombardino-fa', T('Bombardino, papel en Si♭ (clave de fa)', 'Euphonium, B♭ part (bass clef)'), 'M2a']] },
     { g: T('En La (suena una 3ª menor más grave)', 'In A (sounds a minor 3rd lower)'), items: [['clarinete-la', T('Clarinete en La', 'A clarinet'), 'm3a']] },
     { g: T('En Fa (suena una 5ª justa más grave)', 'In F (sounds a perfect 5th lower)'), items: [
       ['trompa', T('Trompa en Fa', 'F horn'), 'P5a'], ['corno-ingles', T('Corno inglés (Fa)', 'English horn (F)'), 'P5a']] },
@@ -135,7 +136,7 @@
 
     function dibujaPent(cont, n, etqAlt) {
       var m = midiDe(n);
-      var clave = m < 55 ? 'fa' : 'sol';
+      var clave = m < 55 || st.instr === 'bombardino-fa' ? 'fa' : 'sol';
       var fila = { pentagramas: [{ clave: clave, compases: [[{ notas: [tecla(n)], d: 'w' }]] }] };
       return window.tmNotacion.dibujar(cont, fila, { escala: 1.4, separacion: 0.15, noLineal: 0.2, id: uid + cont.id, alt: etqAlt });
     }
@@ -172,7 +173,14 @@
     }
 
     var redibujar = window.tmNotacion.diferido(actualizar);
-    sel.addEventListener('change', function () { st.instr = sel.value; redibujar(); });
+    sel.addEventListener('change', function () {
+      var grave = sel.value === 'bombardino-fa'; /* papel en clave de fa: octavas 2 a 4 */
+      if (grave !== (st.instr === 'bombardino-fa')) {
+        el.querySelectorAll('[data-o]').forEach(function (b, i) { b.setAttribute('data-o', (grave ? 2 : 3) + i); b.textContent = (grave ? 2 : 3) + i; });
+        st.oct += grave ? -1 : 1;
+      }
+      st.instr = sel.value; redibujar();
+    });
     el.addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b || !el.contains(b)) return;
       if (b.hasAttribute('data-m')) { st.modo = b.getAttribute('data-m'); redibujar(); }

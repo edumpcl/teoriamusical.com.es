@@ -3,6 +3,7 @@ module.exports = dictionaryPage({
   path: '/en/music-dictionary/instruments/transposing-instruments/',
   esPath: '/diccionario-musical/instrumentos-transpositores/',
   title: 'Transposing Instruments: Table and Converter',
+  dateModified: '2026-12-23',
   description: 'Which instruments transpose and by how much: clarinet, trumpet, saxophone, horn… Full table and interactive converter from written to sounding pitch.',
   h1: 'Transposing Instruments',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Notes on the Instruments', '/diccionario-musical/notas-en-los-instrumentos/']],
@@ -49,6 +50,7 @@ module.exports = dictionaryPage({
     <tr><td><a href="/diccionario-musical/notas-del-clarinete-bajo/">Bass clarinet</a></td><td>B♭</td><td>a major 9th lower</td><td>up a major 9th</td></tr>
     <tr><td><a href="/diccionario-musical/notas-del-saxofon/">Baritone saxophone</a></td><td>E♭</td><td>a major 6th and an octave lower (major 13th)</td><td>up a major 13th</td></tr>
     <tr><td><a href="/diccionario-musical/notas-del-clarinete-contrabajo/">Contrabass clarinet</a></td><td>B♭</td><td>two octaves and a whole tone lower (major 16th)</td><td>up a major 16th</td></tr>
+    <tr><td><a href="/diccionario-musical/notas-del-bombardino/">Euphonium in bass clef</a> (B♭ part, Spanish bands)</td><td>B♭</td><td>a major 2nd lower</td><td>up a major 2nd</td></tr>
     <tr><td><a href="/diccionario-musical/notas-del-bombardino/">Euphonium in treble clef</a> (brass band)</td><td>B♭</td><td>a major 9th lower</td><td>up a major 9th</td></tr>
     <tr><td><a href="/diccionario-musical/notas-del-contrafagot/">Contrabassoon</a></td><td>C</td><td>an octave lower</td><td>up an octave</td></tr>
     <tr><td><a href="/diccionario-musical/notas-de-la-guitarra/">Guitar</a></td><td>C</td><td>an octave lower</td><td>up an octave</td></tr>
@@ -61,7 +63,7 @@ module.exports = dictionaryPage({
   </tbody>
 </table>
 </div>
-<p><strong>Non-transposing</strong> (what is written is what sounds): the <a href="/diccionario-musical/notas-de-la-flauta-travesera/">flute</a>, the <a href="/diccionario-musical/notas-del-oboe/">oboe</a>, the <a href="/diccionario-musical/notas-del-fagot/">bassoon</a>, the <a href="/diccionario-musical/notas-del-trombon/">trombone</a> and the <a href="/diccionario-musical/notas-del-trombon-bajo/">bass trombone</a>, the <a href="/diccionario-musical/notas-de-la-tuba/">tuba</a> in C, the <a href="/diccionario-musical/notas-del-violin/">violin</a>, the <a href="/diccionario-musical/notas-de-la-viola/">viola</a>, the <a href="/diccionario-musical/notas-del-violonchelo/">cello</a>, the <a href="/diccionario-musical/notas-del-piano/">piano</a>, the <a href="/diccionario-musical/notas-del-ukelele/">ukulele</a>, the <a href="/diccionario-musical/notas-de-la-marimba/">marimba</a>, the <a href="/diccionario-musical/notas-del-vibrafono/">vibraphone</a> and the <a href="/diccionario-musical/notas-de-las-campanas-tubulares/">tubular bells</a>.</p>
+<p><strong>Non-transposing</strong> (what is written is what sounds): the <a href="/diccionario-musical/notas-de-la-flauta-travesera/">flute</a>, the <a href="/diccionario-musical/notas-del-oboe/">oboe</a>, the <a href="/diccionario-musical/notas-del-fagot/">bassoon</a>, the <a href="/diccionario-musical/notas-del-trombon/">trombone</a> and the <a href="/diccionario-musical/notas-del-trombon-bajo/">bass trombone</a>, the <a href="/diccionario-musical/notas-del-bombardino/">euphonium</a> with a concert-pitch part, the <a href="/diccionario-musical/notas-de-la-tuba/">tuba</a> in C, the <a href="/diccionario-musical/notas-del-violin/">violin</a>, the <a href="/diccionario-musical/notas-de-la-viola/">viola</a>, the <a href="/diccionario-musical/notas-del-violonchelo/">cello</a>, the <a href="/diccionario-musical/notas-del-piano/">piano</a>, the <a href="/diccionario-musical/notas-del-ukelele/">ukulele</a>, the <a href="/diccionario-musical/notas-de-la-marimba/">marimba</a>, the <a href="/diccionario-musical/notas-del-vibrafono/">vibraphone</a> and the <a href="/diccionario-musical/notas-de-las-campanas-tubulares/">tubular bells</a>.</p>
 
 <h2>How to transpose a part, step by step</h2>
 <ol>

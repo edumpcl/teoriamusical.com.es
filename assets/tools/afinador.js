@@ -766,8 +766,9 @@
       ['fliscorno', T('Fliscorno (Si♭)', 'Flugelhorn (B♭)'), { st: 2 }],
       ['trompa', T('Trompa en Fa', 'Horn in F'), { st: 7 }],
       ['trombon', T('Trombón', 'Trombone'), {}],
-      ['bombardino-sol', T('Bombardino (clave de Sol)', 'Euphonium (treble clef)'), { st: 14 }],
-      ['bombardino-fa', T('Bombardino (clave de Fa)', 'Euphonium (bass clef)'), {}],
+      ['bombardino-fa', T('Bombardino (papel en Do)', 'Euphonium (concert pitch, bass clef)'), {}],
+      ['bombardino-fa-sib', T('Bombardino (papel en Si♭, clave de Fa)', 'Euphonium (B♭ part, bass clef)'), { st: 2 }],
+      ['bombardino-sol', T('Bombardino (papel en Si♭, clave de Sol)', 'Euphonium (B♭ part, treble clef)'), { st: 14 }],
       ['tuba', 'Tuba', {}]]],
     [T('Otros', 'Other'), [
       ['timbales', T('Timbales', 'Timpani'), {}],

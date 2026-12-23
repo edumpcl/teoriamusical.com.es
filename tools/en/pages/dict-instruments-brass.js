@@ -3,6 +3,7 @@ module.exports = dictionaryPage({
   path: '/en/music-dictionary/instruments/brass/',
   esPath: '/diccionario-musical/instrumentos-de-viento-metal/',
   title: 'Brass Instruments: Complete List With Pictures & Ranges',
+  dateModified: '2026-12-23',
   description: 'List of brass instruments: trumpet, French horn, trombone, euphonium and tuba. See each range, how valves and slides work, and a comparison chart.',
   h1: 'Brass Instruments',
   crumbs: [['Music Dictionary', '/diccionario-musical/']],
@@ -122,7 +123,7 @@ module.exports = dictionaryPage({
 
 <ul>
   <li><strong>Transposing:</strong> the <a href="/diccionario-musical/notas-de-la-trompeta/">trumpet</a> and the <a href="/diccionario-musical/notas-del-fliscorno/">flugelhorn</a> (in B♭, they sound a whole step (UK: tone) lower than written) and the <a href="/diccionario-musical/notas-de-la-trompa/">horn</a> (in F, a perfect fifth lower). They are read in <a href="/diccionario-musical/claves-musicales/clave-de-sol/">treble clef</a>.</li>
-  <li><strong>Non-transposing:</strong> the <a href="/diccionario-musical/notas-del-trombon/">trombone</a>, the <a href="/diccionario-musical/notas-del-bombardino/">euphonium</a> and the <a href="/diccionario-musical/notas-de-la-tuba/">tuba</a> are usually read at concert pitch in <a href="/diccionario-musical/claves-musicales/clave-de-fa/">bass clef</a>. Be careful: in the British brass band tradition, the euphonium and other brass are written in treble clef as transposing instruments (a B♭ euphonium reads a major ninth above where it sounds). It is the same instrument read a different way.</li>
+  <li><strong>Non-transposing:</strong> the <a href="/diccionario-musical/notas-del-trombon/">trombone</a>, the <a href="/diccionario-musical/notas-del-bombardino/">euphonium</a> and the <a href="/diccionario-musical/notas-de-la-tuba/">tuba</a> are usually read at concert pitch in <a href="/diccionario-musical/claves-musicales/clave-de-fa/">bass clef</a>. Be careful: Spanish bands also use B♭ euphonium parts in bass clef, which sound a major 2nd lower than written. And in the British brass band tradition, the euphonium and other brass are written in treble clef as transposing instruments (a B♭ euphonium reads a major ninth above where it sounds). It is the same instrument read a different way.</li>
 </ul>
 
 <h2>A little history</h2>
@@ -140,7 +141,7 @@ module.exports = dictionaryPage({
   <li>The note is always the combination of a <strong>harmonic</strong> (the lips) and a <strong>lengthening of the tube</strong>: piston valves, rotary valves or a slide.</li>
   <li>The <strong>mouthpiece</strong> (cup- or funnel-shaped, and larger the lower the instrument) shapes much of the tone.</li>
   <li>Seven common members: <strong>trumpet, flugelhorn, horn, trombone, bass trombone, euphonium and tuba</strong>.</li>
-  <li>The trumpet and flugelhorn (B♭) and the horn (F) <strong>transpose</strong>; the trombone, euphonium and tuba are usually read at concert pitch in bass clef.</li>
+  <li>The trumpet and flugelhorn (B♭) and the horn (F) <strong>transpose</strong>; the trombone, the tuba and the euphonium (from a concert-pitch part) are read at concert pitch in bass clef.</li>
   <li>In the <strong>concert band</strong> the brass are the body and the foundation of the ensemble.</li>
 </ul>
 
@@ -165,7 +166,7 @@ module.exports = dictionaryPage({
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">Which brass instruments transpose?</div>
-      <div class="tm-faq-a">The trumpet and the flugelhorn are in B♭ and sound a whole step lower than written; the horn is in F and sounds a perfect fifth lower. The trombone, euphonium and tuba, on the other hand, are usually read at concert pitch in bass clef, so they do not transpose. British brass bands write the euphonium and other brass in treble clef as transposing instruments.</div>
+      <div class="tm-faq-a">The trumpet and the flugelhorn are in B♭ and sound a whole step lower than written; the horn is in F and sounds a perfect fifth lower. The trombone, the tuba and the euphonium with a concert-pitch part, on the other hand, are read at concert pitch in bass clef, so they do not transpose. A B♭ euphonium part sounds lower than written: a major 2nd in bass clef and a major 9th in treble clef. British brass bands write the euphonium and other brass in treble clef as transposing instruments.</div>
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">Is a euphonium the same as a baritone horn?</div>

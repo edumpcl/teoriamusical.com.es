@@ -259,7 +259,7 @@
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/tesituras/flauta-tesitura-agudo.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/tesituras/flauta-tesitura-sobreagudo.svg</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/instrumentos-transpositores/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/instrumentos-transpositores/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-del-oboe/</loc><lastmod>2026-12-21</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/oboe/instrumento.jpg</image:loc></image:image>
@@ -359,7 +359,7 @@
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/tesituras/requinto-tesitura-clarin.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/tesituras/requinto-tesitura-sobreagudo.svg</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/requinto/</loc><lastmod>2026-07-09</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/requinto/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-de-la-trompeta/</loc><lastmod>2026-12-21</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/trompeta/pistones.jpg</image:loc></image:image>
@@ -614,7 +614,7 @@
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/digitaciones/pentagramas/fa-b3.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/digitaciones/fichas/preview-ficha-digitaciones-tuba.png</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-del-bombardino/</loc><lastmod>2026-12-22</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/notas-del-bombardino/</loc><lastmod>2026-12-23</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/bombardino/instrumento.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/digitaciones/pentagramas/fa-as1.svg</image:loc></image:image>
@@ -656,7 +656,7 @@
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/digitaciones/pentagramas/fa-as4.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/digitaciones/fichas/preview-ficha-digitaciones-bombardino.png</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/instrumentos-de-viento-metal/</loc><lastmod>2026-07-16</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/instrumentos-de-viento-metal/</loc><lastmod>2026-12-23</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/viento-metal/familia-tamanos.jpg</image:loc></image:image>
   </url>
@@ -1675,39 +1675,39 @@
   <url><loc>https://www.teoriamusical.com.es/herramientas/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/herramientas/buscador-de-acordes/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/herramientas/buscador-de-escalas/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/drone/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/drone/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/herramientas/metronomo/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/guitarra/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/bajo/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/violin/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/ukelele/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/viola/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/violonchelo/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/contrabajo/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/mandolina/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/banjo/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/guitarra/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/bajo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/violin/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/ukelele/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/viola/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/violonchelo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/contrabajo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/mandolina/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/banjo/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/flauta/</loc><lastmod>2026-06-23</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/trompeta/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/clarinete/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/saxofon/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/saxofon-soprano/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/saxofon-alto/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/saxofon-tenor/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/saxofon-baritono/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/oboe/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/trompa/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/trombon/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/flautin/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/corno-ingles/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/fagot/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/contrafagot/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/clarinete-bajo/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/tuba/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/bombardino/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/fliscorno/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/arpa/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/timbales/</loc><lastmod>2026-05-29</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/trompeta/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/clarinete/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/saxofon/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/saxofon-soprano/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/saxofon-alto/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/saxofon-tenor/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/saxofon-baritono/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/oboe/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/trompa/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/trombon/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/flautin/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/corno-ingles/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/fagot/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/contrafagot/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/clarinete-bajo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/tuba/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/bombardino/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/fliscorno/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/arpa/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/herramientas/afinador/timbales/</loc><lastmod>2026-12-23</lastmod></url>
 
   <!-- ── BLOG ── -->
   <url><loc>https://www.teoriamusical.com.es/blog/</loc><lastmod>2026-12-14</lastmod></url>
