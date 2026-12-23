@@ -86,6 +86,6 @@ ${R.faqHtml([
   ])}
 </div>
 
-<p>To keep working on written rhythm, try the <a href="/ejercicios/figuras/">note value exercises</a> and <a href="/ejercicios/compases/completar-compas/">completing measures</a>; and for your ear, <a href="/ejercicios/auditivos/dictado-melodico/">melodic dictation</a> and the rest of the <a href="/ejercicios/auditivos/">ear training exercises</a>.</p>
+<p>To keep working on written rhythm, try the <a href="/ejercicios/figuras/">note value exercises</a> and <a href="/ejercicios/compases/completar-compas/">completing measures</a>; and for your ear, <a href="/ejercicios/auditivos/dictado-melodico/">melodic dictation</a>, <a href="/ejercicios/auditivos/dictado-ritmicomelodico/">melodic dictation with rhythm</a> and the rest of the <a href="/ejercicios/auditivos/">ear training exercises</a>.</p>
 `,
 });

@@ -7,7 +7,7 @@ module.exports = dictionaryPage({
   h1: 'Ear Training Exercises',
   crumbs: [['Music Exercises', '/ejercicios/']],
   dateModified: '2026-12-23',
-  body: `<p>Exercises to train your <strong>musical ear</strong>: you listen to an interval, a melody or a rhythm and answer or write it down. In the mode and key exercises and in melodic dictation, a reference <strong>A4</strong> sounds first, as in classroom dictation. Answers are checked right away, and once you answer you see what you heard written on the staff.</p>
+  body: `<p>Exercises to train your <strong>musical ear</strong>: you listen to an interval, a melody or a rhythm and answer or write it down. In the mode and key exercises and in melodic dictation, with or without rhythm, a reference <strong>A4</strong> sounds first, as in classroom dictation. Answers are checked right away, and once you answer you see what you heard written on the staff.</p>
 
 <h2>The exercises</h2>
 
@@ -86,6 +86,12 @@ module.exports = dictionaryPage({
     <h3><a href="/ejercicios/auditivos/dictado-melodico/" style="color:inherit;text-decoration:none">Melodic Dictation</a></h3>
     <p>You hear an A and a series of 4 to 8 notes, and place the missing ones on the staff. Then you compare your version with the correct one by ear.</p>
     <a href="/ejercicios/auditivos/dictado-melodico/" class="ej-btn" style="background:#1565a0">Start<span class="sr-only"> Melodic Dictation</span></a>
+  </div>
+  <div class="ej-card">
+    <div class="ej-card-icon" style="background:#00695c;font-size:1.2rem" aria-hidden="true">♩♪</div>
+    <h3><a href="/ejercicios/auditivos/dictado-ritmicomelodico/" style="color:inherit;text-decoration:none">Melodic Dictation with Rhythm</a></h3>
+    <p>A 4- or 8-measure melody to write out in full: notes, note values and rests. It plays section by section, as in class.</p>
+    <a href="/ejercicios/auditivos/dictado-ritmicomelodico/" class="ej-btn" style="background:#00695c">Start<span class="sr-only"> Melodic Dictation with Rhythm</span></a>
   </div>
 </section>
 

@@ -61,6 +61,6 @@ module.exports = dictionaryPage({
 <div class="tm-faq-item"><div class="tm-faq-q">Which level should I start with?</div><div class="tm-faq-a">The first one: four notes moving by step in C major, with half of them already written. Once you get at least eight out of ten right, do the same with only the first note written, and then move up a level.</div></div>
 </div>
 
-<p>If the leaps give you trouble, practice <a href="/ejercicios/auditivos/reconocer-intervalos/">recognizing intervals by ear</a> first. And to work on note values and rests, try <a href="/ejercicios/auditivos/dictado-ritmico/">rhythmic dictation</a>.</p>
+<p>If the leaps give you trouble, practice <a href="/ejercicios/auditivos/reconocer-intervalos/">recognizing intervals by ear</a> first. And to work on note values and rests, try <a href="/ejercicios/auditivos/dictado-ritmico/">rhythmic dictation</a>. Once you are comfortable with both, put them together in <a href="/ejercicios/auditivos/dictado-ritmicomelodico/">melodic dictation with rhythm</a>.</p>
 `,
 });
