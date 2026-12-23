@@ -210,6 +210,19 @@
     if (typeof requestAnimationFrame !== 'function' || (typeof document !== 'undefined' && document.hidden)) return setTimeout(fn, 0);
     requestAnimationFrame(function () { setTimeout(fn, 0); });
   }
+  /** Dibuja varias filas (los sistemas de una melodía) tras el pintado y de una en una, cediendo el hilo entre ellas: la corrección del
+   *  ejercicio se ve al instante y la partitura llega justo después. op(k) da las opciones de dibujarAAncho de la fila k. Si el hueco
+   *  ya no está en la página (se ha pasado a otra pregunta), se deja de dibujar. */
+  function dibujarFilas(huecos, filas, ancho, op) {
+    listo().then(function () {
+      trasPintar(function paso(k) {
+        k = k || 0;
+        if (k >= filas.length || !huecos[k] || !huecos[k].isConnected) return;
+        dibujarAAncho(huecos[k], filas[k], ancho, op(k));
+        setTimeout(function () { paso(k + 1); }, 0);
+      });
+    }).catch(function () { huecos.forEach(function (h) { h.style.minHeight = ''; }); });   // sin Verovio, que no quede una caja en blanco
+  }
   /** Envuelve un manejador para que su trabajo vaya tras el pintado (mismos argumentos y `this`).
    *  El evento sigue sirviendo para leer ev.target, pero NO para ev.preventDefault(). */
   function diferido(fn) {
@@ -243,6 +256,6 @@
     lupaGeom: lupaGeom, lupaDe: lupaDe, lupaAjustada: lupaAjustada,
     trasPintar: trasPintar, diferido: diferido,
     listo: listo, cargado: function () { return !!toolkit; }, mei: mei,
-    svg: svg, svgSync: svgSync, dibujar: dibujar, dibujarSync: dibujarSync, dibujarAlineado: dibujarAlineado, dibujarAAncho: dibujarAAncho, dibujarEscala: dibujarEscala, compases: compases, geometria: geometria, VERSION: VERSION
+    svg: svg, svgSync: svgSync, dibujar: dibujar, dibujarSync: dibujarSync, dibujarAlineado: dibujarAlineado, dibujarAAncho: dibujarAAncho, dibujarFilas: dibujarFilas, dibujarEscala: dibujarEscala, compases: compases, geometria: geometria, VERSION: VERSION
   };
 })(typeof self !== 'undefined' ? self : this);

@@ -714,7 +714,7 @@
     function empezar() {
       if (problema(sel)) return;
       $('_go').disabled = true; $('_go').textContent = T('Cargando…', 'Loading…');
-      window.tmNotacion.listo().then(function () {
+      window.tmNotacion.listo().then(function () { window.tmNotacion.trasPintar(function () {   // tras pintar «Cargando…»: montar el ejercicio lleva su tiempo
         var comp = compasesPosibles(sel);
         n = 0; aciertos = 0; vistos = {}; uso = {};
         // los 10 dictados repartidos entre los compases, sin el mismo tres veces seguidas
@@ -724,7 +724,7 @@
         if (comp.length > 1) for (var g = 0; g < 50; g++) { orden = barajar(base); if (!orden.some(function (x, i) { return i >= 2 && x === orden[i - 1] && x === orden[i - 2]; })) break; }
         cartasFig = ORDEN_FIG.filter(function (f) { return celdasDe(sel).some(function (c) { return CEL[c].indexOf(f) >= 0; }); });
         montar(); siguiente(); subir();
-      }, function () { $('_go').textContent = T('No se ha podido cargar. Recarga la página.', 'Could not load. Reload the page.'); });
+      }); }, function () { $('_go').textContent = T('No se ha podido cargar. Recarga la página.', 'Could not load. Reload the page.'); });
     }
 
     function cabecera() {

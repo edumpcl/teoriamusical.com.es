@@ -362,12 +362,10 @@
       var part = $('_part');
       part.className = 'tm-aud-part tm-show';
       var ancho = Math.max(240, part.clientWidth - 16), porFila = ancho < 520 ? 2 : 4, fs = M.filas(mel, porFila);
-      part.innerHTML = fs.map(function (f, k) { return '<div id="' + uid + '_s' + k + '"></div>'; }).join('');
-      window.tmNotacion.listo().then(function () {
-        fs.forEach(function (f, k) {
-          window.tmNotacion.dibujarAAncho($('_s' + k), f, ancho, { escala: 0.9, id: uid + 's' + k, alt: T('La melodía escrita en ' + nombre + ', compases ' + (k * porFila + 1) + ' a ' + (k * porFila + porFila), 'The melody written in ' + nombre + ', measures ' + (k * porFila + 1) + ' to ' + (k * porFila + porFila)) });
-        });
-      }).catch(function () {});
+      part.innerHTML = fs.map(function () { return '<div style="min-height:110px"></div>'; }).join('');   // hueco reservado: «Siguiente» no se mueve al llegar la partitura
+      window.tmNotacion.dibujarFilas(Array.prototype.slice.call(part.children), fs, ancho, function (k) {
+        return { escala: 0.9, id: uid + 's' + k, alt: T('La melodía escrita en ' + nombre + ', compases ' + (k * porFila + 1) + ' a ' + (k * porFila + porFila), 'The melody written in ' + nombre + ', measures ' + (k * porFila + 1) + ' to ' + (k * porFila + porFila)) };
+      });
       $('_acc').className = 'tm-aud-acc tm-show';
       if (n >= TOTAL) $('_nxt').textContent = T('Ver resultado →', 'See results →');
     }
