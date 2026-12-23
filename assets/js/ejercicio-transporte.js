@@ -389,7 +389,7 @@
       var c = 0, acum = 0; for (var k = 0; k < ini; k++) { acum += it.ritmo[k].v; if (acum >= +it.num - 1e-9) { c++; acum = 0; } }
       fila.compases = fila.compases.slice(c); fila.barraFinal = null; fila.sinBarraFinal = true;
       var op = { separacion: 0.3, noLineal: 0.35, margenIzq: 10 };
-      var LG = window.tmNotacion.lupaAjustada(fila, 1, -2, 6.5, op);
+      var LG = window.tmNotacion.lupaAjustada(fila, 1, -2, 6.5, op, lupaDib.clientWidth || 0);
       lupaDib.style.height = LG.alto + 'px';
       window.tmNotacion.dibujarAlineado(lupaDib, fila, Object.assign({ escala: LG.escala, top: LG.top, id: uid + 'l', alt: '' }, op)).elemento.style.maxWidth = 'none';
     }
