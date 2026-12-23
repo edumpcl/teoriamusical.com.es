@@ -8,7 +8,7 @@ module.exports = dictionaryPage({
   crumbs: [['Games', '/juegos/'], ['Theory games', '/juegos/teoria/']],
   scripts: ['juego-embed'],
   datePublished: '2026-11-10',
-  dateModified: '2026-11-10',
+  dateModified: '2026-12-23',
   body: `
 <p><strong>Recognize the interval written on the staff before time runs out.</strong> The game draws two notes and you press, among several options, the correct interval: the faster you answer, the closer to the center of the board your dart lands. You need no microphone and nothing to install: you play with the mouse, your finger or the keyboard. You can play alone or in a group (for example in class), passing the turn from player to player as in a real game of darts.</p>
 
@@ -30,14 +30,14 @@ module.exports = dictionaryPage({
 
 <h2>The three difficulties</h2>
 
-<p>They follow the same three levels as the <a href="/ejercicios/ejercicios-de-intervalos-musicales/">interval exercises</a> on this site:</p>
+<p>They are similar to the levels of the <a href="/ejercicios/ejercicios-de-intervalos-musicales/">interval exercises</a> on this site; on Hard, the game adds more augmented and diminished intervals:</p>
 
 <table>
   <thead><tr><th>Difficulty</th><th>What it includes</th><th>Answer time</th></tr></thead>
   <tbody>
     <tr><td><strong>Easy</strong></td><td>Natural notes only, no sharps or flats; major, minor and perfect intervals.</td><td>16 s</td></tr>
     <tr><td><strong>Medium</strong></td><td>Simple sharps and flats; augmented and diminished intervals are added.</td><td>9 s</td></tr>
-    <tr><td><strong>Hard</strong></td><td>Double accidentals (double sharp, double flat) and doubly augmented or diminished intervals.</td><td>7 s</td></tr>
+    <tr><td><strong>Hard</strong></td><td>Double accidentals (double sharp, double flat) and all augmented and diminished intervals, including the doubly altered ones (except the doubly diminished 2nd). All four answers share the same number (four 5ths, for example), so you have to get the quality right.</td><td>7 s</td></tr>
   </tbody>
 </table>
 
@@ -70,7 +70,7 @@ module.exports = dictionaryPage({
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">What difficulties are there?</div>
-      <div class="tm-faq-a">Easy (natural notes, major, minor and perfect intervals), Medium (with sharps and flats, adding augmented and diminished intervals) and Hard (with double accidentals), the same three levels used by the interval exercises on this site.</div>
+      <div class="tm-faq-a">Easy (natural notes, major, minor and perfect intervals), Medium (with sharps and flats, adding augmented and diminished intervals) and Hard (with double accidentals and all augmented and diminished intervals). They are similar to the levels of the interval exercises on this site.</div>
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">Can I play in a group, for example in class?</div>

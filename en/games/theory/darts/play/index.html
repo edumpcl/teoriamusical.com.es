@@ -296,6 +296,15 @@ const DEFS = {
   "3dd":[2,1,"3","DblDis"],"4dd":[3,3,"4","DblDis"],"5dd":[4,5,"5","DblDis"],
   "6d":[5,7,"6","Dis"],"7dd":[6,8,"7","DblDis"]
 };
+/* Los que faltan en esa tabla para tener todos los tipos de cada número, de 2.ª a 8.ª (dic-2026). Solo se preguntan en Difícil.
+   La 2.ª doble disminuida no está: la segunda nota quedaría por debajo de la primera. */
+const SOLO_DIFICIL = {
+  "2A":[1,3,"2","Aum"],  "3A":[2,5,"3","Aum"],
+  "6dd":[5,6,"6","DblDis"],"6A":[5,10,"6","Aum"],
+  "7d":[6,9,"7","Dis"],  "7A":[6,12,"7","Aum"],  "7AA":[6,13,"7","DblAum"],
+  "8dd":[7,10,"8","DblDis"],"8d":[7,11,"8","Dis"],"8A":[7,13,"8","Aum"],"8AA":[7,14,"8","DblAum"]
+};
+Object.assign(DEFS, SOLO_DIFICIL);
 const NS = [0,2,4,5,7,9,11];
 const VF_NAMES = ["c","d","e","f","g","a","b"];
 /* EDICION INGLESA: las claves (DEFS, TIPO_LABEL en castellano) se conservan; solo cambia el rótulo que se muestra. */
@@ -312,7 +321,7 @@ const DIF = [
 ];
 
 function keysForLevel(dif) {
-  var k = Object.keys(DEFS).filter(function (x) { return DEFS[x][0] >= 1 && DEFS[x][0] <= 7; });
+  var k = Object.keys(DEFS).filter(function (x) { return DEFS[x][0] >= 1 && DEFS[x][0] <= 7 && (dif.types === 'all' || !SOLO_DIFICIL[x]); });
   if (dif.types === 'basic') k = k.filter(function (x) { var t = DEFS[x][3]; return t === 'Mayor' || t === 'menor' || t === 'Justa'; });
   else if (dif.types === 'single') k = k.filter(function (x) { var t = DEFS[x][3]; return t !== 'DblAum' && t !== 'DblDis'; });
   return k;
@@ -362,10 +371,12 @@ function genQuestion(dif, keys) {
   var ascending = Math.random() < 0.5;
   return { k: chosen.k, def: chosen.def, n1: chosen.n1, n2: chosen.n2, a2: chosen.a2, oct2: oct2, ascending: ascending };
 }
-function buildOptions(cQ, keys) {
+/* En Difícil, las cuatro opciones llevan el número del intervalo escrito (pedido por profesores, dic-2026: si no, bastaba con contar las notas). */
+function buildOptions(cQ, keys, dif) {
   var correct = correctLabel(cQ.def);
   var pool = [];
   keys.forEach(function (k) {
+    if (dif.id === 'dificil' && DEFS[k][2] !== cQ.def[2]) return;
     var lbl = correctLabel(DEFS[k]);
     if (lbl !== correct && pool.indexOf(lbl) === -1) pool.push(lbl);
   });
@@ -1264,7 +1275,7 @@ function presentQuestion() {
 function renderOptions() {
   const box = $('#opts');
   box.replaceChildren();
-  buildOptions(S.cQ, S.keys).forEach(o => {
+  buildOptions(S.cQ, S.keys, S.dif).forEach(o => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'opt'; b.textContent = o.lbl; b.dataset.ok = o.ok ? '1' : '0';
     b.addEventListener('click', () => answer(o.ok, b));
