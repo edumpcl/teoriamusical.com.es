@@ -2,6 +2,7 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: "/en/exercises/chords/",
   esPath: "/ejercicios/acordes/",
+  dateModified: '2026-12-23',
   title: "Chord Exercises: Triads and Seventh Chords Online",
   description: "Free chord exercises: identify and build triads (major, minor, diminished, augmented) and seventh chords on the staff, with printable worksheets.",
   h1: "Chord Exercises",
@@ -43,6 +44,8 @@ module.exports = dictionaryPage({
   </div>
 
 </section>
+
+<p>To tell them apart by ear alone, try <a href="/ejercicios/auditivos/reconocer-acordes/">chord ear training</a>, in five levels.</p>
 
 <aside class="tm-related">
   <h2>Related theory</h2>

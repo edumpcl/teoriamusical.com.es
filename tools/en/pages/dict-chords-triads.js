@@ -5,6 +5,7 @@ const figSm = (f, h, alt) => `<figure class="fig-sm">\n<img src="/assets/img/not
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/chords/triads/',
   esPath: '/diccionario-musical/acordes/acordes-triadas/',
+  dateModified: '2026-12-23',
   title: 'Triads: The 4 Types, Inversions and Figured Bass',
   description: 'Triads explained: major, minor, augmented and diminished, their inversions, the triads of the major and natural minor scales and figured bass.',
   h1: 'Triads',
@@ -108,7 +109,7 @@ ${fig3('', [
 <h2 id="inversions">Chord inversions</h2>
 <h3 id="first-inversion">First inversion</h3>
 <p>From the bass: a 3rd up to the middle note and a 6th up to the top note. The third of the chord is in the bass.</p>
-<p>To practice building them in a game, try <a href="/juegos/teoria/billar/">Billiards</a>: each ball carries a chord (in root position or in an inversion) and, to pocket it, you write its notes on the staff. If you would rather recognize chords, there is <a href="/juegos/teoria/bolos/">Bowling</a>. In <a href="/diccionario-musical/bajo-cifrado/">figured bass</a> each inversion has its own figure: 6 for the first and 6/4 for the second.</p>
+<p>To practice building them in a game, try <a href="/juegos/teoria/billar/">Billiards</a>: each ball carries a chord (in root position or in an inversion) and, to pocket it, you write its notes on the staff. If you would rather recognize chords, there is <a href="/juegos/teoria/bolos/">Bowling</a>, or, to do it by ear, <a href="/ejercicios/auditivos/reconocer-acordes/">chord ear training</a>. In <a href="/diccionario-musical/bajo-cifrado/">figured bass</a> each inversion has its own figure: 6 for the first and 6/4 for the second.</p>
 ${fig3('', [
   ['inv1-acorde', 220, 122, 'First inversion of C major: E, G and C'],
   ['inv1-sexta', 220, 122, 'Sixth above the bass: E and C'],

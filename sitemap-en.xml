@@ -175,12 +175,12 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/acordes/acorde-perfecto-menor/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/acordes/acorde-perfecto-menor/"/>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/chords/seventh-chords/</loc><lastmod>2026-11-05</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/chords/seventh-chords/</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/chords/seventh-chords/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/acordes/acordes-de-septima/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/acordes/acordes-de-septima/"/>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/chords/triads/</loc><lastmod>2026-11-05</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/en/music-dictionary/chords/triads/</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/music-dictionary/chords/triads/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/diccionario-musical/acordes/acordes-triadas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/diccionario-musical/acordes/acordes-triadas/"/>
@@ -1165,7 +1165,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/acordes/triadas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/acordes/triadas/"/>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/en/exercises/chords/</loc><lastmod>2026-11-05</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/chords/</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/chords/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/acordes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/acordes/"/>
@@ -1204,6 +1204,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/ear-training/melodic-dictation/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/auditivos/dictado-melodico/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/auditivos/dictado-melodico/"/>
+  </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/ear-training/recognize-chords/</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/ear-training/recognize-chords/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-acordes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-acordes/"/>
   </url>
   <url><loc>https://www.teoriamusical.com.es/en/exercises/ear-training/recognize-intervals/</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/ear-training/recognize-intervals/"/>
@@ -1270,7 +1275,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/bajo-cifrado/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/bajo-cifrado/"/>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/en/exercises/</loc><lastmod>2026-11-05</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/"/>

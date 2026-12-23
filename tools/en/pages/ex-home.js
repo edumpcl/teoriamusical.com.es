@@ -2,6 +2,7 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: "/en/exercises/",
   esPath: "/ejercicios/",
+  dateModified: '2026-12-23',
   title: "Music Theory Exercises: Free Online Quizzes and Worksheets",
   description: "Free music theory exercises: notes, time signatures, scales, keys, chords, cadences and ear training. Interactive quizzes with a real staff.",
   h1: "Music Exercises",
@@ -66,7 +67,7 @@ module.exports = dictionaryPage({
         <svg fill="white" width="30" height="30" viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8v6a2 2 0 0 0 2 2h1a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H6a6 6 0 0 1 12 0h-1a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-6a8 8 0 0 0-8-8z"/></svg>
       </div>
       <h2>Ear Training</h2>
-      <p><a href="/ejercicios/auditivos/reconocer-intervalos/">Name intervals by ear</a>, listen to a piano melody and decide whether it is major or minor, find the time signature, name the key, or take a melodic dictation, <a href="/ejercicios/auditivos/dictado-melodico/">pitch only</a> or <a href="/ejercicios/auditivos/dictado-ritmicomelodico/">with rhythm</a>. You see the music written out once you answer.</p>
+      <p><a href="/ejercicios/auditivos/reconocer-intervalos/">Name intervals</a> and <a href="/ejercicios/auditivos/reconocer-acordes/">chords</a> by ear, listen to a piano melody and decide whether it is major or minor, find the time signature, name the key, or take a melodic dictation, <a href="/ejercicios/auditivos/dictado-melodico/">pitch only</a> or <a href="/ejercicios/auditivos/dictado-ritmicomelodico/">with rhythm</a>. You see the music written out once you answer.</p>
       <a href="/ejercicios/auditivos/" class="ej-btn" style="background: #5b4ea3;">Go to Ear Training</a>
     </div>
 

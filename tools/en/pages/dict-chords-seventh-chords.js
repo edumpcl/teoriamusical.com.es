@@ -2,6 +2,7 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/chords/seventh-chords/',
   esPath: '/diccionario-musical/acordes/acordes-de-septima/',
+  dateModified: '2026-12-23',
   title: 'Seventh Chords: The 5 Types, Symbols and Structure',
   description: 'Seventh chords explained: the 5 types (dominant, major, minor, half-diminished, diminished), their structure and symbols (C7, Cmaj7, Cm7…).',
   h1: 'Seventh Chords',
@@ -80,6 +81,8 @@ module.exports = dictionaryPage({
   </tbody>
 </table>
 </div>
+
+<p>To tell the five types apart by ear, try <a href="/ejercicios/auditivos/reconocer-acordes/">chord ear training</a>.</p>
 
 <section class="tm-seccion">
 <div class="tm-seccion-inner">
