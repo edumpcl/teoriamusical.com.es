@@ -8,6 +8,7 @@ module.exports = dictionaryPage({
   crumbs: [['Music Exercises', '/ejercicios/']],
   articleClass: 'tm-article tm-article--wide',
   scripts: [],
+  dateModified: '2026-12-23',
   body: `<style>
 .tm-ruta{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0 26px;}
 .tm-ruta a{display:block;padding:14px 16px;border:1px solid #e8e0cc;border-radius:10px;background:#fff;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s;}
@@ -72,6 +73,10 @@ module.exports = dictionaryPage({
 <p>Only 3rds and 5ths? From the 2nd to the 6th, which is as far as your class has gone? In the custom quiz you tick the intervals that appear and practice just those, on screen or on a printable sheet.</p>
 <p><a class="tm-btn tm-btn-dorado" href="/ejercicios/ejercicios-de-intervalos-musicales/a-medida/">Open the custom interval quiz</a></p>
 
+<h2>By ear</h2>
+<p>Two notes play and you name the interval: ascending, descending or harmonic. Miss one and you hear and see the two you mixed up.</p>
+<p><a class="tm-btn tm-btn-dorado" href="/ejercicios/auditivos/reconocer-intervalos/">Interval ear training</a></p>
+
 <h2>The final challenge</h2>
 <p>Have you passed all the levels above? Prove it in the complete test: number, quality and arrangement at the same time.</p>
 <p><a class="tm-btn tm-btn-dorado" href="/ejercicios/ejercicios-de-intervalos-musicales/analisis-completo-de-intervalos/">Start the complete analysis</a></p>
@@ -80,7 +85,7 @@ module.exports = dictionaryPage({
 <p>The same skills, without a screen: 26 A4 worksheets with 42 melodic intervals each (one interval at a time, or mixed by level, from 2nd and 3rd up to all seven together), plus a generator that makes new sheets, each with an answer key.</p>
 <p><a class="tm-btn tm-btn-dorado" href="/ejercicios/ejercicios-de-intervalos-en-pdf/">Go to the interval worksheets</a></p>
 
-<p>To train your ear as well, use the <a href="/herramientas/afinador/">reference tones of the online tuner</a> and compare the sound of each interval with a pure tone. The <a href="/herramientas/metronomo/">online metronome</a> helps you build sight-reading speed.</p>
+<p>The <a href="/herramientas/metronomo/">online metronome</a> helps you build sight-reading speed.</p>
 
 <section class="tm-seccion">
 <div class="tm-seccion-inner">

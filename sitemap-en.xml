@@ -1200,6 +1200,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/auditivos/mayor-o-menor/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/auditivos/mayor-o-menor/"/>
   </url>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/ear-training/recognize-intervals/</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/ear-training/recognize-intervals/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-intervalos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-intervalos/"/>
+  </url>
   <url><loc>https://www.teoriamusical.com.es/en/exercises/ear-training/recognize-key/</loc><lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/ear-training/recognize-key/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-la-tonalidad/"/>
@@ -1245,7 +1250,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/auditivos/compas-y-tonalidad/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/auditivos/compas-y-tonalidad/"/>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/en/exercises/ear-training/</loc><lastmod>2026-11-05</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/ear-training/</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/ear-training/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/auditivos/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/auditivos/"/>
@@ -1345,7 +1350,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/ejercicios-de-intervalos-musicales/ampliar-reducir-e-invertir/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/ejercicios-de-intervalos-musicales/ampliar-reducir-e-invertir/"/>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/en/exercises/intervals/</loc><lastmod>2026-11-05</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/en/exercises/intervals/</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.teoriamusical.com.es/en/exercises/intervals/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.teoriamusical.com.es/ejercicios/ejercicios-de-intervalos-musicales/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.teoriamusical.com.es/ejercicios/ejercicios-de-intervalos-musicales/"/>

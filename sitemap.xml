@@ -840,7 +840,7 @@
 
   <!-- Intervalos -->
   <url><loc>https://www.teoriamusical.com.es/diccionario-musical/intervalos/</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/intervalos/intervalos-musicales/</loc><lastmod>2026-12-03</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/intervalos/intervalos-musicales/</loc><lastmod>2026-12-23</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/intervalos/ejemplo-do-mi.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/intervalos/ejemplo-do-sol.svg</image:loc></image:image>
@@ -890,7 +890,7 @@
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/intervalos/reduccion-de-12a-justa.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/intervalos/reduccion-de-12a-justa-1.svg</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/intervalos/intervalos-armonicos-y-melodicos/</loc><lastmod>2026-06-12</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/intervalos/intervalos-armonicos-y-melodicos/</loc><lastmod>2026-12-23</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/intervalos/intervalo-melodico.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/notacion/intervalos/intervalo-melodico-desc.svg</image:loc></image:image>
@@ -1898,9 +1898,10 @@
   </url>
 
   <!-- ── EJERCICIOS ── -->
-  <url><loc>https://www.teoriamusical.com.es/ejercicios/</loc><lastmod>2026-12-12</lastmod></url>
-<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/ejercicios/</loc><lastmod>2026-12-23</lastmod></url>
+<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/mayor-o-menor/</loc><lastmod>2026-11-01</lastmod></url>
+<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-intervalos/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-el-compas/</loc><lastmod>2026-11-01</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-la-tonalidad-mayor/</loc><lastmod>2026-11-02</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-la-tonalidad-menor/</loc><lastmod>2026-11-02</lastmod></url>
@@ -2001,7 +2002,7 @@
   <url><loc>https://www.teoriamusical.com.es/ejercicios/tonalidades/tonalidades-vecinas/</loc><lastmod>2026-05-29</lastmod></url>
 
   <!-- Ejercicios: intervalos (análisis) -->
-  <url><loc>https://www.teoriamusical.com.es/ejercicios/ejercicios-de-intervalos-musicales/</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/ejercicios/ejercicios-de-intervalos-musicales/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/ejercicios/ejercicios-de-intervalos-musicales/a-medida/</loc><lastmod>2026-09-09</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/ejercicios/ejercicios-de-intervalos-en-pdf/</loc><lastmod>2026-11-20</lastmod>
   

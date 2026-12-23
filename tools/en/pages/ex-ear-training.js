@@ -3,10 +3,11 @@ module.exports = dictionaryPage({
   path: '/en/exercises/ear-training/',
   esPath: '/ejercicios/auditivos/',
   title: 'Ear Training Exercises Online: Major or Minor, Key, Meter',
-  description: 'Free ear training exercises: tell major from minor, recognize the time signature and the key of a piano melody. Instant answers, no sign-up.',
+  description: 'Free ear training exercises: recognize intervals, tell major from minor, and find the time signature and key of a melody. Instant answers, no sign-up.',
   h1: 'Ear Training Exercises',
   crumbs: [['Music Exercises', '/ejercicios/']],
-  body: `<p>Exercises to train your <strong>musical ear</strong>: you listen to a melody or a rhythm on the piano and answer or write it down. In the mode and key exercises, a reference <strong>A4</strong> sounds before each melody, as in classroom dictation. Answers are checked right away, and once you answer you see what you heard written on the staff.</p>
+  dateModified: '2026-12-23',
+  body: `<p>Exercises to train your <strong>musical ear</strong>: you listen to an interval, a melody or a rhythm and answer or write it down. In the mode and key exercises, a reference <strong>A4</strong> sounds before each melody, as in classroom dictation. Answers are checked right away, and once you answer you see what you heard written on the staff.</p>
 
 <h2>The exercises</h2>
 
@@ -32,6 +33,12 @@ module.exports = dictionaryPage({
 </style>
 
 <section class="ej-cards">
+  <div class="ej-card">
+    <div class="ej-card-icon" style="background:#b34700;font-size:1.05rem" aria-hidden="true">3rd</div>
+    <h3><a href="/ejercicios/auditivos/reconocer-intervalos/" style="color:inherit;text-decoration:none">Interval Ear Training</a></h3>
+    <p>Two notes play and you name the interval: ascending, descending or harmonic, on the instrument you choose. Miss one and you compare the two.</p>
+    <a href="/ejercicios/auditivos/reconocer-intervalos/" class="ej-btn" style="background:#b34700">Start<span class="sr-only"> Interval Ear Training</span></a>
+  </div>
   <div class="ej-card">
     <div class="ej-card-icon ej-icon-modo" aria-hidden="true"><span>M</span><span>m</span></div>
     <h3><a href="/ejercicios/auditivos/mayor-o-menor/" style="color:inherit;text-decoration:none">Major or Minor?</a></h3>
@@ -81,8 +88,8 @@ module.exports = dictionaryPage({
 <h2>Frequently asked questions</h2>
 <div class="tm-faq-list">
 <div class="tm-faq-item"><div class="tm-faq-q">What do I need to do the ear-training exercises?</div><div class="tm-faq-a">Only a browser and sound: speakers or, better, headphones. You do not need a microphone or to install anything.</div></div>
-<div class="tm-faq-item"><div class="tm-faq-q">Why does an A sound before the melodies?</div><div class="tm-faq-a">It is the custom in classroom dictation: the A4 (440 Hz) is given as a reference before starting. In the key exercises it is also the note you compare the tonic with in order to name it. In the time signature exercise it is not needed, because you are not asked about pitch.</div></div>
-<div class="tm-faq-item"><div class="tm-faq-q">Which instrument do they use?</div><div class="tm-faq-a">Piano, as is usual in ear-training dictation.</div></div>
+<div class="tm-faq-item"><div class="tm-faq-q">Why does an A sound before the melodies?</div><div class="tm-faq-a">It is the custom in classroom dictation: the A4 (440 Hz) is given as a reference before starting. In the key exercises it is also the note you compare the tonic with in order to name it. In the time signature exercise it is not needed, because you are not asked about pitch, nor in the interval exercise, because you are only asked for the distance between the notes.</div></div>
+<div class="tm-faq-item"><div class="tm-faq-q">Which instrument do they use?</div><div class="tm-faq-a">Piano, as is usual in ear-training dictation. In the interval exercise you can choose from 11 instruments.</div></div>
 </div>
 `,
 });

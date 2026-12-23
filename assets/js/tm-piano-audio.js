@@ -26,8 +26,9 @@
   function loadBuf(file) {
     if (cache[file]) return cache[file];
     cache[file] = fetch(AUDIO_BASE + file + '.ogg')
-      .then(function (r) { return r.arrayBuffer(); })
+      .then(function (r) { if (!r.ok) throw new Error(file); return r.arrayBuffer(); })
       .then(function (a) { return new Promise(function (res, rej) { ctx().decodeAudioData(a, res, rej); }); });
+    cache[file].catch(function () { delete cache[file]; });   // si falla la red, el siguiente intento la vuelve a pedir
     return cache[file];
   }
   /* Todas las notas salen por un «bus» común: stopAll() lo apaga con un fundido corto y crea otro, así se puede cortar lo que suena

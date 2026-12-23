@@ -74,7 +74,7 @@ ${fig('intervalo-armonico-1', 'Example of a harmonic interval on the staff', 'ex
 ${fig('intervalo-melodico', 'Example of a melodic interval on the staff', 'example of a melodic interval')}
 </div>
 
-<p>To practice: <a href="/ejercicios/ejercicios-de-intervalos-musicales/armonicos-y-melodicos/">harmonic and melodic interval exercises</a>.</p>
+<p>To practice: <a href="/ejercicios/ejercicios-de-intervalos-musicales/armonicos-y-melodicos/">harmonic and melodic interval exercises</a>. And to tell them apart by ear: <a href="/ejercicios/auditivos/reconocer-intervalos/">interval ear training</a>.</p>
 
 <h2>How do you count the distance of an interval?</h2>
 

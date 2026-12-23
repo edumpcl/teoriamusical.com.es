@@ -162,6 +162,7 @@ const armaduraLibreMEI = (l) => (l.length ? `<keySig>${l.map((x) => `<keyAccid a
  * tresillo: cada 3 seguidas van en un grupo 3:2), cruza (numero del pentagrama donde se dibuja: una voz que salta al otro pentagrama).
  * Un compas con DOS VOCES en un pentagrama se escribe
  * como lista de capas: [[ev, ev], [ev]] (capa 1 plicas arriba, capa 2 abajo). Un compas incompleto (anacrusa) se marca solo.
+ * calderon: true pone un calderon encima de la nota (no cambia la duracion escrita).
  * Las notas se escriben con la alteracion que dice la armadura ('bb/4' en Si bemol mayor); la regla del compas (una alteracion
  * vale hasta la barra) se aplica por pentagrama, en el orden en que suenan las notas de todas las capas; una nota ligada que viene
  * de antes no repite el signo. Con «cortesia: true», la nota que en el compas anterior iba alterada lleva su signo de cortesia.
@@ -178,6 +179,7 @@ function aMEIsistema(s) {
   const capasDe = (c) => (c.length && Array.isArray(c[0]) ? c : [c]);
   const durEv = (x) => durTotal(x) * (x.t3 ? 2 / 3 : 1);
   const anterior = s.pentagramas.map(() => ({}));   // por pentagrama: las notas alteradas del compas anterior (para la cortesia)
+  let calderones = [];   // los del compas que se esta escribiendo: van detras de los pentagramas
   const pentagrama = (p, n, i) => {
     const capas = capasDe(p.compases[i]);
     // signos: la regla del compas, en el orden en que suenan las notas de todas las capas
@@ -202,6 +204,7 @@ function aMEIsistema(s) {
       if (x.mrest) return `<mRest xml:id="n${k++}"/>`;   // silencio de compas entero
       if (x.espacio) return `<space xml:id="n${k++}" dur="${DUR_MEI[x.d]}"${dots}/>`;
       if (x.silencio) return `<rest xml:id="n${k++}" ${dur}${x.color ? ` color="${x.color}"` : ''}/>`;
+      if (x.calderon) calderones.push(`<fermata startid="#n${k}" staff="${n}" place="above"/>`);   // la primera nota que se escribe a continuacion
       const sg = signos.get(x), cruza = x.cruza ? ` staff="${x.cruza}"` : '';
       const notas = x.notas.map((nota, q) => {
         const u = x.uniones ? x.uniones[q] : x.union, tie = u ? ` tie="${u}"` : '';
@@ -251,7 +254,9 @@ function aMEIsistema(s) {
     const c0 = capasDe(s.pentagramas[0].compases[i])[0];
     const dur = Math.round(c0.reduce((a, e) => a + durEv(e), 0) * 1e3) / 1e3;
     const incompleto = total && c0.length && !c0.some((e) => e.mrest) && dur !== total ? ' metcon="false"' : '';
-    return `<measure n="${i + 1}"${der}${incompleto}>${s.pentagramas.map((p, j) => pentagrama(p, j + 1, i)).join('')}</measure>`;
+    calderones = [];
+    const cuerpo = s.pentagramas.map((p, j) => pentagrama(p, j + 1, i)).join('');
+    return `<measure n="${i + 1}"${der}${incompleto}>${cuerpo}${calderones.join('')}</measure>`;
   }).join('');
   return '<?xml version="1.0" encoding="UTF-8"?><mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0"><meiHead><fileDesc><titleStmt><title/></titleStmt><pubStmt/></fileDesc></meiHead><music><body><mdiv><score><scoreDef>'
     + grupo + `</scoreDef><section>${medidas}</section></score></mdiv></body></music></mei>`;
