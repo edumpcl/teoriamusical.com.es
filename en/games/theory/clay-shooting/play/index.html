@@ -152,6 +152,12 @@ h3{margin:0;font:400 20px var(--display)}
 /* lupa al tocar el pentagrama (el dedo tapa la nota): misma idea que en el ejercicio de construir intervalos */
 .lupa{position:fixed;pointer-events:none;z-index:50;background:#fdfcf9;border:3px solid var(--ink);border-radius:12px;padding:6px 8px;box-shadow:0 8px 28px rgba(0,0,0,.35);transform:translate(-50%,calc(-100% - 18px));line-height:0}
 .lupa::after{content:"";position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);border:11px solid transparent;border-top-color:var(--ink);border-bottom:none}
+.reloj2{display:flex;align-items:center;gap:10px;margin-bottom:-6px;font:800 16px/1 var(--body);color:var(--ink)}
+.reloj2 i{flex:1;height:12px;border-radius:6px;background:var(--paper2);border:2px solid var(--ink);overflow:hidden}
+.reloj2 b{display:block;height:100%;width:calc(var(--p,100)*1%);background:var(--ok)}
+.reloj2 span{min-width:2.8em;text-align:right;font-variant-numeric:tabular-nums}
+.reloj2.poco b{background:var(--bad)}
+.reloj2.poco span{color:var(--bad)}
 .kicker{font:800 14px var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
 .distance{display:flex;align-items:baseline;gap:8px;font:400 76px/0.95 var(--display)} .distance small{font-size:30px}
 .foot{color:#9fb6cf;font-size:15px}
@@ -247,6 +253,7 @@ h3{margin:0;font:400 20px var(--display)}
           <div class="pasos" aria-hidden="true"><span id="pasoArm">1 · Key signature</span><span id="pasoEsc">2 · Scale</span></div>
           <h2 id="playTitle" style="margin-top:8px"></h2>
         </div>
+        <div class="reloj2" id="reloj2" aria-hidden="true"><i><b></b></i><span></span></div>
         <div class="staff-box" id="staffBox"></div>
         <p class="cuenta" id="cuenta"></p>
         <div class="herr">
@@ -408,13 +415,20 @@ const DIF = [
   { id: 'dificil', lbl: 'Hard', tipos: ['mayor', 'natural', 'armonica', 'melodica'], info: 'Adds the melodic minor scale: 15 notes, rising with the 6th and 7th degrees raised and descending natural.' }
 ];
 const TIEMPO_ARM = 30000, TIEMPO_ESC = 75000, TIEMPO_SEQ = 120000;
-function genEscala(dif, anterior) {
-  for (let k = 0; k < 20; k++) {
-    const tipo = dif.tipos[Math.floor(Math.random() * dif.tipos.length)], pool = TIPOS[tipo].pool;
-    const s = pool[Math.floor(Math.random() * pool.length)];
-    if (s && (!anterior || s.name !== anterior.name)) return s;
-  }
-  return SCALES_MAYOR[0];
+/* Elige al azar sin repetir ninguna pregunta en la partida, hasta agotar las del nivel (S.vistas se vacía en startGame). */
+function sinRepetir(lista, clave) {
+  let l = lista.filter(x => !S.vistas.has(clave(x)));
+  if (!l.length) { lista.forEach(x => S.vistas.delete(clave(x))); l = lista; }
+  if (l.length > 1) l = l.filter(x => clave(x) !== S.ultima);   // nunca la misma dos veces seguidas
+  const x = l[Math.floor(Math.random() * l.length)];
+  S.ultima = clave(x); S.vistas.add(S.ultima);
+  return x;
+}
+function genEscala(dif) {
+  const conNuevas = dif.tipos.filter(t => TIPOS[t].pool.some(s => !S.vistas.has(s.name))), tipos = conNuevas.length ? conNuevas : dif.tipos;
+  // agotadas todas (grupos grandes): se vacían las de todos los tipos a la vez; si no, saldría siempre el mismo tipo
+  if (!conNuevas.length) dif.tipos.forEach(t => TIPOS[t].pool.forEach(s => S.vistas.delete(s.name)));
+  return sinRepetir(TIPOS[tipos[Math.floor(Math.random() * tipos.length)]].pool, s => s.name);
 }
 const nombreNota = e => NOMBRES[VF_NAMES.indexOf(e.vfn)] + ACC_SYM[String(e.alt)];
 /* EDICION INGLESA: los nombres de escala ('Do Mayor', 'La Menor Armónica') siguen siendo claves internas en castellano
@@ -1181,7 +1195,7 @@ async function startGame() {
   const nombres = collectNombres(S.numJugadores);
   const musicos = S.numJugadores <= 1 ? [S.musico] : collectMusicosMulti(S.numJugadores);
   S.jugadores = nombres.map((n, i) => jugadorNuevo(n, musicos[i]));
-  S.turnoActual = 0; S.plato = 0; S.pen = null; S.penJug = []; S.ganadorPen = -1; S.esc = null; S.anim = null;
+  S.turnoActual = 0; S.plato = 0; S.pen = null; S.penJug = []; S.ganadorPen = -1; S.esc = null; S.anim = null; S.vistas = new Set();
   ensureAudio();
   const btn = $('#btnStart'), err = $('#notacionErr');
   err.hidden = true;
@@ -1269,7 +1283,7 @@ function showTurnChange() {
 /* ---------- un plato: armadura y escala ---------- */
 function empezarPlato() {
   S.state = 'play'; S.answered = false; S.anim = null;
-  S.esc = genEscala(S.dif, S.esc); S.arm = armaduraFor(S.esc); S.exp = expectedScale(S.esc, S.arm);
+  S.esc = genEscala(S.dif); S.arm = armaduraFor(S.esc); S.exp = expectedScale(S.esc, S.arm);
   S.acc = []; S.notas = []; S.armOk = false; S.escala = 0; S.sobran = [];
   showView('play'); hudVisible(true);
   $('#marcador').hidden = S.numJugadores <= 1;
@@ -1317,16 +1331,20 @@ function actualizarCuenta() {
   const vacio = S.fase === 'arm' ? !S.acc.length : !S.notas.length;
   $('#btnUndo').disabled = $('#btnBorrar').disabled = S.answered || vacio;
 }
+/* La cuenta atrás se pinta en la escena y también junto al pentagrama: en el móvil, al bajar a responder, la escena queda fuera de la pantalla. */
+function pintaReloj(left, dur) {
+  const p = (left / dur * 100).toFixed(1), seg = Math.ceil(left / 1000), r = $('#reloj2');
+  $('#hudTimer').style.setProperty('--p', p); $('#hudSecs').textContent = seg;
+  r.style.setProperty('--p', p); r.lastElementChild.textContent = seg + ' s'; r.classList.toggle('poco', seg <= 5);
+}
 function arrancarReloj(dur) {
   clearInterval(S.timerId);
   const t0 = performance.now(), fase = S.fase;
-  $('#hudTimer').style.setProperty('--p', '100');
-  $('#hudSecs').textContent = Math.ceil(dur / 1000);
+  pintaReloj(dur, dur);
   S.timerId = setInterval(() => {
     if (S.answered || S.fase !== fase || S.state !== 'play') return;
     const left = Math.max(0, dur - (performance.now() - t0));
-    $('#hudTimer').style.setProperty('--p', (left / dur * 100).toFixed(1));
-    $('#hudSecs').textContent = Math.ceil(left / 1000);
+    pintaReloj(left, dur);
     if (left <= 0) { clearInterval(S.timerId); resolver(false, true); }
   }, 100);
 }

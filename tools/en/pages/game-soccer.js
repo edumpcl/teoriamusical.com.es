@@ -8,7 +8,7 @@ module.exports = dictionaryPage({
   crumbs: [['Games', '/juegos/'], ['Music theory games', '/juegos/teoria/']],
   scripts: ['juego-embed'],
   datePublished: '2026-11-10',
-  dateModified: '2026-11-10',
+  dateModified: '2026-12-23',
   body: `
 <p><strong>Build intervals on the staff and reach the goal.</strong> This is soccer (UK: football) played on a field whose lines are the lines of a staff. Every pass is an interval: the game asks for, for example, an <strong>ascending minor 6th from D</strong> and you write the other note, with its accidental. The note you write is the one of the <strong>teammate who receives the ball</strong>, so the next interval starts from it: the passes chain together and draw a melody across the field. Three passes and a shot per attack, and <strong>only goals count</strong>. There is no microphone and nothing to install, and you can play alone or in a group, taking turns.</p>
 
@@ -22,7 +22,7 @@ module.exports = dictionaryPage({
 <ol>
   <li><strong>Say how many players there are</strong> and choose the level: Easy, Medium or Hard. If several of you are playing, type each player&rsquo;s name and pick your musicians.</li>
   <li><strong>Read the interval you are asked for</strong>: quality, number, direction and starting note, which you also see written on the staff.</li>
-  <li><strong>Write the other note</strong> by tapping its line or space on the staff and choosing the accidental (sharp, flat or natural). While you place it, your teammate runs to that height on the field. On a computer you can also use the arrow keys and the Enter key.</li>
+  <li><strong>Write the other note</strong> by tapping its line or space on the staff and choosing, on Medium and Hard, the accidental (natural, sharp or flat; on Hard, also double sharp or double flat). While you place it, your teammate runs to that height on the field. On a computer you can also use the arrow keys and the Enter key.</li>
   <li><strong>Pass or shoot.</strong> If the note is exact, the ball reaches your teammate (or goes into the goal). If not, the opponent steals the ball or the goalkeeper saves it, and the game shows you the right note in green.</li>
   <li><strong>Play all 5 attacks.</strong> If you play as a group, the attacks alternate, as in a real match: after a goal or a steal, the ball goes to the other player.</li>
 </ol>
@@ -37,12 +37,12 @@ module.exports = dictionaryPage({
 
 <h2>The intervals at each level</h2>
 
-<p>The intervals are the same as in the <a href="/ejercicios/ejercicios-de-intervalos-musicales/analisis-completo-de-intervalos/">build intervals exercise</a>: simple intervals, from the 2nd to the octave, ascending and descending, in treble clef and between the A below the staff and the B above it.</p>
+<p>You build the intervals the same way as in the <a href="/ejercicios/ejercicios-de-intervalos-musicales/analisis-completo-de-intervalos/">build intervals exercise</a>: from the 2nd to the octave, ascending and descending, in treble clef and between the A below the staff and the B above it.</p>
 
 <ul>
   <li><strong>Easy:</strong> <a href="/diccionario-musical/intervalos/">major, minor and perfect intervals</a> between natural notes, with no accidentals.</li>
-  <li><strong>Medium:</strong> adds augmented and diminished intervals, and notes with one sharp or flat.</li>
-  <li><strong>Hard:</strong> also double sharps and double flats, and notes such as E&sharp; or C&flat;.</li>
+  <li><strong>Medium:</strong> adds the more common augmented and diminished intervals, and notes with one sharp or flat.</li>
+  <li><strong>Hard:</strong> also augmented 7ths and diminished and augmented octaves, double sharps and double flats, and notes such as E&sharp; or C&flat;.</li>
 </ul>
 
 <p><strong>The trick to build an interval in two steps:</strong> first the number, then the quality. For the number, count the letter names including the starting note (a 6th up from D reaches B: D, E, F, G, A, B). Then adjust the half steps with the accidental: from D to B natural is 9 half steps, a major 6th; a minor 6th needs 8, so the answer is B&flat;.</p>
@@ -72,7 +72,7 @@ module.exports = dictionaryPage({
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">Which intervals come up at each level?</div>
-      <div class="tm-faq-a">On Easy, major, minor and perfect intervals between natural notes. Medium adds augmented and diminished intervals and notes with one sharp or flat. Hard also brings double sharps and double flats and notes such as E&sharp; or C&flat;. All of them are simple intervals, from the 2nd to the octave, ascending and descending.</div>
+      <div class="tm-faq-a">On Easy, major, minor and perfect intervals between natural notes. Medium adds the more common augmented and diminished intervals and notes with one sharp or flat. Hard also brings augmented 7ths, diminished and augmented octaves, double sharps and double flats, and notes such as E&sharp; or C&flat;. All intervals range from the 2nd to the octave, ascending and descending.</div>
     </div>
     <div class="tm-faq-item">
       <div class="tm-faq-q">Can I play in a group, for example in class?</div>

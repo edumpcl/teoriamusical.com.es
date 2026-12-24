@@ -4,6 +4,11 @@ module.exports = dictionaryPage({
   esPath: '/juegos/entonacion/lanzamiento-de-jabalina/',
   title: 'Javelin Throw: Free Glissando Singing Game',
   description: 'Free ear-training game: sing a glissando between two notes and throw the javelin. Stay inside the lane to make it fly farther. Uses your microphone.',
+  h1: 'Javelin Throw: A Game to Sing a Glissando',
+  crumbs: [['Games', '/juegos/'], ['Singing games', '/juegos/entonacion/']],
+  scripts: ['juego-embed'],
+  datePublished: '2026-11-10',
+  dateModified: '2026-12-23',
   body: `
 <p><strong>Sing a glissando between two notes and throw the javelin as far as you can.</strong> The game gives you an interval: you hold the first note (the run-up), slide your voice to the second (the throw) and hold it (the finish). A <strong>lane</strong> shows you where your voice should go, and <strong>the longer you stay inside it, the farther the javelin flies</strong>. There is nothing to install: it works in the browser on your phone or computer.</p>
 

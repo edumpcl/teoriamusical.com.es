@@ -17,10 +17,10 @@ r('<p class="muted">Pasad el turno a esta persona y pulsad «¡Tirar!» cuando e
 r('<button class="btn" id="btnLanzar">¡Tirar!</button>', '<button class="btn" id="btnLanzar">Shoot!</button>');
 r('<h2 id="playTitle">¿Qué escala es?</h2>', '<h2 id="playTitle">Which scale is it?</h2>');
 r(`    Antes de cada tiro eliges: tiro libre (1 punto, tonalidades sencillas y más tiempo), tiro de 2 (2 puntos) o triple
-    (3 puntos, cualquier tonalidad y menos tiempo). Acertar a tiempo suma los puntos íntegros de ese tiro; fallar o
+    (3 puntos, las cuatro respuestas con la misma tónica y menos tiempo). Acertar a tiempo suma los puntos íntegros de ese tiro; fallar o
     agotar el tiempo no suma nada. La clasificación local se guarda en este dispositivo; a la mundial solo van las partidas que sumas: tu apodo, tu músico y tus puntos (`,
 `    Before each shot you choose: free throw (1 point, simple keys and more time), 2-pointer (2 points) or three-pointer
-    (3 points, any key and less time). Answering correctly in time scores the full points of that shot; a miss or
+    (3 points, all four answers on the same tonic and less time). Answering correctly in time scores the full points of that shot; a miss or
     running out of time scores nothing. The local leaderboard is saved on this device; only the games you add go to the world leaderboard: your nickname, your musician and your points (`);
 
 // ---------- JS: escalas (los nombres de escala en castellano son claves; se traducen al mostrarlos) ----------
@@ -32,7 +32,7 @@ r("b.type = 'button'; b.className = 'opt'; b.textContent = o.lbl; b.dataset.ok",
 r("id: 'canasta' + idSuf, alt: 'Escala' });", "id: 'canasta' + idSuf, alt: 'Scale' });");
 r("{ id: 'libre',  lbl: 'Tiro libre', maxAlt: 2,  time: 15000, pts: 1, desc: 'Tonalidades sencillas · 15 s' }", "{ id: 'libre',  lbl: 'Free throw', maxAlt: 2,  time: 15000, pts: 1, desc: 'Simple keys · 15 s' }");
 r("{ id: 'dos',    lbl: 'Tiro de 2',  maxAlt: 4,  time: 11000, pts: 2, desc: 'Más alteraciones · 11 s' }", "{ id: 'dos',    lbl: '2-pointer',  maxAlt: 4,  time: 11000, pts: 2, desc: 'More accidentals · 11 s' }");
-r("{ id: 'triple', lbl: 'Triple',     maxAlt: 99, time: 8000,  pts: 3, desc: 'Cualquier tonalidad · 8 s' }", "{ id: 'triple', lbl: '3-pointer',  maxAlt: 99, time: 8000,  pts: 3, desc: 'Any key · 8 s' }");
+r("{ id: 'triple', lbl: 'Triple',     maxAlt: 99, time: 8000,  pts: 3, desc: 'Cuatro escalas con la misma tónica · 8 s' }", "{ id: 'triple', lbl: '3-pointer',  maxAlt: 99, time: 8000,  pts: 3, desc: 'Four scales on the same tonic · 8 s' }");
 r("{ id: 'red',     lbl: '¡SOLO RED!'    }", "{ id: 'red',     lbl: 'SWISH!'        }");
 r("{ id: 'tablero', lbl: 'CON TABLERO'   }", "{ id: 'tablero', lbl: 'OFF THE BOARD' }");
 r("{ id: 'aro',     lbl: 'CON ARO'       }", "{ id: 'aro',     lbl: 'OFF THE RIM'   }");

@@ -198,6 +198,12 @@ h3{margin:0;font:400 20px var(--display)}
 .opt[disabled]{cursor:default}
 .opt.ok{background:var(--ok);color:#fff}
 .opt.ko{background:var(--bad);color:#fff}
+.reloj2{display:flex;align-items:center;gap:10px;margin-bottom:-6px;font:800 16px/1 var(--body);color:var(--ink)}
+.reloj2 i{flex:1;height:12px;border-radius:6px;background:var(--paper2);border:2px solid var(--ink);overflow:hidden}
+.reloj2 b{display:block;height:100%;width:calc(var(--p,100)*1%);background:var(--ok)}
+.reloj2 span{min-width:2.8em;text-align:right;font-variant-numeric:tabular-nums}
+.reloj2.poco b{background:var(--bad)}
+.reloj2.poco span{color:var(--bad)}
 .kicker{font:800 14px var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
 .distance{display:flex;align-items:baseline;gap:8px;font:400 76px/0.95 var(--display)} .distance small{font-size:30px}
 .foot{color:#9fb6cf;font-size:15px}
@@ -304,6 +310,7 @@ h3{margin:0;font:400 20px var(--display)}
       <!-- JUGAR -->
       <section class="view" id="v-play" hidden>
         <h2 id="playTitle">¿Qué escala es?</h2>
+        <div class="reloj2" id="reloj2" aria-hidden="true"><i><b></b></i><span></span></div>
         <div class="staff-box" id="staffBox"></div>
         <div class="opts" id="opts"></div>
       </section>
@@ -343,7 +350,7 @@ h3{margin:0;font:400 20px var(--display)}
 
   <footer class="foot">
     Antes de cada tiro eliges: tiro libre (1 punto, tonalidades sencillas y más tiempo), tiro de 2 (2 puntos) o triple
-    (3 puntos, cualquier tonalidad y menos tiempo). Acertar a tiempo suma los puntos íntegros de ese tiro; fallar o
+    (3 puntos, las cuatro respuestas con la misma tónica y menos tiempo). Acertar a tiempo suma los puntos íntegros de ese tiro; fallar o
     agotar el tiempo no suma nada. La clasificación local se guarda en este dispositivo; a la mundial solo van las partidas que sumas: tu apodo, tu músico y tus puntos (<a class="link" href="/politica-de-privacidad/#juegos" target="_top">más información</a>).
     <button class="link" id="btnClear" type="button">Borrar clasificación</button>
   </footer>
@@ -480,18 +487,38 @@ var TYPES = [
 var TIROS = [
   { id: 'libre',  lbl: 'Tiro libre', maxAlt: 2,  time: 15000, pts: 1, desc: 'Tonalidades sencillas · 15 s' },
   { id: 'dos',    lbl: 'Tiro de 2',  maxAlt: 4,  time: 11000, pts: 2, desc: 'Más alteraciones · 11 s' },
-  { id: 'triple', lbl: 'Triple',     maxAlt: 99, time: 8000,  pts: 3, desc: 'Cualquier tonalidad · 8 s' }
+  { id: 'triple', lbl: 'Triple',     maxAlt: 99, time: 8000,  pts: 3, desc: 'Cuatro escalas con la misma tónica · 8 s' }
 ];
 
 function poolForLevel(type, dif) {
   var p = type.pool.filter(function (s) { return s.numAlts <= dif.maxAlt; });
   return p.length ? p : type.pool;   // salvaguarda: nunca quedarse sin fondo (igual que el motor de construir)
 }
+/* Elige al azar sin repetir ninguna pregunta en la partida, hasta agotar las del nivel (S.vistas se vacía en startGame). */
+function sinRepetir(lista, clave) {
+  let l = lista.filter(x => !S.vistas.has(clave(x)));
+  if (!l.length) { lista.forEach(x => S.vistas.delete(clave(x))); l = lista; }
+  if (l.length > 1) l = l.filter(x => clave(x) !== S.ultima);   // nunca la misma dos veces seguidas
+  const x = l[Math.floor(Math.random() * l.length)];
+  S.ultima = clave(x); S.vistas.add(S.ultima);
+  return x;
+}
+/* En el triple las cuatro respuestas llevan la misma tónica (pedido en clase, dic-2026: si no, bastaba con leer
+   la primera nota). Por eso solo salen las 12 tónicas que tienen los cuatro tipos en las tablas. */
+var TONICAS_4 = SCALES_MAYOR.map(function (s) { return tonicOf(s.name); }).filter(function (t) {
+  return TYPES.every(function (ty) { return ty.pool.some(function (s) { return tonicOf(s.name) === t; }); });
+});
+function fondo(type, dif) {
+  var p = poolForLevel(type, dif);
+  return dif.id === 'triple' ? p.filter(function (s) { return TONICAS_4.indexOf(tonicOf(s.name)) !== -1; }) : p;
+}
 function genQuestion(dif) {
-  var type = TYPES[Math.floor(Math.random() * TYPES.length)];
-  var pool = poolForLevel(type, dif);
-  var scale = pool[Math.floor(Math.random() * pool.length)];
-  return { type: type, scale: scale };
+  var conNuevas = TYPES.filter(function (t) { return fondo(t, dif).some(function (s) { return !S.vistas.has(s.name); }); });
+  // agotadas todas (varios jugadores): se vacían las de los cuatro tipos a la vez; si no, saldría siempre el mismo tipo
+  if (!conNuevas.length) TYPES.forEach(function (t) { fondo(t, dif).forEach(function (s) { S.vistas.delete(s.name); }); });
+  var tipos = conNuevas.length ? conNuevas : TYPES;
+  var type = tipos[Math.floor(Math.random() * tipos.length)];
+  return { type: type, scale: sinRepetir(fondo(type, dif), function (s) { return s.name; }) };
 }
 /* Claves absolutas en orden ('f#/5', 'bb/4'...) para pasar a tmNotacion: la
    decision de que signo se escribe la toma tm-mei.js con la regla del compas
@@ -523,7 +550,8 @@ function shuffleInPlace(arr) {
    alteración: el primer token es siempre la tónica. */
 function tonicOf(name) { return name.split(' ')[0]; }
 /* Se pregunta por la escala COMPLETA (tónica + tipo), no solo el tipo: las 4
-   opciones son siempre nombres completos de escala. Los 3 distractores se
+   opciones son siempre nombres completos de escala. En el triple son los 4
+   tipos sobre la misma tónica; en los otros dos tiros, los 3 distractores se
    eligen con criterio pedagógico, no al azar puro:
      1) misma tónica, tipo distinto — comprueba que de verdad distingue el
         tipo (patrón de alteraciones) y no solo reconoce la tónica.
@@ -544,6 +572,10 @@ function nearestByAlt(pool, exclude, numAlts, n) {
 }
 function buildOptions(q, dif) {
   var correct = q.scale.name, correctTonic = tonicOf(correct);
+  if (dif.id === 'triple') return shuffleInPlace(TYPES.map(function (t) {
+    var n = t.pool.filter(function (s) { return tonicOf(s.name) === correctTonic; })[0].name;
+    return { lbl: n, ok: n === correct };
+  }));
   var used = { }; used[correct] = true;
   var otherTypes = shuffleInPlace(TYPES.filter(function (t) { return t.id !== q.type.id; }));
   var ownPool = poolForLevel(q.type, dif);
@@ -1558,7 +1590,7 @@ async function startGame() {
   const nombres = collectNombres(S.numJugadores);
   const musicos = S.numJugadores <= 1 ? [S.musico] : collectMusicosMulti(S.numJugadores);
   S.jugadores = nombres.map((n, i) => ({ nombre: n, musico: musicos[i], puntos: 0, aciertos: 0, tiempos: [] }));
-  S.tiro = 0; S.stuck = []; S.turnoActual = 0; S.rondaActual = 1;
+  S.tiro = 0; S.stuck = []; S.turnoActual = 0; S.rondaActual = 1; S.vistas = new Set();
   ensureAudio();
   const btn = $('#btnStart'), err = $('#notacionErr');
   err.hidden = true;
@@ -1679,16 +1711,20 @@ function renderOptions() {
     box.appendChild(b);
   });
 }
+/* La cuenta atrás se pinta en la escena y también junto al pentagrama: en el móvil, al bajar a responder, la escena queda fuera de la pantalla. */
+function pintaReloj(left, dur) {
+  const p = (left / dur * 100).toFixed(1), seg = Math.ceil(left / 1000), r = $('#reloj2');
+  $('#hudTimer').style.setProperty('--p', p); $('#hudSecs').textContent = seg;
+  r.style.setProperty('--p', p); r.lastElementChild.textContent = seg + ' s'; r.classList.toggle('poco', seg <= 5);
+}
 function startTimerBar() {
   clearInterval(S.timerId);
   const dur = S.dif.time, t0 = performance.now();
-  $('#hudTimer').style.setProperty('--p', '100');
-  $('#hudSecs').textContent = Math.ceil(dur / 1000);
+  pintaReloj(dur, dur);
   S.timerId = setInterval(() => {
     if (S.answered) return;
     const left = Math.max(0, dur - (performance.now() - t0));
-    $('#hudTimer').style.setProperty('--p', (left / dur * 100).toFixed(1));
-    $('#hudSecs').textContent = Math.ceil(left / 1000);
+    pintaReloj(left, dur);
     if (left <= 0) { clearInterval(S.timerId); answer(false, null, true); }
   }, 80);
 }

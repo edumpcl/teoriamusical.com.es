@@ -137,6 +137,13 @@ h3{margin:0;font:400 20px var(--display)}
 .opt.ok{background:var(--ok);color:#fff}
 .opt.ko{background:var(--bad);color:#fff}
 .opts .opt:last-child:nth-child(odd){grid-column:1/-1}
+.reloj2{display:flex;align-items:center;gap:10px;margin-bottom:-6px;font:800 16px/1 var(--body);color:var(--ink)}
+.reloj2 i{flex:1;height:12px;border-radius:6px;background:var(--paper2);border:2px solid var(--ink);overflow:hidden}
+.reloj2 b{display:block;height:100%;width:calc(var(--p,100)*1%);background:var(--ok)}
+.reloj2 span{min-width:2.8em;text-align:right;font-variant-numeric:tabular-nums}
+.reloj2.poco b{background:var(--bad)}
+.reloj2.poco span{color:var(--bad)}
+@media (min-width:640px){.reloj2{display:none}}   /* en escritorio ya se ve el de la escena */
 .kicker{font:800 14px var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
 .distance{display:flex;align-items:baseline;gap:8px;font:400 76px/0.95 var(--display)} .distance small{font-size:30px}
 .foot{color:#9fb6cf;font-size:15px}
@@ -228,6 +235,7 @@ h3{margin:0;font:400 20px var(--display)}
       <section class="view" id="v-play" hidden>
         <div class="marcador" id="marcador" hidden></div>
         <h2 id="playTitle">¿En qué estado está el acorde?</h2>
+        <div class="reloj2" id="reloj2" aria-hidden="true"><i><b></b></i><span></span></div>
         <div class="staff-box" id="staffBox"></div>
         <div class="opts" id="opts"></div>
       </section>
@@ -323,17 +331,22 @@ function acordesValidos(dif) {
   }
   return out;
 }
-/* Un acorde al azar entre los válidos del nivel, con estado y clave al azar (nunca el mismo
-   acorde dos veces seguidas). */
-function genChord(dif, anterior) {
-  const lista = acordesValidos(dif);
-  let c, intentos = 0;
-  do {
-    c = Object.assign({}, lista[Math.floor(Math.random() * lista.length)]);
-    c.inv = Math.floor(Math.random() * 3);
-    c.clave = Math.random() < dif.fa ? 'fa' : 'sol';
-    c.key = c.n1 + ':' + c.a1 + ':' + c.triad.id + ':' + c.inv;
-  } while (anterior && c.key === anterior && ++intentos < 20);
+/* Elige al azar sin repetir ninguna pregunta en la partida, hasta agotar las del nivel (S.vistas se vacía en startGame). */
+function sinRepetir(lista, clave) {
+  let l = lista.filter(x => !S.vistas.has(clave(x)));
+  if (!l.length) { lista.forEach(x => S.vistas.delete(clave(x))); l = lista; }
+  if (l.length > 1) l = l.filter(x => clave(x) !== S.ultima);   // nunca la misma dos veces seguidas
+  const x = l[Math.floor(Math.random() * l.length)];
+  S.ultima = clave(x); S.vistas.add(S.ultima);
+  return x;
+}
+/* Un acorde al azar entre los válidos del nivel, con estado y clave al azar (el mismo acorde en el
+   mismo estado no se repite en la partida). */
+function genChord(dif) {
+  const lista = [];
+  acordesValidos(dif).forEach(a => { for (let inv = 0; inv < 3; inv++) lista.push(Object.assign({}, a, { inv, key: a.n1 + ':' + a.a1 + ':' + a.triad.id + ':' + inv })); });
+  const c = sinRepetir(lista, a => a.key);
+  c.clave = Math.random() < dif.fa ? 'fa' : 'sol';
   return c;
 }
 /* Notas de abajo arriba según el estado (igual que acordes-engine.js):
@@ -1214,7 +1227,7 @@ async function startGame() {
   const nombres = collectNombres(S.numJugadores);
   const musicos = S.numJugadores <= 1 ? [S.musico] : collectMusicosMulti(S.numJugadores);
   S.jugadores = nombres.map((n, i) => ({ nombre: n, musico: musicos[i], puntos: 0, aciertos: 0, bolas: 0, plenos: 0, tiempos: [], frames: framesVacios() }));
-  S.f = 0; S.bola = 0; S.extra = false; S.turnoActual = 0; S.roll = null; S.acorde = null;
+  S.f = 0; S.bola = 0; S.extra = false; S.turnoActual = 0; S.roll = null; S.acorde = null; S.vistas = new Set();
   ensureAudio();
   const btn = $('#btnStart'), err = $('#notacionErr');
   err.hidden = true;
@@ -1264,7 +1277,7 @@ function updateHud() {
 /* Turno nuevo (o bolas extra): bolos en pie y un acorde nuevo */
 function turnoNuevo() {
   bastidorNuevo();
-  S.acorde = genChord(S.dif, S.acorde && S.acorde.key);
+  S.acorde = genChord(S.dif);
 }
 /* Después de cada bola: siguiente bola del mismo acorde, bolas extra, siguiente jugador o fin */
 function avanzar() {
@@ -1315,16 +1328,20 @@ function renderOptions() {
     box.appendChild(b);
   });
 }
+/* La cuenta atrás se pinta en la escena y también junto al pentagrama: en el móvil, al bajar a responder, la escena queda fuera de la pantalla. */
+function pintaReloj(left, dur) {
+  const p = (left / dur * 100).toFixed(1), seg = Math.ceil(left / 1000), r = $('#reloj2');
+  $('#hudTimer').style.setProperty('--p', p); $('#hudSecs').textContent = seg;
+  r.style.setProperty('--p', p); r.lastElementChild.textContent = seg + ' s'; r.classList.toggle('poco', seg <= 5);
+}
 function startTimerBar() {
   clearInterval(S.timerId);
   const dur = S.dif.time, t0 = performance.now();
-  $('#hudTimer').style.setProperty('--p', '100');
-  $('#hudSecs').textContent = Math.ceil(dur / 1000);
+  pintaReloj(dur, dur);
   S.timerId = setInterval(() => {
     if (S.answered) return;
     const left = Math.max(0, dur - (performance.now() - t0));
-    $('#hudTimer').style.setProperty('--p', (left / dur * 100).toFixed(1));
-    $('#hudSecs').textContent = Math.ceil(left / 1000);
+    pintaReloj(left, dur);
     if (left <= 0) { clearInterval(S.timerId); answer(false, null, true); }
   }, 80);
 }

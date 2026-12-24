@@ -162,6 +162,12 @@ h3{margin:0;font:400 20px var(--display)}
 /* lupa al tocar el pentagrama (el dedo tapa la nota): misma idea que en el ejercicio de construir intervalos */
 .lupa{position:fixed;pointer-events:none;z-index:50;background:#fdfcf9;border:3px solid var(--ink);border-radius:12px;padding:6px 8px;box-shadow:0 8px 28px rgba(0,0,0,.35);transform:translate(-50%,calc(-100% - 18px));line-height:0}
 .lupa::after{content:"";position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);border:11px solid transparent;border-top-color:var(--ink);border-bottom:none}
+.reloj2{display:flex;align-items:center;gap:10px;margin-bottom:-6px;font:800 16px/1 var(--body);color:var(--ink)}
+.reloj2 i{flex:1;height:12px;border-radius:6px;background:var(--paper2);border:2px solid var(--ink);overflow:hidden}
+.reloj2 b{display:block;height:100%;width:calc(var(--p,100)*1%);background:var(--ok)}
+.reloj2 span{min-width:2.8em;text-align:right;font-variant-numeric:tabular-nums}
+.reloj2.poco b{background:var(--bad)}
+.reloj2.poco span{color:var(--bad)}
 .kicker{font:800 14px var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
 .distance{display:flex;align-items:baseline;gap:8px;font:400 76px/0.95 var(--display)} .distance small{font-size:30px}
 .foot{color:#9fb6cf;font-size:15px}
@@ -258,6 +264,7 @@ h3{margin:0;font:400 20px var(--display)}
           <h2 id="playTitle" style="margin-top:8px"></h2>
         </div>
         <div class="bolas" id="bolas" role="group" aria-label="Bolas que te quedan"></div>
+        <div class="reloj2" id="reloj2" aria-hidden="true"><i><b></b></i><span></span></div>
         <div class="staff-box" id="staffBox"></div>
         <p class="cuenta" id="cuenta"></p>
         <div class="herr">
@@ -1301,16 +1308,20 @@ function actualizarCuenta() {
   else if (b.textContent !== 'Seguir') b.disabled = true;   // durante el tiro, hasta que salga «Seguir»
   $('#btnUndo').disabled = $('#btnBorrar').disabled = S.answered || !S.notas.length;
 }
+/* La cuenta atrás se pinta en la escena y también junto al pentagrama: en el móvil, al bajar a responder, la escena queda fuera de la pantalla. */
+function pintaReloj(left, dur) {
+  const p = (left / dur * 100).toFixed(1), seg = Math.ceil(left / 1000), r = $('#reloj2');
+  $('#hudTimer').style.setProperty('--p', p); $('#hudSecs').textContent = seg;
+  r.style.setProperty('--p', p); r.lastElementChild.textContent = seg + ' s'; r.classList.toggle('poco', seg <= 5);
+}
 function arrancarReloj(dur) {
   clearInterval(S.timerId);
   const t0 = performance.now();
-  $('#hudTimer').style.setProperty('--p', '100');
-  $('#hudSecs').textContent = Math.ceil(dur / 1000);
+  pintaReloj(dur, dur);
   S.timerId = setInterval(() => {
     if (S.answered || S.state !== 'play') return;
     const left = Math.max(0, dur - (performance.now() - t0));
-    $('#hudTimer').style.setProperty('--p', (left / dur * 100).toFixed(1));
-    $('#hudSecs').textContent = Math.ceil(left / 1000);
+    pintaReloj(left, dur);
     if (left <= 0) { clearInterval(S.timerId); resolver(false, true); }
   }, 100);
 }

@@ -149,6 +149,14 @@ h3{margin:0;font:400 20px var(--display)}
   .foot{font-size:13px;line-height:1.35}
   .panel{padding:14px 18px} .menuL,.menuR,.colsL,.colsR{gap:10px} .seg legend{padding-bottom:4px}   /* compacto: sin scroll */
 }
+/* Móvil, antes de cantar: el altavoz va junto al título y los botones delante del texto, para que «¡Cantar!» se vea sin bajar. */
+@media (max-width:639px){
+  #v-listen{grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+  #v-listen > :not(.colsL):not(.colsR),#v-listen > .colsL > *,#v-listen > .colsR > *{grid-column:1/-1}
+  #v-listen#v-listen h2{grid-column:1} #v-listen#v-listen .speaker{grid-column:2;width:64px;height:44px;font-size:30px}
+  #v-listen .chordname{font-size:28px} #v-listen .chordnotes:empty{display:none}
+  #v-listen .level{order:1} #v-listen p:not(.aviso){order:2} #v-listen #btnBack{order:3}
+}
 @media (prefers-reduced-motion:reduce){.speaker.on,.hud-count.pop{animation:none}}
 </style>
 </head>
