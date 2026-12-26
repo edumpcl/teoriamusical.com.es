@@ -7,7 +7,7 @@ module.exports = dictionaryPage({
   h1: 'Interval Ear Training',
   crumbs: [['Music Exercises', '/ejercicios/'], ['Ear Training Exercises', '/ejercicios/auditivos/']],
   datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
+  dateModified: '2026-12-26',
   scripts: ['tm-mei', 'tm-notacion', 'tm-piano-audio', 'auditivo-intervalos-engine'],
   body: `<p>Two notes play and you say which <a href="/diccionario-musical/intervalos/intervalos-musicales/">interval</a> they form. You choose which intervals to include, whether they sound <strong>ascending, descending or harmonic</strong>, and which instrument plays them. When you miss one, you hear the right interval and the one you answered back to back, and you see both on the staff.</p>
 
@@ -65,6 +65,6 @@ module.exports = dictionaryPage({
 <div class="tm-faq-item"><div class="tm-faq-q">Does it work for transposing instruments?</div><div class="tm-faq-a">Yes. You can choose trumpet, clarinet, alto sax or French horn. The notes are written at concert pitch, not as the player reads them, but the interval is the same either way.</div></div>
 </div>
 
-<p>To work on intervals in writing, try the <a href="/ejercicios/ejercicios-de-intervalos-musicales/">interval exercises</a>, and to review the theory, <a href="/diccionario-musical/intervalos/intervalos-armonicos-y-melodicos/">harmonic and melodic intervals</a>. Once you can tell the 3rds apart, try saying whether a melody is in a <a href="/ejercicios/auditivos/mayor-o-menor/">major or minor key</a>, or write down a series of notes in <a href="/ejercicios/auditivos/dictado-melodico/">melodic dictation</a>. The next step is <a href="/ejercicios/auditivos/reconocer-acordes/">chord ear training</a>.</p>
+<p>To work on intervals in writing, try the <a href="/ejercicios/ejercicios-de-intervalos-musicales/">interval exercises</a>, and to review the theory, <a href="/diccionario-musical/intervalos/intervalos-armonicos-y-melodicos/">harmonic and melodic intervals</a>. Once you can tell the 3rds apart, try saying whether a melody is in a <a href="/ejercicios/auditivos/mayor-o-menor/">major or minor key</a>, or write down a series of notes in <a href="/ejercicios/auditivos/dictado-melodico/">melodic dictation</a>. The next step is <a href="/ejercicios/auditivos/reconocer-acordes/">chord ear training</a>, and there is <a href="/ejercicios/auditivos/reconocer-escalas/">scale ear training</a> too.</p>
 `,
 });

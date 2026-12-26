@@ -2,7 +2,7 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: "/en/music-dictionary/keys-and-scales/major-scales/",
   esPath: "/diccionario-musical/tonalidades/escalas-mayores/",
-  dateModified: '2026-12-15',
+  dateModified: '2026-12-26',
   title: "Major Scales: Formula, All 15 Keys and Key Signatures",
   description: "What a major scale is and how to build it. All 15 major scales with their key signatures, plus the 4 types of major scale studied in conservatories.",
   h1: "Major Scales",
@@ -16,6 +16,7 @@ module.exports = dictionaryPage({
 <p>A major scale is an ordered series of seven notes (plus the octave, which repeats the tonic) separated by a fixed pattern of <a href="/diccionario-musical/intervalos/tono-y-semitono/">whole steps and half steps</a>. That pattern gives the major scale its bright, happy character. It stays the same wherever you start, so there is a major scale starting on each of the twelve notes. It helps to be clear about <a href="/diccionario-musical/intervalos/intervalos-musicales/">intervals</a> and the <a href="/diccionario-musical/nombres-de-los-grados-de-la-escala/">names of the scale degrees</a> before you go on.</p>
 
 <p>Can you tell by ear whether a melody is in a major or a minor key, without looking at the score? Test your ear with the listening exercise <a href="/ejercicios/auditivos/mayor-o-menor/">Major or minor?</a></p>
+<p>And to tell the types of major scale apart by ear, try <a href="/ejercicios/auditivos/reconocer-escalas/">scale ear training</a>.</p>
 
 <h2>Structure: the pattern of whole steps and half steps</h2>
 

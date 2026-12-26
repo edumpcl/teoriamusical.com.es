@@ -3,7 +3,7 @@ module.exports = dictionaryPage({
   path: "/en/music-dictionary/keys-and-scales/pentatonic-scale/",
   esPath: "/diccionario-musical/tonalidades/escala-pentatonica/",
   title: "Pentatonic Scale: Major and Minor, Notes, Piano and Guitar",
-  dateModified: '2026-12-15',
+  dateModified: '2026-12-26',
   description: "The five-note pentatonic scale: major and minor pentatonic, how to build them from the major scale, examples in C and A, and why they sound good.",
   h1: "Pentatonic Scale",
   crumbs: [["Music Dictionary","/diccionario-musical/"],["Keys and Scales","/diccionario-musical/tonalidades/"]],
@@ -165,6 +165,8 @@ module.exports = dictionaryPage({
 <figure class="tm-staff"><img src="/assets/img/escalas/mi-bemol-pentatonica-menor-dentro.svg" width="657" height="122" alt="Pentatonic scale in E♭: E♭, G♭, A♭, B♭, D♭, E♭." loading="lazy" decoding="async"><figcaption data-tm-scale="D♯ F♯ G♯ A♯ C♯">E♭</figcaption></figure>
 <figure class="tm-staff"><img src="/assets/img/escalas/la-bemol-pentatonica-menor-dentro.svg" width="657" height="122" alt="Pentatonic scale in A♭: A♭, C♭, D♭, E♭, G♭, A♭." loading="lazy" decoding="async"><figcaption data-tm-scale="G♯ B C♯ D♯ F♯">A♭</figcaption></figure>
 </div>
+
+<p>To tell the major pentatonic from the minor, and from the blues scale, try level 6 of <a href="/ejercicios/auditivos/reconocer-escalas/">scale ear training</a>.</p>
 
 <section class="tm-seccion">
 <div class="tm-seccion-inner">

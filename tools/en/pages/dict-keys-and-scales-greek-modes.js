@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   title: "Greek Modes: Ancient System and the 7 Modern Modes",
   description: "The Greek modes: the ancient Greek system (descending octave species) and the seven modern modes of the major scale (Ionian to Locrian).",
   h1: "Greek Modes",
+  dateModified: '2026-12-26',
   crumbs: [["Music Dictionary","/diccionario-musical/"],["Keys and Scales","/diccionario-musical/tonalidades/"]],
   crumbLabel: "Greek Modes",
   articleClass: "tm-article tm-article--wide",
@@ -90,6 +91,8 @@ module.exports = dictionaryPage({
 <p>Three modes have a major 3rd and "sound major": the <strong>Ionian</strong>, the <strong>Lydian</strong> and the <strong>Mixolydian</strong>. Three others have a minor 3rd: the <strong>Dorian</strong>, the <strong>Phrygian</strong> and the <strong>Aeolian</strong>. The <strong>Locrian</strong>, with its diminished 5th, is a special case and is hardly ever used as a tonal center.</p>
 
 <p>Three of these modes are also studied as specific scale types in conservatories: the Aeolian mode is the <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-naturales/">natural minor scale</a>, the Dorian is the <a href="/diccionario-musical/tonalidades/escalas-menores/escalas-menores-doricas/">Dorian minor scale</a> and the Mixolydian is the <a href="/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-mixolidias/">Mixolydian major scale</a>. You can also compare the modes with the eight <a href="/diccionario-musical/tonalidades/modos-gregorianos/">church modes</a> of medieval music.</p>
+
+<p>To tell the seven modern modes apart without seeing them, level 5 of <a href="/ejercicios/auditivos/reconocer-escalas/">scale ear training</a> plays them from any starting note.</p>
 
 <section class="tm-seccion">
 <div class="tm-seccion-inner">

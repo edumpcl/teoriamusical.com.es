@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   title: "Scale Exercises: Identify and Build Scales on the Staff",
   description: "Scale exercises on the staff: identify and write major, harmonic, melodic, Mixolydian, minor and Dorian scales. Free quizzes and printable worksheets.",
   h1: "Scale Exercises",
+  dateModified: '2026-12-26',
   crumbs: [['Music Exercises', '/ejercicios/']],
   scripts: ['tm-mei', 'tm-notacion', 'fichas-escalas-engine'],
   body: `<p>Interactive exercises to learn to identify and build musical scales on the staff. In the identify exercises, the 8 notes of a scale are shown and your task is to recognize which one it is. You can choose <strong>easy mode</strong> (4 options) or <strong>hard mode</strong> (free choice of root note and accidental).</p>
@@ -301,6 +302,8 @@ module.exports = dictionaryPage({
 <script>
   document.addEventListener('DOMContentLoaded', function () { if (window.tmFichasEscalas) tmFichasEscalas('tmfe'); });
 </script>
+
+<p>Want to practice scales by ear too? Try <a href="/ejercicios/auditivos/reconocer-escalas/">scale ear training</a>, in six levels.</p>
 
 <h2>How to practice scales</h2>
 <p>The recommended order is to start with the <strong>major scales</strong>, moving gradually around the <a href="/diccionario-musical/tonalidades/circulo-de-quintas/">circle of fifths</a>. Next come the <strong>natural minor scales</strong> (the same key signatures as their relative majors), then the <strong>harmonic minor scales</strong> (with the raised 7th and its characteristic augmented second) and finally the <strong>melodic minor scales</strong>.</p>

@@ -6,8 +6,8 @@ module.exports = dictionaryPage({
   description: 'Free ear training exercises: intervals, major or minor, time signature and key, plus melodic and rhythmic dictation. Instant answers, no sign-up.',
   h1: 'Ear Training Exercises',
   crumbs: [['Music Exercises', '/ejercicios/']],
-  dateModified: '2026-12-23',
-  body: `<p>Exercises to train your <strong>musical ear</strong>: you listen to an interval, a chord, a melody or a rhythm and answer or write it down. In the mode and key exercises and in melodic dictation, with or without rhythm, a reference <strong>A4</strong> sounds first, as in classroom dictation. Answers are checked right away, and once you answer you see what you heard written on the staff.</p>
+  dateModified: '2026-12-26',
+  body: `<p>Exercises to train your <strong>musical ear</strong>: you listen to an interval, a chord, a scale, a melody or a rhythm and answer or write it down. In the mode and key exercises and in melodic dictation, with or without rhythm, a reference <strong>A4</strong> sounds first, as in classroom dictation. Answers are checked right away, and once you answer you see what you heard written on the staff.</p>
 
 <h2>The exercises</h2>
 
@@ -44,6 +44,12 @@ module.exports = dictionaryPage({
     <h3><a href="/ejercicios/auditivos/reconocer-acordes/" style="color:inherit;text-decoration:none">Chord Ear Training</a></h3>
     <p>A chord plays on the piano and you name it: major, minor, diminished, augmented or a seventh chord, plus inversions. Five levels.</p>
     <a href="/ejercicios/auditivos/reconocer-acordes/" class="ej-btn" style="background:#7b2d5b">Start<span class="sr-only"> Chord Ear Training</span></a>
+  </div>
+  <div class="ej-card">
+    <div class="ej-card-icon" style="background:#00607a;font-size:1rem;letter-spacing:0" aria-hidden="true">▂▄▆</div>
+    <h3><a href="/ejercicios/auditivos/reconocer-escalas/" style="color:inherit;text-decoration:none">Scale Ear Training</a></h3>
+    <p>A scale plays up and down and you name it: types of major and minor, the seven modes, pentatonic and others. Six levels.</p>
+    <a href="/ejercicios/auditivos/reconocer-escalas/" class="ej-btn" style="background:#00607a">Start<span class="sr-only"> Scale Ear Training</span></a>
   </div>
   <div class="ej-card">
     <div class="ej-card-icon ej-icon-modo" aria-hidden="true"><span>M</span><span>m</span></div>
@@ -106,7 +112,7 @@ module.exports = dictionaryPage({
 <h2>Frequently asked questions</h2>
 <div class="tm-faq-list">
 <div class="tm-faq-item"><div class="tm-faq-q">What do I need to do the ear-training exercises?</div><div class="tm-faq-a">Only a browser and sound: speakers or, better, headphones. You do not need a microphone or to install anything.</div></div>
-<div class="tm-faq-item"><div class="tm-faq-q">Why does an A sound before the melodies?</div><div class="tm-faq-a">It is the custom in classroom dictation: the A4 (440 Hz) is given as a reference before starting. In the key exercises it is also the note you compare the tonic with in order to name it. In the time signature exercise it is not needed, because you are not asked about pitch, nor in the interval and chord exercises, because you do not have to name the notes.</div></div>
+<div class="tm-faq-item"><div class="tm-faq-q">Why does an A sound before the melodies?</div><div class="tm-faq-a">It is the custom in classroom dictation: the A4 (440 Hz) is given as a reference before starting. In the key exercises it is also the note you compare the tonic with in order to name it. In the time signature exercise it is not needed, because you are not asked about pitch, nor in the interval, chord and scale exercises, because you do not have to name the notes.</div></div>
 <div class="tm-faq-item"><div class="tm-faq-q">Which instrument do they use?</div><div class="tm-faq-a">Piano, as is usual in ear-training dictation. In the interval exercise you can choose from 11 instruments.</div></div>
 </div>
 `,

@@ -2,7 +2,7 @@ const dictionaryPage = require('../dictionary-page');
 module.exports = dictionaryPage({
   path: "/en/music-dictionary/keys-and-scales/minor-scales/",
   esPath: "/diccionario-musical/tonalidades/escalas-menores/",
-  dateModified: '2026-12-15',
+  dateModified: '2026-12-26',
   title: "Minor Scales: Natural, Harmonic, Melodic and Dorian",
   description: "What a minor scale is, its whole-step and half-step pattern, relative minor keys and all 15 minor scales with key signatures, plus the 4 types studied.",
   h1: "Minor Scales",
@@ -16,6 +16,7 @@ module.exports = dictionaryPage({
 <p>A minor scale is an ordered series of seven notes (plus the octave) separated by a pattern of <a href="/diccionario-musical/intervalos/tono-y-semitono/">whole steps and half steps</a> that differs from the major one. The essential difference is in the <strong>third degree</strong>: in the minor scale it is a <a href="/diccionario-musical/intervalos/intervalos-musicales/">minor 3rd</a> (a half step closer to the tonic than in the major), which gives it its introspective character. The basic form is the <strong>natural minor</strong> (or Aeolian), from which the other types are obtained by altering some degree.</p>
 
 <p>Can you tell by ear whether a melody is in a major or a minor key, without looking at the score? Test your ear with the listening exercise <a href="/ejercicios/auditivos/mayor-o-menor/">Major or minor?</a></p>
+<p>And to tell the natural, harmonic and melodic minor scales apart by ear, try <a href="/ejercicios/auditivos/reconocer-escalas/">scale ear training</a>.</p>
 
 <h2>Structure: the pattern of the natural minor scale</h2>
 

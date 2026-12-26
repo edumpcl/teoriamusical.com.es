@@ -20,11 +20,12 @@ const cards = [
   [T + 'modos-griegos/', 'Ω', 'Greek Modes', 'Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian and Locrian.'],
   [T + 'modos-gregorianos/', '✝', 'Gregorian (Church) Modes', 'The 8 medieval church modes: the basis of Gregorian chant.'],
   [T + 'escala-hispano-arabe/', '𝄪', 'Spanish Gypsy (Phrygian Dominant) Scale', 'The Andalusian or flamenco scale: Phrygian dominant, with its augmented 2nd.'],
-  [T + 'escala-oriental/', '☾', 'Double Harmonic Scale', 'The double harmonic or Byzantine scale: two augmented seconds and an "Eastern" sound.'],
+  [T + 'escala-oriental/', '☾', 'Hungarian Minor Scale', 'A harmonic minor scale with a raised 4th: two augmented seconds and an "Eastern" sound.'],
 ].map(c => card(...c)).join('\n');
 
 module.exports = dictionaryPage({
   path: '/en/music-dictionary/keys-and-scales/',
+  dateModified: '2026-12-26',
   esPath: '/diccionario-musical/tonalidades/',
   title: 'Keys and Scales: Key Signatures, Circle of Fifths',
   description: 'What a musical key is: key signatures, major and minor scales, relative keys and the circle of fifths. A complete guide to keys and scales.',

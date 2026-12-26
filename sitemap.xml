@@ -1087,8 +1087,8 @@
   </url>
 
   <!-- Tonalidades -->
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/</loc><lastmod>2026-06-17</lastmod></url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/tipos-de-escalas/</loc><lastmod>2026-06-17</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/tipos-de-escalas/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/circulo-de-quintas/</loc><lastmod>2026-12-23</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/tonalidades/circulo-de-quintas.png</image:loc></image:image>
@@ -1131,7 +1131,7 @@
   </url>
 
   <!-- Escalas mayores -->
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/escalas-mayores/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/escalas-mayores/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/escalas-mayores/escalas-mayores-naturales/</loc><lastmod>2026-12-15</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/escalas/do-mayor-dentro.svg</image:loc></image:image>
@@ -1324,7 +1324,7 @@
   </url>
 
   <!-- Escalas menores -->
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/escalas-menores/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/escalas-menores/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/escalas-menores/escalas-menores-naturales/</loc><lastmod>2026-12-15</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/escalas/la-menor-natural-dentro.svg</image:loc></image:image>
@@ -1536,7 +1536,7 @@
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/escalas/si-bemol-cromatica-dentro.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/escalas/si-cromatica-dentro.svg</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/escala-pentatonica/</loc><lastmod>2026-12-15</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/escala-pentatonica/</loc><lastmod>2026-12-26</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/escalas/do-pentatonica-mayor-dentro.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/escalas/la-pentatonica-menor-dentro.svg</image:loc></image:image>
@@ -1604,7 +1604,7 @@
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/escalas/si-bemol-tonos-enteros-dentro.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/escalas/si-tonos-enteros-dentro.svg</image:loc></image:image>
   </url>
-  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/modos-griegos/</loc><lastmod>2026-06-01</lastmod>
+  <url><loc>https://www.teoriamusical.com.es/diccionario-musical/tonalidades/modos-griegos/</loc><lastmod>2026-12-26</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/escalas/modo-griego-mixolidio-si.svg</image:loc></image:image>
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/escalas/modo-griego-lidio-do.svg</image:loc></image:image>
@@ -1898,11 +1898,12 @@
   </url>
 
   <!-- ── EJERCICIOS ── -->
-  <url><loc>https://www.teoriamusical.com.es/ejercicios/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/mayor-o-menor/</loc><lastmod>2026-11-01</lastmod></url>
-<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-acordes/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-intervalos/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/ejercicios/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/mayor-o-menor/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-escalas/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-acordes/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-intervalos/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-el-compas/</loc><lastmod>2026-11-01</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-la-tonalidad-mayor/</loc><lastmod>2026-11-02</lastmod></url>
 <url><loc>https://www.teoriamusical.com.es/ejercicios/auditivos/reconocer-la-tonalidad-menor/</loc><lastmod>2026-11-02</lastmod></url>
@@ -1935,7 +1936,7 @@
   <url><loc>https://www.teoriamusical.com.es/ejercicios/escribir-notas/todas-las-claves/</loc><lastmod>2026-06-19</lastmod></url>
 
   <!-- Ejercicios: escalas -->
-  <url><loc>https://www.teoriamusical.com.es/ejercicios/escalas/</loc><lastmod>2026-05-29</lastmod></url>
+  <url><loc>https://www.teoriamusical.com.es/ejercicios/escalas/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://www.teoriamusical.com.es/ejercicios/escalas/escalas-mayores/</loc><lastmod>2026-05-29</lastmod>
   
     <image:image><image:loc>https://www.teoriamusical.com.es/assets/img/escalas/fichas/preview-ficha-identificar-escalas-mayor.png</image:loc></image:image>

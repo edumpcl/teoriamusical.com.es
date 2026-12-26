@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   title: 'Types of Musical Scales: Every Scale Explained',
   description: 'All the types of musical scales: major, minor, modes, pentatonic, blues, chromatic, whole-tone and color scales. What each one is and how it is built.',
   h1: 'Types of Musical Scales',
+  dateModified: '2026-12-26',
   crumbs: [['Music Dictionary', '/diccionario-musical/'], ['Keys and Scales', '/diccionario-musical/tonalidades/']],
   articleClass: 'tm-article tm-article--wide',
   scripts: ['tm-piano-audio'],
@@ -87,6 +88,8 @@ module.exports = dictionaryPage({
 </div>
 
 <p>To understand how any scale is built, review <a href="/diccionario-musical/intervalos/tono-y-semitono/">whole steps and half steps</a> and the <a href="/diccionario-musical/nombres-de-los-grados-de-la-escala/">scale degrees</a>.</p>
+
+<p>Could you tell them apart without seeing them? Practice with <a href="/ejercicios/auditivos/reconocer-escalas/">scale ear training</a>: six levels, from major and minor to the modes and pentatonic scales.</p>
 
 <section class="tm-seccion">
 <div class="tm-seccion-inner">

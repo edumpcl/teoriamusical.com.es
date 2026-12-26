@@ -5,6 +5,7 @@ module.exports = dictionaryPage({
   title: 'Major or Minor? Ear Training Exercise',
   description: 'Free ear training: listen to an 8-measure piano melody and decide if it is major or minor. A4 reference, up to 3 listens, melody shown after.',
   h1: 'Major or Minor? Hear the Mode',
+  dateModified: '2026-12-26',
   crumbs: [['Music Exercises', '/ejercicios/'], ['Ear Training Exercises', '/ejercicios/auditivos/']],
   scripts: ['tm-mei', 'tm-notacion', 'tm-piano-audio', 'auditivo-modo-engine'],
   body: `<p>Listen to a piano melody and decide whether it is in a <strong>major key</strong> or a <strong>minor key</strong>. Before each melody a reference <strong>A4</strong> sounds, as in classroom dictation. You can listen up to three times and, once you answer, you see the melody written on the staff. Turn up the volume or put on headphones.</p>
@@ -45,6 +46,8 @@ module.exports = dictionaryPage({
 <div class="tm-faq-item"><div class="tm-faq-q">How many times can I listen to each melody?</div><div class="tm-faq-a">Up to three times before answering. After answering, you can listen as many times as you like while you see it written out.</div></div>
 <div class="tm-faq-item"><div class="tm-faq-q">What are the melodies like?</div><div class="tm-faq-a">They have 8 measures, in 2/4, 3/4, 4/4, 6/8, 9/8 or 12/8, and are played on the piano. They are made up on the spot, so they do not repeat. They are built so that the mode leaves no doubt: they start with the tonic arpeggio, the third appears several times on strong beats, and they end with the leading tone rising to the tonic. In minor the harmonic minor scale is used, with the seventh degree raised.</div></div>
 </div>
+
+<p>If the 3rd is hard to hear inside a melody, start with the scale on its own: <a href="/ejercicios/auditivos/reconocer-escalas/">scale ear training</a>.</p>
 
 <p>To review the theory: <a href="/diccionario-musical/tonalidades/escalas-mayores/">major scales</a>, <a href="/diccionario-musical/tonalidades/escalas-menores/">minor scales</a> and <a href="/diccionario-musical/intervalos/intervalos-musicales/">intervals</a>. When you can tell the mode apart well, the next step is to <a href="/ejercicios/auditivos/reconocer-la-tonalidad-mayor/">recognize the major key</a> and the <a href="/ejercicios/auditivos/reconocer-la-tonalidad-menor/">minor key</a>, and then both mixed in <a href="/ejercicios/auditivos/reconocer-la-tonalidad/">recognize the key: major and minor</a>. And if you want to test yourself against the clock, in the game <a href="/juegos/auditivos/ciclismo-en-pista/">Track Cycling</a> you race the kilometer by saying whether each melody is major or minor: the sooner you answer, the better your time, but every mistake adds 15 seconds. For auditory memory, try <a href="/juegos/auditivos/memoriza/">Memoriza</a>.</p>
 `,
